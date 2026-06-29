@@ -292,8 +292,8 @@
                 <input type="text" id="alert-input" placeholder="Aviso para o telão..." class="flex-1 bg-slate-950 border border-slate-700 rounded p-1 text-[9px] text-white outline-none focus:border-indigo-500">
                 
                 <div class="flex gap-1 border-r border-slate-700 pr-1.5">
-                    <button onclick="setAlert('Dono do veículo placa [   ] favor comparecer à portaria')" tabindex="-1" class="bg-slate-800 text-slate-300 hover:text-white text-[9px] px-2 py-1 rounded transition" title="Veículo"><i class="fa-solid fa-car"></i></button>
-                    <button onclick="setAlert('Mãe da criança [   ] favor comparecer à salinha')" tabindex="-1" class="bg-slate-800 text-slate-300 hover:text-white text-[9px] px-2 py-1 rounded transition" title="Criança"><i class="fa-solid fa-child"></i></button>
+                    <button onclick="setAlert('Dono do veículo placa [    ] favor comparecer à portaria')" tabindex="-1" class="bg-slate-800 text-slate-300 hover:text-white text-[9px] px-2 py-1 rounded transition" title="Veículo"><i class="fa-solid fa-car"></i></button>
+                    <button onclick="setAlert('Mãe da criança [    ] favor comparecer à salinha')" tabindex="-1" class="bg-slate-800 text-slate-300 hover:text-white text-[9px] px-2 py-1 rounded transition" title="Criança"><i class="fa-solid fa-child"></i></button>
                 </div>
                 
                 <button onclick="sendPersistentAlert()" tabindex="-1" class="bg-red-700 hover:bg-red-600 text-white px-3 py-1 rounded text-[9px] font-bold shadow transition"><i class="fa-solid fa-paper-plane mr-1"></i>Enviar</button>
@@ -623,7 +623,6 @@ function atualizarDestaqueSetlist(ref){ document.querySelectorAll('#setlist-cont
 
 function getSortedHymns(hymns) { const order = { coletanea:1, cia:2, avulsos:3, adicionado:4 }; return hymns.sort((a,b) => { if(a.library !== b.library) return (order[a.library]||999) - (order[b.library]||999); return (parseInt(a.id)||0) - (parseInt(b.id)||0); }); }
 
-// Lógica atualizada para importar o banco_add.js automaticamente
 function loadHymnsFromLocalStorage() {
     let all = []; 
     let saved = localStorage.getItem('maranata_hymns'); 
@@ -744,7 +743,24 @@ async function renderSlidesGrid(hymn){
 function scrollToActiveSlide() { setTimeout(() => { let container = document.getElementById('slides-grid'); let activeEl = document.querySelector('#slides-grid .slide-thumb.active'); if(container && activeEl) { let target = activeEl.offsetTop - container.offsetTop - (container.clientHeight / 2) + (activeEl.clientHeight / 2); container.scrollTo({ top: target, behavior: 'smooth' }); } }, 50); }
 
 function getSelectedBible(){ let v=document.getElementById('bible-version').value; if(v==='ARC'&&typeof bibliaARC!=='undefined') return bibliaARC; if(v==='ARA'&&typeof bibliaARA!=='undefined') return bibliaARA; if(v==='NVI'&&typeof bibliaNVI!=='undefined') return bibliaNVI; return []; }
-function initBible(){ let bible=getSelectedBible(); if(!bible.length) return; let sel=document.getElementById('bible-book'); sel.innerHTML='<option value="">Selecione o Livro</option>'; bible.forEach((b,i)=>{ let opt=document.createElement('option'); opt.value=i; opt.innerText=b.name; sel.appendChild(opt); }); }
+
+function initBible(){ 
+    let bible=getSelectedBible(); 
+    if(!bible || bible.length === 0) {
+        setTimeout(initBible, 100);
+        return;
+    }
+    let sel=document.getElementById('bible-book'); 
+    if(!sel) return;
+    sel.innerHTML='<option value="">Selecione o Livro</option>'; 
+    bible.forEach((b,i)=>{ 
+        let opt=document.createElement('option'); 
+        opt.value=i; 
+        opt.innerText=b.name; 
+        sel.appendChild(opt); 
+    }); 
+}
+
 function loadChapters(){
     let bible=getSelectedBible(); let bookIdx=document.getElementById('bible-book').value;
     let chapSel=document.getElementById('bible-chapter'); chapSel.innerHTML='<option value="">Capítulo</option>';
@@ -894,7 +910,12 @@ function updateRightPanelTitle(hymn = null) {
 }
 
 function aguardarCiaEInicializar(){
-    if(typeof bancoCias==='undefined'){ setTimeout(aguardarCiaEInicializar,100); return; }
+    // SEGURANÇA TOTAL DE INTERRUPÇÃO: Fica em loop até o navegador carregar os bancos bíblicos e de louvor externos da memória.
+    if(typeof bancoCias==='undefined' || typeof bibliaARC==='undefined' || typeof bibliaARA==='undefined' || typeof bibliaNVI==='undefined'){ 
+        setTimeout(aguardarCiaEInicializar,100); 
+        return; 
+    }
+    
     let isProj = window.name === "MaranataProjetor" || location.search.includes('projetor=1') || location.hash.includes('projetor');
     if (isProj) {
         document.documentElement.style.background = '#000'; document.body.style.background = '#000';
@@ -903,12 +924,17 @@ function aguardarCiaEInicializar(){
         window.addEventListener('beforeunload', () => { if (broadcastChannel) broadcastChannel.postMessage({type:'projector-closed'}); });
         startProjectorMode(); return;
     }
+    
     loadHymnsFromLocalStorage(); loadSavedSetlist(); initBroadcastChannel(); loadSavedBibleVersion();
     showDefaultMessage(); updateLocalPreview(); updateStatusBadge(); renderHistory();
-    setTimeout(()=>{ if(typeof initBible==='function') initBible(); },200);
+    
+    // Dispara a montagem segura dos livros bíblicos
+    initBible(); 
+    
     if(currentHymn) atualizarDestaqueSetlist(currentHymn.db_key);
     else if(currentBibleState){ let bible=getSelectedBible(); let book=bible[currentBibleState.book]; atualizarDestaqueSetlist(`${book.name} ${currentBibleState.chapter+1}:${currentBibleState.verse+1}`); }
 }
+
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',aguardarCiaEInicializar);
 else aguardarCiaEInicializar();
 
