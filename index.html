@@ -9,87 +9,24 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; }
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #050811;
-            color: #f1f5f9;
-            overflow: hidden;
-            height: 100vh;
-            margin: 0;
-            display: flex;
-            justify-content: center;
-        }
-        #app-wrapper {
-            width: 100%;
-            max-width: 1366px;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-        
+        body { font-family: 'Inter', sans-serif; background-color: #050811; color: #f1f5f9; overflow: hidden; height: 100vh; margin: 0; display: flex; justify-content: center; }
+        #app-wrapper { width: 100%; max-width: 1366px; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: #475569; }
-
-        .preview-textual {
-            width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center;
-            justify-content: center; text-align: center; background: linear-gradient(135deg, #0f172a, #030712);
-            padding: 1.5rem; overflow: hidden;
-        }
-        .preview-textual .textual-title {
-            font-weight: 900; text-transform: uppercase; color: #fbbf24; 
-            margin-bottom: 0.5rem; word-break: break-word; max-width: 100%; text-shadow: 3px 3px 8px rgba(0,0,0,0.9);
-        }
-        .preview-textual .textual-content {
-            font-weight: 900; text-transform: uppercase; line-height: 1.3;
-            word-break: break-word; max-width: 100%; color: #ffffff; text-shadow: 3px 3px 8px rgba(0,0,0,0.9);
-        }
-
-        .preview-bible {
-            width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center;
-            justify-content: center; background: linear-gradient(135deg, #0f172a, #000); padding: 1.5rem;
-            text-align: center; overflow: hidden;
-        }
-        .verse-text-projector {
-            font-weight: 900; color: white; line-height: 1.3; word-break: break-word; white-space: normal;
-            width: 100%; max-width: 100%; text-shadow: 4px 4px 10px rgba(0,0,0,0.9);
-        }
-        .verse-ref-projector {
-            font-weight: 900; color: #fbbf24; margin-top: 2vh; word-break: break-word; max-width: 100%;
-            text-shadow: 3px 3px 8px rgba(0,0,0,0.9);
-        }
-
-        .projector-alert {
-            position: absolute; bottom: 6%; left: 5%; right: 5%; background-color: rgba(220, 38, 38, 0.95);
-            color: white; padding: 3% 4%; border-radius: 1rem; font-size: 5vh; font-weight: 900;
-            text-align: center; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-            border: 4px solid #f87171; text-transform: uppercase; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-        .projector-clock {
-            position: absolute; top: 4%; right: 3%; background-color: rgba(0, 0, 0, 0.75); color: #34d399; 
-            padding: 1.5% 2%; border-radius: 1rem; font-size: 4vh; font-family: monospace; font-weight: bold;
-            z-index: 9998; backdrop-filter: blur(4px); border: 2px solid rgba(52, 211, 153, 0.3);
-            text-shadow: 0 0 10px rgba(52, 211, 153, 0.5);
-        }
-
+        .preview-textual { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: linear-gradient(135deg, #0f172a, #030712); padding: 1.5rem; overflow: hidden; }
+        .preview-textual .textual-title { font-weight: 900; text-transform: uppercase; color: #fbbf24; margin-bottom: 0.5rem; word-break: break-word; max-width: 100%; text-shadow: 3px 3px 8px rgba(0,0,0,0.9); }
+        .preview-textual .textual-content { font-weight: 900; text-transform: uppercase; line-height: 1.3; word-break: break-word; max-width: 100%; color: #ffffff; text-shadow: 3px 3px 8px rgba(0,0,0,0.9); }
+        .preview-bible { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(135deg, #0f172a, #000); padding: 1.5rem; text-align: center; overflow: hidden; }
+        .verse-text-projector { font-weight: 900; color: white; line-height: 1.3; word-break: break-word; white-space: normal; width: 100%; max-width: 100%; text-shadow: 4px 4px 10px rgba(0,0,0,0.9); }
+        .verse-ref-projector { font-weight: 900; color: #fbbf24; margin-top: 2vh; word-break: break-word; max-width: 100%; text-shadow: 3px 3px 8px rgba(0,0,0,0.9); }
+        .projector-alert { position: absolute; bottom: 6%; left: 5%; right: 5%; background-color: rgba(220, 38, 38, 0.95); color: white; padding: 3% 4%; border-radius: 1rem; font-size: 5vh; font-weight: 900; text-align: center; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.8); border: 4px solid #f87171; text-transform: uppercase; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .projector-clock { position: absolute; top: 4%; right: 3%; background-color: rgba(0, 0, 0, 0.75); color: #34d399; padding: 1.5% 2%; border-radius: 1rem; font-size: 4vh; font-family: monospace; font-weight: bold; z-index: 9998; backdrop-filter: blur(4px); border: 2px solid rgba(52, 211, 153, 0.3); text-shadow: 0 0 10px rgba(52, 211, 153, 0.5); }
         .left-col { width: 380px; min-width: 380px; flex-shrink: 0; }
         .right-col { width: 250px; min-width: 250px; flex-shrink: 0; } 
-
-        .slide-thumb {
-            height: calc((100vh - 100px) / 4.15);
-            min-height: 100px;
-            flex-shrink: 0;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .ctrl-btn {
-            background-color: #1e293b; border: 1px solid #334155; border-radius: 0.3rem; 
-            color: white; font-size: 0.7rem; font-weight: bold; cursor: pointer; text-align: center; 
-            transition: 0.2s; padding: 0.4rem 0.2rem; width: 100%; display: flex; align-items: center; justify-content: center;
-        }
+        .slide-thumb { height: calc((100vh - 100px) / 4.15); min-height: 100px; flex-shrink: 0; display: flex; flex-direction: column; }
+        .ctrl-btn { background-color: #1e293b; border: 1px solid #334155; border-radius: 0.3rem; color: white; font-size: 0.7rem; font-weight: bold; cursor: pointer; text-align: center; transition: 0.2s; padding: 0.4rem 0.2rem; width: 100%; display: flex; align-items: center; justify-content: center; }
         .ctrl-btn:hover { background-color: #334155; }
         .ctrl-btn-danger { background-color: #7f1d1d; border-color: #991b1b; }
         .ctrl-btn-danger:hover { background-color: #991b1b; }
@@ -97,68 +34,22 @@
         .ctrl-btn-warning:hover { background-color: #9a3412; color: white;}
         .ctrl-btn-primary { background-color: #1e3a8a; border-color: #1e40af; color: #a5b4fc;}
         .ctrl-btn-primary:hover { background-color: #1e40af; color: white;}
-
-        .toast {
-            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1e293b;
-            color: white; padding: 6px 14px; border-radius: 40px; font-size: 11px; z-index: 1000;
-            animation: fadeOut 2.5s forwards; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-        }
+        .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1e293b; color: white; padding: 6px 14px; border-radius: 40px; font-size: 11px; z-index: 1000; animation: fadeOut 2.5s forwards; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
         @keyframes fadeOut { 0% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
         .fade-in { animation: fadeIn 0.3s ease-out; }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        
-        .setlist-item.projetando {
-            background-color: #1e3a8a !important; border: 1px solid #3b82f6; box-shadow: 0 0 0 1px rgba(59,130,246,0.6);
-        }
-        .status-badge {
-            position: absolute; top: 6px; left: 6px; background: rgba(0,0,0,0.8); backdrop-filter: blur(4px);
-            color: #ffd966; padding: 2px 8px; border-radius: 12px; font-size: 9px; font-weight: bold;
-            z-index: 30; pointer-events: none; border-left: 2px solid #ffaa00;
-        }
-
+        .setlist-item.projetando { background-color: #1e3a8a !important; border: 1px solid #3b82f6; box-shadow: 0 0 0 1px rgba(59,130,246,0.6); }
+        .status-badge { position: absolute; top: 6px; left: 6px; background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); color: #ffd966; padding: 2px 8px; border-radius: 12px; font-size: 9px; font-weight: bold; z-index: 30; pointer-events: none; border-left: 2px solid #ffaa00; }
         .verse-item { display: block; padding: 0.25rem; border-radius: 0.3rem; border: 1px solid transparent; margin-bottom: 2px; cursor: pointer; }
         .verse-item:hover { border-color: rgba(99, 102, 241, 0.3); background-color: rgba(30, 58, 138, 0.2); }
         .verse-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem; }
         .verse-number { font-weight: bold; color: #a5b4fc; font-size: 11px; background: #1e293b; padding: 0.1rem 0.4rem; border-radius: 1rem; pointer-events: none; }
         .verse-add-btn { background: none; border: none; color: #34d399; font-size: 0.85rem; cursor: pointer; transition: 0.2s; }
         .verse-text { font-size: 0.65rem; color: #e2e8f0; line-height: 1.25; margin-left: 0.2rem; padding-left: 0.3rem; border-left: 2px solid #334155; pointer-events: none; }
-
-        .btn-freeze-active {
-            background-color: #ea580c !important;
-            border: 2px solid #fbbf24 !important;
-            color: white !important;
-            font-weight: 900;
-            text-shadow: 0 0 6px rgba(0,0,0,0.8);
-            box-shadow: 0 0 12px rgba(234, 88, 12, 0.7);
-            animation: pulse-freeze 1.2s infinite;
-        }
-        @keyframes pulse-freeze {
-            0% { box-shadow: 0 0 8px rgba(234, 88, 12, 0.7); }
-            50% { box-shadow: 0 0 18px rgba(234, 88, 12, 1); }
-            100% { box-shadow: 0 0 8px rgba(234, 88, 12, 0.7); }
-        }
-
-        .dim-slider {
-            width: 100%;
-            height: 4px;
-            -webkit-appearance: none;
-            appearance: none;
-            background: #334155;
-            border-radius: 5px;
-            outline: none;
-            margin: 4px 0;
-        }
-        .dim-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: #fbbf24;
-            cursor: pointer;
-            border: 2px solid white;
-        }
-
+        .btn-freeze-active { background-color: #ea580c !important; border: 2px solid #fbbf24 !important; color: white !important; font-weight: 900; text-shadow: 0 0 6px rgba(0,0,0,0.8); box-shadow: 0 0 12px rgba(234, 88, 12, 0.7); animation: pulse-freeze 1.2s infinite; }
+        @keyframes pulse-freeze { 0% { box-shadow: 0 0 8px rgba(234, 88, 12, 0.7); } 50% { box-shadow: 0 0 18px rgba(234, 88, 12, 1); } 100% { box-shadow: 0 0 8px rgba(234, 88, 12, 0.7); } }
+        .dim-slider { width: 100%; height: 4px; -webkit-appearance: none; appearance: none; background: #334155; border-radius: 5px; outline: none; margin: 4px 0; }
+        .dim-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fbbf24; cursor: pointer; border: 2px solid white; }
         /* ================= MODO LEITURA ================= */
         body.modo-leitura #hymns-list span.text-\[11px\] { font-size: 14px !important; }
         body.modo-leitura .setlist-item span.text-\[9px\] { font-size: 12px !important; }
@@ -171,7 +62,6 @@
         body.modo-leitura #active-hymn-title { font-size: 14px !important; }
         body.modo-leitura #tab-louvor-btn, body.modo-leitura #tab-biblia-btn, 
         body.modo-leitura #tab-setlist-btn, body.modo-leitura #tab-history-btn { font-size: 12px !important; }
-        /* ================================================ */
     </style>
 </head>
 <body>
@@ -198,7 +88,6 @@
     </header>
 
     <main class="flex-1 flex flex-row overflow-hidden p-1.5 gap-1.5">
-        
         <section class="left-col bg-slate-950/80 border border-slate-800 rounded-xl flex flex-col overflow-hidden h-full">
             <div class="flex border-b border-slate-800 bg-slate-900/40 shrink-0">
                 <button id="tab-louvor-btn" onclick="switchMainTab('louvor')" tabindex="-1" class="flex-1 py-1.5 text-[10px] font-black uppercase text-indigo-400 border-b-2 border-indigo-500 bg-slate-800/40"><i class="fa-solid fa-music mr-1"></i> Louvor</button>
@@ -338,7 +227,9 @@
 </div>
 
 <div id="add-hymn-modal" class="fixed inset-0 bg-black/95 z-50 flex items-center justify-center hidden"><div class="bg-slate-900 border border-slate-800 w-full max-w-3xl rounded-2xl p-4 max-h-[95vh] overflow-auto"><div class="flex justify-between mb-3"><h3 class="text-white font-black text-sm">Adicionar/Editar Louvor</h3><button onclick="closeAddHymnModal()" class="text-slate-500"><i class="fa-solid fa-times"></i></button></div><input type="hidden" id="edit-hymn-dbkey"><div><label class="text-xs font-bold text-indigo-400">Título *</label><input type="text" id="new-hymn-title" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-1.5 text-sm text-white"></div><div class="mt-2"><label class="text-xs font-bold text-indigo-400">Letra *</label><textarea id="new-hymn-lyrics" rows="12" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-sm text-white font-mono"></textarea></div><div class="mt-2 bg-slate-950/50 p-2 rounded-lg text-[9px] text-amber-400"><strong>Regras:</strong> Linhas em branco separam slides. Use \ para salto de linha vazio. (CORO), (INTRO) ficam amarelos.</div><div class="mt-3 flex justify-end gap-2"><button onclick="closeAddHymnModal()" class="text-xs text-slate-400">Cancelar</button><button onclick="saveNewTextualHymn()" class="bg-indigo-600 px-4 py-1 rounded-lg text-xs font-black text-white">SALVAR</button></div></div></div>
+
 <div id="settings-modal" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center"><div class="bg-slate-900 border border-slate-800 w-full max-w-lg rounded-2xl p-4"><div class="flex justify-between mb-4"><h3 class="text-white font-black text-sm">Pastas das Imagens</h3><button onclick="closeSettingsModal()" class="text-slate-500"><i class="fa-solid fa-times"></i></button></div><div class="space-y-2"><div><label class="text-[10px] font-bold">COLETÂNEA:</label><input type="text" id="path-coletanea" class="w-full bg-slate-950 rounded-lg p-1.5 text-xs"></div><div><label class="text-[10px] font-bold">CIA:</label><input type="text" id="path-cia" class="w-full bg-slate-950 rounded-lg p-1.5 text-xs"></div><div><label class="text-[10px] font-bold">AVULSOS:</label><input type="text" id="path-avulsos" class="w-full bg-slate-950 rounded-lg p-1.5 text-xs"></div><div><label class="text-[10px] font-bold">ADICIONADO:</label><input type="text" id="path-adicionado" class="w-full bg-slate-950 rounded-lg p-1.5 text-xs"></div></div><div class="mt-5 flex justify-end gap-2"><button onclick="closeSettingsModal()" class="text-xs text-slate-400">Cancelar</button><button onclick="saveSettings()" class="bg-indigo-600 px-4 py-1 rounded-lg text-xs font-black text-white">SALVAR</button></div></div></div>
+
 <div id="import-modal" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center"><div class="bg-slate-900 border border-slate-800 w-full max-w-3xl rounded-2xl p-4 max-h-[90vh] overflow-auto"><div class="flex justify-between mb-3"><h3 class="text-white font-black text-sm">Importar Base</h3><button onclick="closeImportModal()" class="text-slate-500"><i class="fa-solid fa-times"></i></button></div><p class="text-[10px] text-indigo-400 mb-2">Importar para qual biblioteca?</p><div class="grid grid-cols-4 gap-1 mb-3"><button onclick="selectImportLibrarySlot('coletanea')" id="tab-coletanea" class="bg-indigo-900 border border-indigo-500 text-white text-[9px] py-1 rounded">COLETÂNEA</button><button onclick="selectImportLibrarySlot('cia')" id="tab-cia" class="bg-slate-800 text-slate-400 text-[9px] py-1 rounded">CIA</button><button onclick="selectImportLibrarySlot('avulsos')" id="tab-avulsos" class="bg-slate-800 text-slate-400 text-[9px] py-1 rounded">AVULSOS</button><button onclick="selectImportLibrarySlot('adicionado')" id="tab-adicionado" class="bg-slate-800 text-slate-400 text-[9px] py-1 rounded">ADICIONADO</button></div><div class="border-2 border-dashed border-slate-800 rounded-xl p-2 text-center bg-slate-950/40 relative"><input type="file" id="file-reader-input" accept=".js,.json" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="loadDatabaseFile(event)"><i class="fa-solid fa-code text-xl text-indigo-500"></i><p class="text-[9px] font-bold">Selecione o arquivo .js ou .json</p></div><textarea id="import-textarea" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-[10px] font-mono h-44 mt-2"></textarea><div class="mt-3 flex justify-end gap-2"><button onclick="closeImportModal()" class="text-xs text-slate-400">Cancelar</button><button onclick="processImport()" class="bg-indigo-600 px-4 py-1 rounded-lg text-xs font-black text-white">PROCESSAR</button></div></div></div>
 
 <div id="help-modal" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center">
@@ -369,23 +260,21 @@
 <script src="COLETANEA/banco_louvores.js"></script>
 <script src="AVULSOS/banco_avulsos.js"></script>
 <script src="CIA/banco_cias.js"></script>
+<script src="ADICIONADO/banco_add.js"></script>
 
 <script>
-// ==================== LÓGICA OTIMIZADA ====================
 const BIBLE_ABBREV_MAP = {
     'gn': 0, 'ge': 0, 'gên': 0, 'gen': 0, 'êx': 1, 'ex': 1, 'exo': 1, 'lv': 2, 'lev': 2, 'leví': 2,
     'nm': 3, 'núm': 3, 'num': 3, 'dt': 4, 'deu': 4, 'deut': 4, 'js': 5, 'jos': 5, 'jz': 6, 'juí': 6,
     'jui': 6, 'rt': 7, 'rut': 7, '1sm': 8, '1 sa': 8, '1sam': 8, '2sm': 9, '2 sa': 9, '2sam': 9,
     '1rs': 10, '1 re': 10, '1rei': 10, '2rs': 11, '2 re': 11, '2rei': 11, '1cr': 12, '1 cr': 12,
     '2cr': 13, '2 cr': 13, 'ed': 14, 'esd': 14, 'ne': 15, 'nee': 15, 'neem': 15, 'et': 16, 'est': 16,
-    'jó': 17, 'job': 17,
-    'sl': 18, 'sal': 18, 'salm': 18, 'pv': 19, 'pro': 19, 'prov': 19, 'ec': 20,
+    'jó': 17, 'job': 17, 'sl': 18, 'sal': 18, 'salm': 18, 'pv': 19, 'pro': 19, 'prov': 19, 'ec': 20,
     'ecl': 20, 'ct': 21, 'can': 21, 'cant': 21, 'is': 22, 'isa': 22, 'jr': 23, 'jer': 23, 'lm': 24,
     'lam': 24, 'ez': 25, 'eze': 25, 'dn': 26, 'dan': 26, 'os': 27, 'ose': 27, 'jl': 28, 'joe': 28,
     'am': 29, 'amós': 29, 'ob': 30, 'obd': 30, 'jn': 31, 'jon': 31, 'mq': 32, 'miq': 32, 'na': 33,
     'naum': 33, 'hc': 34, 'hab': 34, 'sf': 35, 'sof': 35, 'ag': 36, 'age': 36, 'zc': 37, 'zac': 37,
-    'ml': 38, 'mal': 38,
-    'mt': 39, 'mat': 39, 'mc': 40, 'mar': 40, 'marc': 40, 'lc': 41, 'luc': 41, 'jo': 42, 'joão': 42, 'joao': 42,
+    'ml': 38, 'mal': 38, 'mt': 39, 'mat': 39, 'mc': 40, 'mar': 40, 'marc': 40, 'lc': 41, 'luc': 41, 'jo': 42, 'joão': 42, 'joao': 42,
     'at': 43, 'atos': 43, 'rm': 44, 'rom': 44, '1co': 45, '1 co': 45, '1cor': 45,
     '2co': 46, '2 co': 46, '2cor': 46, 'gl': 47, 'gál': 47, 'gal': 47, 'ef': 48, 'efé': 48, 'efe': 48,
     'fp': 49, 'fil': 49, 'cl': 50, 'col': 50, '1ts': 51, '1 te': 51, '1tes': 51, '2ts': 52, '2 te': 52,
@@ -395,7 +284,6 @@ const BIBLE_ABBREV_MAP = {
     '3jo': 63, '3 jo': 63, 'jd': 64, 'jud': 64, 'ap': 65, 'apo': 65, 'apoc': 65
 };
 
-// Variáveis de Controle Global e Lazy Loading
 let activeHymns = [], setlist = [], recentHistory = JSON.parse(localStorage.getItem('maranata_history') || '[]');
 let currentHymn = null, currentSlideIndex = 0, currentProjectedType = 'louvor';
 let activeBibleVerseHtml = '', activeGalleryImage = null, activeGalleryImageId = null, currentBibleState = null;
@@ -408,90 +296,48 @@ let libraryPaths = {
     adicionado: localStorage.getItem('path_adicionado') || "ADICIONADO/"
 };
 
-let dimActive = false;
-let dimOpacity = 0.3;
-let lastSentHtml = "", lastConsoleHtml = "";
-
-// Variáveis específicas do Lazy Loading
-let currentHymnsRenderQueue = [];
-let hymnsRenderIndex = 0;
+let dimActive = false, dimOpacity = 0.3, lastSentHtml = "", lastConsoleHtml = "";
+let currentHymnsRenderQueue = [], hymnsRenderIndex = 0;
 const HYMNS_PER_PAGE = 30;
 
-// Ativa e desativa o Modo de Leitura para o Operador
 function toggleModoLeitura() {
     document.body.classList.toggle('modo-leitura');
     let btn = document.getElementById('btn-modo-leitura');
-    
     if (document.body.classList.contains('modo-leitura')) {
-        btn.classList.replace('bg-slate-800', 'bg-indigo-600');
-        btn.classList.replace('text-slate-300', 'text-white');
-        showToast("Modo de Leitura ATIVADO");
+        btn.classList.replace('bg-slate-800', 'bg-indigo-600'); btn.classList.replace('text-slate-300', 'text-white'); showToast("Modo de Leitura ATIVADO");
     } else {
-        btn.classList.replace('bg-indigo-600', 'bg-slate-800');
-        btn.classList.replace('text-white', 'text-slate-300');
-        showToast("Modo de Leitura DESATIVADO");
+        btn.classList.replace('bg-indigo-600', 'bg-slate-800'); btn.classList.replace('text-white', 'text-slate-300'); showToast("Modo de Leitura DESATIVADO");
     }
 }
 
-// Funções para abrir e fechar o Modal de Ajuda de Atalhos
-function openHelpModal() {
-    document.getElementById('help-modal').classList.remove('hidden');
-    document.getElementById('help-modal').classList.add('flex');
-}
-
-function closeHelpModal() {
-    document.getElementById('help-modal').classList.add('hidden');
-    document.getElementById('help-modal').classList.remove('flex');
-}
-
-// ========== FONTE BASEADA NO CONTAINER ==========
-function getBaseFontSize(container) {
-    if (!container) return 40;
-    return container.clientHeight * 0.07;
-}
-
+function openHelpModal() { document.getElementById('help-modal').classList.remove('hidden'); document.getElementById('help-modal').classList.add('flex'); }
+function closeHelpModal() { document.getElementById('help-modal').classList.add('hidden'); document.getElementById('help-modal').classList.remove('flex'); }
+function getBaseFontSize(container) { if (!container) return 40; return container.clientHeight * 0.07; }
 function adjustTextualFontSize(container) {
     if (!container) return;
-    const titleEl = container.querySelector('.textual-title');
-    const contentEl = container.querySelector('.textual-content');
+    const titleEl = container.querySelector('.textual-title'), contentEl = container.querySelector('.textual-content');
     if (!contentEl) return;
-    
     const base = getBaseFontSize(container);
-    if (titleEl) titleEl.style.fontSize = base * 1.2 + 'px';
-    contentEl.style.fontSize = base + 'px';
-    
-    let safety = 0;
-    let currentBase = base;
+    if (titleEl) titleEl.style.fontSize = base * 1.2 + 'px'; contentEl.style.fontSize = base + 'px';
+    let safety = 0, currentBase = base;
     while ((container.scrollHeight > container.clientHeight + 2 || container.scrollWidth > container.clientWidth + 2) && currentBase > 10 && safety < 60) {
-        currentBase *= 0.95;
-        contentEl.style.fontSize = currentBase + 'px';
-        if (titleEl) titleEl.style.fontSize = currentBase * 1.2 + 'px';
-        safety++;
+        currentBase *= 0.95; contentEl.style.fontSize = currentBase + 'px';
+        if (titleEl) titleEl.style.fontSize = currentBase * 1.2 + 'px'; safety++;
     }
 }
-
 function normalizeForSearch(str) { if (!str) return ""; return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9\s]/g, "").toLowerCase().trim(); }
 function escapeHtml(str) { return str.replace(/[&<>]/g, m => m === '&' ? '&amp;' : (m === '<' ? '&lt;' : '&gt;')); }
 function showToast(msg) { let t = document.createElement('div'); t.className = 'toast'; t.innerText = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2500); }
 function toAbsoluteURL(rel) { if (!rel) return ''; if (rel.startsWith('data:') || rel.startsWith('http')) return rel; try { return new URL(rel, location.href).href; } catch(e) { return rel; } }
 function getImageURL(hymn, idx) { let slide = idx+1; let file = `slide_${String(slide).padStart(2,'0')}.${hymn.format||'jpg'}`; let folder = (hymn.folder||'').replace(/–/g,'-').trim(); return toAbsoluteURL(`${libraryPaths[hymn.library]||''}${folder}/${file}`.replace(/\/\/+/g,'/')); }
 function formatHymnText(text) { if (!text) return ''; let e = escapeHtml(text); e = e.replace(/\((.*?)\)/g, (m,inner)=>{ let w=inner.trim().toUpperCase(); if(['CORO','INSTRUMENTOS','INTRO','FINAL'].includes(w)) return `<span class="text-[#fbbf24] font-black">${w}</span>`; return `<span class="text-[#fbbf24] font-black">(${w})</span>`; }); e = e.replace(/\s*\\\s*/g,'<br><br>'); return e.replace(/\n/g,'<br>'); }
-
 function adjustBibleFontSize(container, textElem, refElem) {
-    if (!container || !textElem) return;
-    const base = getBaseFontSize(container);
-    textElem.style.whiteSpace = 'normal';
-    textElem.style.wordBreak = 'break-word';
-    textElem.style.fontSize = base + 'px';
+    if (!container || !textElem) return; const base = getBaseFontSize(container);
+    textElem.style.whiteSpace = 'normal'; textElem.style.wordBreak = 'break-word'; textElem.style.fontSize = base + 'px';
     if (refElem) refElem.style.fontSize = base * 0.6 + 'px';
-    let safety = 0;
-    let textSize = base;
-    let containerHeight = container.clientHeight, containerWidth = container.clientWidth;
+    let safety = 0, textSize = base, containerHeight = container.clientHeight, containerWidth = container.clientWidth;
     while ((container.scrollHeight > containerHeight + 5 || container.scrollWidth > containerWidth + 5) && textSize > 12 && safety < 60) {
-        textSize *= 0.95;
-        textElem.style.fontSize = textSize + 'px';
-        if (refElem) refElem.style.fontSize = textSize * 0.6 + 'px';
-        safety++;
+        textSize *= 0.95; textElem.style.fontSize = textSize + 'px'; if (refElem) refElem.style.fontSize = textSize * 0.6 + 'px'; safety++;
     }
 }
 
@@ -501,8 +347,7 @@ function getCurrentDisplayHTML() {
     if (currentProjectedType === 'biblia' && activeBibleVerseHtml) return activeBibleVerseHtml;
     if (currentProjectedType === 'louvor' && currentHymn) {
         if (currentHymn.isTextual) {
-            let slide = currentHymn.slidesText[currentSlideIndex];
-            let title = '', content = slide;
+            let slide = currentHymn.slidesText[currentSlideIndex], title = '', content = slide;
             if (slide.startsWith('#')) { let parts = slide.split('\n\n'); if(parts.length){ title = `<div class="textual-title">${escapeHtml(parts[0].replace(/^#|#$/g,'').trim())}</div>`; content = parts.slice(1).join('\n\n')||''; } }
             return `<div class="preview-textual w-full h-full">${title}<div class="textual-content">${formatHymnText(content)}</div></div>`;
         } else {
@@ -514,22 +359,13 @@ function getCurrentDisplayHTML() {
 }
 
 async function updateLocalPreview() {
-    if (isFrozen) return;
-    let pc = document.getElementById('preview-slide-content'); if(!pc) return;
+    if (isFrozen) return; let pc = document.getElementById('preview-slide-content'); if(!pc) return;
     let newHtml = getCurrentDisplayHTML();
-    if (dimActive && !isBlank && currentProjectedType !== 'gallery') {
-        newHtml = `<div style="opacity:${dimOpacity}; width:100%; height:100%;">${newHtml}</div>`;
-    }
+    if (dimActive && !isBlank && currentProjectedType !== 'gallery') { newHtml = `<div style="opacity:${dimOpacity}; width:100%; height:100%;">${newHtml}</div>`; }
     if (newHtml !== lastConsoleHtml) { pc.innerHTML = newHtml; lastConsoleHtml = newHtml; }
     
-    if (currentProjectedType === 'biblia' && !isBlank && !isFrozen) {
-        const container = pc.querySelector('.preview-bible'), textElem = container?.querySelector('.verse-text-projector'), refElem = container?.querySelector('.verse-ref-projector');
-        if (container && textElem) adjustBibleFontSize(container, textElem, refElem);
-    }
-    if (currentProjectedType === 'louvor' && currentHymn && currentHymn.isTextual && !isBlank && !isFrozen) {
-        const container = pc.querySelector('.preview-textual');
-        if (container) adjustTextualFontSize(container);
-    }
+    if (currentProjectedType === 'biblia' && !isBlank && !isFrozen) { const container = pc.querySelector('.preview-bible'), textElem = container?.querySelector('.verse-text-projector'), refElem = container?.querySelector('.verse-ref-projector'); if (container && textElem) adjustBibleFontSize(container, textElem, refElem); }
+    if (currentProjectedType === 'louvor' && currentHymn && currentHymn.isTextual && !isBlank && !isFrozen) { const container = pc.querySelector('.preview-textual'); if (container) adjustTextualFontSize(container); }
     updateStatusBadge();
 }
 
@@ -540,41 +376,29 @@ async function sendStateToProjector(force) { if(!broadcastChannel || (isFrozen &
 async function projectSlide() { if (!isFrozen) { await updateLocalPreview(); await sendStateToProjector(); } }
 function showDefaultMessage() { if(!currentHymn && !isBlank && currentProjectedType!=='biblia' && currentProjectedType!=='gallery') updateLocalPreview(); }
 
-// ========== CANAL DE PROJEÇÃO COM WRAPPER ABSOLUTO ==========
 function initBroadcastChannel() {
-    if(broadcastChannel) broadcastChannel.close();
-    broadcastChannel = new BroadcastChannel('maranata_projetor');
+    if(broadcastChannel) broadcastChannel.close(); broadcastChannel = new BroadcastChannel('maranata_projetor');
     broadcastChannel.onmessage = (e) => {
         if(e.data.type === 'update') {
             let root = document.getElementById('projector-root');
             if(root) {
                 root.innerHTML = `<div style="position:absolute; top:0; left:0; width:100%; height:100%;">${e.data.html}</div>`;
+                if (e.data.html.includes('preview-bible')) { requestAnimationFrame(() => { const container = root.querySelector('.preview-bible'), textElem = container?.querySelector('.verse-text-projector'), refElem = container?.querySelector('.verse-ref-projector'); if (container && textElem) adjustBibleFontSize(container, textElem, refElem); }); }
+                if (e.data.html.includes('preview-textual')) { requestAnimationFrame(() => { const container = root.querySelector('.preview-textual'); if (container) adjustTextualFontSize(container); }); }
                 
-                if (e.data.html.includes('preview-bible')) {
-                    requestAnimationFrame(() => {
-                        const container = root.querySelector('.preview-bible'), textElem = container?.querySelector('.verse-text-projector'), refElem = container?.querySelector('.verse-ref-projector');
-                        if (container && textElem) adjustBibleFontSize(container, textElem, refElem);
-                    });
-                }
-                if (e.data.html.includes('preview-textual')) {
-                    requestAnimationFrame(() => {
-                        const container = root.querySelector('.preview-textual');
-                        if (container) adjustTextualFontSize(container);
-                    });
-                }
                 let alertDiv = root.querySelector('.projector-alert');
                 if(e.data.alert && e.data.alert.trim()) { if(!alertDiv) { alertDiv = document.createElement('div'); alertDiv.className = 'projector-alert fade-in'; root.appendChild(alertDiv); } alertDiv.innerText = e.data.alert; } else if(alertDiv) alertDiv.remove();
+                
                 let clockDiv = root.querySelector('.projector-clock');
                 if(e.data.showClock) {
                     if(!clockDiv) { clockDiv = document.createElement('div'); clockDiv.className = 'projector-clock fade-in'; root.appendChild(clockDiv); }
                     const updateClock = () => { if(clockDiv) clockDiv.innerText = new Date().toLocaleTimeString('pt-BR'); };
-                    updateClock();
-                    if(window.clockInterval) clearInterval(window.clockInterval);
-                    window.clockInterval = setInterval(updateClock, 1000);
+                    updateClock(); if(window.clockInterval) clearInterval(window.clockInterval); window.clockInterval = setInterval(updateClock, 1000);
                 } else { if(clockDiv) clockDiv.remove(); if(window.clockInterval) clearInterval(window.clockInterval); }
             }
         } else if(e.data.type === 'requestState') sendStateToProjector(true);
         else if(e.data.type === 'projector-ready') sendStateToProjector(true);
+        else if(e.data.type === 'projector-closed') { document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-slate-600"; document.getElementById('projector-status-text').innerText = "Desconectado"; }
     };
 }
 
@@ -586,47 +410,26 @@ async function launchProjectorWindow() {
         if ('getScreenDetails' in window) {
             const screens = await window.getScreenDetails();
             const secondary = screens.screens.find(s => !s.isPrimary);
-            if (secondary) {
-                left = secondary.availLeft; top = secondary.availTop; width = secondary.width; height = secondary.height;
-                screenInfo = `(Tela 2: ${width}x${height})`;
-                showToast(`Projeção enviada para a segunda tela (${width}x${height})`);
-            } else {
-                const primary = screens.screens.find(s => s.isPrimary);
-                if (primary) { left = primary.availLeft + primary.availWidth; top = primary.availTop; width = primary.availWidth; height = primary.availHeight; }
-                screenInfo = "(Apenas uma tela)";
-                showToast("Apenas uma tela detectada. Arraste a janela para o projetor.");
-            }
+            if (secondary) { left = secondary.availLeft; top = secondary.availTop; width = secondary.width; height = secondary.height; screenInfo = `(Tela 2: ${width}x${height})`; showToast(`Projeção enviada para a segunda tela (${width}x${height})`); }
+            else { const primary = screens.screens.find(s => s.isPrimary); if (primary) { left = primary.availLeft + primary.availWidth; top = primary.availTop; width = primary.availWidth; height = primary.availHeight; } screenInfo = "(Apenas uma tela)"; showToast("Apenas uma tela detectada. Arraste a janela para o projetor."); }
         } else throw new Error("API não suportada");
     } catch (e) {
         let primaryWidth = window.screen.availWidth, primaryHeight = window.screen.availHeight, primaryLeft = window.screen.availLeft || 0;
         if (primaryLeft < 0) left = primaryLeft - primaryWidth; else left = primaryLeft + primaryWidth;
-        top = window.screen.availTop || 0; width = primaryWidth; height = primaryHeight;
-        screenInfo = "(Fallback manual)";
-        showToast("Detecção automática falhou. Janela enviada para posição presumida.");
+        top = window.screen.availTop || 0; width = primaryWidth; height = primaryHeight; screenInfo = "(Fallback manual)"; showToast("Detecção automática falhou. Janela enviada para posição presumida.");
     }
-    let adjustedHeight = Math.round(width * 9 / 16);
-    if (adjustedHeight > height) { width = Math.round(height * 16 / 9); adjustedHeight = height; } else height = adjustedHeight;
+    let adjustedHeight = Math.round(width * 9 / 16); if (adjustedHeight > height) { width = Math.round(height * 16 / 9); adjustedHeight = height; } else height = adjustedHeight;
     projectorWindow = window.open(url, "MaranataProjetor", `left=${left},top=${top},width=${width},height=${height},menubar=no,toolbar=no,resizable=yes`);
     if (!projectorWindow) { alert("Pop-up bloqueado! Permita pop-ups e tente novamente."); return; }
-    document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-green-500";
-    document.getElementById('projector-status-text').innerText = "Conectado " + screenInfo;
+    document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-green-500"; document.getElementById('projector-status-text').innerText = "Conectado " + screenInfo;
     if (window.projHeartbeat) clearInterval(window.projHeartbeat);
     window.projHeartbeat = setInterval(() => {
         if (projectorWindow && !projectorWindow.closed && broadcastChannel) sendStateToProjector(true);
-        else if (projectorWindow && projectorWindow.closed) {
-            clearInterval(window.projHeartbeat);
-            document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-slate-600";
-            document.getElementById('projector-status-text').innerText = "Desconectado";
-            if (window.clockInterval) clearInterval(window.clockInterval);
-        }
+        else if (projectorWindow && projectorWindow.closed) { clearInterval(window.projHeartbeat); document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-slate-600"; document.getElementById('projector-status-text').innerText = "Desconectado"; if (window.clockInterval) clearInterval(window.clockInterval); }
     }, 2000);
-    projectorWindow.addEventListener('beforeunload', () => {
-        if (broadcastChannel) broadcastChannel.postMessage({type:'projector-closed'});
-    });
-    projectorWindow.addEventListener('load', () => sendStateToProjector(true));
-    projectorWindow.addEventListener('focus', () => sendStateToProjector(true));
+    projectorWindow.addEventListener('beforeunload', () => { if (broadcastChannel) broadcastChannel.postMessage({type:'projector-closed'}); });
+    projectorWindow.addEventListener('load', () => sendStateToProjector(true)); projectorWindow.addEventListener('focus', () => sendStateToProjector(true));
 }
-
 function startProjectorMode() { initBroadcastChannel(); setTimeout(()=>{ broadcastChannel.postMessage({type:'requestState'}); },100); setTimeout(()=>{ if(broadcastChannel) broadcastChannel.postMessage({type:'projector-ready'}); },500); }
 
 function toggleBlank() { if(isFrozen){ showToast("Congelado."); return; } isBlank=!isBlank; projectSlide(); updateButtonsUI(); }
@@ -637,41 +440,21 @@ function sendPersistentAlert() { let msg=document.getElementById('alert-input').
 function dismissAlert() { persistentAlertText=""; document.getElementById('alert-persistent-area').classList.add('hidden'); projectSlide(); }
 
 function updateButtonsUI() {
-    let blank = document.getElementById('btn-blank');
-    blank.innerHTML = `<i class="fa-regular fa-eye-slash mr-2"></i> ${isBlank ? "Restaurar" : "Tela Preta"}`;
-    let clock = document.getElementById('btn-clock');
-    if(showClock) { clock.classList.add('bg-red-700','text-white'); clock.classList.remove('bg-slate-800','text-emerald-400'); } else { clock.classList.remove('bg-red-700','text-white'); clock.classList.add('bg-slate-800','text-emerald-400'); }
+    let blank = document.getElementById('btn-blank'); blank.innerHTML = `<i class="fa-regular fa-eye-slash mr-2"></i> ${isBlank ? "Restaurar" : "Tela Preta"}`;
+    let clock = document.getElementById('btn-clock'); if(showClock) { clock.classList.add('bg-red-700','text-white'); clock.classList.remove('bg-slate-800','text-emerald-400'); } else { clock.classList.remove('bg-red-700','text-white'); clock.classList.add('bg-slate-800','text-emerald-400'); }
     let freeze = document.getElementById('btn-freeze');
-    if(isFrozen) {
-        freeze.classList.add('btn-freeze-active');
-        freeze.innerHTML = `<i class="fa-solid fa-lock mr-2"></i> DESCONGELAR`;
-    } else {
-        freeze.classList.remove('btn-freeze-active');
-        freeze.innerHTML = `<i class="fa-solid fa-snowflake mr-2"></i> Congelar`;
-    }
+    if(isFrozen) { freeze.classList.add('btn-freeze-active'); freeze.innerHTML = `<i class="fa-solid fa-lock mr-2"></i> DESCONGELAR`; } else { freeze.classList.remove('btn-freeze-active'); freeze.innerHTML = `<i class="fa-solid fa-snowflake mr-2"></i> Congelar`; }
     let dimBtn = document.getElementById('btn-dim');
-    if(dimActive) {
-        dimBtn.classList.add('bg-amber-700','text-white');
-        dimBtn.classList.remove('bg-slate-700','text-slate-300');
-        dimBtn.innerText = 'Desativar';
-    } else {
-        dimBtn.classList.remove('bg-amber-700','text-white');
-        dimBtn.classList.add('bg-slate-700','text-slate-300');
-        dimBtn.innerText = 'Ativar';
-    }
+    if(dimActive) { dimBtn.classList.add('bg-amber-700','text-white'); dimBtn.classList.remove('bg-slate-700','text-slate-300'); dimBtn.innerText = 'Desativar'; } else { dimBtn.classList.remove('bg-amber-700','text-white'); dimBtn.classList.add('bg-slate-700','text-slate-300'); dimBtn.innerText = 'Ativar'; }
 }
 
 function switchSideTab(tab) {
     let setBtn=document.getElementById('tab-setlist-btn'), histBtn=document.getElementById('tab-history-btn');
     let setCont=document.getElementById('setlist-container'), histCont=document.getElementById('history-container');
     if(tab==='setlist') {
-        setBtn.className="text-[10px] font-black uppercase text-indigo-400 px-2 py-0.5 rounded bg-slate-900";
-        histBtn.className="text-[10px] font-black uppercase text-slate-500 px-2 py-0.5 rounded hover:bg-slate-800 transition";
-        setCont.classList.remove('hidden'); histCont.classList.add('hidden');
+        setBtn.className="text-[10px] font-black uppercase text-indigo-400 px-2 py-0.5 rounded bg-slate-900"; histBtn.className="text-[10px] font-black uppercase text-slate-500 px-2 py-0.5 rounded hover:bg-slate-800 transition"; setCont.classList.remove('hidden'); histCont.classList.add('hidden');
     } else {
-        histBtn.className="text-[10px] font-black uppercase text-indigo-400 px-2 py-0.5 rounded bg-slate-900";
-        setBtn.className="text-[10px] font-black uppercase text-slate-500 px-2 py-0.5 rounded hover:bg-slate-800 transition";
-        histCont.classList.remove('hidden'); setCont.classList.add('hidden'); renderHistory();
+        histBtn.className="text-[10px] font-black uppercase text-indigo-400 px-2 py-0.5 rounded bg-slate-900"; setBtn.className="text-[10px] font-black uppercase text-slate-500 px-2 py-0.5 rounded hover:bg-slate-800 transition"; histCont.classList.remove('hidden'); setCont.classList.add('hidden'); renderHistory();
     }
 }
 
@@ -695,8 +478,7 @@ function renderHistory() {
 }
 function clearSetlistOnly() { setlist=[]; saveSetlist(); renderSetlist(); showToast("Fila limpa"); }
 function clearProjectionScreen() {
-    document.activeElement?.blur();
-    currentHymn=null; if(!isGalleryMode) renderSlidesGrid(null);
+    document.activeElement?.blur(); currentHymn=null; if(!isGalleryMode) renderSlidesGrid(null);
     activeBibleVerseHtml=''; currentBibleState=null; activeGalleryImage=null; activeGalleryImageId=null; currentProjectedType='louvor';
     document.getElementById('active-hymn-title').innerText="NADA SELECIONADO";
     document.querySelectorAll('#verses-list > div').forEach(el=>{ el.classList.remove('bg-indigo-900/60','border-indigo-500'); el.classList.add('border-transparent'); });
@@ -722,14 +504,7 @@ function moveSetlistItem(idx,dir){ let n=idx+dir; if(n<0||n>=setlist.length) ret
 function removeFromSetlist(idx){ setlist.splice(idx,1); saveSetlist(); renderSetlist(); showToast("Removido"); }
 function addToSetlist(dbKey){
     let h=activeHymns.find(h=>h.db_key===dbKey);
-    if(h && !setlist.some(i=>i.db_key===dbKey)){
-        setlist.push({type:'hymn', db_key:h.db_key, id:h.id, title:h.title, library:h.library, isTextual:h.isTextual||false, slidesText:h.slidesText});
-        saveSetlist();
-        renderSetlist();
-        showToast(`"${h.title}" adicionado`);
-    } else {
-        showToast("Já está na fila");
-    }
+    if(h && !setlist.some(i=>i.db_key===dbKey)){ setlist.push({type:'hymn', db_key:h.db_key, id:h.id, title:h.title, library:h.library, isTextual:h.isTextual||false, slidesText:h.slidesText}); saveSetlist(); renderSetlist(); showToast(`"${h.title}" adicionado`); } else { showToast("Já está na fila"); }
 }
 function atualizarDestaqueSetlist(ref){ document.querySelectorAll('#setlist-container .setlist-item').forEach(el=>el.classList.remove('projetando')); if(!ref) return; let items=document.querySelectorAll('#setlist-container .setlist-item'); for(let i=0;i<items.length;i++){ if(items[i].dataset.dbkey===ref || items[i].dataset.reference===ref){ items[i].classList.add('projetando'); break; } } }
 
@@ -741,14 +516,28 @@ function getSortedHymns(hymns) {
     });
 }
 
-// Carrega os dados mantendo a integridade original
 function loadHymnsFromLocalStorage() {
-    let all = [];
-    let saved = localStorage.getItem('maranata_hymns');
+    let all = []; let saved = localStorage.getItem('maranata_hymns');
     if(saved) all.push(...JSON.parse(saved).filter(h=>h.library==='adicionado'));
     if(typeof bancoLouvores !== 'undefined') all.push(...bancoLouvores);
     if(typeof bancoAvulsos !== 'undefined') all.push(...bancoAvulsos);
     if(typeof bancoCias !== 'undefined') all.push(...bancoCias);
+    
+    // Suporte para o banco_add.js do usuário
+    if(typeof bancoAdd !== 'undefined') {
+        bancoAdd.forEach(item => {
+            let id = item.id ? String(item.id) : null;
+            let tit = item.titulo || item.title;
+            if(id && tit) {
+                all.push({
+                    db_key: `adicionado_${id}`, id: id, title: tit, library: 'adicionado', folder: item.pasta || item.folder || '',
+                    qtd_slides: item.qtd_slides, format: item.formato || item.format || 'jpg',
+                    isTextual: item.isTextual || false, slidesText: item.slidesText || []
+                });
+            }
+        });
+    }
+
     let map = new Map();
     for(let h of all) if(!map.has(h.db_key)) map.set(h.db_key, h);
     activeHymns = Array.from(map.values());
@@ -768,6 +557,7 @@ function reloadFixedLibraries() {
         switchLibrary(); showToast("Bancos recarregados");
     }
 }
+
 function saveHymnsToLocalStorage(){ localStorage.setItem('maranata_hymns', JSON.stringify(activeHymns)); }
 function switchLibrary(){
     let lib = document.getElementById('library-selector').value;
@@ -775,8 +565,8 @@ function switchLibrary(){
     renderHymnsList(getSortedHymns(filtered));
     let addBtn = document.getElementById('btn-add-hymn');
     let expBtn = document.getElementById('btn-export-add');
-    addBtn.classList.toggle('hidden', lib !== 'adicionado');
-    expBtn.classList.toggle('hidden', lib !== 'adicionado');
+    if(addBtn) addBtn.classList.toggle('hidden', lib !== 'adicionado');
+    if(expBtn) expBtn.classList.toggle('hidden', lib !== 'adicionado');
 }
 function filterHymns(){
     let term = normalizeForSearch(document.getElementById('search-input').value);
@@ -786,62 +576,42 @@ function filterHymns(){
     renderHymnsList(getSortedHymns(base));
 }
 
+function confirmResetCurrentLibrary() {
+    let lib = document.getElementById('library-selector').value;
+    if(lib === 'all') { showToast("Selecione uma biblioteca específica para limpar"); return; }
+    if(confirm(`Deseja limpar todos os hinos da biblioteca [${lib.toUpperCase()}] localmente?`)) {
+        activeHymns = activeHymns.filter(h => h.library !== lib);
+        saveHymnsToLocalStorage(); switchLibrary(); showToast("Biblioteca limpa");
+    }
+}
+
 function exportAdicionado() {
     let adicionados = activeHymns.filter(h => h.library === 'adicionado');
     if (!adicionados.length) { showToast("Nenhum hino adicionado para exportar."); return; }
     let paraExportar = adicionados.map(h => {
-        let item = {
-            id: h.id,
-            titulo: h.title,
-            qtd_slides: h.qtd_slides,
-            isTextual: h.isTextual || false,
-            slidesText: h.slidesText || []
-        };
-        if (h.isTextual) {
-            item.pasta = "adicional";
-            item.formato = "txt";
-        } else {
-            item.pasta = h.folder || "";
-            item.formato = h.format || "jpg";
-        }
+        let item = { id: h.id, titulo: h.title, qtd_slides: h.qtd_slides, isTextual: h.isTextual || false, slidesText: h.slidesText || [] };
+        if (h.isTextual) { item.pasta = "adicional"; item.formato = "txt"; } else { item.pasta = h.folder || ""; item.formato = h.format || "jpg"; }
         return item;
     });
     let blob = new Blob([JSON.stringify(paraExportar, null, 2)], {type: 'application/json'});
-    let a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `adicionado_${Date.now()}.json`;
-    a.click();
-    URL.revokeObjectURL(blob);
-    showToast(`${adicionados.length} hinos exportados.`);
+    let a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `adicionado_${Date.now()}.json`; a.click(); URL.revokeObjectURL(blob); showToast(`${adicionados.length} hinos exportados.`);
 }
 
 function renderHymnsList(hymns) {
     let cont = document.getElementById('hymns-list');
-    currentHymnsRenderQueue = hymns;
-    hymnsRenderIndex = 0;
-
-    if (!hymns.length) {
-        cont.innerHTML = '<div class="text-center text-slate-600 text-[10px] py-3">Nenhum resultado</div>';
-        return;
-    }
-
-    cont.innerHTML = ''; 
-    cont.removeEventListener('scroll', handleHymnsScroll);
-    cont.addEventListener('scroll', handleHymnsScroll);
-
+    currentHymnsRenderQueue = hymns; hymnsRenderIndex = 0;
+    if (!hymns.length) { cont.innerHTML = '<div class="text-center text-slate-600 text-[10px] py-3">Nenhum resultado</div>'; return; }
+    cont.innerHTML = ''; cont.removeEventListener('scroll', handleHymnsScroll); cont.addEventListener('scroll', handleHymnsScroll);
     renderNextHymnsBatch();
 }
 
 function handleHymnsScroll(e) {
     let cont = e.target;
-    if (cont.scrollTop + cont.clientHeight >= cont.scrollHeight - 50) {
-        renderNextHymnsBatch();
-    }
+    if (cont.scrollTop + cont.clientHeight >= cont.scrollHeight - 50) renderNextHymnsBatch();
 }
 
 function renderNextHymnsBatch() {
     if (hymnsRenderIndex >= currentHymnsRenderQueue.length) return;
-
     let cont = document.getElementById('hymns-list');
     let fragment = document.createDocumentFragment();
     let end = Math.min(hymnsRenderIndex + HYMNS_PER_PAGE, currentHymnsRenderQueue.length);
@@ -870,8 +640,7 @@ function renderNextHymnsBatch() {
         div.innerHTML = `<div class="flex-1 flex items-center min-w-0 overflow-hidden pointer-events-none"><span class="text-[11px] font-bold text-slate-200 uppercase truncate leading-tight">${h.title}</span>${badge}</div><div class="flex items-center">${actions}<button onclick="addToSetlist('${h.db_key}');event.stopPropagation();" tabindex="-1" class="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-white ml-3 transition-opacity" title="Adicionar à Fila"><i class="fa-solid fa-plus text-[14px]"></i></button><button onclick="selectHymnFromSetlist('${h.db_key}');event.stopPropagation();" tabindex="-1" class="opacity-0 group-hover:opacity-100 text-indigo-400 hover:text-indigo-300 ml-2 transition-opacity" title="Projetar Agora"><i class="fa-solid fa-play text-[14px]"></i></button></div>`;
         fragment.appendChild(div);
     }
-    cont.appendChild(fragment);
-    hymnsRenderIndex = end;
+    cont.appendChild(fragment); hymnsRenderIndex = end;
 }
 
 function openAddHymnModal(edit=null){
@@ -880,6 +649,7 @@ function openAddHymnModal(edit=null){
     document.getElementById('add-hymn-modal').classList.remove('hidden');
 }
 function closeAddHymnModal(){ document.getElementById('add-hymn-modal').classList.add('hidden'); }
+
 function saveNewTextualHymn(){
     let title=document.getElementById('new-hymn-title').value.trim(); let lyrics=document.getElementById('new-hymn-lyrics').value;
     if(!title||!lyrics){ alert("Preencha título e letra."); return; }
@@ -898,28 +668,17 @@ function saveNewTextualHymn(){
     }
     closeAddHymnModal(); switchLibrary();
 }
+
 function deleteTextualHymn(dbKey){
     if(confirm("Excluir definitivamente?")){ activeHymns=activeHymns.filter(h=>h.db_key!==dbKey); saveHymnsToLocalStorage(); if(currentHymn && currentHymn.db_key===dbKey){ currentHymn=null; currentSlideIndex=0; if(!isGalleryMode) renderSlidesGrid(null); if(!isBlank && currentProjectedType!=='gallery') showDefaultMessage(); projectSlide(); } switchLibrary(); showToast("Excluído com sucesso"); }
 }
 
-function previewHymn(dbKey){
-    let h=activeHymns.find(h=>h.db_key===dbKey); if(!h) return; if(isGalleryMode) toggleGalleryMode();
-    renderSlidesGrid(h);
-    updateLocalPreview();
-    atualizarDestaqueSetlist(dbKey);
-}
-async function selectHymnFromSetlist(dbKey){
-    document.activeElement?.blur();
-    let h=activeHymns.find(h=>h.db_key===dbKey); if(!h) return; if(isGalleryMode) toggleGalleryMode(); isBlank=false; currentProjectedType='louvor'; currentHymn=h; currentSlideIndex=0;
-    addToHistory({type:'hymn', db_key:h.db_key, id:h.id, title:h.title, library:h.library, isTextual:h.isTextual||false, slidesText:h.slidesText});
-    document.getElementById('active-hymn-title').innerText=h.title;
-    await renderSlidesGrid(currentHymn); await updateLocalPreview(); await sendStateToProjector(); scrollToActiveSlide(); updateButtonsUI(); atualizarDestaqueSetlist(dbKey);
-}
+function previewHymn(dbKey){ let h=activeHymns.find(h=>h.db_key===dbKey); if(!h) return; if(isGalleryMode) toggleGalleryMode(); renderSlidesGrid(h); updateLocalPreview(); atualizarDestaqueSetlist(dbKey); }
+async function selectHymnFromSetlist(dbKey){ document.activeElement?.blur(); let h=activeHymns.find(h=>h.db_key===dbKey); if(!h) return; if(isGalleryMode) toggleGalleryMode(); isBlank=false; currentProjectedType='louvor'; currentHymn=h; currentSlideIndex=0; addToHistory({type:'hymn', db_key:h.db_key, id:h.id, title:h.title, library:h.library, isTextual:h.isTextual||false, slidesText:h.slidesText}); document.getElementById('active-hymn-title').innerText=h.title; await renderSlidesGrid(currentHymn); await updateLocalPreview(); await sendStateToProjector(); scrollToActiveSlide(); updateButtonsUI(); atualizarDestaqueSetlist(dbKey); }
 
 async function renderSlidesGrid(hymn){
     let grid=document.getElementById('slides-grid'); if(!hymn){ grid.innerHTML=''; updateRightPanelTitle(); return; }
-    grid.innerHTML='';
-    updateRightPanelTitle(hymn);
+    grid.innerHTML=''; updateRightPanelTitle(hymn);
     for(let i=1;i<=hymn.qtd_slides;i++){
         let active=(hymn===currentHymn && i-1===currentSlideIndex && currentProjectedType==='louvor');
         let div=document.createElement('div'); 
@@ -939,102 +698,48 @@ async function renderSlidesGrid(hymn){
 }
 function scrollToActiveSlide() { setTimeout(() => { let container = document.getElementById('slides-grid'); let activeEl = document.querySelector('#slides-grid .slide-thumb.active'); if(container && activeEl) { let target = activeEl.offsetTop - container.offsetTop - (container.clientHeight / 2) + (activeEl.clientHeight / 2); container.scrollTo({ top: target, behavior: 'smooth' }); } }, 50); }
 
-function getSelectedBible(){ 
-    let v=document.getElementById('bible-version').value; 
-    if(v==='ARC'&&typeof bibliaARC!=='undefined') return bibliaARC; 
-    if(v==='ARA'&&typeof bibliaARA!=='undefined') return bibliaARA; 
-    if(v==='NVI'&&typeof bibliaNVI!=='undefined') return bibliaNVI; 
-    return []; 
-}
+function getSelectedBible(){ let v=document.getElementById('bible-version').value; if(v==='ARC'&&typeof bibliaARC!=='undefined') return bibliaARC; if(v==='ARA'&&typeof bibliaARA!=='undefined') return bibliaARA; if(v==='NVI'&&typeof bibliaNVI!=='undefined') return bibliaNVI; return null; }
 
-// ========= CORREÇÃO DE CARGA DA BÍBLIA ===========
+// CARGA DA BÍBLIA SEM BLOQUEAR SISTEMA
 function initBible() { 
     let bible = getSelectedBible(); 
-    // Se a Bíblia não estiver carregada na memória ainda, ele reagenda em silêncio 
-    // sem travar a inicialização dos louvores.
-    if (!bible || bible.length === 0) {
-        setTimeout(initBible, 200);
-        return;
-    }
+    if (!bible || bible.length === 0) return; // Sai sem travar se não achou ainda
     
     let sel = document.getElementById('bible-book'); 
     if (!sel) return;
     sel.innerHTML = '<option value="">Selecione o Livro</option>'; 
     bible.forEach((b, i) => { 
         let opt = document.createElement('option'); 
-        opt.value = i; 
-        opt.innerText = b.name; 
-        sel.appendChild(opt); 
+        opt.value = i; opt.innerText = b.name; sel.appendChild(opt); 
     }); 
 }
-// ===================================================
 
 function loadChapters(){
     let bible=getSelectedBible(); let bookIdx=document.getElementById('bible-book').value;
     let chapSel=document.getElementById('bible-chapter'); chapSel.innerHTML='<option value="">Capítulo</option>';
     document.getElementById('verses-list').innerHTML='<div class="text-slate-600 text-center text-[9px] py-2">Selecione um capítulo</div>';
     document.getElementById('bible-verse-select').innerHTML='<option value="">Ir Para</option>';
-    document.getElementById('label-chapter').innerText = 'Capítulo';
-    document.getElementById('label-verse').innerText = 'Versículo';
-    if(bookIdx==='') return;
-    let book=bible[bookIdx]; if(!book || !book.chapters) return;
+    document.getElementById('label-chapter').innerText = 'Capítulo'; document.getElementById('label-verse').innerText = 'Versículo';
+    if(bookIdx==='') return; let book=bible[bookIdx]; if(!book || !book.chapters) return;
     for(let i=0;i<book.chapters.length;i++){ let opt=document.createElement('option'); opt.value=i; opt.innerText=`Capítulo ${i+1}`; chapSel.appendChild(opt); }
     document.getElementById('label-chapter').innerText = `Capítulo (1-${book.chapters.length})`;
 }
 function loadVerses() {
-    let bible = getSelectedBible(); 
-    let bookIdx = document.getElementById('bible-book').value;
-    let chapIdx = document.getElementById('bible-chapter').value;
-    
+    let bible = getSelectedBible(); let bookIdx = document.getElementById('bible-book').value; let chapIdx = document.getElementById('bible-chapter').value;
     if (bookIdx === '' || chapIdx === '') return;
-    
-    let book = bible[bookIdx]; 
-    if (!book || !book.chapters || !book.chapters[chapIdx]) { 
-        showToast("Capítulo não encontrado"); 
-        return; 
-    }
-    
+    let book = bible[bookIdx]; if (!book || !book.chapters || !book.chapters[chapIdx]) { showToast("Capítulo não encontrado"); return; }
     let verses = book.chapters[chapIdx];
-    let versesDiv = document.getElementById('verses-list'); 
-    versesDiv.innerHTML = '';
-    
-    let verseSel = document.getElementById('bible-verse-select'); 
-    verseSel.innerHTML = '<option value="">Ir Para</option>';
+    let versesDiv = document.getElementById('verses-list'); versesDiv.innerHTML = '';
+    let verseSel = document.getElementById('bible-verse-select'); verseSel.innerHTML = '<option value="">Ir Para</option>';
     
     verses.forEach((text, i) => { 
-        let opt = document.createElement('option'); 
-        opt.value = i + 1; 
-        opt.innerText = `Versículo ${i + 1}`; 
-        verseSel.appendChild(opt);
-        
-        let div = document.createElement('div'); 
-        div.id = `verse-${i + 1}`; 
-        div.className = "verse-item hover:bg-indigo-900/20 cursor-pointer border border-transparent hover:border-indigo-500/30 transition-colors";
-        
-        div.innerHTML = `
-            <div class="verse-header">
-                <span class="verse-number">${i + 1}</span>
-                <button class="verse-add-btn hover:text-emerald-300" onclick="addBibleVerseToSetlist(${bookIdx},${chapIdx},${i});event.stopPropagation();" title="Adicionar à fila" tabindex="-1">
-                    <i class="fa-regular fa-plus-circle text-base"></i>
-                </button>
-            </div>
-            <div class="verse-text">${escapeHtml(text)}</div>`;
-        
-        div.onclick = (e) => { 
-            if(e.target.closest('button')) return; 
-            selectBibleVerse(parseInt(bookIdx), parseInt(chapIdx), i); 
-            currentBibleState = {book: parseInt(bookIdx), chapter: parseInt(chapIdx), verse: i};
-        };
-        
-        div.ondblclick = (e) => { 
-            if(e.target.closest('button')) return; 
-            isBlank = false; 
-            projectBibleVerse(parseInt(bookIdx), parseInt(chapIdx), i); 
-        };
-        
+        let opt = document.createElement('option'); opt.value = i + 1; opt.innerText = `Versículo ${i + 1}`; verseSel.appendChild(opt);
+        let div = document.createElement('div'); div.id = `verse-${i + 1}`; div.className = "verse-item hover:bg-indigo-900/20 cursor-pointer border border-transparent hover:border-indigo-500/30 transition-colors";
+        div.innerHTML = `<div class="verse-header"><span class="verse-number">${i + 1}</span><button class="verse-add-btn hover:text-emerald-300" onclick="addBibleVerseToSetlist(${bookIdx},${chapIdx},${i});event.stopPropagation();" title="Adicionar à fila" tabindex="-1"><i class="fa-regular fa-plus-circle text-base"></i></button></div><div class="verse-text">${escapeHtml(text)}</div>`;
+        div.onclick = (e) => { if(e.target.closest('button')) return; selectBibleVerse(parseInt(bookIdx), parseInt(chapIdx), i); currentBibleState = {book: parseInt(bookIdx), chapter: parseInt(chapIdx), verse: i}; };
+        div.ondblclick = (e) => { if(e.target.closest('button')) return; isBlank = false; projectBibleVerse(parseInt(bookIdx), parseInt(chapIdx), i); };
         versesDiv.appendChild(div);
     });
-    
     document.getElementById('label-verse').innerText = `Versículo (1-${verses.length})`;
 }
 function selectBibleVerse(bookIdx,chapIdx,verseIdx){ if(currentProjectedType!=='biblia') document.querySelectorAll('#verses-list > div').forEach(el=>{ el.classList.remove('bg-indigo-900/60','border-indigo-500'); el.classList.add('border-transparent'); }); let el=document.getElementById(`verse-${verseIdx+1}`); if(el){ document.querySelectorAll('#verses-list > div').forEach(el=>{ el.classList.remove('bg-indigo-900/60','border-indigo-500'); el.classList.add('border-transparent'); }); el.classList.remove('border-transparent'); el.classList.add('bg-indigo-900/60','border-indigo-500'); el.scrollIntoView({behavior:'smooth',block:'nearest'}); } }
@@ -1048,7 +753,6 @@ function addBibleVerseToSetlist(bookIdx, chapIdx, verseIdx){
         saveSetlist(); renderSetlist(); showToast(`"${ref}" na fila`);
     } else showToast("Já está na fila");
 }
-
 function projectBibleVerse(bookIdx, chapIdx, verseIdx){
     document.activeElement?.blur();
     let bookIdxNum = parseInt(bookIdx), chapIdxNum = parseInt(chapIdx), verseIdxNum = parseInt(verseIdx);
@@ -1059,29 +763,18 @@ function projectBibleVerse(bookIdx, chapIdx, verseIdx){
     let text=book.chapters[chapIdxNum][verseIdxNum];
     let ref=`${book.name} ${chapIdxNum+1}:${verseIdxNum+1} (${document.getElementById('bible-version').value})`;
     addToHistory({type:'bible', id:ref, title:ref, bookIndex:bookIdxNum, chapterIndex:chapIdxNum, verseIndex:verseIdxNum, version:document.getElementById('bible-version').value});
-    
     document.getElementById('active-hymn-title').innerText=ref;
     activeBibleVerseHtml = `<div class="preview-bible w-full h-full flex flex-col items-center justify-center p-6"><div class="verse-text-projector" style="text-align: center;">${escapeHtml(text)}</div><div class="verse-ref-projector" style="text-align: center;">${ref}</div></div>`;
-    
-    updateLocalPreview(); 
-    sendStateToProjector(); 
-    updateButtonsUI(); 
-    atualizarDestaqueSetlist(`${book.name} ${chapIdxNum+1}:${verseIdxNum+1}`);
+    updateLocalPreview(); sendStateToProjector(); updateButtonsUI(); atualizarDestaqueSetlist(`${book.name} ${chapIdxNum+1}:${verseIdxNum+1}`);
 }
-
 function handleFastBibleSearch(){
-    let val=document.getElementById('bible-fast-search').value.trim();
-    if(!val) return;
+    let val=document.getElementById('bible-fast-search').value.trim(); if(!val) return;
     let match=val.match(/^(\d?\s*[a-zA-ZÀ-ÿ\s]+?)(?:\s+(\d+)[\s:.]*(\d+)?)?$/);
     if(match){
-        let bookQueryRaw=match[1].trim();
-        let bookQueryLower = bookQueryRaw.toLowerCase();
-        let bookQueryNormalized = normalizeForSearch(bookQueryRaw);
-        let chap=match[2]?parseInt(match[2]):null;
-        let verse=match[3]?parseInt(match[3]):null;
+        let bookQueryRaw=match[1].trim(), bookQueryLower = bookQueryRaw.toLowerCase(), bookQueryNormalized = normalizeForSearch(bookQueryRaw);
+        let chap=match[2]?parseInt(match[2]):null, verse=match[3]?parseInt(match[3]):null;
         let bible=getSelectedBible();
-        let idx = BIBLE_ABBREV_MAP[bookQueryLower];
-        if(idx === undefined) idx = BIBLE_ABBREV_MAP[bookQueryNormalized];
+        let idx = BIBLE_ABBREV_MAP[bookQueryLower]; if(idx === undefined) idx = BIBLE_ABBREV_MAP[bookQueryNormalized];
         if(idx === undefined) idx = bible.findIndex(b=>normalizeForSearch(b.name).includes(bookQueryNormalized));
         if(idx !== -1){
             document.getElementById('bible-book').value=idx; loadChapters();
@@ -1096,200 +789,77 @@ function loadSavedBibleVersion(){ let saved=localStorage.getItem('bible_version'
 
 function nextSlide(){
     if(isFrozen){ showToast("Congelado."); return; }
-    
     if(currentProjectedType==='biblia' && currentBibleState){
-        let bible=getSelectedBible(); 
-        let book=bible[currentBibleState.book]; 
-        let chap=book.chapters[currentBibleState.chapter];
-        
+        let bible=getSelectedBible(); let book=bible[currentBibleState.book]; let chap=book.chapters[currentBibleState.chapter];
         if(currentBibleState.verse < chap.length-1) {
-            let nextVerse = currentBibleState.verse + 1;
-            currentBibleState.verse = nextVerse;
-            
-            if (!isBlank) {
-                projectBibleVerse(currentBibleState.book, currentBibleState.chapter, nextVerse);
-            } else {
-                selectBibleVerse(currentBibleState.book, currentBibleState.chapter, nextVerse);
-                let text = book.chapters[currentBibleState.chapter][nextVerse];
-                let ref = `${book.name} ${currentBibleState.chapter+1}:${nextVerse+1} (${document.getElementById('bible-version').value})`;
-                activeBibleVerseHtml = `<div class="preview-bible w-full h-full flex flex-col items-center justify-center p-6"><div class="verse-text-projector" style="text-align: center;">${escapeHtml(text)}</div><div class="verse-ref-projector" style="text-align: center;">${ref}</div></div>`;
-                updateLocalPreview();
-            }
+            let nextVerse = currentBibleState.verse + 1; currentBibleState.verse = nextVerse;
+            if (!isBlank) projectBibleVerse(currentBibleState.book, currentBibleState.chapter, nextVerse);
+            else { selectBibleVerse(currentBibleState.book, currentBibleState.chapter, nextVerse); let text = book.chapters[currentBibleState.chapter][nextVerse]; let ref = `${book.name} ${currentBibleState.chapter+1}:${nextVerse+1} (${document.getElementById('bible-version').value})`; activeBibleVerseHtml = `<div class="preview-bible w-full h-full flex flex-col items-center justify-center p-6"><div class="verse-text-projector" style="text-align: center;">${escapeHtml(text)}</div><div class="verse-ref-projector" style="text-align: center;">${ref}</div></div>`; updateLocalPreview(); }
         }
         else if(currentBibleState.chapter+1 < book.chapters.length){ 
             let nc=currentBibleState.chapter+1; 
             if(book.chapters[nc].length){ 
-                currentBibleState.chapter = nc;
-                currentBibleState.verse = 0;
-                document.getElementById('bible-chapter').value=nc; 
-                loadVerses(); 
-                
-                if (!isBlank) {
-                    projectBibleVerse(currentBibleState.book, nc, 0);
-                } else {
-                    selectBibleVerse(currentBibleState.book, nc, 0);
-                    let text = book.chapters[nc][0];
-                    let ref = `${book.name} ${nc+1}:1 (${document.getElementById('bible-version').value})`;
-                    activeBibleVerseHtml = `<div class="preview-bible w-full h-full flex flex-col items-center justify-center p-6"><div class="verse-text-projector" style="text-align: center;">${escapeHtml(text)}</div><div class="verse-ref-projector" style="text-align: center;">${ref}</div></div>`;
-                    updateLocalPreview();
-                }
+                currentBibleState.chapter = nc; currentBibleState.verse = 0; document.getElementById('bible-chapter').value=nc; loadVerses(); 
+                if (!isBlank) projectBibleVerse(currentBibleState.book, nc, 0);
+                else { selectBibleVerse(currentBibleState.book, nc, 0); let text = book.chapters[nc][0]; let ref = `${book.name} ${nc+1}:1 (${document.getElementById('bible-version').value})`; activeBibleVerseHtml = `<div class="preview-bible w-full h-full flex flex-col items-center justify-center p-6"><div class="verse-text-projector" style="text-align: center;">${escapeHtml(text)}</div><div class="verse-ref-projector" style="text-align: center;">${ref}</div></div>`; updateLocalPreview(); }
                 showToast(`Capítulo ${nc+1}`); 
-            } else {
-                showToast("Capítulo vazio"); 
-            }
-        } else {
-            showToast("Fim do livro");
-        }
+            } else showToast("Capítulo vazio"); 
+        } else showToast("Fim do livro");
         return;
     }
-    
-    if(currentProjectedType==='louvor' && currentHymn && currentSlideIndex < currentHymn.qtd_slides-1){ 
-        currentSlideIndex++; 
-        renderSlidesGrid(currentHymn); 
-        projectSlide(); 
-        scrollToActiveSlide(); 
-    }
-    else if(currentProjectedType==='louvor' && currentHymn && currentSlideIndex===currentHymn.qtd_slides-1 && !isBlank){ 
-        isBlank=true; 
-        projectSlide(); 
-        updateButtonsUI(); 
-        showToast("Tela preta"); 
-    }
+    if(currentProjectedType==='louvor' && currentHymn && currentSlideIndex < currentHymn.qtd_slides-1){ currentSlideIndex++; renderSlidesGrid(currentHymn); projectSlide(); scrollToActiveSlide(); }
+    else if(currentProjectedType==='louvor' && currentHymn && currentSlideIndex===currentHymn.qtd_slides-1 && !isBlank){ isBlank=true; projectSlide(); updateButtonsUI(); showToast("Tela preta"); }
 }
-
 function prevSlide(){
     if(isFrozen){ showToast("Congelado."); return; }
-    
     if(currentProjectedType==='biblia' && currentBibleState){
-        let bible=getSelectedBible(); 
-        let book=bible[currentBibleState.book];
-        
+        let bible=getSelectedBible(); let book=bible[currentBibleState.book];
         if(currentBibleState.verse > 0) {
-            let prevVerse = currentBibleState.verse - 1;
-            currentBibleState.verse = prevVerse;
-            
-            if (!isBlank) {
-                projectBibleVerse(currentBibleState.book, currentBibleState.chapter, prevVerse);
-            } else {
-                selectBibleVerse(currentBibleState.book, currentBibleState.chapter, prevVerse);
-                let text = book.chapters[currentBibleState.chapter][prevVerse];
-                let ref = `${book.name} ${currentBibleState.chapter+1}:${prevVerse+1} (${document.getElementById('bible-version').value})`;
-                activeBibleVerseHtml = `<div class="preview-bible w-full h-full flex flex-col items-center justify-center p-6"><div class="verse-text-projector" style="text-align: center;">${escapeHtml(text)}</div><div class="verse-ref-projector" style="text-align: center;">${ref}</div></div>`;
-                updateLocalPreview();
-            }
+            let prevVerse = currentBibleState.verse - 1; currentBibleState.verse = prevVerse;
+            if (!isBlank) projectBibleVerse(currentBibleState.book, currentBibleState.chapter, prevVerse);
+            else { selectBibleVerse(currentBibleState.book, currentBibleState.chapter, prevVerse); let text = book.chapters[currentBibleState.chapter][prevVerse]; let ref = `${book.name} ${currentBibleState.chapter+1}:${prevVerse+1} (${document.getElementById('bible-version').value})`; activeBibleVerseHtml = `<div class="preview-bible w-full h-full flex flex-col items-center justify-center p-6"><div class="verse-text-projector" style="text-align: center;">${escapeHtml(text)}</div><div class="verse-ref-projector" style="text-align: center;">${ref}</div></div>`; updateLocalPreview(); }
         }
         else if(currentBibleState.chapter-1 >= 0){ 
-            let pc=currentBibleState.chapter-1; 
-            let pv=book.chapters[pc]; 
+            let pc=currentBibleState.chapter-1; let pv=book.chapters[pc]; 
             if(pv.length){ 
-                currentBibleState.chapter = pc;
-                currentBibleState.verse = pv.length - 1;
-                document.getElementById('bible-chapter').value=pc; 
-                loadVerses(); 
-                
-                if (!isBlank) {
-                    projectBibleVerse(currentBibleState.book, pc, pv.length-1);
-                } else {
-                    selectBibleVerse(currentBibleState.book, pc, pv.length-1);
-                    let text = book.chapters[pc][pv.length-1];
-                    let ref = `${book.name} ${pc+1}:${pv.length} (${document.getElementById('bible-version').value})`;
-                    activeBibleVerseHtml = `<div class="preview-bible w-full h-full flex flex-col items-center justify-center p-6"><div class="verse-text-projector" style="text-align: center;">${escapeHtml(text)}</div><div class="verse-ref-projector" style="text-align: center;">${ref}</div></div>`;
-                    updateLocalPreview();
-                }
+                currentBibleState.chapter = pc; currentBibleState.verse = pv.length - 1; document.getElementById('bible-chapter').value=pc; loadVerses(); 
+                if (!isBlank) projectBibleVerse(currentBibleState.book, pc, pv.length-1);
+                else { selectBibleVerse(currentBibleState.book, pc, pv.length-1); let text = book.chapters[pc][pv.length-1]; let ref = `${book.name} ${pc+1}:${pv.length} (${document.getElementById('bible-version').value})`; activeBibleVerseHtml = `<div class="preview-bible w-full h-full flex flex-col items-center justify-center p-6"><div class="verse-text-projector" style="text-align: center;">${escapeHtml(text)}</div><div class="verse-ref-projector" style="text-align: center;">${ref}</div></div>`; updateLocalPreview(); }
                 showToast(`Capítulo ${pc+1}`); 
-            } else {
-                showToast("Capítulo vazio"); 
-            }
-        } else {
-            showToast("Início do livro");
-        }
+            } else showToast("Capítulo vazio"); 
+        } else showToast("Início do livro");
         return;
     }
-    
-    if(currentProjectedType==='louvor' && currentSlideIndex > 0){ 
-        currentSlideIndex--; 
-        renderSlidesGrid(currentHymn); 
-        projectSlide(); 
-        scrollToActiveSlide(); 
-    }
+    if(currentProjectedType==='louvor' && currentSlideIndex > 0){ currentSlideIndex--; renderSlidesGrid(currentHymn); projectSlide(); scrollToActiveSlide(); }
 }
 
-function updateDimOpacity() {
-    dimOpacity = parseFloat(document.getElementById('dim-slider').value);
-    if (dimActive) projectSlide();
-}
-function toggleDim() {
-    if (isFrozen) { showToast("Congelado."); return; }
-    if (isBlank) { showToast("Tela preta ativa."); return; }
-    dimActive = !dimActive;
-    updateButtonsUI();
-    updateStatusBadge();
-    projectSlide();
-    showToast(dimActive ? `Escurecido ${Math.round(dimOpacity*100)}%` : "Escurecer desativado");
-}
+function updateDimOpacity() { dimOpacity = parseFloat(document.getElementById('dim-slider').value); if (dimActive) projectSlide(); }
+function toggleDim() { if (isFrozen) { showToast("Congelado."); return; } if (isBlank) { showToast("Tela preta ativa."); return; } dimActive = !dimActive; updateButtonsUI(); updateStatusBadge(); projectSlide(); showToast(dimActive ? `Escurecido ${Math.round(dimOpacity*100)}%` : "Escurecer desativado"); }
 
 function processImport(){
     let raw=document.getElementById('import-textarea').value;
     try{ let items=JSON.parse(raw); if(!Array.isArray(items)) throw new Error(); let novos=[];
         for(let item of items){
             let id=item.id?String(item.id):null, tit=item.titulo||item.title, pasta=item.pasta||item.folder, qtd=item.qtd_slides, fmt=item.formato||item.format||"jpg";
-            if(!id||!tit||!qtd) continue;
-            if(!item.isTextual && !pasta) continue;   
-            
-            pasta = pasta ? pasta.replace(/–/g,'-').trim() : '';
-            tit=tit.replace(/–/g,'-');
+            if(!id||!tit||!qtd) continue; if(!item.isTextual && !pasta) continue;   
+            pasta = pasta ? pasta.replace(/–/g,'-').trim() : ''; tit=tit.replace(/–/g,'-');
             let dbKey=`${currentImportLibrarySlot}_${id}`;
             let novo={db_key:dbKey, id:id, title:tit, library:currentImportLibrarySlot, folder:pasta, qtd_slides:qtd, format:fmt};
-            if(item.isTextual===true && Array.isArray(item.slidesText)){ 
-                novo.isTextual=true; novo.slidesText=item.slidesText; 
-            }
-            else if(item.isTextual===true && typeof item.texto==='string'){
-                let est=item.texto.split(/\n\s*\n/); let slides=[];
-                if(est.length){ slides.push(`#${tit}#\n\n${est[0].trim()}`); for(let i=1;i<est.length;i++) if(est[i].trim()) slides.push(parts[i].trim()); }
-                else slides.push(`#${tit}#\n\n${item.texto.trim()}`); 
-                novo.isTextual=true; novo.slidesText=slides; novo.qtd_slides=slides.length;
-            }else if(!item.isTextual) {
-                novo.isTextual=false;
-            } else {
-                continue;
-            }
+            if(item.isTextual===true && Array.isArray(item.slidesText)){ novo.isTextual=true; novo.slidesText=item.slidesText; }
+            else if(item.isTextual===true && typeof item.texto==='string'){ let est=item.texto.split(/\n\s*\n/); let slides=[]; if(est.length){ slides.push(`#${tit}#\n\n${est[0].trim()}`); for(let i=1;i<est.length;i++) if(est[i].trim()) slides.push(est[i].trim()); } else slides.push(`#${tit}#\n\n${item.texto.trim()}`); novo.isTextual=true; novo.slidesText=slides; novo.qtd_slides=slides.length; }
+            else if(!item.isTextual) { novo.isTextual=false; } else { continue; }
             novos.push(novo);
         }
         if(!novos.length){ alert("Nenhum item válido"); return; }
         activeHymns=activeHymns.filter(h=>h.library!==currentImportLibrarySlot); activeHymns.push(...novos); saveHymnsToLocalStorage(); switchLibrary(); closeImportModal(); showToast(`${novos.length} louvores importados`);
     }catch(e){ alert("Erro ao importar: "+e.message); }
 }
-function loadDatabaseFile(event) {
-    let file = event.target.files[0];
-    if(!file) return;
-    let reader = new FileReader();
-    reader.onload = function(e) {
-        document.getElementById('import-textarea').value = e.target.result;
-        showToast(`Arquivo ${file.name} carregado. Clique em PROCESSAR.`);
-    };
-    reader.readAsText(file);
-}
+function loadDatabaseFile(event) { let file = event.target.files[0]; if(!file) return; let reader = new FileReader(); reader.onload = function(e) { document.getElementById('import-textarea').value = e.target.result; showToast(`Arquivo ${file.name} carregado.`); }; reader.readAsText(file); }
 function openSettingsModal(){ document.getElementById('path-coletanea').value=libraryPaths.coletanea; document.getElementById('path-cia').value=libraryPaths.cia; document.getElementById('path-avulsos').value=libraryPaths.avulsos; document.getElementById('path-adicionado').value=libraryPaths.adicionado; document.getElementById('settings-modal').classList.remove('hidden'); }
 function closeSettingsModal(){ document.getElementById('settings-modal').classList.add('hidden'); }
-function saveSettings(){
-    libraryPaths.coletanea=document.getElementById('path-coletanea').value.trim()||"COLETANEA/"; libraryPaths.cia=document.getElementById('path-cia').value.trim()||"CIA/";
-    libraryPaths.avulsos=document.getElementById('path-avulsos').value.trim()||"AVULSOS/"; libraryPaths.adicionado=document.getElementById('path-adicionado').value.trim()||"ADICIONADO/";
-    for(let k in libraryPaths){ if(!libraryPaths[k].endsWith('/')) libraryPaths[k]+='/'; localStorage.setItem(`path_${k}`,libraryPaths[k]); }
-    closeSettingsModal(); showToast("Caminhos salvos"); if(currentHymn) projectSlide();
-}
+function saveSettings(){ libraryPaths.coletanea=document.getElementById('path-coletanea').value.trim()||"COLETANEA/"; libraryPaths.cia=document.getElementById('path-cia').value.trim()||"CIA/"; libraryPaths.avulsos=document.getElementById('path-avulsos').value.trim()||"AVULSOS/"; libraryPaths.adicionado=document.getElementById('path-adicionado').value.trim()||"ADICIONADO/"; for(let k in libraryPaths){ if(!libraryPaths[k].endsWith('/')) libraryPaths[k]+='/'; localStorage.setItem(`path_${k}`,libraryPaths[k]); } closeSettingsModal(); showToast("Caminhos salvos"); if(currentHymn) projectSlide(); }
 let currentImportLibrarySlot="coletanea";
-function selectImportLibrarySlot(lib){
-    currentImportLibrarySlot=lib;
-    document.querySelectorAll('#import-modal [id^="tab-"]').forEach(btn=>{
-        btn.classList.remove('bg-indigo-900','border-indigo-500','text-white');
-        btn.classList.add('bg-slate-800','text-slate-400');
-    });
-    let activeBtn = document.getElementById(`tab-${lib}`);
-    if(activeBtn){
-        activeBtn.classList.remove('bg-slate-800','text-slate-400');
-        activeBtn.classList.add('bg-indigo-900','border-indigo-500','text-white');
-    }
-}
+function selectImportLibrarySlot(lib){ currentImportLibrarySlot=lib; document.querySelectorAll('#import-modal [id^="tab-"]').forEach(btn=>{ btn.classList.remove('bg-indigo-900','border-indigo-500','text-white'); btn.classList.add('bg-slate-800','text-slate-400'); }); let activeBtn = document.getElementById(`tab-${lib}`); if(activeBtn){ activeBtn.classList.remove('bg-slate-800','text-slate-400'); activeBtn.classList.add('bg-indigo-900','border-indigo-500','text-white'); } }
 function openImportModal(){ document.getElementById('import-modal').classList.remove('hidden'); document.getElementById('import-textarea').value=''; document.getElementById('file-reader-input').value=''; }
 function closeImportModal(){ document.getElementById('import-modal').classList.add('hidden'); }
 function exportFullBackup(){ let backup={version:1, libraryPaths, setlist, recentHistory, galleryImages}; let blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`backup_${Date.now()}.json`; a.click(); URL.revokeObjectURL(blob); showToast("Backup concluído"); }
@@ -1301,30 +871,9 @@ requestDB.onsuccess=e=>{ galleryDB=e.target.result; loadGalleryFromDB(); };
 function loadGalleryFromDB(){ if(!galleryDB) return; let tx=galleryDB.transaction("images","readonly"); tx.objectStore("images").getAll().onsuccess=e=>{ galleryImages=e.target.result; if(isGalleryMode) renderGalleryGrid(); }; }
 function addImagesToGallery(files){ if(!files.length) return; Array.from(files).forEach(f=>{ let r=new FileReader(); r.onload=ev=>{ let img={id:'img_'+Date.now()+Math.random().toString(36).substr(2,5), name:f.name, data:ev.target.result}; let tx=galleryDB.transaction("images","readwrite"); tx.objectStore("images").add(img); tx.oncomplete=()=>{ galleryImages.push(img); if(isGalleryMode) renderGalleryGrid(); }; }; r.readAsDataURL(f); }); document.getElementById('gallery-upload').value=''; showToast(`${files.length} img add`); }
 function removeImageFromGallery(id){ if(!confirm("Excluir?")) return; let tx=galleryDB.transaction("images","readwrite"); tx.objectStore("images").delete(id); tx.oncomplete=()=>{ galleryImages=galleryImages.filter(i=>i.id!==id); if(currentProjectedType==='gallery' && activeGalleryImageId===id) clearProjectionScreen(); if(isGalleryMode) renderGalleryGrid(); showToast("Excluída"); }; }
-function toggleGalleryMode(){
-    isGalleryMode=!isGalleryMode;
-    let btnAdd=document.getElementById('btn-add-gallery'), title=document.getElementById('right-panel-title');
-    if(isGalleryMode){ title.innerHTML='<i class="fa-regular fa-images mr-1 text-indigo-400"></i> Galeria'; btnAdd.classList.remove('hidden'); renderGalleryGrid(); }
-    else { title.innerHTML='<i class="fa-regular fa-clone mr-1 text-indigo-400"></i> Miniaturas do Slide'; btnAdd.classList.add('hidden'); renderSlidesGrid(currentHymn); }
-}
-function renderGalleryGrid(){
-    let grid=document.getElementById('slides-grid'); grid.innerHTML='';
-    if(!galleryImages.length){ grid.innerHTML='<div class="text-center text-slate-600 text-[10px] py-4">Nenhuma imagem. Clique em ADD</div>'; return; }
-    galleryImages.forEach((img, i)=>{
-        let isActive=(currentProjectedType==='gallery' && activeGalleryImageId===img.id);
-        let div=document.createElement('div'); div.className=`slide-thumb p-1.5 rounded-lg border relative group cursor-pointer shadow-sm overflow-hidden shrink-0 ${isActive?'active bg-indigo-900/60 border-indigo-500 ring-2 ring-indigo-400':'bg-slate-800/50 border-slate-700 hover:bg-slate-700 hover:border-slate-500'}`;
-        div.innerHTML=`<div class="w-full h-full aspect-video bg-black rounded flex items-center justify-center overflow-hidden border border-slate-800/50 pointer-events-none"><img src="${img.data}" class="w-full h-full object-contain"></div><button onclick="removeImageFromGallery('${img.id}');event.stopPropagation();" class="absolute top-0 right-0 bg-red-600 hover:bg-red-500 text-white rounded-bl-lg w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-[10px]"><i class="fa-solid fa-times"></i></button><div class="absolute bottom-2 right-2 bg-black/80 text-white text-[9px] px-1.5 py-0.5 rounded font-black z-20 shadow pointer-events-none">${i+1}</div>`;
-        div.ondblclick=()=> { isBlank=false; projectGalleryImage(img.id); }; grid.appendChild(div);
-    });
-}
-function projectGalleryImage(id){
-    document.activeElement?.blur();
-    let img=galleryImages.find(i=>i.id===id); if(!img) return;
-    currentProjectedType='gallery'; activeGalleryImage=img.data; activeGalleryImageId=img.id; isBlank=false;
-    document.getElementById('active-hymn-title').innerText=img.name;
-    addToHistory({type:'gallery', id:img.id, title:img.name}); updateLocalPreview(); sendStateToProjector(); updateButtonsUI();
-    if(isGalleryMode) renderGalleryGrid();
-}
+function toggleGalleryMode(){ isGalleryMode=!isGalleryMode; let btnAdd=document.getElementById('btn-add-gallery'), title=document.getElementById('right-panel-title'); if(isGalleryMode){ title.innerHTML='<i class="fa-regular fa-images mr-1 text-indigo-400"></i> Galeria'; btnAdd.classList.remove('hidden'); renderGalleryGrid(); } else { title.innerHTML='<i class="fa-regular fa-clone mr-1 text-indigo-400"></i> Miniaturas do Slide'; btnAdd.classList.add('hidden'); renderSlidesGrid(currentHymn); } }
+function renderGalleryGrid(){ let grid=document.getElementById('slides-grid'); grid.innerHTML=''; if(!galleryImages.length){ grid.innerHTML='<div class="text-center text-slate-600 text-[10px] py-4">Nenhuma imagem. Clique em ADD</div>'; return; } galleryImages.forEach((img, i)=>{ let isActive=(currentProjectedType==='gallery' && activeGalleryImageId===img.id); let div=document.createElement('div'); div.className=`slide-thumb p-1.5 rounded-lg border relative group cursor-pointer shadow-sm overflow-hidden shrink-0 ${isActive?'active bg-indigo-900/60 border-indigo-500 ring-2 ring-indigo-400':'bg-slate-800/50 border-slate-700 hover:bg-slate-700 hover:border-slate-500'}`; div.innerHTML=`<div class="w-full h-full aspect-video bg-black rounded flex items-center justify-center overflow-hidden border border-slate-800/50 pointer-events-none"><img src="${img.data}" class="w-full h-full object-contain"></div><button onclick="removeImageFromGallery('${img.id}');event.stopPropagation();" class="absolute top-0 right-0 bg-red-600 hover:bg-red-500 text-white rounded-bl-lg w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-[10px]"><i class="fa-solid fa-times"></i></button><div class="absolute bottom-2 right-2 bg-black/80 text-white text-[9px] px-1.5 py-0.5 rounded font-black z-20 shadow pointer-events-none">${i+1}</div>`; div.ondblclick=()=> { isBlank=false; projectGalleryImage(img.id); }; grid.appendChild(div); }); }
+function projectGalleryImage(id){ document.activeElement?.blur(); let img=galleryImages.find(i=>i.id===id); if(!img) return; currentProjectedType='gallery'; activeGalleryImage=img.data; activeGalleryImageId=img.id; isBlank=false; document.getElementById('active-hymn-title').innerText=img.name; addToHistory({type:'gallery', id:img.id, title:img.name}); updateLocalPreview(); sendStateToProjector(); updateButtonsUI(); if(isGalleryMode) renderGalleryGrid(); }
 
 function switchMainTab(tab){
     let louvorBtn=document.getElementById('tab-louvor-btn'), bibliaBtn=document.getElementById('tab-biblia-btn');
@@ -1335,38 +884,32 @@ function switchMainTab(tab){
 
 function updateRightPanelTitle(hymn = null) {
     let titleEl = document.getElementById('right-panel-title');
-    if (isGalleryMode) {
-        titleEl.innerHTML = `<i class="fa-regular fa-images mr-1 text-indigo-400"></i> Galeria Externa`;
-    } else if (hymn) {
-        let slideInfo = (hymn === currentHymn) ? `(${currentSlideIndex + 1}/${hymn.qtd_slides})` : '';
-        titleEl.innerHTML = `<i class="fa-solid fa-music mr-1 text-indigo-400"></i> ${hymn.title} <span class="text-slate-500 ml-1 text-[8px]">${slideInfo}</span>`;
-    } else if (currentHymn) {
-        titleEl.innerHTML = `<i class="fa-solid fa-music mr-1 text-indigo-400"></i> ${currentHymn.title} <span class="text-slate-500 ml-1 text-[8px]">(${currentSlideIndex + 1}/${currentHymn.qtd_slides})</span>`;
-    } else {
-        titleEl.innerHTML = `<i class="fa-regular fa-clone mr-1 text-indigo-400"></i> Miniaturas do Slide`;
-    }
+    if (isGalleryMode) { titleEl.innerHTML = `<i class="fa-regular fa-images mr-1 text-indigo-400"></i> Galeria Externa`; } 
+    else if (hymn) { let slideInfo = (hymn === currentHymn) ? `(${currentSlideIndex + 1}/${hymn.qtd_slides})` : ''; titleEl.innerHTML = `<i class="fa-solid fa-music mr-1 text-indigo-400"></i> ${hymn.title} <span class="text-slate-500 ml-1 text-[8px]">${slideInfo}</span>`; } 
+    else if (currentHymn) { titleEl.innerHTML = `<i class="fa-solid fa-music mr-1 text-indigo-400"></i> ${currentHymn.title} <span class="text-slate-500 ml-1 text-[8px]">(${currentSlideIndex + 1}/${currentHymn.qtd_slides})</span>`; } 
+    else { titleEl.innerHTML = `<i class="fa-regular fa-clone mr-1 text-indigo-400"></i> Miniaturas do Slide`; }
 }
 
 function aguardarCiaEInicializar(){
     if(typeof bancoCias==='undefined'){ setTimeout(aguardarCiaEInicializar,100); return; }
     let isProj = window.name === "MaranataProjetor" || location.search.includes('projetor=1') || location.hash.includes('projetor');
     if (isProj) {
-        document.documentElement.style.background = '#000';
-        document.body.style.background = '#000';
+        document.documentElement.style.background = '#000'; document.body.style.background = '#000';
         document.body.innerHTML=`<div id="projector-bg" style="width: 100vw; height: 100vh; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: none !important;"><div id="projector-root" style="aspect-ratio: 16/9; width: 100%; max-height: 100vh; max-width: 177.777vh; position: relative; overflow: hidden; background: #000;"></div></div>`;
         document.getElementById('projector-bg').addEventListener('dblclick', () => { if (!document.fullscreenElement) { document.documentElement.requestFullscreen().catch(err => console.log(err)); } else { document.exitFullscreen(); } });
-        window.addEventListener('beforeunload', () => {
-            if (broadcastChannel) broadcastChannel.postMessage({type:'projector-closed'});
-        });
-        startProjectorMode(); 
-        return;
+        window.addEventListener('beforeunload', () => { if (broadcastChannel) broadcastChannel.postMessage({type:'projector-closed'}); });
+        startProjectorMode(); return;
     }
     loadHymnsFromLocalStorage(); loadSavedSetlist(); initBroadcastChannel(); loadSavedBibleVersion();
     showDefaultMessage(); updateLocalPreview(); updateStatusBadge(); renderHistory();
-    setTimeout(()=>{ if(typeof initBible==='function') initBible(); },200);
+    
+    // Deixa a aba Bíblia se cuidar sozinha, chamando passivamente:
+    setTimeout(initBible, 500); 
+    
     if(currentHymn) atualizarDestaqueSetlist(currentHymn.db_key);
-    else if(currentBibleState){ let bible=getSelectedBible(); let book=bible[currentBibleState.book]; atualizarDestaqueSetlist(`${book.name} ${currentBibleState.chapter+1}:${currentBibleState.verse+1}`); }
+    else if(currentBibleState){ let bible=getSelectedBible(); if(bible && bible.length>0) { let book=bible[currentBibleState.book]; atualizarDestaqueSetlist(`${book.name} ${currentBibleState.chapter+1}:${currentBibleState.verse+1}`); } }
 }
+
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',aguardarCiaEInicializar);
 else aguardarCiaEInicializar();
 
@@ -1374,66 +917,29 @@ else aguardarCiaEInicializar();
 window.addEventListener('beforeunload',(e)=>{ if(persistentAlertText || (currentProjectedType==='gallery' && activeGalleryImage)){ e.preventDefault(); e.returnValue='Aviso ativo. Sair?'; } });
 
 const keyboardShortcuts = {
-    'ArrowRight': (e) => { e.preventDefault(); nextSlide(); },
-    'ArrowLeft':  (e) => { e.preventDefault(); prevSlide(); },
-    'KeyB':       (e) => { e.preventDefault(); toggleBlank(); },
-    'KeyO':       (e) => { e.preventDefault(); toggleDim(); },
-    'F2':         (e) => { e.preventDefault(); toggleGalleryMode(); },
-    'F9':         (e) => { e.preventDefault(); launchProjectorWindow(); },
-    'NumpadAdd':  (e) => { handleBibleAddShortcut(e); },
-    'Equal':      (e) => { handleBibleAddShortcut(e); }, 
-    'F3':         (e) => { handleSearchClear(e, 'F3'); },
-    'F8':         (e) => { handleSearchClear(e, 'F8'); }
+    'ArrowRight': (e) => { e.preventDefault(); nextSlide(); }, 'ArrowLeft':  (e) => { e.preventDefault(); prevSlide(); },
+    'KeyB':       (e) => { e.preventDefault(); toggleBlank(); }, 'KeyO':       (e) => { e.preventDefault(); toggleDim(); },
+    'F2':         (e) => { e.preventDefault(); toggleGalleryMode(); }, 'F9':         (e) => { e.preventDefault(); launchProjectorWindow(); },
+    'NumpadAdd':  (e) => { handleBibleAddShortcut(e); }, 'Equal':      (e) => { handleBibleAddShortcut(e); }, 
+    'F3':         (e) => { handleSearchClear(e, 'F3'); }, 'F8':         (e) => { handleSearchClear(e, 'F8'); }
 };
 
-function handleBibleAddShortcut(e) {
-    e.preventDefault();
-    if (document.getElementById('tab-content-biblia') && !document.getElementById('tab-content-biblia').classList.contains('hidden') && currentBibleState) {
-        addBibleVerseToSetlist(currentBibleState.book, currentBibleState.chapter, currentBibleState.verse);
-    } else {
-        showToast("Selecione um versículo");
-    }
-}
-
+function handleBibleAddShortcut(e) { e.preventDefault(); if (document.getElementById('tab-content-biblia') && !document.getElementById('tab-content-biblia').classList.contains('hidden') && currentBibleState) { addBibleVerseToSetlist(currentBibleState.book, currentBibleState.chapter, currentBibleState.verse); } else { showToast("Selecione um versículo"); } }
 function handleSearchClear(e, keyType) {
-    e.preventDefault();
-    document.activeElement?.blur();
-    
+    e.preventDefault(); document.activeElement?.blur();
     if(keyType === 'F8') clearProjectionScreen();
-    
-    let bib = document.getElementById('tab-content-biblia'); 
-    let lou = document.getElementById('tab-content-louvor');
-    
-    if(bib && !bib.classList.contains('hidden')){ 
-        document.getElementById('bible-fast-search').value = ''; 
-        document.getElementById('bible-fast-search').focus(); 
-        if(keyType === 'F3') handleFastBibleSearch(); 
-        showToast(keyType === 'F8' ? "Tela limpa" : "Busca limpa"); 
-    }
-    else if(lou && !lou.classList.contains('hidden')){ 
-        document.getElementById('search-input').value = ''; 
-        document.getElementById('search-input').focus(); 
-        if(keyType === 'F3') filterHymns(); 
-        showToast(keyType === 'F8' ? "Tela limpa" : "Busca limpa"); 
-    }
+    let bib = document.getElementById('tab-content-biblia'); let lou = document.getElementById('tab-content-louvor');
+    if(bib && !bib.classList.contains('hidden')){ document.getElementById('bible-fast-search').value = ''; document.getElementById('bible-fast-search').focus(); if(keyType === 'F3') handleFastBibleSearch(); showToast(keyType === 'F8' ? "Tela limpa" : "Busca limpa"); }
+    else if(lou && !lou.classList.contains('hidden')){ document.getElementById('search-input').value = ''; document.getElementById('search-input').focus(); if(keyType === 'F3') filterHymns(); showToast(keyType === 'F8' ? "Tela limpa" : "Busca limpa"); }
 }
 
 window.addEventListener('keydown', (e) => {
     if(e.code === 'Escape' && persistentAlertText){ dismissAlert(); e.preventDefault(); return; }
     if(e.ctrlKey || e.metaKey || e.altKey) return;
-    
-    if (document.activeElement && (document.activeElement.tagName === 'BUTTON' || document.activeElement.classList.contains('setlist-item') || document.activeElement.tagName === 'SELECT' || document.activeElement.tagName === 'DIV')) { 
-        document.activeElement.blur(); 
-    }
-    
+    if (document.activeElement && (document.activeElement.tagName === 'BUTTON' || document.activeElement.classList.contains('setlist-item') || document.activeElement.tagName === 'SELECT' || document.activeElement.tagName === 'DIV')) { document.activeElement.blur(); }
     let isInput = document.activeElement && ['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName);
-    
     if (isInput && !['F3', 'F8'].includes(e.code)) return;
-    
-    const action = keyboardShortcuts[e.code];
-    if (action) {
-        action(e);
-    }
+    const action = keyboardShortcuts[e.code]; if (action) { action(e); }
 }, true);
 </script>
 </body>
