@@ -742,14 +742,13 @@ async function renderSlidesGrid(hymn){
 }
 function scrollToActiveSlide() { setTimeout(() => { let container = document.getElementById('slides-grid'); let activeEl = document.querySelector('#slides-grid .slide-thumb.active'); if(container && activeEl) { let target = activeEl.offsetTop - container.offsetTop - (container.clientHeight / 2) + (activeEl.clientHeight / 2); container.scrollTo({ top: target, behavior: 'smooth' }); } }, 50); }
 
-function getSelectedBible(){ let v=document.getElementById('bible-version').value; if(v==='ARC'&&typeof bibliaARC!=='undefined') return bibliaARC; if(v==='ARA'&&typeof bibliaARA!=='undefined') return bibliaARA; if(v==='NVI'&&typeof bibliaNVI!=='undefined') return bibliaNVI; return []; }
+function getSelectedBible(){ let v=document.getElementById('bible-version').value; if(v==='ARC'&&typeof bibliaARC!=='undefined') return bibliaARC; if(v==='ARA'&&typeof bibliaARA!=='undefined') return bibliaARA; if(v==='NVI'&&typeof bibliaNVI!=='undefined') return bibliaNVI; return null; }
 
 function initBible(){ 
     let bible=getSelectedBible(); 
-    if(!bible || bible.length === 0) {
-        setTimeout(initBible, 100);
-        return;
-    }
+    // Se o banco não for achado, sai da função sem travar nada. O botão da aba tenta de novo depois.
+    if(!bible || bible.length === 0) return;
+    
     let sel=document.getElementById('bible-book'); 
     if(!sel) return;
     sel.innerHTML='<option value="">Selecione o Livro</option>'; 
@@ -910,8 +909,8 @@ function updateRightPanelTitle(hymn = null) {
 }
 
 function aguardarCiaEInicializar(){
-    // SEGURANÇA TOTAL DE INTERRUPÇÃO: Fica em loop até o navegador carregar os bancos bíblicos e de louvor externos da memória.
-    if(typeof bancoCias==='undefined' || typeof bibliaARC==='undefined' || typeof bibliaARA==='undefined' || typeof bibliaNVI==='undefined'){ 
+    // Verificamos de forma segura APENAS o bancoCias para garantir que a interface de Louvor vai abrir normalmente, sem travar o sistema inteiro.
+    if(typeof bancoCias==='undefined'){ 
         setTimeout(aguardarCiaEInicializar,100); 
         return; 
     }
@@ -928,11 +927,17 @@ function aguardarCiaEInicializar(){
     loadHymnsFromLocalStorage(); loadSavedSetlist(); initBroadcastChannel(); loadSavedBibleVersion();
     showDefaultMessage(); updateLocalPreview(); updateStatusBadge(); renderHistory();
     
-    // Dispara a montagem segura dos livros bíblicos
-    initBible(); 
+    // Tenta montar a Bíblia, mas se não conseguir agora, ela será montada automaticamente quando a aba Bíblia for clicada. Sem dor de cabeça!
+    setTimeout(initBible, 500); 
     
     if(currentHymn) atualizarDestaqueSetlist(currentHymn.db_key);
-    else if(currentBibleState){ let bible=getSelectedBible(); let book=bible[currentBibleState.book]; atualizarDestaqueSetlist(`${book.name} ${currentBibleState.chapter+1}:${currentBibleState.verse+1}`); }
+    else if(currentBibleState){ 
+        let bible=getSelectedBible(); 
+        if(bible && bible.length>0) {
+            let book=bible[currentBibleState.book]; 
+            atualizarDestaqueSetlist(`${book.name} ${currentBibleState.chapter+1}:${currentBibleState.verse+1}`); 
+        }
+    }
 }
 
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',aguardarCiaEInicializar);
