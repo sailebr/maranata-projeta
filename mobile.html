@@ -33,12 +33,12 @@
                 <option value="coletanea">Coletânea</option>
                 <option value="cia">CIA</option>
                 <option value="avulsos">Avulsos</option>
-                <option value="adicionado">Adicionados</option>
+                <option value="adicionado">Adificados</option>
             </select>
 
             <!-- Campo de Busca -->
             <div class="relative">
-                <input type="text" id="search-input" oninput="filterHymns()" placeholder="Buscar por título ou trecho da letra..." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 pl-8 text-xs text-white outline-none focus:border-indigo-500">
+                <input type="text" id="search-input" oninput="filterHymns()" placeholder="Buscar por título ou número..." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 pl-8 text-xs text-white outline-none focus:border-indigo-500">
                 <i class="fa-solid fa-magnifying-glass absolute left-3 top-3.5 text-slate-500 text-xs"></i>
             </div>
         </header>
@@ -47,13 +47,13 @@
         <main id="hymns-list" class="flex-1 overflow-y-auto p-2 space-y-1.5"></main>
     </div>
 
-    <!-- TELA DE LEITURA DA LETRA (OCULTA POR PADRÃO) -->
+    <!-- TELA DE LEITURA DA LETRA / SLIDES (OCULTA POR PADRÃO) -->
     <div id="view-lyric" class="hidden fixed inset-0 bg-slate-950 z-50 flex flex-col h-full overflow-hidden">
         <header class="bg-slate-900 border-b border-slate-800 p-3 flex items-center justify-between shrink-0">
             <button onclick="closeLyricView()" class="text-indigo-400 font-bold text-xs flex items-center gap-1 bg-slate-950 px-3 py-2 rounded-lg border border-slate-800 active:bg-slate-800">
                 <i class="fa-solid fa-arrow-left"></i> Voltar
             </button>
-            <div class="flex items-center gap-1 bg-slate-950 border border-slate-800 rounded-lg p-1">
+            <div id="font-controls" class="flex items-center gap-1 bg-slate-950 border border-slate-800 rounded-lg p-1">
                 <button onclick="adjustFont(-2)" class="text-slate-400 hover:text-white px-2 py-1 text-xs font-bold"><i class="fa-solid fa-minus"></i> A-</button>
                 <div class="w-[1px] h-4 bg-slate-800"></div>
                 <button onclick="adjustFont(2)" class="text-slate-400 hover:text-white px-2 py-1 text-xs font-bold"><i class="fa-solid fa-plus"></i> A+</button>
@@ -64,8 +64,8 @@
             <h2 id="lyric-title" class="text-sm font-black text-amber-400 uppercase tracking-wide text-center">Título do Louvor</h2>
         </div>
 
-        <!-- Área do Texto da Letra -->
-        <div class="flex-1 overflow-y-auto p-4 md:p-6 bg-gradient-to-b from-slate-950 to-slate-900">
+        <!-- Área do Conteúdo (Suporta texto ou rolar imagens verticalmente) -->
+        <div class="flex-1 overflow-y-auto p-4 bg-gradient-to-b from-slate-950 to-slate-900">
             <div id="lyric-content" class="lyric-text text-center text-white space-y-6 max-w-md mx-auto text-base">
                 <!-- Conteúdo injetado dinamicamente -->
             </div>
@@ -85,18 +85,18 @@
         let currentFontSize = 16;
         const HYMNS_PER_PAGE = 30;
 
-        // Recupera os hinos temporários criados no Desktop (se compartilharem o mesmo localStorage)
+        // Caminhos padrão extraídos do seu código desktop
+        let libraryPaths = { 
+            coletanea: "COLETANEA/", 
+            cia: "CIA/", 
+            avulsos: "AVULSOS/", 
+            adicionado: "ADICIONADO/" 
+        };
+
         function getTempHymns() { try { return JSON.parse(localStorage.getItem('maranata_temp_hymns') || '[]'); } catch(e) { return []; } }
-
-        function normalizeForSearch(str) { 
-            if (!str) return ""; 
-            return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9\s]/g, "").toLowerCase().trim(); 
-        }
-
-        function escapeHtml(str) { 
-            return str.replace(/[&<>]/g, m => m === '&' ? '&amp;' : (m === '<' ? '&lt;' : '&gt;')); 
-        }
-
+        function normalizeForSearch(str) { if (!str) return ""; return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9\s]/g, "").toLowerCase().trim(); }
+        function escapeHtml(str) { return str.replace(/[&<>]/g, m => m === '&' ? '&amp;' : (m === '<' ? '&lt;' : '&gt;')); }
+        
         function formatHymnText(text) { 
             if (!text) return ''; 
             let e = escapeHtml(text); 
@@ -109,6 +109,15 @@
             return e.replace(/\n/g, '<br>'); 
         }
 
+        function toAbsoluteURL(rel) { if (!rel) return ''; if (rel.startsWith('data:') || rel.startsWith('http')) return rel; try { return new URL(rel, location.href).href; } catch(e) { return rel; } }
+        
+        function getImageURL(hymn, idx) { 
+            let slide = idx + 1; 
+            let file = `slide_${String(slide).padStart(2,'0')}.${hymn.format || 'jpg'}`; 
+            let folder = (hymn.folder || '').replace(/–/g,'-').trim(); 
+            return toAbsoluteURL(`${libraryPaths[hymn.library] || ''}${folder}/${file}`.replace(/\/\/+/g,'/')); 
+        }
+
         function loadHymns() {
             let all = [];
             if(typeof bancoLouvores !== 'undefined') all.push(...bancoLouvores);
@@ -119,16 +128,19 @@
                     let id = item.id ? String(item.id) : null;
                     let tit = item.titulo || item.title;
                     if(id && tit) {
-                        all.push({ db_key: `adicionado_${id}`, id: id, title: tit, library: 'adicionado', isTextual: item.isTextual || false, slidesText: item.slidesText || [] });
+                        all.push({ db_key: `adicionado_${id}`, id: id, title: tit, library: 'adicionado', folder: item.pasta || item.folder || '', qtd_slides: item.qtd_slides, format: item.formato || item.format || 'jpg', isTextual: item.isTextual || false, slidesText: item.slidesText || [] });
                     }
                 });
             }
             all.push(...getTempHymns());
 
             let map = new Map(); 
-            for(let h of all) if(!map.has(h.db_key)) map.set(h.db_key, h);
+            for(let h of all) {
+                // Garante que o objeto tenha chaves normalizadas equivalentes ao app desktop
+                if(!h.db_key) h.db_key = `${h.library}_${h.id}`;
+                if(!map.has(h.db_key)) map.set(h.db_key, h);
+            }
             activeHymns = Array.from(map.values());
-            
             switchLibrary();
         }
 
@@ -144,7 +156,7 @@
             let base = lib === 'all' ? activeHymns : activeHymns.filter(h => h.library === lib); 
             
             if(term) {
-                base = base.filter(h => normalizeForSearch(h.title).includes(term) || (h.isTextual && h.slidesText.some(s => normalizeForSearch(s).includes(term))));
+                base = base.filter(h => normalizeForSearch(h.title).includes(term) || normalizeForSearch(h.id).includes(term) || (h.isTextual && h.slidesText.some(s => normalizeForSearch(s).includes(term))));
             }
             renderHymnsList(sortHymns(base)); 
         }
@@ -185,7 +197,7 @@
             for (let i = hymnsRenderIndex; i < end; i++) {
                 let h = currentHymnsRenderQueue[i]; 
                 let div = document.createElement('div'); 
-                div.className = "p-3 bg-slate-900/80 rounded-xl border border-slate-800/60 active:bg-slate-800 flex justify-between items-center transition-colors";
+                div.className = "p-3 bg-slate-900/80 rounded-xl border border-slate-800/60 active:bg-slate-800 flex justify-between items-center transition-colors cursor-pointer";
                 div.onclick = () => viewLyric(h.db_key);
                 
                 let label = h.library === 'coletanea' ? 'Coletânea' : (h.library === 'cia' ? 'CIA' : (h.library === 'avulsos' ? 'Avulso' : 'Adicionado'));
@@ -209,14 +221,28 @@
 
             document.getElementById('lyric-title').innerText = h.title;
             let contentDiv = document.getElementById('lyric-content');
+            let fontControls = document.getElementById('font-controls');
             contentDiv.innerHTML = '';
 
             if (h.isTextual && h.slidesText && h.slidesText.length) {
-                // Junta os slides removendo as marcações de título se houverem
+                fontControls.classList.remove('hidden');
                 let fullText = h.slidesText.map(slide => slide.replace(/^#.*#\n\n/, '')).join('\n\n');
                 contentDiv.innerHTML = formatHymnText(fullText);
+            } else if (h.qtd_slides > 0) {
+                // Caso o hino utilize imagens físicas, renderiza as imagens sequencialmente na tela do celular
+                fontControls.classList.add('hidden');
+                let imgFragment = document.createDocumentFragment();
+                for (let i = 0; i < h.qtd_slides; i++) {
+                    let imgUrl = getImageURL(h, i);
+                    let imgEl = document.createElement('img');
+                    imgEl.src = imgUrl;
+                    imgEl.className = "w-full rounded-lg shadow-md mb-3 border border-slate-800 object-contain max-h-[40vh]";
+                    imgEl.onerror = function() { this.style.display = 'none'; };
+                    imgFragment.appendChild(imgEl);
+                }
+                contentDiv.appendChild(imgFragment);
             } else {
-                contentDiv.innerHTML = `<div class="text-slate-500 text-xs italic py-8"><i class="fa-regular fa-image text-lg block mb-2"></i>Este hino é baseado em imagens no desktop. Letra indisponível para consulta em texto.</div>`;
+                contentDiv.innerHTML = `<div class="text-slate-500 text-xs italic py-8">Letra indisponível para este item.</div>`;
             }
 
             document.getElementById('view-lyric').classList.remove('hidden');
@@ -224,8 +250,8 @@
 
         function closeLyricView() {
             document.getElementById('view-lyric').classList.add('hidden');
-        </script>
-    <script>
+        }
+
         function adjustFont(amount) {
             currentFontSize = Math.max(12, Math.min(28, currentFontSize + amount));
             document.getElementById('lyric-content').style.fontSize = currentFontSize + 'px';
