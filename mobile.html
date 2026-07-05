@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Consulta - ICM SEGISMUNDO PEREIRA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #050811; color: #f1f5f9; }
+        .lyric-text { font-weight: 700; text-transform: uppercase; line-height: 1.6; }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden">
+
+    <!-- TELA PRINCIPAL: BUSCA E LISTA -->
+    <div id="view-list" class="flex flex-col flex-1 h-full overflow-hidden">
+        <header class="bg-slate-950 border-b border-slate-900 p-3 shrink-0">
+            <div class="flex items-center gap-2 mb-2">
+                <div class="bg-indigo-700 p-1.5 rounded-lg text-white text-xs"><i class="fa-solid fa-book-open"></i></div>
+                <div>
+                    <h1 class="text-xs font-black tracking-widest text-white leading-none">MARANATA CONSULTA</h1>
+                    <p class="text-[7px] text-indigo-400 font-bold uppercase leading-none mt-0.5">Biblioteca de Letras Mobile</p>
+                </div>
+            </div>
+            
+            <!-- Seleção de Biblioteca -->
+            <select id="library-selector" onchange="switchLibrary()" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-[11px] text-indigo-300 font-bold uppercase outline-none mb-2">
+                <option value="all">Todas as Bibliotecas</option>
+                <option value="coletanea">Coletânea</option>
+                <option value="cia">CIA</option>
+                <option value="avulsos">Avulsos</option>
+                <option value="adicionado">Adicionados</option>
+            </select>
+
+            <!-- Campo de Busca -->
+            <div class="relative">
+                <input type="text" id="search-input" oninput="filterHymns()" placeholder="Buscar por título ou trecho da letra..." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 pl-8 text-xs text-white outline-none focus:border-indigo-500">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-3.5 text-slate-500 text-xs"></i>
+            </div>
+        </header>
+
+        <!-- Lista de Louvores com Rolagem -->
+        <main id="hymns-list" class="flex-1 overflow-y-auto p-2 space-y-1.5"></main>
+    </div>
+
+    <!-- TELA DE LEITURA DA LETRA (OCULTA POR PADRÃO) -->
+    <div id="view-lyric" class="hidden fixed inset-0 bg-slate-950 z-50 flex flex-col h-full overflow-hidden">
+        <header class="bg-slate-900 border-b border-slate-800 p-3 flex items-center justify-between shrink-0">
+            <button onclick="closeLyricView()" class="text-indigo-400 font-bold text-xs flex items-center gap-1 bg-slate-950 px-3 py-2 rounded-lg border border-slate-800 active:bg-slate-800">
+                <i class="fa-solid fa-arrow-left"></i> Voltar
+            </button>
+            <div class="flex items-center gap-1 bg-slate-950 border border-slate-800 rounded-lg p-1">
+                <button onclick="adjustFont(-2)" class="text-slate-400 hover:text-white px-2 py-1 text-xs font-bold"><i class="fa-solid fa-minus"></i> A-</button>
+                <div class="w-[1px] h-4 bg-slate-800"></div>
+                <button onclick="adjustFont(2)" class="text-slate-400 hover:text-white px-2 py-1 text-xs font-bold"><i class="fa-solid fa-plus"></i> A+</button>
+            </div>
+        </header>
+        
+        <div class="p-3 bg-slate-900/40 border-b border-slate-900 shrink-0">
+            <h2 id="lyric-title" class="text-sm font-black text-amber-400 uppercase tracking-wide text-center">Título do Louvor</h2>
+        </div>
+
+        <!-- Área do Texto da Letra -->
+        <div class="flex-1 overflow-y-auto p-4 md:p-6 bg-gradient-to-b from-slate-950 to-slate-900">
+            <div id="lyric-content" class="lyric-text text-center text-white space-y-6 max-w-md mx-auto text-base">
+                <!-- Conteúdo injetado dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts dos seus Bancos de Dados Originais -->
+    <script src="COLETANEA/banco_louvores.js"></script>
+    <script src="AVULSOS/banco_avulsos.js"></script>
+    <script src="CIA/banco_cias.js"></script>
+    <script src="ADICIONADO/banco_add.js"></script>
+
+    <script>
+        let activeHymns = [];
+        let currentHymnsRenderQueue = [];
+        let hymnsRenderIndex = 0;
+        let currentFontSize = 16;
+        const HYMNS_PER_PAGE = 30;
+
+        // Recupera os hinos temporários criados no Desktop (se compartilharem o mesmo localStorage)
+        function getTempHymns() { try { return JSON.parse(localStorage.getItem('maranata_temp_hymns') || '[]'); } catch(e) { return []; } }
+
+        function normalizeForSearch(str) { 
+            if (!str) return ""; 
+            return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9\s]/g, "").toLowerCase().trim(); 
+        }
+
+        function escapeHtml(str) { 
+            return str.replace(/[&<>]/g, m => m === '&' ? '&amp;' : (m === '<' ? '&lt;' : '&gt;')); 
+        }
+
+        function formatHymnText(text) { 
+            if (!text) return ''; 
+            let e = escapeHtml(text); 
+            e = e.replace(/\((.*?)\)/g, (m, inner) => { 
+                let w = inner.trim().toUpperCase(); 
+                if(['CORO','INSTRUMENTOS','INTRO','FINAL'].includes(w)) return `<span class="text-[#fbbf24] font-black block my-2">${w}</span>`; 
+                return `<span class="text-[#fbbf24] font-black block my-2">(${w})</span>`; 
+            }); 
+            e = e.replace(/\s*\\\s*/g, '<br>'); 
+            return e.replace(/\n/g, '<br>'); 
+        }
+
+        function loadHymns() {
+            let all = [];
+            if(typeof bancoLouvores !== 'undefined') all.push(...bancoLouvores);
+            if(typeof bancoAvulsos !== 'undefined') all.push(...bancoAvulsos);
+            if(typeof bancoCias !== 'undefined') all.push(...bancoCias);
+            if(typeof bancoAdd !== 'undefined') {
+                bancoAdd.forEach(item => {
+                    let id = item.id ? String(item.id) : null;
+                    let tit = item.titulo || item.title;
+                    if(id && tit) {
+                        all.push({ db_key: `adicionado_${id}`, id: id, title: tit, library: 'adicionado', isTextual: item.isTextual || false, slidesText: item.slidesText || [] });
+                    }
+                });
+            }
+            all.push(...getTempHymns());
+
+            let map = new Map(); 
+            for(let h of all) if(!map.has(h.db_key)) map.set(h.db_key, h);
+            activeHymns = Array.from(map.values());
+            
+            switchLibrary();
+        }
+
+        function switchLibrary(){ 
+            let lib = document.getElementById('library-selector').value; 
+            let filtered = lib === 'all' ? activeHymns : activeHymns.filter(h => h.library === lib); 
+            renderHymnsList(sortHymns(filtered)); 
+        }
+
+        function filterHymns(){ 
+            let term = normalizeForSearch(document.getElementById('search-input').value); 
+            let lib = document.getElementById('library-selector').value; 
+            let base = lib === 'all' ? activeHymns : activeHymns.filter(h => h.library === lib); 
+            
+            if(term) {
+                base = base.filter(h => normalizeForSearch(h.title).includes(term) || (h.isTextual && h.slidesText.some(s => normalizeForSearch(s).includes(term))));
+            }
+            renderHymnsList(sortHymns(base)); 
+        }
+
+        function sortHymns(hymns) {
+            const order = { coletanea: 1, cia: 2, avulsos: 3, adicionado: 4 };
+            return hymns.sort((a, b) => {
+                if(a.library !== b.library) return (order[a.library] || 999) - (order[b.library] || 999);
+                return (parseInt(a.id) || 0) - (parseInt(b.id) || 0);
+            });
+        }
+
+        function renderHymnsList(hymns) { 
+            let cont = document.getElementById('hymns-list'); 
+            currentHymnsRenderQueue = hymns; 
+            hymnsRenderIndex = 0; 
+            
+            if (!hymns.length) { 
+                cont.innerHTML = '<div class="text-center text-slate-600 text-xs py-6">Nenhum louvor encontrado</div>'; 
+                return; 
+            } 
+            cont.innerHTML = ''; 
+            cont.removeEventListener('scroll', handleHymnsScroll);
+            cont.addEventListener('scroll', handleHymnsScroll);
+            renderNextBatch(); 
+        }
+
+        function handleHymnsScroll(e) { 
+            if (e.target.scrollTop + e.target.clientHeight >= e.target.scrollHeight - 60) renderNextBatch(); 
+        }
+
+        function renderNextBatch() {
+            if (hymnsRenderIndex >= currentHymnsRenderQueue.length) return; 
+            let cont = document.getElementById('hymns-list'); 
+            let fragment = document.createDocumentFragment(); 
+            let end = Math.min(hymnsRenderIndex + HYMNS_PER_PAGE, currentHymnsRenderQueue.length);
+            
+            for (let i = hymnsRenderIndex; i < end; i++) {
+                let h = currentHymnsRenderQueue[i]; 
+                let div = document.createElement('div'); 
+                div.className = "p-3 bg-slate-900/80 rounded-xl border border-slate-800/60 active:bg-slate-800 flex justify-between items-center transition-colors";
+                div.onclick = () => viewLyric(h.db_key);
+                
+                let label = h.library === 'coletanea' ? 'Coletânea' : (h.library === 'cia' ? 'CIA' : (h.library === 'avulsos' ? 'Avulso' : 'Adicionado'));
+                
+                div.innerHTML = `
+                    <div class="min-w-0 flex-1">
+                        <div class="text-xs font-bold text-slate-200 uppercase truncate leading-tight">${h.title}</div>
+                        <div class="text-[9px] text-slate-500 font-semibold uppercase mt-1">${label} #${h.id || ''}</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-600 text-xs ml-2"></i>
+                `;
+                fragment.appendChild(div);
+            }
+            cont.appendChild(fragment); 
+            hymnsRenderIndex = end;
+        }
+
+        function viewLyric(dbKey) {
+            let h = activeHymns.find(h => h.db_key === dbKey);
+            if (!h) return;
+
+            document.getElementById('lyric-title').innerText = h.title;
+            let contentDiv = document.getElementById('lyric-content');
+            contentDiv.innerHTML = '';
+
+            if (h.isTextual && h.slidesText && h.slidesText.length) {
+                // Junta os slides removendo as marcações de título se houverem
+                let fullText = h.slidesText.map(slide => slide.replace(/^#.*#\n\n/, '')).join('\n\n');
+                contentDiv.innerHTML = formatHymnText(fullText);
+            } else {
+                contentDiv.innerHTML = `<div class="text-slate-500 text-xs italic py-8"><i class="fa-regular fa-image text-lg block mb-2"></i>Este hino é baseado em imagens no desktop. Letra indisponível para consulta em texto.</div>`;
+            }
+
+            document.getElementById('view-lyric').classList.remove('hidden');
+        }
+
+        function closeLyricView() {
+            document.getElementById('view-lyric').classList.add('hidden');
+        </script>
+    <script>
+        function adjustFont(amount) {
+            currentFontSize = Math.max(12, Math.min(28, currentFontSize + amount));
+            document.getElementById('lyric-content').style.fontSize = currentFontSize + 'px';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(loadHymns, 300);
+        });
+    </script>
+</body>
+</html>
