@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Consulta - ICM SEGISMUNDO PEREIRA</title>
+    <title>Consulta - MARANATA PROJETA</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@
                 <option value="coletanea">Coletânea</option>
                 <option value="cia">CIA</option>
                 <option value="avulsos">Avulsos</option>
-                <option value="adicionado">Adificados</option>
+                <option value="adicionado">Adicionados</option>
             </select>
 
             <!-- Campo de Busca -->
@@ -47,24 +47,35 @@
         <main id="hymns-list" class="flex-1 overflow-y-auto p-2 space-y-1.5"></main>
     </div>
 
-    <!-- TELA DE LEITURA DA LETRA / SLIDES (OCULTA POR PADRÃO) -->
+    <!-- TELA DE LEITURA DA LETRA / SLIDES -->
     <div id="view-lyric" class="hidden fixed inset-0 bg-slate-950 z-50 flex flex-col h-full overflow-hidden">
         <header class="bg-slate-900 border-b border-slate-800 p-3 flex items-center justify-between shrink-0">
             <button onclick="closeLyricView()" class="text-indigo-400 font-bold text-xs flex items-center gap-1 bg-slate-950 px-3 py-2 rounded-lg border border-slate-800 active:bg-slate-800">
                 <i class="fa-solid fa-arrow-left"></i> Voltar
             </button>
-            <div id="font-controls" class="flex items-center gap-1 bg-slate-950 border border-slate-800 rounded-lg p-1">
-                <button onclick="adjustFont(-2)" class="text-slate-400 hover:text-white px-2 py-1 text-xs font-bold"><i class="fa-solid fa-minus"></i> A-</button>
-                <div class="w-[1px] h-4 bg-slate-800"></div>
-                <button onclick="adjustFont(2)" class="text-slate-400 hover:text-white px-2 py-1 text-xs font-bold"><i class="fa-solid fa-plus"></i> A+</button>
+            
+            <div class="flex items-center gap-2">
+                <!-- Botão de Compartilhar Link -->
+                <button id="btn-share" onclick="shareCurrentHymn()" class="text-emerald-400 bg-slate-950 border border-slate-800 px-3 py-2 rounded-lg text-xs font-bold active:bg-slate-800 flex items-center gap-1.5">
+                    <i class="fa-solid fa-share-nodes"></i> Compartilhar Link
+                </button>
+                
+                <!-- Controles de Fonte -->
+                <div id="font-controls" class="flex items-center gap-1 bg-slate-950 border border-slate-800 rounded-lg p-1">
+                    <button onclick="adjustFont(-2)" class="text-slate-400 hover:text-white px-2 py-1 text-xs font-bold"><i class="fa-solid fa-minus"></i></button>
+                    <div class="w-[1px] h-4 bg-slate-800"></div>
+                    <button onclick="adjustFont(2)" class="text-slate-400 hover:text-white px-2 py-1 text-xs font-bold"><i class="fa-solid fa-plus"></i></button>
+                </div>
             </div>
         </header>
         
-        <div class="p-3 bg-slate-900/40 border-b border-slate-900 shrink-0">
-            <h2 id="lyric-title" class="text-sm font-black text-amber-400 uppercase tracking-wide text-center">Título do Louvor</h2>
+        <!-- Destaque Total no Título Completo do Louvor -->
+        <div class="p-4 bg-slate-900/60 border-b border-slate-900 shrink-0 flex flex-col items-center justify-center">
+            <h2 id="lyric-title" class="text-base font-black text-amber-400 uppercase tracking-wide text-center leading-tight">TÍTULO COMPLETO DO LOUVOR</h2>
+            <span id="lyric-subtitle" class="text-[9px] text-slate-500 font-bold uppercase mt-1 tracking-wider">BIBLIOTECA #000</span>
         </div>
 
-        <!-- Área do Conteúdo (Suporta texto ou rolar imagens verticalmente) -->
+        <!-- Área do Conteúdo (Texto ou Imagens) -->
         <div class="flex-1 overflow-y-auto p-4 bg-gradient-to-b from-slate-950 to-slate-900">
             <div id="lyric-content" class="lyric-text text-center text-white space-y-6 max-w-md mx-auto text-base">
                 <!-- Conteúdo injetado dinamicamente -->
@@ -83,9 +94,9 @@
         let currentHymnsRenderQueue = [];
         let hymnsRenderIndex = 0;
         let currentFontSize = 16;
+        let currentHymnSelected = null;
         const HYMNS_PER_PAGE = 30;
 
-        // Caminhos padrão extraídos do seu código desktop
         let libraryPaths = { 
             coletanea: "COLETANEA/", 
             cia: "CIA/", 
@@ -136,12 +147,20 @@
 
             let map = new Map(); 
             for(let h of all) {
-                // Garante que o objeto tenha chaves normalizadas equivalentes ao app desktop
                 if(!h.db_key) h.db_key = `${h.library}_${h.id}`;
                 if(!map.has(h.db_key)) map.set(h.db_key, h);
             }
             activeHymns = Array.from(map.values());
             switchLibrary();
+            checkDirectLink();
+        }
+
+        function checkDirectLink() {
+            let urlParams = new URLSearchParams(window.location.search);
+            let hinoKey = urlParams.get('hino');
+            if (hinoKey) {
+                viewLyric(hinoKey);
+            }
         }
 
         function switchLibrary(){ 
@@ -204,6 +223,7 @@
                 
                 div.innerHTML = `
                     <div class="min-w-0 flex-1">
+                        <!-- Título completo em destaque na listagem -->
                         <div class="text-xs font-bold text-slate-200 uppercase truncate leading-tight">${h.title}</div>
                         <div class="text-[9px] text-slate-500 font-semibold uppercase mt-1">${label} #${h.id || ''}</div>
                     </div>
@@ -219,7 +239,14 @@
             let h = activeHymns.find(h => h.db_key === dbKey);
             if (!h) return;
 
-            document.getElementById('lyric-title').innerText = h.title;
+            currentHymnSelected = h;
+
+            // Injeta o título completo em destaque na barra de leitura
+            document.getElementById('lyric-title').innerText = h.title.toUpperCase();
+            
+            let label = h.library === 'coletanea' ? 'Coletânea' : (h.library === 'cia' ? 'CIA' : (h.library === 'avulsos' ? 'Avulso' : 'Adicionado'));
+            document.getElementById('lyric-subtitle').innerText = `${label} #${h.id || ''}`;
+
             let contentDiv = document.getElementById('lyric-content');
             let fontControls = document.getElementById('font-controls');
             contentDiv.innerHTML = '';
@@ -229,7 +256,6 @@
                 let fullText = h.slidesText.map(slide => slide.replace(/^#.*#\n\n/, '')).join('\n\n');
                 contentDiv.innerHTML = formatHymnText(fullText);
             } else if (h.qtd_slides > 0) {
-                // Caso o hino utilize imagens físicas, renderiza as imagens sequencialmente na tela do celular
                 fontControls.classList.add('hidden');
                 let imgFragment = document.createDocumentFragment();
                 for (let i = 0; i < h.qtd_slides; i++) {
@@ -246,15 +272,45 @@
             }
 
             document.getElementById('view-lyric').classList.remove('hidden');
+            
+            let newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?hino=' + dbKey;
+            window.history.pushState({path:newUrl}, '', newUrl);
         }
 
         function closeLyricView() {
             document.getElementById('view-lyric').classList.add('hidden');
+            currentHymnSelected = null;
+            
+            let cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+            window.history.pushState({path:cleanUrl}, '', cleanUrl);
         }
 
         function adjustFont(amount) {
             currentFontSize = Math.max(12, Math.min(28, currentFontSize + amount));
             document.getElementById('lyric-content').style.fontSize = currentFontSize + 'px';
+        }
+
+        function shareCurrentHymn() {
+            if (!currentHymnSelected) return;
+
+            let title = currentHymnSelected.title.toUpperCase();
+            let label = currentHymnSelected.library === 'coletanea' ? 'Coletânea' : (currentHymnSelected.library === 'cia' ? 'CIA' : (currentHymnSelected.library === 'avulsos' ? 'Avulso' : 'Adicionado'));
+            
+            let directLink = window.location.protocol + "//" + window.location.host + window.location.pathname + '?hino=' + currentHymnSelected.db_key;
+            
+            // Mensagem do WhatsApp focada no título completo do louvor
+            let textToShare = `*ICM - ${title}*\n_${label} #${currentHymnSelected.id || ''}_\n\n`;
+            textToShare += `Acesse a letra completa por este link:\n👉 ${directLink}`;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: title,
+                    text: textToShare
+                }).catch(err => console.log("Erro ao compartilhar:", err));
+            } else {
+                let whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(textToShare)}`;
+                window.open(whatsappUrl, '_blank');
+            }
         }
 
         document.addEventListener('DOMContentLoaded', () => {
