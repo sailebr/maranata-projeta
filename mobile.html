@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Consulta - MARANATA PROJETA</title>
+    <title>Consulta - ICM SEGISMUNDO PEREIRA</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -223,7 +223,6 @@
                 
                 div.innerHTML = `
                     <div class="min-w-0 flex-1">
-                        <!-- Título completo em destaque na listagem -->
                         <div class="text-xs font-bold text-slate-200 uppercase truncate leading-tight">${h.title}</div>
                         <div class="text-[9px] text-slate-500 font-semibold uppercase mt-1">${label} #${h.id || ''}</div>
                     </div>
@@ -241,7 +240,6 @@
 
             currentHymnSelected = h;
 
-            // Injeta o título completo em destaque na barra de leitura
             document.getElementById('lyric-title').innerText = h.title.toUpperCase();
             
             let label = h.library === 'coletanea' ? 'Coletânea' : (h.library === 'cia' ? 'CIA' : (h.library === 'avulsos' ? 'Avulso' : 'Adicionado'));
@@ -249,14 +247,29 @@
 
             let contentDiv = document.getElementById('lyric-content');
             let fontControls = document.getElementById('font-controls');
+            let shareBtn = document.getElementById('btn-share');
             contentDiv.innerHTML = '';
 
+            // MODO LEITOR LIMPO: Oculta recursos de edição/envio se a origem for um link compartilhado (?hino=)
+            let veioDeLinkCompartilhado = new URLSearchParams(window.location.search).has('hino');
+            
+            if (veioDeLinkCompartilhado) {
+                if(shareBtn) shareBtn.classList.add('hidden');
+                if(fontControls) fontControls.classList.add('hidden');
+            } else {
+                if(shareBtn) shareBtn.classList.remove('hidden');
+                if (h.isTextual && h.slidesText && h.slidesText.length) {
+                    if(fontControls) fontControls.classList.remove('hidden');
+                } else {
+                    if(fontControls) fontControls.classList.add('hidden');
+                }
+            }
+
             if (h.isTextual && h.slidesText && h.slidesText.length) {
-                fontControls.classList.remove('hidden');
                 let fullText = h.slidesText.map(slide => slide.replace(/^#.*#\n\n/, '')).join('\n\n');
                 contentDiv.innerHTML = formatHymnText(fullText);
             } else if (h.qtd_slides > 0) {
-                fontControls.classList.add('hidden');
+                if(fontControls) fontControls.classList.add('hidden'); 
                 let imgFragment = document.createDocumentFragment();
                 for (let i = 0; i < h.qtd_slides; i++) {
                     let imgUrl = getImageURL(h, i);
@@ -283,6 +296,8 @@
             
             let cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
             window.history.pushState({path:cleanUrl}, '', cleanUrl);
+            
+            switchLibrary();
         }
 
         function adjustFont(amount) {
@@ -298,7 +313,6 @@
             
             let directLink = window.location.protocol + "//" + window.location.host + window.location.pathname + '?hino=' + currentHymnSelected.db_key;
             
-            // Mensagem do WhatsApp focada no título completo do louvor
             let textToShare = `*ICM - ${title}*\n_${label} #${currentHymnSelected.id || ''}_\n\n`;
             textToShare += `Acesse a letra completa por este link:\n👉 ${directLink}`;
 
