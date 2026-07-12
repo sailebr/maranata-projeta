@@ -23,7 +23,7 @@ const bancoAdd = [
       "#A luz que brilha mais que o sol#\n\nA luz que brilha mais que o sol, \nA luz que brilha em mim,\nA luz que dissipa as trevas,\nAssim é Jesus em mim.",
       "A luz que brilha mais que o sol,\nA luz que brilha em mim,\nA luz revela a minha vida, \nAssim é Jesus em mim.",
       "A luz que brilha mais que o sol,\nA luz que brilha em mim,\nA luz que mudou meu caminho,\nAssim é Jesus em mim.",
-      "A luz que brilha mais que o sol,\nA luz que brilha em mim,\nA luz que mudou minha vida,\nAssim é Jesus em mim.\n\\ (Instrumentos)",
+      "A luz que brilha mais que o sol,\nA luz que brilha in mim,\nA luz que mudou minha vida,\nAssim é Jesus em mim.\n\\ (Instrumentos)",
       "A luz que dissipa as trevas,\nAssim é Jesus em mim,\nA luz revela a minha vida,\nAssim é Jesus em mim.",
       "A luz que mudou meu caminho,\nAssim é Jesus em mim,\nA luz que mudou minha vida,\nAssim é Jesus em mim.\nA luz que mudou minha vida,\nAssim é Jesus em mim."
     ],
@@ -132,7 +132,7 @@ const bancoAdd = [
     "qtd_slides": 7,
     "isTextual": true,
     "slidesText": [
-      "#Os Dias Estão Passando#\n\nOs dias estão passando, o momento se aproxima\nDo encontro triumfal, a trombeta vai tocar\nA palavra me dirige, aponta o caminho\nOlho para o alto e vejo a redenção",
+      "#Os Dias Estão Passando#\n\nOs dias estão passando, o momento se aproxima\nDo encontro triunfal, a trombeta vai tocar\nA palavra me dirige, aponta o caminho\nOlho para o alto e vejo a redenção",
       "Eu irei, contemplar os céus abertos\nOuvirei, Jesus chamar pelo meu nome\nEu terei, o meu corpo transformado\nPara encontrar o salvador",
       "Eu irei, andar nas ruas de ouro\nEu irei, cantar no lindo coral\nEu irei, ver a árvore da vida\nEstarei em meu novo lar (estarei em Jerusalém)",
       "Quero estar contigo meu senhor (vem, meu senhor)\nVem me buscar!\nTira toda dor e o meu sofrer\nTransforma o meu choro, em alegria",
@@ -189,9 +189,9 @@ const bancoAdd = [
     "isTextual": true,
     "slidesText": [
       "#Quem irá?#\n\nQuem irá? Quem irá? \nLevar a preciosa semente?  (bis)",
-      "Aquele que leva a preciosa semente\nAndando e chorando\Voltará, sim, com alegria\nTrazendo consigo os seus molhos  (bis)",
+      "Aquele que leva a preciosa semente\nAndando e chorando\nVoltará, sim, com alegria\nTrazendo consigo os seus molhos  (bis)",
       "Eu ire, sim, irei \nLevar a Palavra de Deus  (bis)",
-      "Aquele que leva a preciosa semente\nAndando e chorando\Voltará, sim, com alegria\nTrazendo consigo os seus molhos (3x)"
+      "Aquele que leva a preciosa semente\nAndando e chorando\nVoltará, sim, com alegria\nTrazendo consigo os seus molhos (3x)"
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -248,6 +248,21 @@ const bancoAdd = [
       "Hananias, Misael e Azarias,\nDa fornalha os livrou;\nElias quando foi orar,\nFogo do céu desceu \nE ele provou por quê.",
       "Todo-poderoso és, (3x) \nSenhor, meu Deus.\nTodo-poderoso és, (sim)\nTodo-poderoso és, (sim)\nTodo-poderoso és,\nSenhor, meu Deus.",
       "O paralítico se levantou, \nA filha de Jairo ressuscitou,\nOs milagres aconteceram por quê\n\nTodo-poderoso és, (3x)\nSenhor, meu Deus.\nTodo-poderoso és, (sim)\nTodo-poderoso és, (sim)\nTodo-poderoso és,\nSenhor Jesus."
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "019",
+    "titulo": "Jesus Cristo é o Amado",
+    "qtd_slides": 5,
+    "isTextual": true,
+    "slidesText": [
+      "#Jesus Cristo é o Amado#\n\nJesus Cristo é o amado\nQue morreu pelo pecador\nO seu sangue clama ao Pai\nPara redenção\nPara obtermos perdão\nSegundo as riquezas de sua graça",
+      "Por esse motivo escolhemos\nFicar contigo, Jesus\nE honrar o teu sacrifício\nFeito no altar da cruz\nEscolhemos a vida e a bênção\nPara nós e a nossa herança\nVivermos sob a tua proteção",
+      "Jesus Cristo é o amado\nQue morreu pelo pecador\nO seu sangue clama ao Pai\nPara redenção\nPara obtermos perdão\nSegundo as riquezas de sua graça",
+      "Por esse motivo escolhemos\nFicar contigo, Jesus\nE honrar o teu sacrifício\nFeito no altar da cruz\nEscolhemos a vida e a bênção\nPara nós e a nossa herança\nVivermos sob a tua proteção",
+      "Por esse motivo escolhemos\nFicar contigo, Jesus\nE honrar o teu sacrifício\nFeito no altar da cruz\nEscolhemos a vida e a bênção\nPara nós e a nossa herança\nVivermos sob a tua proteção"
     ],
     "pasta": "adicional",
     "formato": "txt"
