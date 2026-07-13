@@ -1,4 +1,4 @@
-[
+const bancoAdd = [
   {
     "id": "001",
     "titulo": "Tudo o que precisamos",
@@ -82,7 +82,7 @@
       "#Nas Batalhas Sou Um Vencedor#\n\nNas batalhas sou um vencedor\nUso as armas espirituais\nRevestido de toda armadura\nde Deus\nSerei fortalecido no Senhor",
       "Tenho cingido os lombos\ncom a verdade\nE vestida a couraça da justiça\nE calçado os pés\nNa preparação\nDo evangelho da paz",
       "Tenho sobretudo o escudo da fé\nE também o capacete da salvação\nE a espada do espírito\nQue é a palavra\nde Deus",
-      "Nas batalhas sou um vencedor\nUso as armas espirituais\nRevestido de toda armadura de Deus\nSerei fortalecido no Senhor\nE na força do seu poder"
+      "Nas batalhas sou um vencedor\nUso as armas espirituais\nRevestido de toda armadura de Deus\nSerei fortalecido no Senhor\nE na força do seu power"
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -281,4 +281,4 @@
     "pasta": "adicional",
     "formato": "txt"
   }
-]
+];
