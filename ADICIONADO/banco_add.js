@@ -1,4 +1,4 @@
-const bancoAdd = [
+[
   {
     "id": "001",
     "titulo": "Tudo o que precisamos",
@@ -37,7 +37,7 @@ const bancoAdd = [
     "isTextual": true,
     "slidesText": [
       "#Maranata é o Grito#\n\nMaranata é o Grito: o Noivo vem!\nMaranata é renúncia, para a obra trabalharei.\nEntregarei tudo ao Senhor",
-      "(Varões) E quando saíres  \n(Servas) Jesus lhe convida\n(Varões) para os becos e valados   \n(Servas) Jesus lhe convida\n(Varões) Dai um grito                       \n(Servas) Jesus lhe convida\n(Varões) Aos que encontrarem\n(Todos) Diz o Senhor:",
+      "(Varões) E quando saíres  \n(Servas) Jesus lhe convida\n(Varões) para os becos e valados    \n(Servas) Jesus lhe convida\n(Varões) Dai um grito                        \n(Servas) Jesus lhe convida\n(Varões) Aos que encontrarem\n(Todos) Diz o Senhor:",
       "(CORO) \nO Noivo Vem, e lhe convida\nPara a ceia na eternidade\nO Noivo Vem, e lhe convida\nPara a ceia na eternidade",
       "(Varões) Eu sou Jesus, às ordens do Pai\n(Varões) Vou lhe buscar para comigo morar\n(Varões) Lá no calvário por ti me entreguei\n(Varões) E do pecado lhe resgatei\n(Todos) Expresse assim:",
       "(CORO) \nO Noivo Vem, e lhe convida\nPara a ceia na eternidade\nO Noivo Vem, e lhe convida\nPara a ceia na eternidade",
@@ -266,5 +266,19 @@ const bancoAdd = [
     ],
     "pasta": "adicional",
     "formato": "txt"
+  },
+  {
+    "id": "020",
+    "titulo": "Dia de Chuva",
+    "qtd_slides": 4,
+    "isTextual": true,
+    "slidesText": [
+      "#Dia de Chuva#\n\nHoje é o dia em que temos de pedir\nPela bênção da presença do Senhor\nHoje é o dia em que temos de orar\nPela bênção da presença desse amor",
+      "(CORO)\nDerrama a chuva sobre nós\nDerrama o Teu poder de amor\nTeu Espírito pedimos, ó Senhor\nDerrama a chuva sobre nós\nDerrama o Teu poder de amor\nTeu Espírito envia, ó Senhor",
+      "Hoje é o dia em que temos de orar\nPra que o Céu derrame bênçãos sobre nós\nHoje é o dia em que temos de falar\nQue Jesus está mais perto de voltar",
+      "(CORO)\nDerrama a chuva sobre nós\nDerrama o Teu poder de amor\nTeu Espírito pedimos, ó Senhor\nDerrama a chuva sobre nós\nDerrama o Teu poder de amor\nTeu Espírito envia, ó Senhor"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
   }
-];
+]
