@@ -180,8 +180,8 @@
                 <input type="text" id="alert-input" placeholder="Aviso para o telão..." class="flex-1 bg-slate-950 border border-slate-700 rounded p-1 text-[9px] text-white outline-none focus:border-indigo-500">
                 
                 <div class="flex gap-1 border-r border-slate-700 pr-1.5">
-                    <button onclick="setAlert('Dono do veículo placa [    ] favor comparecer à portaria')" tabindex="-1" class="bg-slate-800 text-slate-300 hover:text-white text-[9px] px-2 py-1 rounded transition" title="Veículo"><i class="fa-solid fa-car"></i></button>
-                    <button onclick="setAlert('Mãe da criança [    ] favor comparecer à salinha')" tabindex="-1" class="bg-slate-800 text-slate-300 hover:text-white text-[9px] px-2 py-1 rounded transition" title="Criança"><i class="fa-solid fa-child"></i></button>
+                    <button onclick="setAlert('Dono do veículo placa [   ] favor comparecer à portaria')" tabindex="-1" class="bg-slate-800 text-slate-300 hover:text-white text-[9px] px-2 py-1 rounded transition" title="Veículo"><i class="fa-solid fa-car"></i></button>
+                    <button onclick="setAlert('Mãe da criança [   ] favor comparecer à salinha')" tabindex="-1" class="bg-slate-800 text-slate-300 hover:text-white text-[9px] px-2 py-1 rounded transition" title="Criança"><i class="fa-solid fa-child"></i></button>
                 </div>
                 
                 <button onclick="sendPersistentAlert()" tabindex="-1" class="bg-red-700 hover:bg-red-600 text-white px-3 py-1 rounded text-[9px] font-bold shadow transition"><i class="fa-solid fa-paper-plane mr-1"></i>Enviar</button>
@@ -418,7 +418,7 @@ function adjustBibleFontSize(container, textElem, refElem) {
 }
 
 // ========== DISPLAY HTML ==========
-// CORREÇÃO: Mudado opacidade da tela inicial de opacity-20 para opacity-70
+// CORREÇÃO: Estrutura preparada para cálculo dinâmico e opacidade a 70% fixada
 function getCurrentDisplayHTML() {
     if (isBlank) return '<div class="w-full h-full bg-black"></div>';
     if (currentProjectedType === 'gallery' && activeGalleryImage) return `<div class="w-full h-full"><img src="${activeGalleryImage}" class="w-full h-full object-cover"></div>`;
@@ -433,7 +433,7 @@ function getCurrentDisplayHTML() {
             return `<div class="w-full h-full"><img src="${url}" data-original-src="${url}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20fill%3D%22%23ef4444%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3Eimagem%20n%C3%A3o%20encontrada%3C%2Ftext%3E%3C%2Fsvg%3E'; console.error('[ALERTA DE DIRETÓRIO] Arquivo não localizado: ' + this.getAttribute('data-original-src')); if(!window._imageErrorNotified){ window._imageErrorNotified=true; showToast('Algumas imagens falharam. Verifique o console (F12) para a lista exata.'); }"></div>`;
         }
     }
-    return `<div class="w-full h-full flex items-center justify-center bg-black text-white text-[6vh] font-bold tracking-widest" style="opacity: 0.7;">IGREJA CRISTÃ MARANATA</div>`;
+    return `<div class="w-full h-full flex items-center justify-center bg-black text-white font-bold tracking-widest text-center px-4" style="opacity: 0.7;"><span class="default-msg-text uppercase">IGREJA CRISTÃ MARANATA</span></div>`;
 }
 
 // ========== PROJEÇÃO ==========
@@ -444,6 +444,11 @@ async function updateLocalPreview() {
     if (newHtml !== lastConsoleHtml) { pc.innerHTML = newHtml; lastConsoleHtml = newHtml; }
     if (currentProjectedType === 'biblia' && !isBlank && !isFrozen) { const container = pc.querySelector('.preview-bible'), textElem = container?.querySelector('.verse-text-projector'), refElem = container?.querySelector('.verse-ref-projector'); if (container && textElem) adjustBibleFontSize(container, textElem, refElem); }
     if (currentProjectedType === 'louvor' && currentHymn && currentHymn.isTextual && !isBlank && !isFrozen) { const container = pc.querySelector('.preview-textual'); if (container) adjustTextualFontSize(container); }
+    
+    // CORREÇÃO: Ajuste de escala em tempo real para a tela do console
+    const defTxtLocal = pc.querySelector('.default-msg-text');
+    if (defTxtLocal) defTxtLocal.style.fontSize = (pc.clientHeight * 0.06) + 'px';
+    
     updateStatusBadge();
 }
 window.addEventListener('resize', () => { updateLocalPreview(); });
@@ -461,6 +466,15 @@ function initBroadcastChannel() {
                 root.innerHTML = `<div style="position:absolute; top:0; left:0; width:100%; height:100%;">${e.data.html}</div>`;
                 if (e.data.html.includes('preview-bible')) { requestAnimationFrame(() => { const container = root.querySelector('.preview-bible'), textElem = container?.querySelector('.verse-text-projector'), refElem = container?.querySelector('.verse-ref-projector'); if (container && textElem) adjustBibleFontSize(container, textElem, refElem); }); }
                 if (e.data.html.includes('preview-textual')) { requestAnimationFrame(() => { const container = root.querySelector('.preview-textual'); if (container) adjustTextualFontSize(container); }); }
+                
+                // CORREÇÃO: Ajuste de escala em tempo real para o telão externo real
+                if (e.data.html.includes('default-msg-text')) {
+                    requestAnimationFrame(() => {
+                        const defTxtProj = root.querySelector('.default-msg-text');
+                        if (defTxtProj) defTxtProj.style.fontSize = (root.clientHeight * 0.06) + 'px';
+                    });
+                }
+                
                 let alertDiv = root.querySelector('.projector-alert');
                 if(e.data.alert && e.data.alert.trim()) { if(!alertDiv) { alertDiv = document.createElement('div'); alertDiv.className = 'projector-alert fade-in'; root.appendChild(alertDiv); } alertDiv.innerText = e.data.alert; } else if(alertDiv) alertDiv.remove();
                 let clockDiv = root.querySelector('.projector-clock');
