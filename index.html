@@ -317,6 +317,7 @@ function openTempHymnModal() {
     if (!document.getElementById('temp-hymn-modal').hasAttribute('data-editing')) {
         document.getElementById('temp-modal-title').innerText = 'Novo Louvor Temporário';
     }
+    setTimeout(() => document.getElementById('temp-hymn-title').focus(), 50);
 }
 function closeTempHymnModal() { 
     document.getElementById('temp-hymn-modal').classList.add('hidden'); 
@@ -363,7 +364,7 @@ function saveTempHymn() {
                 updateLocalPreview();
                 sendStateToProjector();
             }
-            showToast(`"${title}" updated`);
+            showToast(`"${title}" atualizado`);
         }
     } else {
         let existing = getTempHymns();
@@ -424,10 +425,10 @@ function getCurrentDisplayHTML() {
             return `<div class="preview-textual w-full h-full">${title}<div class="textual-content">${formatHymnText(content)}</div></div>`;
         } else {
             let url = getImageURL(currentHymn, currentSlideIndex);
-            return `<div class="w-full h-full"><img src="${url}" data-original-src="${url}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20fill%3D%22%23ef4444%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3Eimagem%20n%C3%A3o%20encontrada%3C%2Ftext%3E%3C%2Fsvg%3E'; console.error('[ALERTA DE DIRETÓRIO] Arquivo não localizado: ' + this.getAttribute('data-original-src')); if(!window._imageErrorNotified){ window._imageErrorNotified=true; showToast('Algumas imagens falharam. Verifique o console (F12) para a lista exata.'); }"></div>`;
+            return `<div class="w-full h-full"><img src="${url}" data-original-src="${url}" class="w-full h-full object-cover" onerror="if(window.name==='MaranataProjetor' || location.hash.includes('projetor')) { this.parentElement.innerHTML = '<div class=\\'w-full h-full flex items-center justify-center bg-black text-slate-400 font-black default-msg-text\\' style=\\'opacity: 0.15; letter-spacing: 0.5em;\\'>IGREJA CRISTÃ MARANATA</div>'; setTimeout(()=>{let defTxtProj=document.getElementById('projector-root').querySelector('.default-msg-text'); if(defTxtProj) defTxtProj.style.fontSize=(document.getElementById('projector-root').clientHeight*0.1)+'px';},50); } else { this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20fill%3D%22%23ef4444%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3Eimagem%20n%C3%A3o%20encontrada%3C%2Ftext%3E%3C%2Fsvg%3E'; console.error('Arquivo não localizado: ' + this.getAttribute('data-original-src')); if(!window._imageErrorNotified){ window._imageErrorNotified=true; showToast('Algumas imagens falharam. Verifique o console (F12) para a lista exata.'); } }"></div>`;
         }
     }
-    return `<div class="w-full h-full flex items-center justify-center bg-black text-white font-black tracking-widest default-msg-text" style="opacity: 0.7;">IGREJA CRISTÃ MARANATA</div>`;
+    return `<div class="w-full h-full flex items-center justify-center bg-black text-slate-400 font-black default-msg-text" style="opacity: 0.15; letter-spacing: 0.5em;">IGREJA CRISTÃ MARANATA</div>`;
 }
 
 async function updateLocalPreview() {
@@ -576,6 +577,7 @@ function renderHistory() {
     });
 }
 function clearSetlistOnly() { setlist=[]; saveSetlist(); renderSetlist(); showToast("Fila limpa"); }
+
 function clearProjectionScreen() {
     document.activeElement?.blur(); 
     currentHymn=null; 
@@ -609,7 +611,7 @@ function clearProjectionScreen() {
     isBlank = false;
     updateButtonsUI();
     
-    showDefaultMessage();
+    showDefaultMessage(); 
     projectSlide(); 
     renderHistory(); 
     showToast("Tela limpa");
@@ -684,7 +686,19 @@ function loadHymnsFromLocalStorage() {
 }
 function saveHymnsToLocalStorage(){ let permanentes = activeHymns.filter(h => h.library === 'adicionado' && !h.temporary); localStorage.setItem('maranata_hymns', JSON.stringify(permanentes)); }
 function switchLibrary(){ let lib = document.getElementById('library-selector').value; let filtered = lib === 'all' ? activeHymns : activeHymns.filter(h=>h.library===lib); renderHymnsList(getSortedHymns(filtered)); }
-function filterHymns(){ let term = normalizeForSearch(document.getElementById('search-input').value); let lib = document.getElementById('library-selector').value; let base = lib === 'all' ? activeHymns : activeHymns.filter(h=>h.library===lib); if(term) base = base.filter(h => normalizeForSearch(h.title).includes(term) || (h.isTextual && h.slidesText.some(s=>normalizeForSearch(s).includes(term)))); renderHymnsList(getSortedHymns(base)); }
+
+let searchDebounceTimer = null;
+function filterHymns(){ 
+    clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = setTimeout(() => {
+        let term = normalizeForSearch(document.getElementById('search-input').value); 
+        let lib = document.getElementById('library-selector').value; 
+        let base = lib === 'all' ? activeHymns : activeHymns.filter(h=>h.library===lib); 
+        if(term) base = base.filter(h => normalizeForSearch(h.title).includes(term) || (h.isTextual && h.slidesText.some(s=>normalizeForSearch(s).includes(term)))); 
+        renderHymnsList(getSortedHymns(base));
+    }, 150);
+}
+
 function renderHymnsList(hymns) { let cont = document.getElementById('hymns-list'); currentHymnsRenderQueue = hymns; hymnsRenderIndex = 0; if (!hymns.length) { cont.innerHTML = '<div class="text-center text-slate-600 text-[10px] py-3">Nenhum resultado</div>'; return; } cont.innerHTML = ''; cont.removeEventListener('scroll', handleHymnsScroll); cont.addEventListener('scroll', handleHymnsScroll); renderNextHymnsBatch(); }
 function handleHymnsScroll(e) { let cont = e.target; if (cont.scrollTop + cont.clientHeight >= cont.scrollHeight - 50) renderNextHymnsBatch(); }
 function renderNextHymnsBatch() {
