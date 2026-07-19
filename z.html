@@ -505,7 +505,25 @@ async function launchProjectorWindow() {
 function startProjectorMode() { initBroadcastChannel(); setTimeout(()=>{ broadcastChannel.postMessage({type:'requestState'}); },100); setTimeout(()=>{ if(broadcastChannel) broadcastChannel.postMessage({type:'projector-ready'}); },500); }
 
 function toggleBlank() { if(isFrozen){ showToast("Congelado."); return; } isBlank=!isBlank; projectSlide(); updateButtonsUI(); }
-async function toggleFreeze() { if(!currentHymn && currentProjectedType!=='biblia' && currentProjectedType!=='gallery' && !isBlank){ showToast("Nada para congelar"); return; } isFrozen=!isFrozen; if(isFrozen){ frozenState={html:getCurrentDisplayHTML()}; await updateLocalPreview(); showToast("Tela congelada"); }else{ frozenState=null; await updateLocalPreview(); await sendStateToProjector(true); showToast("Descongelado"); } updateButtonsUI(); updateStatusBadge(); }
+async function toggleFreeze() { 
+    if (!isFrozen && !currentHymn && currentProjectedType!=='biblia' && currentProjectedType!=='gallery' && !isBlank) { 
+        showToast("Nada para congelar"); 
+        return; 
+    } 
+    isFrozen=!isFrozen; 
+    if(isFrozen){ 
+        frozenState={html:getCurrentDisplayHTML()}; 
+        await updateLocalPreview(); 
+        showToast("Tela congelada"); 
+    }else{ 
+        frozenState=null; 
+        await updateLocalPreview(); 
+        await sendStateToProjector(true); 
+        showToast("Descongelado"); 
+    } 
+    updateButtonsUI(); 
+    updateStatusBadge(); 
+}
 function toggleClock() { if(isFrozen){ showToast("Congelado."); return; } showClock=!showClock; updateButtonsUI(); updateStatusBadge(); projectSlide(); }
 function setAlert(txt) { let inp=document.getElementById('alert-input'); inp.value=txt; inp.focus(); let s=txt.indexOf('['), e=txt.indexOf(']')+1; if(s!==-1&&e!==-1) inp.setSelectionRange(s,e); }
 function sendPersistentAlert() { let msg=document.getElementById('alert-input').value.trim(); if(!msg) return; persistentAlertText=msg; document.getElementById('alert-text-display').innerText=msg; document.getElementById('alert-persistent-area').classList.remove('hidden'); projectSlide(); }
