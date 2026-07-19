@@ -731,6 +731,10 @@ function renderBibleBookList() {
         btn.onclick = () => {
             document.getElementById('bible-book').value = i;
             loadChapters();
+            let fastSearch = document.getElementById('bible-fast-search');
+            fastSearch.value = b.name + ' ';
+            fastSearch.focus();
+            fastSearch.setSelectionRange(fastSearch.value.length, fastSearch.value.length);
         };
         grid.appendChild(btn);
     });
@@ -760,9 +764,12 @@ function loadChapters(){
     document.getElementById('verses-list').innerHTML = '<div class="text-slate-600 text-center text-[9px] py-2">Selecione um capítulo</div>';
     
     let fastSearch = document.getElementById('bible-fast-search');
-    fastSearch.value = book.name + ' ';
-    fastSearch.focus();
-    fastSearch.setSelectionRange(fastSearch.value.length, fastSearch.value.length);
+    let currentVal = fastSearch.value.trim().toLowerCase();
+    if (!currentVal.startsWith(book.name.toLowerCase())) {
+        fastSearch.value = book.name + ' ';
+        fastSearch.focus();
+        fastSearch.setSelectionRange(fastSearch.value.length, fastSearch.value.length);
+    }
 }
 
 function loadVerses() { 
