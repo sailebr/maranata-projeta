@@ -532,12 +532,13 @@ function renderHistory() {
     c.innerHTML=''; recentHistory.forEach(item=>{
         let div=document.createElement('div'); div.className="history-item bg-slate-800/30 hover:bg-slate-700/60 rounded flex justify-between items-center px-1.5 py-1 cursor-pointer border border-transparent mb-0.5";
         div.setAttribute('tabindex', '0');
+        div.itemRef = item; // Guarda referência para o Space
         if(currentProjectedType==='biblia' && item.type==='bible' && activeBibleVerseHtml.includes(item.title)) div.classList.add('bg-indigo-900/40','border-indigo-500/50');
         else if(currentProjectedType==='louvor' && item.type==='hymn' && currentHymn && currentHymn.db_key===item.db_key) div.classList.add('bg-indigo-900/40','border-indigo-500/50');
         else if(currentProjectedType==='gallery' && item.type==='gallery' && activeGalleryImageId===item.id) div.classList.add('bg-indigo-900/40','border-indigo-500/50');
         let timer = null;
         div.onclick = (e)=>{ if(e.target.closest('button')) return; clearTimeout(timer); div.focus(); timer = setTimeout(() => { if (item.type !== 'bible' && item.type !== 'gallery') previewHymn(item.db_key); }, 200); };
-        div.ondblclick=(e)=>{ if(e.target.closest('button')) return; clearTimeout(timer); if (isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; } if(item.type==='bible') { isBlank=false; projectBibleVerse(item.bookIndex,item.chapterIndex,item.verseIndex, item.version); } else if(item.type==='gallery') { isBlank=false; projectGalleryImage(item.id); } else { selectHymnFromSetlist(item.db_key); } };
+        div.ondblclick=(e)=>{ if(e.target.closest('button')) return; clearTimeout(timer); handleItemProjection(item); };
         let icon = item.type==='bible'?'<i class="fa-solid fa-book-bible text-slate-500 mr-2 text-[10px]"></i>':(item.type==='gallery'?'<i class="fa-regular fa-image text-slate-500 mr-2 text-[10px]"></i>':'<i class="fa-solid fa-music text-slate-500 mr-2 text-[10px]"></i>');
         div.innerHTML = `<div class="flex-1 flex items-center overflow-hidden text-slate-400 pointer-events-none">${icon}<span class="text-[9px] font-bold uppercase truncate">${item.title}</span></div>`;
         c.appendChild(div);
@@ -564,15 +565,25 @@ function renderSetlist() {
     c.innerHTML=''; setlist.forEach((item,idx)=>{
         let div=document.createElement('div'); div.className="setlist-item bg-slate-800/40 hover:bg-slate-700/80 rounded mb-0.5 flex justify-between items-center group px-1.5 py-0.5 border border-transparent transition-colors cursor-pointer";
         div.setAttribute('tabindex', '0');
+        div.itemRef = item; // Guarda referência para o Space
         if(item.type==='bible') div.setAttribute('data-reference',item.title); else div.setAttribute('data-dbkey',item.db_key);
         let timer = null;
         div.onclick=(e)=>{ if(e.target.closest('button')) return; clearTimeout(timer); div.focus(); timer = setTimeout(() => { if(item.type==='bible'){ let bible=getSelectedBible(); if(bible && bible[item.bookIndex]){ switchMainTab('biblia'); setTimeout(()=>{ document.getElementById('bible-version').value=item.version; initBible(); document.getElementById('bible-book').value=item.bookIndex; loadChapters(); document.getElementById('bible-chapter').value=item.chapterIndex; loadVerses(); setTimeout(()=>selectBibleVerse(item.bookIndex,item.chapterIndex,item.verseIndex),200); },100); } } else previewHymn(item.db_key); }, 200); };
-        div.ondblclick=(e)=>{ if(e.target.closest('button')) return; clearTimeout(timer); if (isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; } if(item.type==='bible') projectBibleVerse(item.bookIndex,item.chapterIndex,item.verseIndex, item.version); else selectHymnFromSetlist(item.db_key); };
+        div.ondblclick=(e)=>{ if(e.target.closest('button')) return; clearTimeout(timer); handleItemProjection(item); };
         let icon = item.type==='bible'?'<i class="fa-solid fa-book-bible text-indigo-400 mr-1.5 text-[10px]"></i>':(item.isTextual?'<i class="fa-regular fa-file-lines text-indigo-400 mr-1.5 text-[10px]"></i>':'<i class="fa-solid fa-music text-indigo-400 mr-1.5 text-[10px]"></i>');
         div.innerHTML = `<div class="flex-1 flex items-center min-w-0 pr-1 pointer-events-none">${icon}<span class="text-[9px] font-bold text-slate-200 uppercase truncate">${item.title}</span></div><div class="flex gap-1 opacity-10 group-hover:opacity-100 transition-opacity"><button onclick="moveSetlistItem(${idx},-1);event.stopPropagation();" tabindex="-1" class="text-slate-400 hover:text-white px-1.5"><i class="fa-solid fa-chevron-up text-[9px]"></i></button><button onclick="moveSetlistItem(${idx},1);event.stopPropagation();" tabindex="-1" class="text-slate-400 hover:text-white px-1.5"><i class="fa-solid fa-chevron-down text-[9px]"></i></button><button onclick="removeFromSetlist(${idx});event.stopPropagation();" tabindex="-1" class="text-red-400 hover:text-red-300 pl-1.5 border-l border-slate-600"><i class="fa-regular fa-trash-can text-[10px]"></i></button></div>`;
         c.appendChild(div);
     });
 }
+
+// Função centralizadora para evitar duplicação de código e resolver o bug do Espaço
+function handleItemProjection(item) {
+    if (isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; }
+    if(item.type==='bible') projectBibleVerse(item.bookIndex,item.chapterIndex,item.verseIndex, item.version);
+    else if(item.type==='gallery') { isBlank=false; projectGalleryImage(item.id); }
+    else selectHymnFromSetlist(item.db_key);
+}
+
 function moveSetlistItem(idx,dir){ let n=idx+dir; if(n<0||n>=setlist.length) return; [setlist[idx],setlist[n]]=[setlist[n],setlist[idx]]; saveSetlist(); renderSetlist(); if(currentHymn) atualizarDestaqueSetlist(currentHymn.db_key); else if(currentBibleState){ let bible=getSelectedBible(); let book=bible[currentBibleState.book]; atualizarDestaqueSetlist(`${book.name} ${currentBibleState.chapter+1}:${currentBibleState.verse+1}`); } }
 function removeFromSetlist(idx){ setlist.splice(idx,1); saveSetlist(); renderSetlist(); showToast("Removido"); }
 function addToSetlist(dbKey){ let h=activeHymns.find(h=>h.db_key===dbKey); if(h && !setlist.some(i=>i.db_key===dbKey)){ setlist.push({type:'hymn', db_key:h.db_key, id:h.id, title:h.title, library:h.library, isTextual:h.isTextual||false, slidesText:h.slidesText}); saveSetlist(); renderSetlist(); showToast(`"${h.title}" adicionado`); } else showToast("Já está na fila"); }
@@ -590,7 +601,19 @@ function loadHymnsFromLocalStorage() {
 }
 function saveHymnsToLocalStorage(){ let permanentes = activeHymns.filter(h => h.library === 'adicionado' && !h.temporary); localStorage.setItem('maranata_hymns', JSON.stringify(permanentes)); }
 function switchLibrary(){ let lib = document.getElementById('library-selector').value; let filtered = lib === 'all' ? activeHymns : activeHymns.filter(h=>h.library===lib); renderHymnsList(getSortedHymns(filtered)); }
-function filterHymns(){ let term = normalizeForSearch(document.getElementById('search-input').value); let lib = document.getElementById('library-selector').value; let base = lib === 'all' ? activeHymns : activeHymns.filter(h=>h.library===lib); if(term) base = base.filter(h => normalizeForSearch(h.title).includes(term) || (h.isTextual && h.slidesText.some(s=>normalizeForSearch(s).includes(term)))); renderHymnsList(getSortedHymns(base)); }
+
+let searchDebounceTimer = null;
+function filterHymns(){ 
+    clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = setTimeout(() => {
+        let term = normalizeForSearch(document.getElementById('search-input').value); 
+        let lib = document.getElementById('library-selector').value; 
+        let base = lib === 'all' ? activeHymns : activeHymns.filter(h=>h.library===lib); 
+        if(term) base = base.filter(h => normalizeForSearch(h.title).includes(term) || (h.isTextual && h.slidesText.some(s=>normalizeForSearch(s).includes(term)))); 
+        renderHymnsList(getSortedHymns(base));
+    }, 150);
+}
+
 function renderHymnsList(hymns) { let cont = document.getElementById('hymns-list'); currentHymnsRenderQueue = hymns; hymnsRenderIndex = 0; if (!hymns.length) { cont.innerHTML = '<div class="text-center text-slate-600 text-[10px] py-3">Nenhum resultado</div>'; return; } cont.innerHTML = ''; cont.removeEventListener('scroll', handleHymnsScroll); cont.addEventListener('scroll', handleHymnsScroll); renderNextHymnsBatch(); }
 function handleHymnsScroll(e) { let cont = e.target; if (cont.scrollTop + cont.clientHeight >= cont.scrollHeight - 50) renderNextHymnsBatch(); }
 function renderNextHymnsBatch() {
@@ -700,21 +723,34 @@ window.addEventListener('keydown', (e) => {
         e.preventDefault(); return; 
     }
     if(e.ctrlKey || e.metaKey || e.altKey) return; 
+    
     let activeIsSetlistItem = document.activeElement && document.activeElement.classList.contains('setlist-item');
     let activeIsHistoryItem = document.activeElement && document.activeElement.classList.contains('history-item');
+    
     if (!activeIsSetlistItem && !activeIsHistoryItem) {
         if (document.activeElement && (document.activeElement.tagName === 'BUTTON' || document.activeElement.tagName === 'SELECT' || document.activeElement.tagName === 'DIV')) { document.activeElement.blur(); }
     }
+    
     let isInput = document.activeElement && ['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName); 
     if (isInput && !['F3', 'F8'].includes(e.code)) return; 
+    
+    // Correção definitiva do Espaço: chama a função diretamente
     if (e.code === 'Space' || e.code === 'Enter') {
-        if (activeIsSetlistItem || activeIsHistoryItem) { e.preventDefault(); document.activeElement.dispatchEvent(new Event('dblclick')); return; }
+        if (activeIsSetlistItem || activeIsHistoryItem) {
+            e.preventDefault();
+            let item = document.activeElement.itemRef;
+            if (item) handleItemProjection(item);
+            return;
+        }
     }
+    
     if (e.code === 'NumpadAdd' || e.code === 'Equal') { handleAddShortcut(e); return; }
+    
     if (!isInput) {
         if (e.code === 'KeyA') { e.preventDefault(); document.getElementById('alert-input').focus(); return; }
         if (e.code === 'KeyL') { e.preventDefault(); toggleModoLeitura(); return; }
     }
+    
     const action = keyboardShortcuts[e.code]; if (action) { action(e); } 
 }, true);
 </script>
