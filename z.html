@@ -119,7 +119,7 @@
                     </div>
                     <div class="grid grid-cols-2 gap-1">
                         <div><label class="text-[7px] font-black text-slate-500 uppercase">Versão</label><select id="bible-version" onchange="handleVersionChange()" tabindex="-1" class="w-full bg-slate-900 border border-slate-700 rounded p-1 text-[9px] outline-none cursor-pointer"><option value="ARC">ARC</option><option value="ARA">ARA</option><option value="NVI">NVI</option></select></div>
-                        <div><label class="text-[7px] font-black text-slate-500 uppercase">Livro</label><select id="bible-book" onchange="loadChapters()" tabindex="-1" class="w-full bg-slate-900 border border-slate-700 rounded p-1 text-[9px] outline-none cursor-pointer"></select></div>
+                        <div><label class="text-[7px] font-black text-slate-500 uppercase">Livro</label><select id="bible-book" onchange="handleBookSelectChange()" tabindex="-1" class="w-full bg-slate-900 border border-slate-700 rounded p-1 text-[9px] outline-none cursor-pointer"></select></div>
                     </div>
                     <div class="grid grid-cols-2 gap-1">
                         <div><label id="label-chapter" class="text-[10px] font-black text-slate-500 uppercase">Capítulo</label><select id="bible-chapter" onchange="loadVerses()" tabindex="-1" class="w-full bg-slate-900 border border-slate-700 rounded p-1 text-[9px] outline-none cursor-pointer"></select></div>
@@ -731,10 +731,25 @@ function renderBibleBookList() {
         btn.onclick = () => {
             document.getElementById('bible-book').value = i;
             loadChapters();
+            let fastSearch = document.getElementById('bible-fast-search');
+            fastSearch.value = b.name + ' ';
+            fastSearch.focus();
+            fastSearch.setSelectionRange(fastSearch.value.length, fastSearch.value.length);
         };
         grid.appendChild(btn);
     });
     versesDiv.appendChild(grid);
+}
+function handleBookSelectChange() {
+    loadChapters();
+    let bible = getSelectedBible();
+    let bookIdx = document.getElementById('bible-book').value;
+    if(bookIdx !== '') {
+        let fastSearch = document.getElementById('bible-fast-search');
+        fastSearch.value = bible[bookIdx].name + ' ';
+        fastSearch.focus();
+        fastSearch.setSelectionRange(fastSearch.value.length, fastSearch.value.length);
+    }
 }
 function loadChapters(){ 
     let bible=getSelectedBible(); 
@@ -758,14 +773,6 @@ function loadChapters(){
     } 
     document.getElementById('label-chapter').innerText = `Capítulo (1-${book.chapters.length})`; 
     document.getElementById('verses-list').innerHTML = '<div class="text-slate-600 text-center text-[9px] py-2">Selecione um capítulo</div>';
-    
-    let activeEl = document.activeElement;
-    if (activeEl && (activeEl.tagName === 'SELECT' || activeEl.tagName === 'BUTTON')) {
-        let fastSearch = document.getElementById('bible-fast-search');
-        fastSearch.value = book.name + ' ';
-        fastSearch.focus();
-        fastSearch.setSelectionRange(fastSearch.value.length, fastSearch.value.length);
-    }
 }
 
 function loadVerses() { 
