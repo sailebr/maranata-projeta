@@ -37,7 +37,7 @@ const bancoAdd = [
     "isTextual": true,
     "slidesText": [
       "#Maranata é o Grito#\n\nMaranata é o Grito: o Noivo vem!\nMaranata é renúncia, para a obra trabalharei.\nEntregarei tudo ao Senhor",
-      "(Varões) E quando saíres  \n(Servas) Jesus lhe convida\n(Varões) para os becos e valados    \n(Servas) Jesus lhe convida\n(Varões) Dai um grito                        \n(Servas) Jesus lhe convida\n(Varões) Aos que encontrarem\n(Todos) Diz o Senhor:",
+      "(Varões) E quando saíres  \n(Servas) Jesus lhe convida\n(Varões) para os becos e valados   \n(Servas) Jesus lhe convida\n(Varões) Dai um grito                       \n(Servas) Jesus lhe convida\n(Varões) Aos que encontrarem\n(Todos) Diz o Senhor:",
       "(CORO) \nO Noivo Vem, e lhe convida\nPara a ceia na eternidade\nO Noivo Vem, e lhe convida\nPara a ceia na eternidade",
       "(Varões) Eu sou Jesus, às ordens do Pai\n(Varões) Vou lhe buscar para comigo morar\n(Varões) Lá no calvário por ti me entreguei\n(Varões) E do pecado lhe resgatei\n(Todos) Expresse assim:",
       "(CORO) \nO Noivo Vem, e lhe convida\nPara a ceia na eternidade\nO Noivo Vem, e lhe convida\nPara a ceia na eternidade",
@@ -277,6 +277,20 @@ const bancoAdd = [
       "(CORO)\nDerrama a chuva sobre nós\nDerrama o Teu poder de amor\nTeu Espírito pedimos, ó Senhor\nDerrama a chuva sobre nós\nDerrama o Teu poder de amor\nTeu Espírito envia, ó Senhor",
       "Hoje é o dia em que temos de orar\nPra que o Céu derrame bênçãos sobre nós\nHoje é o dia em que temos de falar\nQue Jesus está mais perto de voltar",
       "(CORO)\nDerrama a chuva sobre nós\nDerrama o Teu poder de amor\nTeu Espírito pedimos, ó Senhor\nDerrama a chuva sobre nós\nDerrama o Teu poder de amor\nTeu Espírito envia, ó Senhor"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "021",
+    "titulo": "Quero ouvir (Meu Querer)",
+    "qtd_slides": 4,
+    "isTextual": true,
+    "slidesText": [
+      "#Quero ouvir (Meu Querer)#\n\nQuero ouvir a tua voz, ó meu Senhor,\nA falar tão pura e meiga ao coração\nE sentir o toque do teu Santo Espírito\nPara que eu possa renovar a comunhão.",
+      "(Coro) (bis)\nQuero louvar, com alegria em meu viver\nRenovar a minha fé, entregar todo o meu ser.\n\\(Instrumentos)",
+      "Quero falar deste seu imenso amor.\nE dizer a todo o mundo que Jesus é o Salvador.\nQue lá na cruz ele morreu para nos salvar \nDerramou seu sangue puro e a vida eterna dá.",
+      "(Coro) (bis)\nQuero louvar, com alegria em meu viver\nRenovar a minha fé, entregar todo o meu ser."
     ],
     "pasta": "adicional",
     "formato": "txt"
