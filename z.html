@@ -182,7 +182,7 @@
                 
                 <div class="flex gap-1 border-r border-slate-700 pr-1.5">
                     <button onclick="setAlert('Dono do veículo placa [   ] favor comparecer à portaria')" tabindex="-1" class="bg-slate-800 text-slate-300 hover:text-white text-[9px] px-2 py-1 rounded transition" title="Veículo"><i class="fa-solid fa-car"></i></button>
-                    <button onclick="setAlert('Mãe da criança [   ] favor comparecer à salinha')" tabindex="-1" class="bg-slate-800 text-slate-300 hover:text-white text-[9px] px 2 py-1 rounded transition" title="Criança"><i class="fa-solid fa-child"></i></button>
+                    <button onclick="setAlert('Mãe da criança [   ] favor comparecer à salinha')" tabindex="-1" class="bg-slate-800 text-slate-300 hover:text-white text-[9px] px-2 py-1 rounded transition" title="Criança"><i class="fa-solid fa-child"></i></button>
                 </div>
                 
                 <button onclick="sendPersistentAlert()" tabindex="-1" class="bg-red-700 hover:bg-red-600 text-white px-3 py-1 rounded text-[9px] font-bold shadow transition"><i class="fa-solid fa-paper-plane mr-1"></i>Enviar</button>
@@ -427,7 +427,6 @@ function getCurrentDisplayHTML() {
             return `<div class="w-full h-full"><img src="${url}" data-original-src="${url}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20fill%3D%22%23ef4444%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3Eimagem%20n%C3%A3o%20encontrada%3C%2Ftext%3E%3C%2Fsvg%3E'; console.error('[ALERTA DE DIRETÓRIO] Arquivo não localizado: ' + this.getAttribute('data-original-src')); if(!window._imageErrorNotified){ window._imageErrorNotified=true; showToast('Algumas imagens falharam. Verifique o console (F12) para a lista exata.'); }"></div>`;
         }
     }
-    // Corrigido o nome da igreja para usar a classe default-msg-text e escalar de forma proporcional
     return `<div class="w-full h-full flex items-center justify-center bg-black text-white font-black tracking-widest default-msg-text" style="opacity: 0.7;">IGREJA CRISTÃ MARANATA</div>`;
 }
 
@@ -440,7 +439,7 @@ async function updateLocalPreview() {
     if (currentProjectedType === 'louvor' && currentHymn && currentHymn.isTextual && !isBlank && !isFrozen) { const container = pc.querySelector('.preview-textual'); if (container) adjustTextualFontSize(container); }
     
     const defTxtLocal = pc.querySelector('.default-msg-text');
-    if (defTxtLocal) defTxtLocal.style.fontSize = (pc.clientHeight * 0.1) + 'px'; // Ajustado para 10% da altura do container
+    if (defTxtLocal) defTxtLocal.style.fontSize = (pc.clientHeight * 0.1) + 'px';
     
     updateStatusBadge();
 }
@@ -463,7 +462,7 @@ function initBroadcastChannel() {
                 if (e.data.html.includes('default-msg-text')) {
                     requestAnimationFrame(() => {
                         const defTxtProj = root.querySelector('.default-msg-text');
-                        if (defTxtProj) defTxtProj.style.fontSize = (root.clientHeight * 0.1) + 'px'; // Ajustado para 10% no telão também
+                        if (defTxtProj) defTxtProj.style.fontSize = (root.clientHeight * 0.1) + 'px';
                     });
                 }
                 
@@ -644,7 +643,7 @@ function loadHymnsFromLocalStorage() {
     let all = []; let saved = localStorage.getItem('maranata_hymns'); if(saved) all.push(...JSON.parse(saved).filter(h=>h.library==='adicionado'));
     if(typeof bancoLouvores !== 'undefined') all.push(...bancoLouvores);
     if(typeof bancoAvulsos !== 'undefined') all.push(...bancoAvulsos);
-    if(typeof bancoCias !== 'undefined') all.push(...bancoCias;
+    if(typeof bancoCias !== 'undefined') all.push(...bancoCias); // CORRIGIDO AQUI (FALTAVA PARENTESES)
     if(typeof bancoAdd !== 'undefined') { bancoAdd.forEach(item => { let id = item.id ? String(item.id) : null; let tit = item.titulo || item.title; if(id && tit) { all.push({ db_key: `adicionado_${id}`, id: id, title: tit, library: 'adicionado', folder: item.pasta || item.folder || '', qtd_slides: item.qtd_slides, format: item.formato || item.format || 'jpg', isTextual: item.isTextual || false, slidesText: item.slidesText || [] }); } }); }
     let tempHymns = getTempHymns(); all.push(...tempHymns);
     let map = new Map(); for(let h of all) if(!map.has(h.db_key)) map.set(h.db_key, h);
@@ -702,21 +701,17 @@ function projectBibleVerse(bookIdx, chapIdx, verseIdx){ if (isFrozen) { showToas
 function handleFastBibleSearch(){ let val=document.getElementById('bible-fast-search').value.trim(); if(!val) return; let match=val.match(/^(\d?\s*[a-zA-ZÀ-ÿ\s]+?)(?:\s+(\d+)[\s:.]*(\d+)?)?$/); if(match){ let bookQueryRaw=match[1].trim(), bookQueryLower = bookQueryRaw.toLowerCase(), bookQueryNormalized = normalizeForSearch(bookQueryRaw); let chap=match[2]?parseInt(match[2]):null, verse=match[3]?parseInt(match[3]):null; let bible=getSelectedBible(); let idx = BIBLE_ABBREV_MAP[bookQueryLower]; if(idx === undefined) idx = BIBLE_ABBREV_MAP[bookQueryNormalized]; if(idx === undefined) idx = bible.findIndex(b=>normalizeForSearch(b.name).includes(bookQueryNormalized)); if(idx !== -1){ document.getElementById('bible-book').value=idx; loadChapters(); if(chap && chap>0){ let cIdx=chap-1; if(cIdx < bible[idx].chapters.length){ document.getElementById('bible-chapter').value=cIdx; loadVerses(); if(verse && verse>0){ let vIdx=verse-1; if(vIdx < bible[idx].chapters[cIdx].length){ document.getElementById('bible-verse-select').value=verse; setTimeout(()=>selectBibleVerse(idx,cIdx,vIdx),100); } } } } } } }
 function handleBibleEnter(e){ if(e.key==='Enter'){ e.preventDefault(); document.getElementById('bible-fast-search').blur(); let b=document.getElementById('bible-book').value, c=document.getElementById('bible-chapter').value, v=document.getElementById('bible-verse-select').value; if(b!=='' && c!=='' && v!=='') { addBibleVerseToSetlist(b, c, parseInt(v)-1); } else { showToast("Termine a referência"); } } }
 
-// Corrigido a troca de versão da Bíblia para manter e re-projetar o versículo atual
 function handleVersionChange(){ 
     let ver = document.getElementById('bible-version').value; 
     localStorage.setItem('bible_version', ver); 
     
     if (currentBibleState) {
-        // Recarrega os capítulos e versículos mantendo a seleção
         document.getElementById('bible-book').value = currentBibleState.book;
         loadChapters();
         document.getElementById('bible-chapter').value = currentBibleState.chapter;
         loadVerses();
-        // Projeta novamente o versículo na nova versão
         projectBibleVerse(currentBibleState.book, currentBibleState.chapter, currentBibleState.verse);
     } else {
-        // Fallback caso esteja apenas navegando e não haja versículo projetado
         let bookIdx = document.getElementById('bible-book').value;
         if(bookIdx !== "") {
             loadChapters();
