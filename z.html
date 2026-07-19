@@ -196,7 +196,7 @@
                     <i class="fa-solid fa-triangle-exclamation text-red-300 text-[10px] animate-pulse"></i>
                     <span id="alert-text-display" class="text-[10px] font-bold text-white truncate"></span>
                 </div>
-                <button onclick="dismissAlert()" tabindex="-1" class="bg-black/40 hover:bg-black text-red-101 text-[8px] font-black px-2 py-1 rounded shrink-0 transition">REMOVER AVISO (ESC)</button>
+                <button onclick="dismissAlert()" tabindex="-1" class="bg-black/40 hover:bg-black text-red-100 text-[8px] font-black px-2 py-1 rounded shrink-0 transition">REMOVER AVISO (ESC)</button>
             </div>
         </section>
         
@@ -292,7 +292,7 @@ let galleryDB, galleryImages = [], isGalleryMode = false;
 let libraryPaths = { coletanea: localStorage.getItem('path_coletanea') || "COLETANEA/", cia: localStorage.getItem('path_cia') || "CIA/", avulsos: localStorage.getItem('path_avulsos') || "AVULSOS/", adicionado: localStorage.getItem('path_adicionado') || "ADICIONADO/" };
 let dimActive = false, dimOpacity = 0.3, lastSentHtml = "", lastConsoleHtml = "";
 let currentHymnsRenderQueue = [], hymnsRenderIndex = 0, lastPreviewedHymnDbKey = null;
-let selectedQueueItem = null; // Memória de seleção para a tecla Espaço
+let selectedQueueItem = null; 
 const HYMNS_PER_PAGE = 30;
 
 function getTempHymns() { try { return JSON.parse(localStorage.getItem('maranata_temp_hymns') || '[]'); } catch(e) { return []; } }
@@ -540,7 +540,7 @@ function renderHistory() {
         else if(currentProjectedType==='gallery' && item.type==='gallery' && activeGalleryImageId===item.id) div.classList.add('bg-indigo-900/40','border-indigo-500/50');
         let timer = null;
         div.onclick = (e)=>{ if(e.target.closest('button')) return; clearTimeout(timer); 
-            document.activeElement?.blur(); // Tira o foco de qualquer input
+            document.activeElement?.blur(); 
             document.querySelectorAll('.queue-selected').forEach(el => el.classList.remove('queue-selected'));
             div.classList.add('queue-selected'); selectedQueueItem = item;
             timer = setTimeout(() => { if (item.type !== 'bible' && item.type !== 'gallery') previewHymn(item.db_key); }, 200); 
@@ -575,7 +575,7 @@ function renderSetlist() {
         if(item.type==='bible') div.setAttribute('data-reference',item.title); else div.setAttribute('data-dbkey',item.db_key);
         let timer = null;
         div.onclick=(e)=>{ if(e.target.closest('button')) return; clearTimeout(timer); 
-            document.activeElement?.blur(); // Tira o foco de qualquer input para liberar o Espaço
+            document.activeElement?.blur(); 
             document.querySelectorAll('.queue-selected').forEach(el => el.classList.remove('queue-selected'));
             div.classList.add('queue-selected'); selectedQueueItem = item;
             timer = setTimeout(() => { if(item.type==='bible'){ let bible=getSelectedBible(); if(bible && bible[item.bookIndex]){ switchMainTab('biblia', false); setTimeout(()=>{ document.getElementById('bible-version').value=item.version; initBible(); document.getElementById('bible-book').value=item.bookIndex; loadChapters(); document.getElementById('bible-chapter').value=item.chapterIndex; loadVerses(); setTimeout(()=>selectBibleVerse(item.bookIndex,item.chapterIndex,item.verseIndex),200); },100); } } else previewHymn(item.db_key); }, 200); 
@@ -587,7 +587,6 @@ function renderSetlist() {
     });
 }
 
-// Função centralizadora blindada para a tecla Espaço
 function handleItemProjection(item) {
     if (isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; }
     if (!item) return;
@@ -698,7 +697,6 @@ function loadGalleryFromDB(){ if(!galleryDB) return; let tx=galleryDB.transactio
 function addImagesToGallery(files){ if(!files.length) return; Array.from(files).forEach(f=>{ let r=new FileReader(); r.onload=ev=>{ let img={id:'img_'+Date.now()+Math.random().toString(36).substr(2,5), name:f.name, data:ev.target.result}; let tx=galleryDB.transaction("images","readwrite"); tx.objectStore("images").add(img); tx.oncomplete=()=>{ galleryImages.push(img); if(isGalleryMode) renderGalleryGrid(); }; }; r.readAsDataURL(f); }); document.getElementById('gallery-upload').value=''; showToast(`${files.length} img add`); }
 function removeImageFromGallery(id){ if(!confirm("Excluir?")) return; let tx=galleryDB.transaction("images","readwrite"); tx.objectStore("images").delete(id); tx.oncomplete=()=>{ galleryImages=galleryImages.filter(i=>i.id!==id); if(currentProjectedType==='gallery' && activeGalleryImageId===id) clearProjectionScreen(); if(isGalleryMode) renderGalleryGrid(); showToast("Excluída"); }; }
 
-// AJUSTE SOLICITADO: switchMainTab agora recebe 'autoFocus' para não roubar o foco ao trocar de aba programaticamente
 function switchMainTab(tab, autoFocus = true){
     let louvorBtn=document.getElementById('tab-louvor-btn'), bibliaBtn=document.getElementById('tab-biblia-btn');
     let louvorDiv=document.getElementById('tab-content-louvor'), bibliaDiv=document.getElementById('tab-content-biblia');
@@ -768,7 +766,6 @@ window.addEventListener('keydown', (e) => {
     let isInput = document.activeElement && ['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName); 
     if (isInput && !['F3', 'F8'].includes(e.code)) return; 
     
-    // Correção definitiva do Espaço: se houver um último item selecionado na fila, projeta ele
     if (e.code === 'Space' || e.code === 'Enter') {
         if (selectedQueueItem) {
             e.preventDefault();
