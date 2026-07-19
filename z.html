@@ -62,6 +62,8 @@
         body.modo-leitura #active-hymn-title { font-size: 14px !important; }
         body.modo-leitura #tab-louvor-btn, body.modo-leitura #tab-biblia-btn, 
         body.modo-leitura #tab-setlist-btn, body.modo-leitura #tab-history-btn { font-size: 12px !important; }
+        /* MARCADOR VISUAL DE SELEÇÃO NA FILA */
+        .setlist-item:focus, .history-item:focus { outline: none; border-color: #6366f1 !important; box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.5); background-color: rgba(30, 41, 59, 0.8); }
     </style>
 </head>
 <body>
@@ -290,6 +292,7 @@ let galleryDB, galleryImages = [], isGalleryMode = false;
 let libraryPaths = { coletanea: localStorage.getItem('path_coletanea') || "COLETANEA/", cia: localStorage.getItem('path_cia') || "CIA/", avulsos: localStorage.getItem('path_avulsos') || "AVULSOS/", adicionado: localStorage.getItem('path_adicionado') || "ADICIONADO/" };
 let dimActive = false, dimOpacity = 0.3, lastSentHtml = "", lastConsoleHtml = "";
 let currentHymnsRenderQueue = [], hymnsRenderIndex = 0, lastPreviewedHymnDbKey = null;
+let lastSelectedQueueItem = null; // Guarda o último item selecionado na Fila/Histórico
 const HYMNS_PER_PAGE = 30;
 
 function getTempHymns() { try { return JSON.parse(localStorage.getItem('maranata_temp_hymns') || '[]'); } catch(e) { return []; } }
@@ -532,7 +535,7 @@ function renderHistory() {
     c.innerHTML=''; recentHistory.forEach(item=>{
         let div=document.createElement('div'); div.className="history-item bg-slate-800/30 hover:bg-slate-700/60 rounded flex justify-between items-center px-1.5 py-1 cursor-pointer border border-transparent mb-0.5";
         div.setAttribute('tabindex', '0');
-        div.itemRef = item; // Guarda referência para o Space
+        div.onfocus = () => { lastSelectedQueueItem = item; };
         if(currentProjectedType==='biblia' && item.type==='bible' && activeBibleVerseHtml.includes(item.title)) div.classList.add('bg-indigo-900/40','border-indigo-500/50');
         else if(currentProjectedType==='louvor' && item.type==='hymn' && currentHymn && currentHymn.db_key===item.db_key) div.classList.add('bg-indigo-900/40','border-indigo-500/50');
         else if(currentProjectedType==='gallery' && item.type==='gallery' && activeGalleryImageId===item.id) div.classList.add('bg-indigo-900/40','border-indigo-500/50');
@@ -565,7 +568,7 @@ function renderSetlist() {
     c.innerHTML=''; setlist.forEach((item,idx)=>{
         let div=document.createElement('div'); div.className="setlist-item bg-slate-800/40 hover:bg-slate-700/80 rounded mb-0.5 flex justify-between items-center group px-1.5 py-0.5 border border-transparent transition-colors cursor-pointer";
         div.setAttribute('tabindex', '0');
-        div.itemRef = item; // Guarda referência para o Space
+        div.onfocus = () => { lastSelectedQueueItem = item; };
         if(item.type==='bible') div.setAttribute('data-reference',item.title); else div.setAttribute('data-dbkey',item.db_key);
         let timer = null;
         div.onclick=(e)=>{ if(e.target.closest('button')) return; clearTimeout(timer); div.focus(); timer = setTimeout(() => { if(item.type==='bible'){ let bible=getSelectedBible(); if(bible && bible[item.bookIndex]){ switchMainTab('biblia'); setTimeout(()=>{ document.getElementById('bible-version').value=item.version; initBible(); document.getElementById('bible-book').value=item.bookIndex; loadChapters(); document.getElementById('bible-chapter').value=item.chapterIndex; loadVerses(); setTimeout(()=>selectBibleVerse(item.bookIndex,item.chapterIndex,item.verseIndex),200); },100); } } else previewHymn(item.db_key); }, 200); };
@@ -576,7 +579,6 @@ function renderSetlist() {
     });
 }
 
-// Função centralizadora para evitar duplicação de código e resolver o bug do Espaço
 function handleItemProjection(item) {
     if (isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; }
     if(item.type==='bible') projectBibleVerse(item.bookIndex,item.chapterIndex,item.verseIndex, item.version);
@@ -724,22 +726,14 @@ window.addEventListener('keydown', (e) => {
     }
     if(e.ctrlKey || e.metaKey || e.altKey) return; 
     
-    let activeIsSetlistItem = document.activeElement && document.activeElement.classList.contains('setlist-item');
-    let activeIsHistoryItem = document.activeElement && document.activeElement.classList.contains('history-item');
-    
-    if (!activeIsSetlistItem && !activeIsHistoryItem) {
-        if (document.activeElement && (document.activeElement.tagName === 'BUTTON' || document.activeElement.tagName === 'SELECT' || document.activeElement.tagName === 'DIV')) { document.activeElement.blur(); }
-    }
-    
     let isInput = document.activeElement && ['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName); 
     if (isInput && !['F3', 'F8'].includes(e.code)) return; 
     
-    // Correção definitiva do Espaço: chama a função diretamente
+    // Correção definitiva do Espaço: se houver um último item selecionado na fila, projeta ele
     if (e.code === 'Space' || e.code === 'Enter') {
-        if (activeIsSetlistItem || activeIsHistoryItem) {
+        if (lastSelectedQueueItem) {
             e.preventDefault();
-            let item = document.activeElement.itemRef;
-            if (item) handleItemProjection(item);
+            handleItemProjection(lastSelectedQueueItem);
             return;
         }
     }
