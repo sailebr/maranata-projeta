@@ -643,7 +643,7 @@ function loadHymnsFromLocalStorage() {
     let all = []; let saved = localStorage.getItem('maranata_hymns'); if(saved) all.push(...JSON.parse(saved).filter(h=>h.library==='adicionado'));
     if(typeof bancoLouvores !== 'undefined') all.push(...bancoLouvores);
     if(typeof bancoAvulsos !== 'undefined') all.push(...bancoAvulsos);
-    if(typeof bancoCias !== 'undefined') all.push(...bancoCias); // CORRIGIDO AQUI (FALTAVA PARENTESES)
+    if(typeof bancoCias !== 'undefined') all.push(...bancoCias); 
     if(typeof bancoAdd !== 'undefined') { bancoAdd.forEach(item => { let id = item.id ? String(item.id) : null; let tit = item.titulo || item.title; if(id && tit) { all.push({ db_key: `adicionado_${id}`, id: id, title: tit, library: 'adicionado', folder: item.pasta || item.folder || '', qtd_slides: item.qtd_slides, format: item.formato || item.format || 'jpg', isTextual: item.isTextual || false, slidesText: item.slidesText || [] }); } }); }
     let tempHymns = getTempHymns(); all.push(...tempHymns);
     let map = new Map(); for(let h of all) if(!map.has(h.db_key)) map.set(h.db_key, h);
@@ -701,23 +701,33 @@ function projectBibleVerse(bookIdx, chapIdx, verseIdx){ if (isFrozen) { showToas
 function handleFastBibleSearch(){ let val=document.getElementById('bible-fast-search').value.trim(); if(!val) return; let match=val.match(/^(\d?\s*[a-zA-ZÀ-ÿ\s]+?)(?:\s+(\d+)[\s:.]*(\d+)?)?$/); if(match){ let bookQueryRaw=match[1].trim(), bookQueryLower = bookQueryRaw.toLowerCase(), bookQueryNormalized = normalizeForSearch(bookQueryRaw); let chap=match[2]?parseInt(match[2]):null, verse=match[3]?parseInt(match[3]):null; let bible=getSelectedBible(); let idx = BIBLE_ABBREV_MAP[bookQueryLower]; if(idx === undefined) idx = BIBLE_ABBREV_MAP[bookQueryNormalized]; if(idx === undefined) idx = bible.findIndex(b=>normalizeForSearch(b.name).includes(bookQueryNormalized)); if(idx !== -1){ document.getElementById('bible-book').value=idx; loadChapters(); if(chap && chap>0){ let cIdx=chap-1; if(cIdx < bible[idx].chapters.length){ document.getElementById('bible-chapter').value=cIdx; loadVerses(); if(verse && verse>0){ let vIdx=verse-1; if(vIdx < bible[idx].chapters[cIdx].length){ document.getElementById('bible-verse-select').value=verse; setTimeout(()=>selectBibleVerse(idx,cIdx,vIdx),100); } } } } } } }
 function handleBibleEnter(e){ if(e.key==='Enter'){ e.preventDefault(); document.getElementById('bible-fast-search').blur(); let b=document.getElementById('bible-book').value, c=document.getElementById('bible-chapter').value, v=document.getElementById('bible-verse-select').value; if(b!=='' && c!=='' && v!=='') { addBibleVerseToSetlist(b, c, parseInt(v)-1); } else { showToast("Termine a referência"); } } }
 
+// Corrigido a troca de versão da Bíblia para manter e re-projetar o versículo atual
 function handleVersionChange(){ 
     let ver = document.getElementById('bible-version').value; 
     localStorage.setItem('bible_version', ver); 
-    
-    if (currentBibleState) {
-        document.getElementById('bible-book').value = currentBibleState.book;
-        loadChapters();
-        document.getElementById('bible-chapter').value = currentBibleState.chapter;
-        loadVerses();
-        projectBibleVerse(currentBibleState.book, currentBibleState.chapter, currentBibleState.verse);
-    } else {
-        let bookIdx = document.getElementById('bible-book').value;
-        if(bookIdx !== "") {
-            loadChapters();
-            let chapIdx = document.getElementById('bible-chapter').value;
-            if(chapIdx !== "") {
-                loadVerses();
+
+    // Memoriza o que estava selecionado (projetado ou navegando)
+    let bookIdx = currentBibleState ? currentBibleState.book : document.getElementById('bible-book').value;
+    let chapIdx = currentBibleState ? currentBibleState.chapter : document.getElementById('bible-chapter').value;
+    let verseSelVal = document.getElementById('bible-verse-select').value;
+    let verseIdx = currentBibleState ? currentBibleState.verse : (verseSelVal ? parseInt(verseSelVal) - 1 : null);
+
+    if(bookIdx !== "") {
+        document.getElementById('bible-book').value = bookIdx;
+        loadChapters(); // Recarrega os capítulos na nova versão (isto limpa o seletor)
+        
+        if(chapIdx !== "" && chapIdx !== null) {
+            document.getElementById('bible-chapter').value = chapIdx; // Restaura o capítulo
+            loadVerses(); // Recarrega os versículos na nova versão
+            
+            if(verseIdx !== null && verseIdx >= 0) {
+                document.getElementById('bible-verse-select').value = verseIdx + 1; // Restaura o versículo no seletor
+                selectBibleVerse(parseInt(bookIdx), parseInt(chapIdx), verseIdx); // Marca visualmente na lista lateral
+                
+                // Se já estava projetando, re-projeta o versículo na nova versão
+                if (currentBibleState) {
+                    projectBibleVerse(parseInt(bookIdx), parseInt(chapIdx), verseIdx);
+                }
             }
         }
     }
