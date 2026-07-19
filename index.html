@@ -21,8 +21,6 @@
         .preview-bible { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(135deg, #0f172a, #000); padding: 1.5rem; text-align: center; overflow: hidden; }
         .verse-text-projector { font-weight: 900; color: white; line-height: 1.3; word-break: break-word; white-space: normal; width: 100%; max-width: 100%; text-shadow: 4px 4px 10px rgba(0,0,0,0.9); }
         .verse-ref-projector { font-weight: 900; color: #fbbf24; margin-top: 2vh; word-break: break-word; max-width: 100%; text-shadow: 3px 3px 8px rgba(0,0,0,0.9); }
-        
-        /* Aviso reduzido em 30% de altura */
         .projector-alert { position: absolute; bottom: 5%; left: 5%; right: 5%; background-color: rgba(220, 38, 38, 0.95); color: white; padding: 2% 3%; border-radius: 0.8rem; font-size: 3.5vh; font-weight: 900; text-align: center; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.8); border: 3px solid #f87171; text-transform: uppercase; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
         .projector-clock { position: absolute; top: 4%; right: 3%; background-color: rgba(0, 0, 0, 0.75); color: #34d399; padding: 1.5% 2%; border-radius: 1rem; font-size: 4vh; font-family: monospace; font-weight: bold; z-index: 9998; backdrop-filter: blur(4px); border: 2px solid rgba(52, 211, 153, 0.3); text-shadow: 0 0 10px rgba(52, 211, 153, 0.5); }
         .left-col { width: 380px; min-width: 380px; flex-shrink: 0; }
@@ -238,12 +236,15 @@
         <div class="space-y-2">
             <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Iniciar Projeção (Abre Janela)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">F9</kbd></div>
             <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Passar Slides (Avançar/Voltar)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">Setas ⬅ ➡</kbd></div>
+            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Projetar Item Selecionado (Fila)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">Espaço</kbd></div>
+            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Add à Fila (Louvor/Bíblia)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">+ ou =</kbd></div>
+            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Focar Aviso para o Telão</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">A</kbd></div>
+            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Ativar/Desativar Modo Leitura</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">L</kbd></div>
             <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Tela Preta (Ocultar Tudo)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">B</kbd></div>
             <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Escurecer Tela (Modo Dim)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">O</kbd></div>
             <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Modo Galeria Externa</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">F2</kbd></div>
-            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Focar Busca (Louvor/Bíblia)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">F3</kbd></div>
+            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Focar/Limpar Busca (Louvor/Bíblia)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">F3</kbd></div>
             <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Limpar Tela Projetada</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">F8</kbd></div>
-            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Add Versículo na Fila (Bíblia)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">+ ou =</kbd></div>
         </div>
         <div class="mt-5 text-center">
             <button onclick="closeHelpModal()" class="bg-indigo-600 hover:bg-indigo-500 px-6 py-2 rounded-lg text-xs font-black text-white w-full transition shadow">ENTENDIDO</button>
@@ -289,6 +290,7 @@ let galleryDB, galleryImages = [], isGalleryMode = false;
 let libraryPaths = { coletanea: localStorage.getItem('path_coletanea') || "COLETANEA/", cia: localStorage.getItem('path_cia') || "CIA/", avulsos: localStorage.getItem('path_avulsos') || "AVULSOS/", adicionado: localStorage.getItem('path_adicionado') || "ADICIONADO/" };
 let dimActive = false, dimOpacity = 0.3, lastSentHtml = "", lastConsoleHtml = "";
 let currentHymnsRenderQueue = [], hymnsRenderIndex = 0;
+let lastPreviewedHymnDbKey = null;
 const HYMNS_PER_PAGE = 30;
 
 function getTempHymns() { try { return JSON.parse(localStorage.getItem('maranata_temp_hymns') || '[]'); } catch(e) { return []; } }
@@ -593,7 +595,8 @@ function addToHistory(item) { recentHistory = recentHistory.filter(i=>i.id!==ite
 function renderHistory() {
     let c=document.getElementById('history-container'); if(!recentHistory.length){ c.innerHTML='<div class="text-center text-slate-600 text-[9px] py-2">Histórico vazio</div>'; return; }
     c.innerHTML=''; recentHistory.forEach(item=>{
-        let div=document.createElement('div'); div.className="bg-slate-800/30 hover:bg-slate-700/60 rounded flex justify-between items-center px-1.5 py-1 cursor-pointer border border-transparent mb-0.5";
+        let div=document.createElement('div'); div.className="history-item bg-slate-800/30 hover:bg-slate-700/60 rounded flex justify-between items-center px-1.5 py-1 cursor-pointer border border-transparent mb-0.5";
+        div.setAttribute('tabindex', '0');
         if(currentProjectedType==='biblia' && item.type==='bible' && activeBibleVerseHtml.includes(item.title)) div.classList.add('bg-indigo-900/40','border-indigo-500/50');
         else if(currentProjectedType==='louvor' && item.type==='hymn' && currentHymn && currentHymn.db_key===item.db_key) div.classList.add('bg-indigo-900/40','border-indigo-500/50');
         else if(currentProjectedType==='gallery' && item.type==='gallery' && activeGalleryImageId===item.id) div.classList.add('bg-indigo-900/40','border-indigo-500/50');
@@ -602,6 +605,7 @@ function renderHistory() {
         div.onclick = (e)=>{
             if(e.target.closest('button')) return;
             clearTimeout(timer);
+            div.focus();
             timer = setTimeout(() => {
                 if (item.type !== 'bible' && item.type !== 'gallery') {
                     previewHymn(item.db_key);
@@ -667,6 +671,7 @@ function renderSetlist() {
     let c=document.getElementById('setlist-container'); if(!setlist.length){ c.innerHTML='<div class="text-center text-slate-600 text-[10px] py-4">Fila vazia</div>'; return; }
     c.innerHTML=''; setlist.forEach((item,idx)=>{
         let div=document.createElement('div'); div.className="setlist-item bg-slate-800/40 hover:bg-slate-700/80 rounded mb-0.5 flex justify-between items-center group px-1.5 py-0.5 border border-transparent transition-colors cursor-pointer";
+        div.setAttribute('tabindex', '0');
         if(item.type==='bible'){ div.setAttribute('data-reference',item.title); }
         else{ div.setAttribute('data-dbkey',item.db_key); }
         
@@ -674,6 +679,7 @@ function renderSetlist() {
         div.onclick=(e)=>{
             if(e.target.closest('button')) return;
             clearTimeout(timer);
+            div.focus();
             timer = setTimeout(() => {
                 if(item.type==='bible'){
                     let bible=getSelectedBible();
@@ -748,7 +754,7 @@ function renderNextHymnsBatch() {
     }
     cont.appendChild(fragment); hymnsRenderIndex = end;
 }
-function previewHymn(dbKey){ let h=activeHymns.find(h=>h.db_key===dbKey); if(!h) return; if(isGalleryMode) toggleGalleryMode(); renderSlidesGrid(h); updateLocalPreview(); atualizarDestaqueSetlist(dbKey); }
+function previewHymn(dbKey){ let h=activeHymns.find(h=>h.db_key===dbKey); if(!h) return; if(isGalleryMode) toggleGalleryMode(); renderSlidesGrid(h); updateLocalPreview(); atualizarDestaqueSetlist(dbKey); lastPreviewedHymnDbKey = dbKey; }
 async function selectHymnFromSetlist(dbKey){ if (isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; } document.activeElement?.blur(); let h=activeHymns.find(h=>h.db_key===dbKey); if(!h) return; if(isGalleryMode) toggleGalleryMode(); isBlank=false; currentProjectedType='louvor'; currentHymn=h; currentSlideIndex=0; addToHistory({type:'hymn', db_key:h.db_key, id:h.id, title:h.title, library:h.library, isTextual:h.isTextual||false, slidesText:h.slidesText}); document.getElementById('active-hymn-title').innerText=h.title; await renderSlidesGrid(currentHymn); await updateLocalPreview(); await sendStateToProjector(); scrollToActiveSlide(); updateButtonsUI(); atualizarDestaqueSetlist(dbKey); }
 async function renderSlidesGrid(hymn){ let grid=document.getElementById('slides-grid'); if(!hymn){ grid.innerHTML=''; updateRightPanelTitle(); return; } grid.innerHTML=''; updateRightPanelTitle(hymn); for(let i=1;i<=hymn.qtd_slides;i++){ let active=(hymn===currentHymn && i-1===currentSlideIndex && currentProjectedType==='louvor'); let div=document.createElement('div'); div.className=`slide-thumb p-1.5 rounded-lg border transition-all cursor-pointer shadow-sm overflow-hidden relative ${active?'active bg-indigo-900/60 border-indigo-400 ring-2 ring-indigo-400':'bg-slate-800/40 border-slate-700/50 hover:bg-slate-700 hover:border-slate-500'}`; div.onclick=async()=>{ if(hymn===currentHymn){ currentProjectedType='louvor'; currentSlideIndex=i-1; await renderSlidesGrid(currentHymn); await updateLocalPreview(); await sendStateToProjector(); scrollToActiveSlide(); }else showToast("Dê duplo clique na Fila para projetar"); }; let thumbHtml = ''; if(hymn.isTextual){ let text=hymn.slidesText[i-1]; let clean=text.replace(/^#.*#\n\n/,'').trim(); let short=formatHymnText(clean); thumbHtml = `<div class="w-full h-full bg-gradient-to-br from-indigo-950 to-slate-900 rounded flex items-center justify-center p-2 relative overflow-hidden border border-slate-800/50 pointer-events-none"><div class="text-[9px] text-white text-center font-black z-10 uppercase leading-snug">${short}</div></div>`; }else{ let url=getImageURL(hymn,i-1); thumbHtml = `<div class="w-full h-full bg-black rounded flex items-center justify-center overflow-hidden border border-slate-800/50 pointer-events-none"><img src="${url}" data-original-src="${url}" class="w-full h-full object-contain" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20fill%3D%22%23ef4444%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3Eimagem%20n%C3%A3o%20encontrada%3C%2Ftext%3E%3C%2Fsvg%3E'; console.error('[ALERTA DE DIRETÓRIO - THUMBNAIL] Arquivo não localizado: ' + this.getAttribute('data-original-src'));"></div>`; } div.innerHTML=`${thumbHtml}<div class="absolute bottom-2 right-2 bg-black/80 text-white text-[10px] px-2 py-0.5 rounded font-black z-20 shadow pointer-events-none">${i}</div>`; grid.appendChild(div); } }
 function scrollToActiveSlide() { setTimeout(() => { let container = document.getElementById('slides-grid'); let activeEl = document.querySelector('#slides-grid .slide-thumb.active'); if(container && activeEl) { let target = activeEl.offsetTop - container.offsetTop - (container.clientHeight / 2) + (activeEl.clientHeight / 2); container.scrollTo({ top: target, behavior: 'smooth' }); } }, 50); }
@@ -970,9 +976,54 @@ window.addEventListener('beforeunload',(e)=>{
     } 
 });
 
-const keyboardShortcuts = { 'ArrowRight': (e) => { e.preventDefault(); nextSlide(); }, 'ArrowLeft': (e) => { e.preventDefault(); prevSlide(); }, 'KeyB': (e) => { e.preventDefault(); toggleBlank(); }, 'KeyO': (e) => { e.preventDefault(); toggleDim(); }, 'F2': (e) => { e.preventDefault(); toggleGalleryMode(); }, 'F9': (e) => { e.preventDefault(); launchProjectorWindow(); }, 'NumpadAdd': (e) => { handleBibleAddShortcut(e); }, 'Equal': (e) => { handleBibleAddShortcut(e); }, 'F3': (e) => { handleSearchClear(e, 'F3'); }, 'F8': (e) => { handleSearchClear(e, 'F8'); } };
-function handleBibleAddShortcut(e) { e.preventDefault(); if (document.getElementById('tab-content-biblia') && !document.getElementById('tab-content-biblia').classList.contains('hidden') && currentBibleState) { addBibleVerseToSetlist(currentBibleState.book, currentBibleState.chapter, currentBibleState.verse); } else { showToast("Selecione um versículo"); } }
-function handleSearchClear(e, keyType) { e.preventDefault(); document.activeElement?.blur(); if(keyType === 'F8') clearProjectionScreen(); let bib = document.getElementById('tab-content-biblia'); let lou = document.getElementById('tab-content-louvor'); if(bib && !bib.classList.contains('hidden')){ document.getElementById('bible-fast-search').value = ''; document.getElementById('bible-fast-search').focus(); if(keyType === 'F3') handleFastBibleSearch(); showToast(keyType === 'F8' ? "Tela limpa" : "Busca limpa"); } else if(lou && !lou.classList.contains('hidden')){ document.getElementById('search-input').value = ''; document.getElementById('search-input').focus(); if(keyType === 'F3') filterHymns(); showToast(keyType === 'F8' ? "Tela limpa" : "Busca limpa"); } }
+const keyboardShortcuts = { 
+    'ArrowRight': (e) => { e.preventDefault(); nextSlide(); }, 
+    'ArrowLeft': (e) => { e.preventDefault(); prevSlide(); }, 
+    'KeyB': (e) => { e.preventDefault(); toggleBlank(); }, 
+    'KeyO': (e) => { e.preventDefault(); toggleDim(); }, 
+    'F2': (e) => { e.preventDefault(); toggleGalleryMode(); }, 
+    'F9': (e) => { e.preventDefault(); launchProjectorWindow(); }, 
+    'F3': (e) => { handleSearchClear(e, 'F3'); }, 
+    'F8': (e) => { handleSearchClear(e, 'F8'); } 
+};
+
+function handleAddShortcut(e) {
+    e.preventDefault();
+    let bib = document.getElementById('tab-content-biblia');
+    let lou = document.getElementById('tab-content-louvor');
+    if(bib && !bib.classList.contains('hidden')) {
+        if (currentBibleState) {
+            addBibleVerseToSetlist(currentBibleState.book, currentBibleState.chapter, currentBibleState.verse);
+        } else {
+            showToast("Selecione um versículo");
+        }
+    } else if (lou && !lou.classList.contains('hidden')) {
+        if (lastPreviewedHymnDbKey) {
+            addToSetlist(lastPreviewedHymnDbKey);
+        } else {
+            showToast("Selecione um louvor");
+        }
+    }
+}
+
+function handleSearchClear(e, keyType) { 
+    e.preventDefault(); 
+    document.activeElement?.blur(); 
+    if(keyType === 'F8') clearProjectionScreen(); 
+    let bib = document.getElementById('tab-content-biblia'); 
+    let lou = document.getElementById('tab-content-louvor'); 
+    if(bib && !bib.classList.contains('hidden')){ 
+        document.getElementById('bible-fast-search').value = ''; 
+        document.getElementById('bible-fast-search').focus(); 
+        if(keyType === 'F3') handleFastBibleSearch(); 
+        showToast(keyType === 'F8' ? "Tela limpa" : "Busca limpa"); 
+    } else if(lou && !lou.classList.contains('hidden')){ 
+        document.getElementById('search-input').value = ''; 
+        document.getElementById('search-input').focus(); 
+        if(keyType === 'F3') filterHymns(); 
+        showToast(keyType === 'F8' ? "Tela limpa" : "Busca limpa"); 
+    } 
+}
 
 window.addEventListener('keydown', (e) => { 
     if(e.code === 'Escape') {
@@ -990,9 +1041,51 @@ window.addEventListener('keydown', (e) => {
     }
     
     if(e.ctrlKey || e.metaKey || e.altKey) return; 
-    if (document.activeElement && (document.activeElement.tagName === 'BUTTON' || document.activeElement.classList.contains('setlist-item') || document.activeElement.tagName === 'SELECT' || document.activeElement.tagName === 'DIV')) { document.activeElement.blur(); } 
+
+    let activeIsSetlistItem = document.activeElement && document.activeElement.classList.contains('setlist-item');
+    let activeIsHistoryItem = document.activeElement && document.activeElement.classList.contains('history-item');
+
+    if (!activeIsSetlistItem && !activeIsHistoryItem) {
+        if (document.activeElement && (document.activeElement.tagName === 'BUTTON' || document.activeElement.tagName === 'SELECT' || document.activeElement.tagName === 'DIV')) { 
+            document.activeElement.blur(); 
+        }
+    }
+
     let isInput = document.activeElement && ['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName); 
+
     if (isInput && !['F3', 'F8'].includes(e.code)) return; 
+
+    // Novos Atalhos
+    if (e.code === 'Space' || e.code === 'Enter') {
+        if (activeIsSetlistItem) {
+            e.preventDefault();
+            document.activeElement.dispatchEvent(new Event('dblclick'));
+            return;
+        } else if (activeIsHistoryItem) {
+            e.preventDefault();
+            document.activeElement.dispatchEvent(new Event('dblclick'));
+            return;
+        }
+    }
+
+    if (e.code === 'NumpadAdd' || e.code === 'Equal') {
+        handleAddShortcut(e);
+        return;
+    }
+
+    if (!isInput) {
+        if (e.code === 'KeyA') {
+            e.preventDefault();
+            document.getElementById('alert-input').focus();
+            return;
+        }
+        if (e.code === 'KeyL') {
+            e.preventDefault();
+            toggleModoLeitura();
+            return;
+        }
+    }
+
     const action = keyboardShortcuts[e.code]; 
     if (action) { action(e); } 
 }, true);
