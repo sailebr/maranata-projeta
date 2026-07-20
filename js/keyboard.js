@@ -17,7 +17,19 @@ function aguardarCiaEInicializar(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',aguardarCiaEInicializar);else aguardarCiaEInicializar();
 window.addEventListener('beforeunload',(e)=>{if(AppState.persistentAlertText||(AppState.projectorWindow&&!AppState.projectorWindow.closed)||(AppState.currentProjectedType==='gallery'&&AppState.activeGalleryImage)){e.preventDefault();e.returnValue='Você tem uma projeção ativa. Deseja realmente sair?'}});
 
-const keyboardShortcuts={'ArrowRight':(e)=>{e.preventDefault();nextSlide()},'ArrowLeft':(e)=>{e.preventDefault();prevSlide()},'KeyB':(e)=>{e.preventDefault();toggleBlank()},'KeyO':(e)=>{e.preventDefault();toggleDim()},'F2':(e)=>{e.preventDefault();toggleGalleryMode()},'F9':(e)=>{e.preventDefault();launchProjectorWindow()},'F3':(e)=>{handleSearchClear(e,'F3')},'F8':(e)=>{handleSearchClear(e,'F8')}};
+const keyboardShortcuts={
+    'ArrowRight':(e)=>{e.preventDefault();nextSlide()}, 
+    'ArrowLeft':(e)=>{e.preventDefault();prevSlide()}, 
+    'ArrowUp':(e)=>{e.preventDefault();navigateSetlist(-1)}, 
+    'ArrowDown':(e)=>{e.preventDefault();navigateSetlist(1)}, 
+    'KeyB':(e)=>{e.preventDefault();toggleBlank()}, 
+    'KeyO':(e)=>{e.preventDefault();toggleDim()}, 
+    'F2':(e)=>{e.preventDefault();toggleGalleryMode()}, 
+    'F9':(e)=>{e.preventDefault();launchProjectorWindow()}, 
+    'F3':(e)=>{handleSearchClear(e,'F3')}, 
+    'F8':(e)=>{handleSearchClear(e,'F8')}
+};
+
 function handleAddShortcut(e){e.preventDefault();let b=document.getElementById('tab-content-biblia'),l=document.getElementById('tab-content-louvor');if(b&&!b.classList.contains('hidden')){if(AppState.currentBibleState)addBibleVerseToSetlist(AppState.currentBibleState.book,AppState.currentBibleState.chapter,AppState.currentBibleState.verse);else showToast("Selecione um versículo")}else if(l&&!l.classList.contains('hidden')){if(AppState.lastPreviewedHymnDbKey)addToSetlist(AppState.lastPreviewedHymnDbKey);else showToast("Selecione um louvor")}}
 function handleSearchClear(e,k){e.preventDefault();document.activeElement?.blur();if(k==='F8')clearProjectionScreen();let b=document.getElementById('tab-content-biblia'),l=document.getElementById('tab-content-louvor');if(b&&!b.classList.contains('hidden')){document.getElementById('bible-fast-search').value='';if(k==='F3'){document.getElementById('bible-book').value='';loadChapters();document.getElementById('bible-fast-search').focus();showToast("Busca limpa")}else{document.getElementById('bible-fast-search').focus();handleFastBibleSearch();showToast("Busca limpa")}}else if(l&&!l.classList.contains('hidden')){document.getElementById('search-input').value='';document.getElementById('search-input').focus();if(k==='F3')filterHymns();showToast(k==='F8'?"Tela limpa":"Busca limpa")}}
 document.addEventListener('contextmenu',function(e){e.preventDefault()},false);
