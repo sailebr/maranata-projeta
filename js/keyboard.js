@@ -1,5 +1,14 @@
 function aguardarCiaEInicializar(){
     if(typeof bancoCias==='undefined'||typeof bancoLouvores==='undefined'||typeof bancoAvulsos==='undefined'||typeof bancoAdd==='undefined'){setTimeout(aguardarCiaEInicializar,100);return}
+    
+    const urlParams = new URLSearchParams(window.location.search);
+    const remoteId = urlParams.get('id');
+    
+    if (remoteId) {
+        initRemoteControl(remoteId);
+        return;
+    }
+
     let isP=window.name==="MaranataProjetor"||location.search.includes('projetor=1')||location.hash.includes('projetor');
     if(isP){
         document.documentElement.style.background='#000';document.body.style.background='#000';
