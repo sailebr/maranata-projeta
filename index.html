@@ -26,7 +26,6 @@
             <button onclick="openHelpModal()" tabindex="-1" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md text-[9px] font-bold transition"><i class="fa-solid fa-keyboard"></i> Atalhos</button>
             <div class="flex items-center gap-1">
                 <button onclick="launchProjectorWindow()" tabindex="-1" class="bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded-md text-[9px] font-black flex items-center gap-1 shadow"><i class="fa-solid fa-external-link"></i> INICIAR PROJEÇÃO</button>
-                <button onclick="startRemoteServer()" tabindex="-1" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1 rounded-md text-[9px] font-black flex items-center gap-1 shadow"><i class="fa-solid fa-mobile-screen"></i> CELULAR</button>
                 <span title="Após abrir o telão, dê um duplo clique na janela preta para ativar a tela cheia" class="text-slate-500 hover:text-slate-300 cursor-help text-[11px]">&#9432;</span>
             </div>
         </div>
@@ -199,16 +198,6 @@
     </div>
 </div>
 
-<div id="remote-modal" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-2xl p-6 text-center shadow-2xl">
-        <h3 class="text-white font-black text-base mb-2"><i class="fa-solid fa-qrcode text-emerald-400 mr-2"></i> Controle Remoto</h3>
-        <p class="text-slate-400 text-[10px] mb-4">Escaneie o QR Code com a câmera do celular ou acesse o endereço abaixo no navegador do telefone.</p>
-        <div id="remote-qr-code" class="flex justify-center mb-4 bg-white p-2 rounded-lg w-fit mx-auto"></div>
-        <p id="remote-link-display" class="text-indigo-400 text-[10px] font-mono mb-4 break-all bg-slate-950 p-2 rounded border border-slate-700"></p>
-        <button onclick="closeRemoteModal()" class="bg-slate-700 hover:bg-slate-600 text-white px-6 py-2 rounded-lg text-xs font-bold w-full">FECHAR</button>
-    </div>
-</div>
-
 <script src="BIBLIA/ARC.js"></script>
 <script src="BIBLIA/ARA.js"></script>
 <script src="BIBLIA/NVI.js"></script>
@@ -217,17 +206,12 @@
 <script src="CIA/banco_cias.js"></script>
 <script src="ADICIONADO/banco_add.js"></script>
 
-<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
 <script src="js/app.js"></script>
 <script src="js/projector.js"></script>
 <script src="js/hymns.js"></script>
 <script src="js/bible.js"></script>
 <script src="js/queue.js"></script>
 <script src="js/gallery.js"></script>
-<script src="js/remote.js"></script>
 <script src="js/keyboard.js"></script>
 
 </body>
