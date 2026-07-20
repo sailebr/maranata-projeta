@@ -1,19 +1,36 @@
-const firebaseConfig = {
-    apiKey: "AIzaSyAVaSo3EVIuyAbTuVbGNQZq6KpPnGqa5BU",
-    authDomain: "maranataprojeta.firebaseapp.com",
-    databaseURL: "https://maranataprojeta-default-rtdb.firebaseio.com",
-    projectId: "maranataprojeta",
-    storageBucket: "maranataprojeta.firebasestorage.app",
-    messagingSenderId: "546119695561",
-    appId: "1:546119695561:web:aa9f0599db071629d3e118"
-};
+let db = null;
 
-if (!firebase.apps.length) {
-    firebase.initializeApp(firebaseConfig);
+function initFirebase() {
+    if (db) return true;
+    if (typeof firebase === 'undefined') {
+        showToast("Módulo de rede não carregou.");
+        return false;
+    }
+    try {
+        const firebaseConfig = {
+            apiKey: "AIzaSyAVaSo3EVIuyAbTuVbGNQZq6KpPnGqa5BU",
+            authDomain: "maranataprojeta.firebaseapp.com",
+            databaseURL: "https://maranataprojeta-default-rtdb.firebaseio.com",
+            projectId: "maranataprojeta",
+            storageBucket: "maranataprojeta.firebasestorage.app",
+            messagingSenderId: "546119695561",
+            appId: "1:546119695561:web:aa9f0599db071629d3e118"
+        };
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        db = firebase.database();
+        return true;
+    } catch (e) {
+        console.error("Erro ao inicializar Firebase:", e);
+        showToast("Erro de configuração do Firebase.");
+        return false;
+    }
 }
-const db = firebase.database();
 
 function startRemoteServer() {
+    if (!initFirebase()) return;
+    
     const roomCode = Math.floor(100000 + Math.random() * 900000).toString();
     AppState.remoteRoom = roomCode;
     AppState.remoteDbRef = db.ref('rooms/' + roomCode);
@@ -74,6 +91,8 @@ function syncRemoteState() {
 setInterval(syncRemoteState, 1000);
 
 function initRemoteControl(roomCode) {
+    if (!initFirebase()) return;
+    
     document.documentElement.style.background = '#020617';
     document.body.className = '';
     document.body.style = 'margin:0; padding:0; font-family: Inter, sans-serif; background:#020617; color:white; height:100vh; display:flex; flex-direction:column; overflow:hidden;';
