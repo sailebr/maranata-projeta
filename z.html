@@ -32,29 +32,15 @@
             flex-shrink: 0; 
             display: flex; 
             flex-direction: column; 
+            transition: transform 0.2s ease-out, box-shadow 0.2s ease-out; 
+            transform-origin: center; 
             position: relative;
+            z-index: 1;
         }
-        .slide-thumb > div:first-child {
-            transition: box-shadow 0.2s ease-out, border 0.2s ease-out;
-        }
-        .slide-thumb:hover > div:first-child {
-            position: absolute !important;
-            right: 0;
-            top: 0;
-            width: 260% !important;
-            min-height: 260% !important;
-            z-index: 100;
-            overflow: visible !important;
-            background: #0f172a !important;
-            border: 2px solid #fbbf24 !important;
-            border-radius: 0.5rem;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.95);
-            padding: 1rem !important;
-        }
-        .slide-thumb:hover .thumb-text {
-            font-size: 16px !important;
-            line-height: 1.4 !important;
-            overflow: visible !important;
+        .slide-thumb:hover { 
+            transform: scale(1.5); 
+            z-index: 100; 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.95); 
         }
 
         .ctrl-btn { background-color: #1e293b; border: 1px solid #334155; border-radius: 0.3rem; color: white; font-size: 0.7rem; font-weight: bold; cursor: pointer; text-align: center; transition: 0.2s; padding: 0.4rem 0.2rem; width: 100%; display: flex; align-items: center; justify-content: center; }
