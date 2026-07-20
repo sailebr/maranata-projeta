@@ -37,7 +37,7 @@ const bancoAdd = [
     "isTextual": true,
     "slidesText": [
       "#Maranata é o Grito#\n\nMaranata é o Grito: o Noivo vem!\nMaranata é renúncia, para a obra trabalharei.\nEntregarei tudo ao Senhor",
-      "(Varões) E quando saíres  \n(Servas) Jesus lhe convida\n(Varões) para os becos e valados   \n(Servas) Jesus lhe convida\n(Varões) Dai um grito                       \n(Servas) Jesus lhe convida\n(Varões) Aos que encontrarem\n(Todos) Diz o Senhor:",
+      "(Varões) E quando saíres  \n(Servas) Jesus lhe convida\n(Varões) para os becos e valados    \n(Servas) Jesus lhe convida\n(Varões) Dai um grito                        \n(Servas) Jesus lhe convida\n(Varões) Aos que encontrarem\n(Todos) Diz o Senhor:",
       "(CORO) \nO Noivo Vem, e lhe convida\nPara a ceia na eternidade\nO Noivo Vem, e lhe convida\nPara a ceia na eternidade",
       "(Varões) Eu sou Jesus, às ordens do Pai\n(Varões) Vou lhe buscar para comigo morar\n(Varões) Lá no calvário por ti me entreguei\n(Varões) E do pecado lhe resgatei\n(Todos) Expresse assim:",
       "(CORO) \nO Noivo Vem, e lhe convida\nPara a ceia na eternidade\nO Noivo Vem, e lhe convida\nPara a ceia na eternidade",
@@ -82,7 +82,7 @@ const bancoAdd = [
       "#Nas Batalhas Sou Um Vencedor#\n\nNas batalhas sou um vencedor\nUso as armas espirituais\nRevestido de toda armadura\nde Deus\nSerei fortalecido no Senhor",
       "Tenho cingido os lombos\ncom a verdade\nE vestida a couraça da justiça\nE calçado os pés\nNa preparação\nDo evangelho da paz",
       "Tenho sobretudo o escudo da fé\nE também o capacete da salvação\nE a espada do espírito\nQue é a palavra\nde Deus",
-      "Nas batalhas sou um vencedor\nUso as armas espirituais\nRevestido de toda armadura de Deus\nSerei fortalecido no Senhor\nE na força do seu power"
+      "Nas batalhas sou um vencedor\nUso as armas espirituais\nRevestido de toda armadura de Deus\nSerei fortalecido no Senhor\nE na força do seu poder"
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -291,6 +291,22 @@ const bancoAdd = [
       "(Coro) (bis)\nQuero louvar, com alegria em meu viver\nRenovar a minha fé, entregar todo o meu ser.\n\\(Instrumentos)",
       "Quero falar deste seu imenso amor.\nE dizer a todo o mundo que Jesus é o Salvador.\nQue lá na cruz ele morreu para nos salvar \nDerramou seu sangue puro e a vida eterna dá.",
       "(Coro) (bis)\nQuero louvar, com alegria em meu viver\nRenovar a minha fé, entregar todo o meu ser."
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "022",
+    "titulo": "Maranata (Jesus Breve Virá)",
+    "qtd_slides": 6,
+    "isTextual": true,
+    "slidesText": [
+      "#Maranata (Jesus Breve Virá)#\n\nMaranata\nMaranata\nJesus breve virá\n\nMaranata\nMaranata\nJesus breve virá",
+      "Eu vou subir, pois a trombeta escutarei\nE lá nas nuvens com Jesus me encontrarei\nDesperta Igreja, vamos subir\nO teu lugar não é aqui\nPorque em breve Jesus virá",
+      "Maranata\nMaranata\nJesus breve virá\n\nMaranata\nMaranata\nJesus breve virá",
+      "Eu vou subir, pois a trombeta escutarei\nE lá nas nuvens com Jesus me encontrarei\nDesperta Igreja, vamos subir\nO teu lugar não é aqui\nPorque em breve Jesus virá",
+      "Desperta Igreja, vamos subir\nO teu lugar não é aqui\nPorque em breve Jesus virá",
+      "(FINAL)\nDesperta Igreja, vamos subir\nO teu lugar não é aqui\nPorque em breve Jesus virá"
     ],
     "pasta": "adicional",
     "formato": "txt"
