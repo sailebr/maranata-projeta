@@ -6,8 +6,17 @@ function startRemoteServer() {
     
     AppState.peer.on('open', (id) => {
         const url = new URL(location.href);
-        url.pathname = url.pathname.replace('index.html', 'remote.html');
+        let pathParts = url.pathname.split('/');
+        
+        if (pathParts[pathParts.length - 1] === '' || pathParts[pathParts.length - 1].indexOf('.html') === -1) {
+            pathParts.push('remote.html');
+        } else {
+            pathParts[pathParts.length - 1] = 'remote.html';
+        }
+        
+        url.pathname = pathParts.join('/');
         url.search = `?id=${id}`;
+        url.hash = '';
         
         document.getElementById('remote-qr-code').innerHTML = "";
         new QRCode(document.getElementById('remote-qr-code'), { text: url.href, width: 200, height: 200 });
@@ -61,5 +70,4 @@ function syncRemoteState() {
     });
 }
 
-// Heartbeat para manter o celular sincronizado
 setInterval(syncRemoteState, 1000);
