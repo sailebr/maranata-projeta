@@ -294,7 +294,7 @@ const BIBLE_ABBREV_MAP = {
     'ecl': 20, 'ct': 21, 'can': 21, 'cant': 21, 'is': 22, 'isa': 22, 'jr': 23, 'jer': 23, 'lm': 24,
     'lam': 24, 'ez': 25, 'eze': 25, 'dn': 26, 'dan': 26, 'os': 27, 'ose': 27, 'jl': 28, 'joe': 28,
     'am': 29, 'amós': 29, 'ob': 30, 'obd': 30, 'jn': 31, 'jon': 31, 'mq': 32, 'miq': 32, 'na': 33,
-    'naum': 33, 'hc': 34, 'hab': 34, 'sf': 35, 'sof': 35, 'ag': 36, 'age': 36, 'zc': 37, 'zac': 37,
+    'naum': 33, 'hc': 34, 'hab': 34, 'zf': 35, 'sof': 35, 'ag': 36, 'age': 36, 'zc': 37, 'zac': 37,
     'ml': 38, 'mal': 38, 'mt': 39, 'mat': 39, 'mc': 40, 'mar': 40, 'marc': 40, 'lc': 41, 'luc': 41, 'jo': 42, 'joão': 42, 'joao': 42,
     'at': 43, 'atos': 43, 'rm': 44, 'rom': 44, '1co': 45, '1 co': 45, '1cor': 45,
     '2co': 46, '2 co': 46, '2cor': 46, 'gl': 47, 'gál': 47, 'gal': 47, 'ef': 48, 'efé': 48, 'efe': 48,
@@ -396,22 +396,26 @@ function toggleModoLeitura() {
 }
 function openHelpModal() { document.getElementById('help-modal').classList.remove('hidden'); document.getElementById('help-modal').classList.add('flex'); }
 function closeHelpModal() { document.getElementById('help-modal').classList.add('hidden'); document.getElementById('help-modal').classList.remove('flex'); }
-
 const getBaseFontSize = c => { if (!c || c.clientHeight === 0) return 40; return c.clientHeight * 0.07; };
 
 function adjustFontSize(c, t, base, r) {
-    if (!c || !t) return; const b = base || getBaseFontSize(c);
-    t.style.whiteSpace = 'normal'; t.style.wordBreak = 'break-word'; t.style.fontSize = b + 'px';
+    if (!c || !t) return; 
+    const b = base || getBaseFontSize(c);
+    t.style.whiteSpace = 'normal'; 
+    t.style.wordBreak = 'break-word'; 
+    t.style.fontSize = b + 'px';
     if (r) r.style.fontSize = b * 0.6 + 'px';
+    
     let s = 0, ts = Math.max(12, b), cH = c.clientHeight, cW = c.clientWidth;
+    
     while ((c.scrollHeight > cH + 5 || c.scrollWidth > cW + 5) && ts > 12 && s < 60) {
-        ts *= 0.95; t.style.fontSize = ts + 'px'; if (r) r.style.fontSize = ts * 0.6 + 'px'; s++;
+        ts *= 0.95; 
+        t.style.fontSize = ts + 'px'; 
+        if (r) r.style.fontSize = ts * 0.6 + 'px'; 
+        s++;
     }
-    requestAnimationFrame(() => {
-        t.style.opacity = '1';
-        if (r) r.style.opacity = '1';
-    });
 }
+
 function normalizeForSearch(str) { if (!str) return ""; return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9\s]/g, "").toLowerCase().trim(); }
 function escapeHtml(str) { return str.replace(/[&<>]/g, m => m === '&' ? '&amp;' : (m === '<' ? '&lt;' : '&gt;')); }
 function showToast(msg) { let t = document.createElement('div'); t.className = 'toast'; t.innerText = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2500); }
@@ -420,7 +424,7 @@ function getImageURL(hymn, idx) { let slide = idx+1; let file = `slide_${String(
 function formatHymnText(text) { if (!text) return ''; let e = escapeHtml(text); e = e.replace(/\((.*?)\)/g, (m,i)=>{ let w=i.trim().toUpperCase(); if(['CORO','INSTRUMENTOS','INTRO','FINAL'].includes(w)) return `<span class="text-[#fbbf24] font-black">${w}</span>`; return `<span class="text-[#fbbf24] font-black">(${w})</span>`; }); e = e.replace(/\s*\\\s*/g,'<br><br>'); return e.replace(/\n/g,'<br>'); }
 
 function gerarHtmlVersiculo(text, ref) {
-    return `<div class="preview-bible w-full h-full flex flex-col items-center justify-center p-6"><div class="verse-text-projector" style="text-align: center; opacity: 0; transition: opacity 0.15s ease-out;">${escapeHtml(text)}</div><div class="verse-ref-projector" style="text-align: center; opacity: 0; transition: opacity 0.15s ease-out;">${ref}</div></div>`;
+    return `<div class="preview-bible w-full h-full flex flex-col items-center justify-center p-6"><div class="verse-text-projector" style="text-align: center;">${escapeHtml(text)}</div><div class="verse-ref-projector" style="text-align: center;">${ref}</div></div>`;
 }
 
 function getCurrentDisplayHTML() {
@@ -430,8 +434,8 @@ function getCurrentDisplayHTML() {
     if (currentProjectedType === 'louvor' && currentHymn) {
         if (currentHymn.isTextual) {
             let slide = currentHymn.slidesText[currentSlideIndex], title = '', content = slide;
-            if (slide.startsWith('#')) { let parts = slide.split('\n\n'); if(parts.length){ title = `<div class="textual-title" style="opacity: 0; transition: opacity 0.15s ease-out;">${escapeHtml(parts[0].replace(/^#|#$/g,'').trim())}</div>`; content = parts.slice(1).join('\n\n')||''; } }
-            return `<div class="preview-textual w-full h-full">${title}<div class="textual-content" style="opacity: 0; transition: opacity 0.15s ease-out;">${formatHymnText(content)}</div></div>`;
+            if (slide.startsWith('#')) { let parts = slide.split('\n\n'); if(parts.length){ title = `<div class="textual-title">${escapeHtml(parts[0].replace(/^#|#$/g,'').trim())}</div>`; content = parts.slice(1).join('\n\n')||''; } }
+            return `<div class="preview-textual w-full h-full">${title}<div class="textual-content">${formatHymnText(content)}</div></div>`;
         } else {
             let url = getImageURL(currentHymn, currentSlideIndex);
             return `<div class="w-full h-full"><img src="${url}" data-original-src="${url}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20fill%3D%22%23ef4444%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3Eimagem%20n%C3%A3o%20encontrada%3C%2Ftext%3E%3C%2Fsvg%3E'; console.error('[ALERTA DE DIRETÓRIO] Arquivo não localizado: ' + this.getAttribute('data-original-src')); if(!window._imageErrorNotified){ window._imageErrorNotified=true; showToast('Algumas imagens falharam. Verifique o console (F12) para a lista exata.'); }"></div>`;
@@ -445,10 +449,16 @@ async function updateLocalPreview() {
     let newHtml = getCurrentDisplayHTML();
     if (dimActive && !isBlank && currentProjectedType !== 'gallery') { newHtml = `<div style="opacity:${dimOpacity}; width:100%; height:100%;">${newHtml}</div>`; }
     if (newHtml !== lastConsoleHtml) { pc.innerHTML = newHtml; lastConsoleHtml = newHtml; }
-    if (currentProjectedType === 'biblia' && !isBlank && !isFrozen) { const c = pc.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); }
-    if (currentProjectedType === 'louvor' && currentHymn && currentHymn.isTextual && !isBlank && !isFrozen) { const c = pc.querySelector('.preview-textual'); if (c) adjustFontSize(c, c.querySelector('.textual-content'), getBaseFontSize(c)*1.2, c.querySelector('.textual-title')); }
+    if (currentProjectedType === 'biblia' && !isBlank && !isFrozen) { 
+        const c = pc.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); 
+        if (c && te) { void c.offsetHeight; adjustFontSize(c, te, getBaseFontSize(c), re); } 
+    }
+    if (currentProjectedType === 'louvor' && currentHymn && currentHymn.isTextual && !isBlank && !isFrozen) { 
+        const c = pc.querySelector('.preview-textual'); 
+        if (c) { void c.offsetHeight; adjustFontSize(c, c.querySelector('.textual-content'), getBaseFontSize(c)*1.2, c.querySelector('.textual-title')); } 
+    }
     const defTxtLocal = pc.querySelector('.default-msg-text');
-    if (defTxtLocal) defTxtLocal.style.fontSize = (pc.clientHeight * 0.08) + 'px';
+    if (defTxtLocal) { void defTxtLocal.offsetHeight; defTxtLocal.style.fontSize = (pc.clientHeight * 0.08) + 'px'; }
     updateStatusBadge();
 }
 window.addEventListener('resize', updateLocalPreview);
@@ -482,23 +492,20 @@ function initBroadcastChannel() {
                 contentWrapper.innerHTML = e.data.html;
                 
                 const safeAdjust = (selector, textSel, refSel, baseMult) => {
-                    requestAnimationFrame(() => { 
-                        requestAnimationFrame(() => { 
-                            const c = contentWrapper.querySelector(selector); 
-                            const te = c?.querySelector(textSel); 
-                            const re = refSel ? c?.querySelector(refSel) : null; 
-                            if (c && te) adjustFontSize(c, te, getBaseFontSize(c) * (baseMult||1), re); 
-                        }); 
-                    });
+                    const c = contentWrapper.querySelector(selector); 
+                    const te = c?.querySelector(textSel); 
+                    const re = refSel ? c?.querySelector(refSel) : null; 
+                    if (c && te) {
+                        void c.offsetHeight; 
+                        adjustFontSize(c, te, getBaseFontSize(c) * (baseMult||1), re); 
+                    }
                 };
 
                 if (e.data.html.includes('preview-bible')) safeAdjust('.preview-bible', '.verse-text-projector', '.verse-ref-projector', 1);
                 if (e.data.html.includes('preview-textual')) safeAdjust('.preview-textual', '.textual-content', '.textual-title', 1.2);
                 if (e.data.html.includes('default-msg-text')) { 
-                    requestAnimationFrame(() => { 
-                        const dt = contentWrapper.querySelector('.default-msg-text'); 
-                        if (dt) dt.style.fontSize = ((root.clientHeight || window.innerHeight) * 0.08) + 'px'; 
-                    });
+                    const dt = contentWrapper.querySelector('.default-msg-text'); 
+                    if (dt) { void dt.offsetHeight; dt.style.fontSize = (root.clientHeight * 0.08) + 'px'; }
                 }
                 
                 let alertDiv = root.querySelector('.projector-alert');
