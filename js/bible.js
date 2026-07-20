@@ -61,14 +61,15 @@ function handleFastBibleSearch(){
     if(idx === undefined) idx = b.findIndex(bk => normalizeForSearch(bk.name).includes(bqn));
     
     if(idx !== -1 && idx !== undefined){
-        if(document.getElementById('bible-book').value != idx){
+        // A CORREÇÃO ESTÁ AQUI: String() garante que "0" não seja confundido com ""
+        if(String(document.getElementById('bible-book').value) !== String(idx)){
             document.getElementById('bible-book').value = idx;
             loadChapters();
         }
         if(chap !== null && chap > 0){
             let cI = chap - 1;
             if(cI < b[idx].chapters.length){
-                if(document.getElementById('bible-chapter').value != cI){
+                if(String(document.getElementById('bible-chapter').value) !== String(cI)){
                     document.getElementById('bible-chapter').value = cI;
                     loadVerses();
                 }
