@@ -17,3 +17,37 @@ function switchMainTab(t,af=true){let lb=document.getElementById('tab-louvor-btn
 function setAlert(t){let i=document.getElementById('alert-input');i.value=t;i.focus();let s=t.indexOf('['),e=t.indexOf(']')+1;if(s!==-1&&e!==-1)i.setSelectionRange(s,e)}
 function sendPersistentAlert(){let m=document.getElementById('alert-input').value.trim();if(!m)return;AppState.persistentAlertText=m;document.getElementById('alert-text-display').innerText=m;document.getElementById('alert-persistent-area').classList.remove('hidden');projectSlide()}
 function dismissAlert(){AppState.persistentAlertText="";document.getElementById('alert-persistent-area').classList.add('hidden');projectSlide()}
+
+function navigateSetlist(dir) {
+    let setlistContainer = document.getElementById('setlist-container');
+    if (setlistContainer.classList.contains('hidden')) return; 
+    if (!AppState.setlist || AppState.setlist.length === 0) return;
+    
+    let currentIdx = AppState.setlist.findIndex(i => 
+        (AppState.selectedQueueItem && i.type === 'bible' && i.reference === AppState.selectedQueueItem.reference) ||
+        (AppState.selectedQueueItem && i.type !== 'bible' && i.db_key === AppState.selectedQueueItem.db_key)
+    );
+    
+    if (currentIdx === -1 && dir > 0) currentIdx = 0; 
+    else if (currentIdx === -1 && dir < 0) currentIdx = AppState.setlist.length - 1; 
+    else currentIdx += dir;
+    
+    if (currentIdx < 0 || currentIdx >= AppState.setlist.length) return;
+    
+    AppState.selectedQueueItem = AppState.setlist[currentIdx];
+    
+    document.querySelectorAll('#setlist-container .setlist-item').forEach(el => el.classList.remove('queue-selected'));
+    let items = document.querySelectorAll('#setlist-container .setlist-item');
+    if (items[currentIdx]) {
+        items[currentIdx].classList.add('queue-selected');
+        items[currentIdx].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        
+        let item = AppState.setlist[currentIdx];
+        if (item.type !== 'bible' && item.type !== 'gallery') {
+            clearTimeout(window.setlistPreviewTimer);
+            window.setlistPreviewTimer = setTimeout(() => {
+                previewHymn(item.db_key); 
+            }, 300);
+        }
+    }
+}
