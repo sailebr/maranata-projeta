@@ -1,1 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Controle Remoto - Maranata</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+        .btn-remote { transition: transform 0.1s; }
+        .btn-remote:active { transform: scale(0.95); }
+    </style>
+</head>
+<body class="bg-slate-950 text-white flex flex-col h-screen overflow-hidden">
 
+    <header class="bg-slate-900 p-3 text-center shadow-md shrink-0">
+        <h1 class="text-lg font-black text-indigo-400">MARANATA PROJETA</h1>
+        <div id="status-bar" class="text-xs text-slate-400 mt-1 flex justify-center gap-3 items-center">
+            <span id="conn-status">Conectando...</span>
+            <span id="title-display" class="font-bold text-white truncate max-w-[60vw]"></span>
+        </div>
+        <div id="flags" class="flex justify-center gap-2 mt-1 text-xs"></div>
+    </header>
+
+    <main class="flex-1 overflow-y-auto p-3 space-y-3" id="queue-container">
+        <!-- A fila aparecerá aqui -->
+    </main>
+
+    <footer class="bg-slate-900 p-3 shadow-lg shrink-0 grid grid-cols-2 gap-3">
+        <button onmousedown="sendCmd('PREV')" class="btn-remote bg-slate-800 hover:bg-slate-700 text-white font-black py-4 rounded-lg flex flex-col items-center justify-center text-sm">
+            <i class="fa-solid fa-arrow-left text-2xl mb-1"></i> ANTERIOR
+        </button>
+        <button onmousedown="sendCmd('NEXT')" class="btn-remote bg-indigo-600 hover:bg-indigo-500 text-white font-black py-4 rounded-lg flex flex-col items-center justify-center text-sm">
+            PRÓXIMO <i class="fa-solid fa-arrow-right text-2xl mt-1"></i>
+        </button>
+        
+        <div class="col-span-2 grid grid-cols-4 gap-2 mt-1">
+            <button onmousedown="sendCmd('BLACK')" class="btn-remote bg-red-800 hover:bg-red-700 text-white py-2 rounded-lg text-xs font-bold"><i class="fa-regular fa-eye-slash block text-lg mb-1"></i>Preto</button>
+            <button onmousedown="sendCmd('FREEZE')" class="btn-remote bg-amber-800 hover:bg-amber-700 text-white py-2 rounded-lg text-xs font-bold"><i class="fa-solid fa-snowflake block text-lg mb-1"></i>Congelar</button>
+            <button onmousedown="sendCmd('DIM')" class="btn-remote bg-slate-700 hover:bg-slate-600 text-white py-2 rounded-lg text-xs font-bold"><i class="fa-regular fa-moon block text-lg mb-1"></i>Escurecer</button>
+            <button onmousedown="sendCmd('CLOCK')" class="btn-remote bg-emerald-800 hover:bg-emerald-700 text-white py-2 rounded-lg text-xs font-bold"><i class="fa-regular fa-clock block text-lg mb-1"></i>Relógio</button>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <script>
+        let peerConn = null;
+        const urlParams = new URLSearchParams(window.location.search);
+        const hostId = urlParams.get('id');
+
+        function init() {
+            if (!hostId) { document.getElementById('conn-status').innerText = "ID do host não encontrado!"; return; }
+            const peer = new Peer();
+            peer.on('open', () => {
+                peerConn = peer.connect(hostId, { reliable: true });
+                peerConn.on('open', () => { document.getElementById('conn-status').innerText = "Conectado ✓"; });
+                peerConn.on('data', (data) => handleHostData(data));
+                peerConn.on('close', () => { document.getElementById('conn-status').innerText = "Desconectado."; document.getElementById('queue-container').innerHTML = '<p class="text-center text-slate-500 mt-10">Conexão perdida.</p>'; });
+            });
+        }
+
+        function sendCmd(cmd) { if (peerConn && peerConn.open) peerConn.send({ cmd: cmd }); }
+        function projectItem(item) { if (peerConn && peerConn.open) peerConn.send({ cmd: 'PROJECT', item: item }); }
+
+        function handleHostData(data) {
+            if (data.type === 'STATE') {
+                document.getElementById('title-display').innerText = data.activeTitle;
+                renderQueue(data.setlist, data.currentHymnKey);
+                
+                let flags = [];
+                if (data.isBlank) flags.push('<span class="text-red-400">⬛ TELA PRETA</span>');
+                if (data.isFrozen) flags.push('<span class="text-amber-400">❄️ CONGELADO</span>');
+                if (data.dimActive) flags.push('<span class="text-indigo-400">🌙 ESCURECIDO</span>');
+                if (data.showClock) flags.push('<span class="text-emerald-400">⏰ RELÓGIO</span>');
+                document.getElementById('flags').innerHTML = flags.join(' | ');
+            }
+        }
+
+        function renderQueue(setlist, currentKey) {
+            const c = document.getElementById('queue-container');
+            if (!setlist || setlist.length === 0) { c.innerHTML = '<p class="text-center text-slate-500 mt-10 text-sm">A fila está vazia.</p>'; return; }
+            c.innerHTML = '';
+            setlist.forEach(item => {
+                let isCurrent = (item.type !== 'bible' && item.db_key === currentKey);
+                let div = document.createElement('div');
+                div.className = `p-3 rounded-lg flex items-center gap-2 text-sm font-bold cursor-pointer transition ${isCurrent ? 'bg-indigo-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 active:bg-slate-700'}`;
+                let icon = item.type === 'bible' ? 'fa-book-bible' : (item.isTextual ? 'fa-file-lines' : 'fa-music');
+                div.innerHTML = `<i class="fa-solid ${icon} text-xs"></i> <span class="truncate">${item.title}</span>`;
+                div.onclick = () => projectItem(item);
+                c.appendChild(div);
+            });
+        }
+        init();
+    </script>
+</body>
+</html>
