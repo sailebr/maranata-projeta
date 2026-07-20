@@ -2,7 +2,7 @@ function startRemoteServer() {
     if (typeof Peer === 'undefined') { showToast("Erro ao carregar módulo de rede."); return; }
     if (AppState.peer) AppState.peer.destroy();
     
-    AppState.peer = new Peer();
+    AppState.peer = new Peer({ debug: 1 });
     
     AppState.peer.on('open', (id) => {
         const url = new URL(location.href);
@@ -14,6 +14,11 @@ function startRemoteServer() {
         document.getElementById('remote-link-display').innerText = url.href;
         document.getElementById('remote-modal').classList.remove('hidden');
         document.getElementById('remote-modal').classList.add('flex');
+    });
+
+    AppState.peer.on('error', (err) => {
+        console.error("Erro no Host Peer:", err);
+        showToast("Erro de rede: " + err.type);
     });
 
     AppState.peer.on('connection', (conn) => {
@@ -70,9 +75,9 @@ function initRemoteControl(hostId) {
     document.body.innerHTML = `
         <header class="bg-slate-900 p-3 text-center shadow-md shrink-0">
             <h1 class="text-lg font-black text-indigo-400">MARANATA PROJETA</h1>
-            <div id="status-bar" class="text-xs text-slate-400 mt-1 flex justify-center gap-3 items-center">
+            <div id="status-bar" class="text-xs text-slate-400 mt-1 flex flex-col justify-center gap-1 items-center">
                 <span id="conn-status">Conectando...</span>
-                <span id="title-display" class="font-bold text-white truncate max-w-[60vw]"></span>
+                <span id="title-display" class="font-bold text-white truncate max-w-[80vw]"></span>
             </div>
             <div id="flags" class="flex justify-center gap-2 mt-1 text-xs"></div>
         </header>
@@ -94,12 +99,48 @@ function initRemoteControl(hostId) {
     `;
 
     let peerConn = null;
-    const peer = new Peer();
+    const peer = new Peer({ debug: 1 });
+    
+    const statusEl = document.getElementById('conn-status');
+    
+    // Tempo limite: Se em 10 segundos não conectar, avisa o usuário
+    const timeout = setTimeout(() => {
+        if (statusEl.innerText === 'Conectando...') {
+            statusEl.innerText = "Falha: Rede bloqueou a conexão.";
+            statusEl.style.color = "#f87171";
+        }
+    }, 10000);
+
     peer.on('open', () => {
         peerConn = peer.connect(hostId, { reliable: true });
-        peerConn.on('open', () => { document.getElementById('conn-status').innerText = "Conectado ✓"; });
+        
+        peerConn.on('open', () => {
+            clearTimeout(timeout);
+            statusEl.innerText = "Conectado ✓";
+            statusEl.style.color = "#34d399";
+        });
+        
         peerConn.on('data', (data) => handleHostData(data));
-        peerConn.on('close', () => { document.getElementById('conn-status').innerText = "Desconectado."; document.getElementById('queue-container').innerHTML = '<p class="text-center text-slate-500 mt-10">Conexão perdida.</p>'; });
+        
+        peerConn.on('close', () => {
+            statusEl.innerText = "Desconectado do PC.";
+            statusEl.style.color = "#f87171";
+            document.getElementById('queue-container').innerHTML = '<p class="text-center text-slate-500 mt-10">Conexão perdida.</p>';
+        });
+
+        peerConn.on('error', (err) => {
+            clearTimeout(timeout);
+            statusEl.innerText = "Erro: Não foi possível alcançar o PC.";
+            statusEl.style.color = "#f87171";
+            console.error("Erro na conexão com o host:", err);
+        });
+    });
+
+    peer.on('error', (err) => {
+        clearTimeout(timeout);
+        statusEl.innerText = "Erro de Internet: " + err.type;
+        statusEl.style.color = "#f87171";
+        console.error("Erro no Peer do celular:", err);
     });
 
     window.sendCmd = (cmd) => { if (peerConn && peerConn.open) peerConn.send({ cmd: cmd }); };
