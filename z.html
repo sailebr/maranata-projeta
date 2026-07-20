@@ -205,7 +205,7 @@
                 
                 <div class="flex gap-1 border-r border-slate-700 pr-1.5">
                     <button onclick="setAlert('Dono do veículo placa [   ] favor comparecer à portaria')" tabindex="-1" class="bg-slate-800 text-slate-300 hover:text-white text-[9px] px-2 py-1 rounded transition" title="Veículo"><i class="fa-solid fa-car"></i></button>
-                    <button onclick="setAlert('Mãe da criança [   ] favor comparecer à salinha')" tabindex="-1" class="bg-slate-800 text-slate-300 hover:text-white text-[9px] px-2 py-1 rounded transition" title="Criança"><i class="fa-solid fa-child"></i></button>
+                    <button onclick="setAlert('Mãe da criança [   ] favor comparecer à salinha')" tabindex="-1" class="bg-slate-800 text-slate-300 hover:text-white text-[9px] px 2 py-1 rounded transition" title="Criança"><i class="fa-solid fa-child"></i></button>
                 </div>
                 
                 <button onclick="sendPersistentAlert()" tabindex="-1" class="bg-red-700 hover:bg-red-600 text-white px-3 py-1 rounded text-[9px] font-bold shadow transition"><i class="fa-solid fa-paper-plane mr-1"></i>Enviar</button>
@@ -413,6 +413,7 @@ function adjustFontSize(c, t, base, r) {
         t.style.fontSize = ts + 'px'; 
         if (r) r.style.fontSize = ts * 0.6 + 'px'; 
         s++;
+        void c.offsetHeight;
     }
 }
 
@@ -449,16 +450,17 @@ async function updateLocalPreview() {
     let newHtml = getCurrentDisplayHTML();
     if (dimActive && !isBlank && currentProjectedType !== 'gallery') { newHtml = `<div style="opacity:${dimOpacity}; width:100%; height:100%;">${newHtml}</div>`; }
     if (newHtml !== lastConsoleHtml) { pc.innerHTML = newHtml; lastConsoleHtml = newHtml; }
+    void pc.offsetHeight;
     if (currentProjectedType === 'biblia' && !isBlank && !isFrozen) { 
         const c = pc.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); 
-        if (c && te) { void c.offsetHeight; adjustFontSize(c, te, getBaseFontSize(c), re); } 
+        if (c && te) { adjustFontSize(c, te, getBaseFontSize(c), re); } 
     }
     if (currentProjectedType === 'louvor' && currentHymn && currentHymn.isTextual && !isBlank && !isFrozen) { 
         const c = pc.querySelector('.preview-textual'); 
-        if (c) { void c.offsetHeight; adjustFontSize(c, c.querySelector('.textual-content'), getBaseFontSize(c)*1.2, c.querySelector('.textual-title')); } 
+        if (c) { adjustFontSize(c, c.querySelector('.textual-content'), getBaseFontSize(c)*1.2, c.querySelector('.textual-title')); } 
     }
     const defTxtLocal = pc.querySelector('.default-msg-text');
-    if (defTxtLocal) { void defTxtLocal.offsetHeight; defTxtLocal.style.fontSize = (pc.clientHeight * 0.08) + 'px'; }
+    if (defTxtLocal) { defTxtLocal.style.fontSize = (pc.clientHeight * 0.08) + 'px'; }
     updateStatusBadge();
 }
 window.addEventListener('resize', updateLocalPreview);
@@ -490,22 +492,23 @@ function initBroadcastChannel() {
                     root.appendChild(clockPlaceholder);
                 }
                 contentWrapper.innerHTML = e.data.html;
-                
-                const safeAdjust = (selector, textSel, refSel, baseMult) => {
-                    const c = contentWrapper.querySelector(selector); 
-                    const te = c?.querySelector(textSel); 
-                    const re = refSel ? c?.querySelector(refSel) : null; 
-                    if (c && te) {
-                        void c.offsetHeight; 
-                        adjustFontSize(c, te, getBaseFontSize(c) * (baseMult||1), re); 
-                    }
-                };
+                void contentWrapper.offsetHeight;
 
-                if (e.data.html.includes('preview-bible')) safeAdjust('.preview-bible', '.verse-text-projector', '.verse-ref-projector', 1);
-                if (e.data.html.includes('preview-textual')) safeAdjust('.preview-textual', '.textual-content', '.textual-title', 1.2);
+                if (e.data.html.includes('preview-bible')) {
+                    const c = contentWrapper.querySelector('.preview-bible'); 
+                    const te = c?.querySelector('.verse-text-projector'); 
+                    const re = c?.querySelector('.verse-ref-projector'); 
+                    if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re);
+                }
+                if (e.data.html.includes('preview-textual')) {
+                    const c = contentWrapper.querySelector('.preview-textual'); 
+                    const te = c?.querySelector('.textual-content'); 
+                    const re = c?.querySelector('.textual-title'); 
+                    if (c && te) adjustFontSize(c, te, getBaseFontSize(c) * 1.2, re);
+                }
                 if (e.data.html.includes('default-msg-text')) { 
                     const dt = contentWrapper.querySelector('.default-msg-text'); 
-                    if (dt) { void dt.offsetHeight; dt.style.fontSize = (root.clientHeight * 0.08) + 'px'; }
+                    if (dt) dt.style.fontSize = (root.clientHeight * 0.08) + 'px'; 
                 }
                 
                 let alertDiv = root.querySelector('.projector-alert');
