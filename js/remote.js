@@ -1,61 +1,42 @@
+const firebaseConfig = {
+    apiKey: "AIzaSyAVaSo3EVIuyAbTuVbGNQZq6KpPnGqa5BU",
+    authDomain: "maranataprojeta.firebaseapp.com",
+    databaseURL: "https://maranataprojeta-default-rtdb.firebaseio.com",
+    projectId: "maranataprojeta",
+    storageBucket: "maranataprojeta.firebasestorage.app",
+    messagingSenderId: "546119695561",
+    appId: "1:546119695561:web:aa9f0599db071629d3e118"
+};
+
+if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+}
+const db = firebase.database();
+
 function startRemoteServer() {
-    if (typeof Peer === 'undefined') { showToast("Erro ao carregar módulo de rede."); return; }
-    if (AppState.peer) AppState.peer.destroy();
+    const roomCode = Math.floor(100000 + Math.random() * 900000).toString();
+    AppState.remoteRoom = roomCode;
+    AppState.remoteDbRef = db.ref('rooms/' + roomCode);
     
-    const peerConfig = {
-        debug: 1,
-        config: {
-            'iceServers': [
-                { urls: 'stun:stun.l.google.com:19302' },
-                { urls: 'stun:stun1.l.google.com:19302' },
-                {
-                    urls: 'turn:openrelay.metered.ca:80',
-                    username: 'openrelayproject',
-                    credential: 'openrelayproject'
-                },
-                {
-                    urls: 'turn:openrelay.metered.ca:443',
-                    username: 'openrelayproject',
-                    credential: 'openrelayproject'
-                },
-                {
-                    urls: 'turn:openrelay.metered.ca:443?transport=tcp',
-                    username: 'openrelayproject',
-                    credential: 'openrelayproject'
-                }
-            ]
+    AppState.remoteDbRef.set({ host: true, state: { activeTitle: 'Nenhum Louvor' } });
+    AppState.remoteDbRef.onDisconnect().remove();
+
+    const url = new URL(location.href);
+    url.search = `?room=${roomCode}`;
+    url.hash = '';
+    
+    document.getElementById('remote-qr-code').innerHTML = "";
+    new QRCode(document.getElementById('remote-qr-code'), { text: url.href, width: 200, height: 200 });
+    document.getElementById('remote-link-display').innerText = url.href;
+    document.getElementById('remote-modal').classList.remove('hidden');
+    document.getElementById('remote-modal').classList.add('flex');
+
+    AppState.remoteDbRef.child('command').on('value', (snapshot) => {
+        const cmd = snapshot.val();
+        if (cmd) {
+            handleRemoteCommand(cmd);
+            AppState.remoteDbRef.child('command').remove();
         }
-    };
-
-    AppState.peer = new Peer(peerConfig);
-    
-    AppState.peer.on('open', (id) => {
-        const url = new URL(location.href);
-        url.search = `?id=${id}`;
-        url.hash = '';
-        
-        document.getElementById('remote-qr-code').innerHTML = "";
-        new QRCode(document.getElementById('remote-qr-code'), { text: url.href, width: 200, height: 200 });
-        document.getElementById('remote-link-display').innerText = url.href;
-        document.getElementById('remote-modal').classList.remove('hidden');
-        document.getElementById('remote-modal').classList.add('flex');
-    });
-
-    AppState.peer.on('error', (err) => {
-        console.error("Erro no Host Peer:", err);
-        showToast("Erro de rede: " + err.type);
-    });
-
-    AppState.peer.on('connection', (conn) => {
-        AppState.remoteConn = conn;
-        conn.on('open', () => {
-            showToast("Celular Conectado!");
-            document.getElementById('remote-modal').classList.add('hidden');
-            document.getElementById('remote-modal').classList.remove('flex');
-            syncRemoteState();
-        });
-        conn.on('data', (data) => handleRemoteCommand(data));
-        conn.on('close', () => { showToast("Celular Desconectado."); AppState.remoteConn = null; });
     });
 }
 
@@ -78,9 +59,8 @@ function handleRemoteCommand(data) {
 }
 
 function syncRemoteState() {
-    if (!AppState.remoteConn || !AppState.remoteConn.open) return;
-    AppState.remoteConn.send({
-        type: 'STATE',
+    if (!AppState.remoteDbRef) return;
+    AppState.remoteDbRef.child('state').set({
         setlist: AppState.setlist,
         activeTitle: document.getElementById('active-hymn-title').innerText,
         isBlank: AppState.isBlank,
@@ -93,7 +73,7 @@ function syncRemoteState() {
 
 setInterval(syncRemoteState, 1000);
 
-function initRemoteControl(hostId) {
+function initRemoteControl(roomCode) {
     document.documentElement.style.background = '#020617';
     document.body.className = '';
     document.body.style = 'margin:0; padding:0; font-family: Inter, sans-serif; background:#020617; color:white; height:100vh; display:flex; flex-direction:column; overflow:hidden;';
@@ -101,7 +81,7 @@ function initRemoteControl(hostId) {
         <header class="bg-slate-900 p-3 text-center shadow-md shrink-0">
             <h1 class="text-lg font-black text-indigo-400">MARANATA PROJETA</h1>
             <div id="status-bar" class="text-xs text-slate-400 mt-1 flex flex-col justify-center gap-1 items-center">
-                <span id="conn-status">Iniciando módulo de rede...</span>
+                <span id="conn-status">Conectando...</span>
                 <span id="title-display" class="font-bold text-white truncate max-w-[80vw]"></span>
             </div>
             <div id="flags" class="flex justify-center gap-2 mt-1 text-xs"></div>
@@ -123,92 +103,32 @@ function initRemoteControl(hostId) {
         </footer>
     `;
 
-    let peerConn = null;
-    const peerConfig = {
-        debug: 1,
-        config: {
-            'iceServers': [
-                { urls: 'stun:stun.l.google.com:19302' },
-                { urls: 'stun:stun1.l.google.com:19302' },
-                {
-                    urls: 'turn:openrelay.metered.ca:80',
-                    username: 'openrelayproject',
-                    credential: 'openrelayproject'
-                },
-                {
-                    urls: 'turn:openrelay.metered.ca:443',
-                    username: 'openrelayproject',
-                    credential: 'openrelayproject'
-                },
-                {
-                    urls: 'turn:openrelay.metered.ca:443?transport=tcp',
-                    username: 'openrelayproject',
-                    credential: 'openrelayproject'
-                }
-            ]
-        }
-    };
-
-    const peer = new Peer(peerConfig);
+    const roomRef = db.ref('rooms/' + roomCode);
     const statusEl = document.getElementById('conn-status');
-    
-    const timeout = setTimeout(() => {
-        if (statusEl.innerText.includes("...")) {
-            statusEl.innerText = "Falha: Rede bloqueou a conexão.";
-            statusEl.style.color = "#f87171";
-        }
-    }, 15000);
 
-    peer.on('open', () => {
-        statusEl.innerText = "Localizando o PC...";
-        statusEl.style.color = "#94a3b8";
-        
-        peerConn = peer.connect(hostId, { reliable: true });
-        
-        peerConn.on('open', () => {
-            clearTimeout(timeout);
+    roomRef.child('state').on('value', (snapshot) => {
+        const data = snapshot.val();
+        if (data) {
             statusEl.innerText = "Conectado ✓";
             statusEl.style.color = "#34d399";
-        });
-        
-        peerConn.on('data', (data) => handleHostData(data));
-        
-        peerConn.on('close', () => {
-            statusEl.innerText = "Desconectado do PC.";
-            statusEl.style.color = "#f87171";
-            document.getElementById('queue-container').innerHTML = '<p class="text-center text-slate-500 mt-10">Conexão perdida.</p>';
-        });
-
-        peerConn.on('error', (err) => {
-            clearTimeout(timeout);
-            statusEl.innerText = "Erro: Não foi possível alcançar o PC.";
-            statusEl.style.color = "#f87171";
-            console.error("Erro na conexão com o host:", err);
-        });
-    });
-
-    peer.on('error', (err) => {
-        clearTimeout(timeout);
-        statusEl.innerText = "Erro de Internet: " + err.type;
-        statusEl.style.color = "#f87171";
-        console.error("Erro no Peer do celular:", err);
-    });
-
-    window.sendCmd = (cmd) => { if (peerConn && peerConn.open) peerConn.send({ cmd: cmd }); };
-    window.projectItem = (item) => { if (peerConn && peerConn.open) peerConn.send({ cmd: 'PROJECT', item: item }); };
-
-    function handleHostData(data) {
-        if (data.type === 'STATE') {
+            
             document.getElementById('title-display').innerText = data.activeTitle;
             renderQueue(data.setlist, data.currentHymnKey);
+            
             let flags = [];
             if (data.isBlank) flags.push('<span class="text-red-400">⬛ TELA PRETA</span>');
             if (data.isFrozen) flags.push('<span class="text-amber-400">❄️ CONGELADO</span>');
             if (data.dimActive) flags.push('<span class="text-indigo-400">🌙 ESCURECIDO</span>');
             if (data.showClock) flags.push('<span class="text-emerald-400">⏰ RELÓGIO</span>');
             document.getElementById('flags').innerHTML = flags.join(' | ');
+        } else {
+            statusEl.innerText = "Sala não encontrada.";
+            statusEl.style.color = "#f87171";
         }
-    }
+    });
+
+    window.sendCmd = (cmd) => { roomRef.child('command').set({ cmd: cmd }); };
+    window.projectItem = (item) => { roomRef.child('command').set({ cmd: 'PROJECT', item: item }); };
 
     function renderQueue(setlist, currentKey) {
         const c = document.getElementById('queue-container');
