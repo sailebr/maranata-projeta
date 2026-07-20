@@ -33,13 +33,20 @@ function handleFastBibleSearch(){
     let bookQuery = val;
     let chap = null, verse = null;
     
-    let m = val.match(/^([1-3]?\s?[a-zA-ZÀ-ÿ]+)[\s:.]*(\d+)?[\s:.]*(\d+)?$/);
+    let m = val.match(/^(.*?)[\s:.-]+(\d+)(?:[\s:.-]+(\d+))?$/i);
     if (m) {
         bookQuery = m[1].trim();
-        if (m[2]) chap = parseInt(m[2]);
+        chap = parseInt(m[2]);
         if (m[3]) verse = parseInt(m[3]);
     } else {
-        return; 
+        m = val.match(/^(\D+?)(\d+)(?::(\d+))?$/i);
+        if (m) {
+            bookQuery = m[1].trim();
+            chap = parseInt(m[2]);
+            if (m[3]) verse = parseInt(m[3]);
+        } else {
+            bookQuery = val;
+        }
     }
     
     if (!bookQuery) return;
