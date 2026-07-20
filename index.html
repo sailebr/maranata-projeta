@@ -205,7 +205,7 @@
                 
                 <div class="flex gap-1 border-r border-slate-700 pr-1.5">
                     <button onclick="setAlert('Dono do veículo placa [   ] favor comparecer à portaria')" tabindex="-1" class="bg-slate-800 text-slate-300 hover:text-white text-[9px] px-2 py-1 rounded transition" title="Veículo"><i class="fa-solid fa-car"></i></button>
-                    <button onclick="setAlert('Mãe da criança [   ] favor comparecer à salinha')" tabindex="-1" class="bg-slate-800 text-slate-300 hover:text-white text-[9px] px-2 py-1 rounded transition" title="Criança"><i class="fa-solid fa-child"></i></button>
+                    <button onclick="setAlert('Mãe da criança [   ] favor comparecer à salinha')" tabindex="-1" class="bg-slate-800 text-slate-300 hover:text-white text-[9px] px 2 py-1 rounded transition" title="Criança"><i class="fa-solid fa-child"></i></button>
                 </div>
                 
                 <button onclick="sendPersistentAlert()" tabindex="-1" class="bg-red-700 hover:bg-red-600 text-white px-3 py-1 rounded text-[9px] font-bold shadow transition"><i class="fa-solid fa-paper-plane mr-1"></i>Enviar</button>
@@ -294,7 +294,7 @@ const BIBLE_ABBREV_MAP = {
     'ecl': 20, 'ct': 21, 'can': 21, 'cant': 21, 'is': 22, 'isa': 22, 'jr': 23, 'jer': 23, 'lm': 24,
     'lam': 24, 'ez': 25, 'eze': 25, 'dn': 26, 'dan': 26, 'os': 27, 'ose': 27, 'jl': 28, 'joe': 28,
     'am': 29, 'amós': 29, 'ob': 30, 'obd': 30, 'jn': 31, 'jon': 31, 'mq': 32, 'miq': 32, 'na': 33,
-    'naum': 33, 'hc': 34, 'hab': 34, 'sf': 35, 'sof': 35, 'ag': 36, 'age': 36, 'zc': 37, 'zac': 37,
+    'naum': 33, 'hc': 34, 'hab': 34, 'zf': 35, 'sof': 35, 'ag': 36, 'age': 36, 'zc': 37, 'zac': 37,
     'ml': 38, 'mal': 38, 'mt': 39, 'mat': 39, 'mc': 40, 'mar': 40, 'marc': 40, 'lc': 41, 'luc': 41, 'jo': 42, 'joão': 42, 'joao': 42,
     'at': 43, 'atos': 43, 'rm': 44, 'rom': 44, '1co': 45, '1 co': 45, '1cor': 45,
     '2co': 46, '2 co': 46, '2cor': 46, 'gl': 47, 'gál': 47, 'gal': 47, 'ef': 48, 'efé': 48, 'efe': 48,
@@ -399,14 +399,24 @@ function closeHelpModal() { document.getElementById('help-modal').classList.add(
 const getBaseFontSize = c => { if (!c || c.clientHeight === 0) return 40; return c.clientHeight * 0.07; };
 
 function adjustFontSize(c, t, base, r) {
-    if (!c || !t) return; const b = base || getBaseFontSize(c);
-    t.style.whiteSpace = 'normal'; t.style.wordBreak = 'break-word'; t.style.fontSize = b + 'px';
+    if (!c || !t) return; 
+    const b = base || getBaseFontSize(c);
+    t.style.whiteSpace = 'normal'; 
+    t.style.wordBreak = 'break-word'; 
+    t.style.fontSize = b + 'px';
     if (r) r.style.fontSize = b * 0.6 + 'px';
+    
     let s = 0, ts = Math.max(12, b), cH = c.clientHeight, cW = c.clientWidth;
+    
     while ((c.scrollHeight > cH + 5 || c.scrollWidth > cW + 5) && ts > 12 && s < 60) {
-        ts *= 0.95; t.style.fontSize = ts + 'px'; if (r) r.style.fontSize = ts * 0.6 + 'px'; s++;
+        ts *= 0.95; 
+        t.style.fontSize = ts + 'px'; 
+        if (r) r.style.fontSize = ts * 0.6 + 'px'; 
+        s++;
+        void c.offsetHeight;
     }
 }
+
 function normalizeForSearch(str) { if (!str) return ""; return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9\s]/g, "").toLowerCase().trim(); }
 function escapeHtml(str) { return str.replace(/[&<>]/g, m => m === '&' ? '&amp;' : (m === '<' ? '&lt;' : '&gt;')); }
 function showToast(msg) { let t = document.createElement('div'); t.className = 'toast'; t.innerText = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2500); }
@@ -440,10 +450,17 @@ async function updateLocalPreview() {
     let newHtml = getCurrentDisplayHTML();
     if (dimActive && !isBlank && currentProjectedType !== 'gallery') { newHtml = `<div style="opacity:${dimOpacity}; width:100%; height:100%;">${newHtml}</div>`; }
     if (newHtml !== lastConsoleHtml) { pc.innerHTML = newHtml; lastConsoleHtml = newHtml; }
-    if (currentProjectedType === 'biblia' && !isBlank && !isFrozen) { const c = pc.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); }
-    if (currentProjectedType === 'louvor' && currentHymn && currentHymn.isTextual && !isBlank && !isFrozen) { const c = pc.querySelector('.preview-textual'); if (c) adjustFontSize(c, c.querySelector('.textual-content'), getBaseFontSize(c)*1.2, c.querySelector('.textual-title')); }
+    void pc.offsetHeight;
+    if (currentProjectedType === 'biblia' && !isBlank && !isFrozen) { 
+        const c = pc.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); 
+        if (c && te) { adjustFontSize(c, te, getBaseFontSize(c), re); } 
+    }
+    if (currentProjectedType === 'louvor' && currentHymn && currentHymn.isTextual && !isBlank && !isFrozen) { 
+        const c = pc.querySelector('.preview-textual'); 
+        if (c) { adjustFontSize(c, c.querySelector('.textual-content'), getBaseFontSize(c)*1.2, c.querySelector('.textual-title')); } 
+    }
     const defTxtLocal = pc.querySelector('.default-msg-text');
-    if (defTxtLocal) defTxtLocal.style.fontSize = (pc.clientHeight * 0.08) + 'px';
+    if (defTxtLocal) { defTxtLocal.style.fontSize = (pc.clientHeight * 0.08) + 'px'; }
     updateStatusBadge();
 }
 window.addEventListener('resize', updateLocalPreview);
@@ -475,27 +492,23 @@ function initBroadcastChannel() {
                     root.appendChild(clockPlaceholder);
                 }
                 contentWrapper.innerHTML = e.data.html;
-                
-                const safeAdjust = (selector, textSel, refSel, baseMult) => {
-                    requestAnimationFrame(() => { 
-                        requestAnimationFrame(() => { 
-                            const c = contentWrapper.querySelector(selector); 
-                            const te = c?.querySelector(textSel); 
-                            const re = refSel ? c?.querySelector(refSel) : null; 
-                            if (c && te) adjustFontSize(c, te, getBaseFontSize(c) * (baseMult||1), re); 
-                        }); 
-                    });
-                };
+                void contentWrapper.offsetHeight;
 
-                if (e.data.html.includes('preview-bible')) safeAdjust('.preview-bible', '.verse-text-projector', '.verse-ref-projector', 1);
-                if (e.data.html.includes('preview-textual')) safeAdjust('.preview-textual', '.textual-content', '.textual-title', 1.2);
+                if (e.data.html.includes('preview-bible')) {
+                    const c = contentWrapper.querySelector('.preview-bible'); 
+                    const te = c?.querySelector('.verse-text-projector'); 
+                    const re = c?.querySelector('.verse-ref-projector'); 
+                    if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re);
+                }
+                if (e.data.html.includes('preview-textual')) {
+                    const c = contentWrapper.querySelector('.preview-textual'); 
+                    const te = c?.querySelector('.textual-content'); 
+                    const re = c?.querySelector('.textual-title'); 
+                    if (c && te) adjustFontSize(c, te, getBaseFontSize(c) * 1.2, re);
+                }
                 if (e.data.html.includes('default-msg-text')) { 
-                    requestAnimationFrame(() => { 
-                        requestAnimationFrame(() => { 
-                            const dt = contentWrapper.querySelector('.default-msg-text'); 
-                            if (dt) dt.style.fontSize = (root.clientHeight * 0.08) + 'px'; 
-                        }); 
-                    });
+                    const dt = contentWrapper.querySelector('.default-msg-text'); 
+                    if (dt) dt.style.fontSize = (root.clientHeight * 0.08) + 'px'; 
                 }
                 
                 let alertDiv = root.querySelector('.projector-alert');
