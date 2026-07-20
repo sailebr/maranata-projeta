@@ -34,7 +34,10 @@ function handleAddShortcut(e){e.preventDefault();let b=document.getElementById('
 function handleSearchClear(e,k){e.preventDefault();document.activeElement?.blur();if(k==='F8')clearProjectionScreen();let b=document.getElementById('tab-content-biblia'),l=document.getElementById('tab-content-louvor');if(b&&!b.classList.contains('hidden')){document.getElementById('bible-fast-search').value='';if(k==='F3'){document.getElementById('bible-book').value='';loadChapters();document.getElementById('bible-fast-search').focus();showToast("Busca limpa")}else{document.getElementById('bible-fast-search').focus();handleFastBibleSearch();showToast("Busca limpa")}}else if(l&&!l.classList.contains('hidden')){document.getElementById('search-input').value='';document.getElementById('search-input').focus();if(k==='F3')filterHymns();showToast(k==='F8'?"Tela limpa":"Busca limpa")}}
 document.addEventListener('contextmenu',function(e){e.preventDefault()},false);
 window.addEventListener('keydown',(e)=>{
-    if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&(e.key==='I'||e.key==='i'||e.key==='J'||e.key==='j'||e.key==='C'||e.key==='c'))||(e.ctrlKey&&(e.key==='u'||e.key==='U'))){e.preventDefault();return false}
+    // Bloqueio de teclas do navegador (F1 a F10, exceto F2, F3, F8, F9 que o sistema usa. F11 fica livre para tela cheia)
+    if(['F1','F4','F5','F6','F7','F10'].includes(e.key) || e.key==='F12' || (e.ctrlKey&&e.shiftKey&&(e.key==='I'||e.key==='i'||e.key==='J'||e.key==='j'||e.key==='C'||e.key==='c')) || (e.ctrlKey&&(e.key==='u'||e.key==='U'))){
+        e.preventDefault(); return false;
+    }
     if(e.code==='Escape'){if(AppState.persistentAlertText){dismissAlert()}else if(!document.getElementById('temp-hymn-modal').classList.contains('hidden')){closeTempHymnModal()}else if(!document.getElementById('help-modal').classList.contains('hidden')){closeHelpModal()}else{return}e.preventDefault();return}
     if(e.ctrlKey||e.metaKey||e.altKey)return;
     let aIsSI=document.activeElement&&document.activeElement.classList.contains('setlist-item'),aIsHI=document.activeElement&&document.activeElement.classList.contains('history-item');
