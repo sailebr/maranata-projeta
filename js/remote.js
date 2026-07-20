@@ -2,7 +2,32 @@ function startRemoteServer() {
     if (typeof Peer === 'undefined') { showToast("Erro ao carregar módulo de rede."); return; }
     if (AppState.peer) AppState.peer.destroy();
     
-    AppState.peer = new Peer({ debug: 1 });
+    const peerConfig = {
+        debug: 1,
+        config: {
+            'iceServers': [
+                { urls: 'stun:stun.l.google.com:19302' },
+                { urls: 'stun:stun1.l.google.com:19302' },
+                {
+                    urls: 'turn:openrelay.metered.ca:80',
+                    username: 'openrelayproject',
+                    credential: 'openrelayproject'
+                },
+                {
+                    urls: 'turn:openrelay.metered.ca:443',
+                    username: 'openrelayproject',
+                    credential: 'openrelayproject'
+                },
+                {
+                    urls: 'turn:openrelay.metered.ca:443?transport=tcp',
+                    username: 'openrelayproject',
+                    credential: 'openrelayproject'
+                }
+            ]
+        }
+    };
+
+    AppState.peer = new Peer(peerConfig);
     
     AppState.peer.on('open', (id) => {
         const url = new URL(location.href);
@@ -76,7 +101,7 @@ function initRemoteControl(hostId) {
         <header class="bg-slate-900 p-3 text-center shadow-md shrink-0">
             <h1 class="text-lg font-black text-indigo-400">MARANATA PROJETA</h1>
             <div id="status-bar" class="text-xs text-slate-400 mt-1 flex flex-col justify-center gap-1 items-center">
-                <span id="conn-status">Conectando...</span>
+                <span id="conn-status">Iniciando módulo de rede...</span>
                 <span id="title-display" class="font-bold text-white truncate max-w-[80vw]"></span>
             </div>
             <div id="flags" class="flex justify-center gap-2 mt-1 text-xs"></div>
@@ -99,19 +124,45 @@ function initRemoteControl(hostId) {
     `;
 
     let peerConn = null;
-    const peer = new Peer({ debug: 1 });
-    
+    const peerConfig = {
+        debug: 1,
+        config: {
+            'iceServers': [
+                { urls: 'stun:stun.l.google.com:19302' },
+                { urls: 'stun:stun1.l.google.com:19302' },
+                {
+                    urls: 'turn:openrelay.metered.ca:80',
+                    username: 'openrelayproject',
+                    credential: 'openrelayproject'
+                },
+                {
+                    urls: 'turn:openrelay.metered.ca:443',
+                    username: 'openrelayproject',
+                    credential: 'openrelayproject'
+                },
+                {
+                    urls: 'turn:openrelay.metered.ca:443?transport=tcp',
+                    username: 'openrelayproject',
+                    credential: 'openrelayproject'
+                }
+            ]
+        }
+    };
+
+    const peer = new Peer(peerConfig);
     const statusEl = document.getElementById('conn-status');
     
-    // Tempo limite: Se em 10 segundos não conectar, avisa o usuário
     const timeout = setTimeout(() => {
-        if (statusEl.innerText === 'Conectando...') {
+        if (statusEl.innerText.includes("...")) {
             statusEl.innerText = "Falha: Rede bloqueou a conexão.";
             statusEl.style.color = "#f87171";
         }
-    }, 10000);
+    }, 15000);
 
     peer.on('open', () => {
+        statusEl.innerText = "Localizando o PC...";
+        statusEl.style.color = "#94a3b8";
+        
         peerConn = peer.connect(hostId, { reliable: true });
         
         peerConn.on('open', () => {
