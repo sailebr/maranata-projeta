@@ -2,143 +2,25 @@ function getTempHymns() { try { return JSON.parse(localStorage.getItem('maranata
 function saveTempHymns(h) { localStorage.setItem('maranata_temp_hymns', JSON.stringify(h)); }
 function addTempHymn(h) { let t = getTempHymns(); t.push(h); saveTempHymns(t); loadHymnsFromLocalStorage(); switchLibrary(); }
 function removeTempHymn(k) { let t = getTempHymns().filter(h => h.db_key !== k); saveTempHymns(t); loadHymnsFromLocalStorage(); switchLibrary(); if (AppState.currentHymn && AppState.currentHymn.db_key === k) clearProjectionScreen(); showToast("Hino temporário removido"); }
-
-function editTempHymn(k) {
-    let h = getTempHymns().find(x => x.db_key === k); if(!h) return;
-    document.getElementById('temp-hymn-title').value = h.title;
-    let l = '';
-    for(let i=0; i<h.slidesText.length; i++){ let s = h.slidesText[i]; l += (i===0 ? s.replace(/^#.*#\n\n/,'') : s) + '\n\n'; }
-    document.getElementById('temp-hymn-lyrics').value = l.trim();
-    document.getElementById('temp-hymn-modal').setAttribute('data-editing', k);
-    document.getElementById('temp-modal-title').innerText = 'Editar Louvor Temporário';
-    openTempHymnModal();
-}
-
-function openTempHymnModal() { 
-    document.getElementById('temp-hymn-modal').classList.remove('hidden'); 
-    document.getElementById('temp-hymn-modal').classList.add('flex');
-    if (!document.getElementById('temp-hymn-modal').hasAttribute('data-editing')) document.getElementById('temp-modal-title').innerText = 'Novo Louvor Temporário';
-}
-
-function closeTempHymnModal() { 
-    document.getElementById('temp-hymn-modal').classList.add('hidden'); 
-    document.getElementById('temp-hymn-modal').classList.remove('flex');
-    document.getElementById('temp-hymn-modal').removeAttribute('data-editing');
-    document.getElementById('temp-hymn-title').value = '';
-    document.getElementById('temp-hymn-lyrics').value = '';
-    document.getElementById('temp-modal-title').innerText = 'Novo Louvor Temporário';
-}
-
+function editTempHymn(k) { let h = getTempHymns().find(x => x.db_key === k); if(!h) return; document.getElementById('temp-hymn-title').value = h.title; let l = ''; for(let i=0; i<h.slidesText.length; i++){ let s = h.slidesText[i]; l += (i===0 ? s.replace(/^#.*#\n\n/,'') : s) + '\n\n'; } document.getElementById('temp-hymn-lyrics').value = l.trim(); document.getElementById('temp-hymn-modal').setAttribute('data-editing', k); document.getElementById('temp-modal-title').innerText = 'Editar Louvor Temporário'; openTempHymnModal(); }
+function openTempHymnModal() { document.getElementById('temp-hymn-modal').classList.remove('hidden'); document.getElementById('temp-hymn-modal').classList.add('flex'); if (!document.getElementById('temp-hymn-modal').hasAttribute('data-editing')) document.getElementById('temp-modal-title').innerText = 'Novo Louvor Temporário'; }
+function closeTempHymnModal() { document.getElementById('temp-hymn-modal').classList.add('hidden'); document.getElementById('temp-hymn-modal').classList.remove('flex'); document.getElementById('temp-hymn-modal').removeAttribute('data-editing'); document.getElementById('temp-hymn-title').value = ''; document.getElementById('temp-hymn-lyrics').value = ''; document.getElementById('temp-modal-title').innerText = 'Novo Louvor Temporário'; }
 function safeDoubleClickHandler(cb) { if(AppState.isFrozen){ showToast("Ação Bloqueada: a tela está congelada."); return; } cb(); }
-
-function saveTempHymn() {
-    let t = document.getElementById('temp-hymn-title').value.trim(), l = document.getElementById('temp-hymn-lyrics').value.trim();
-    if (!t || !l) { alert("Preencha título e letra."); return; }
-    let p = l.split(/\n\s*\n/), s = [];
-    if (p.length) { s.push(`#${t}#\n\n${p[0].trim()}`); for(let i=1;i<p.length;i++) if(p[i].trim()) s.push(p[i].trim()); } else s.push(`#${t}#\n\n${l.trim()}`);
-    let ek = document.getElementById('temp-hymn-modal').getAttribute('data-editing');
-    if (ek) {
-        let th = getTempHymns(), idx = th.findIndex(h => h.db_key === ek);
-        if (idx !== -1) {
-            th[idx].title = t; th[idx].slidesText = s; th[idx].qtd_slides = s.length;
-            saveTempHymns(th); loadHymnsFromLocalStorage(); switchLibrary();
-            if (AppState.currentHymn && AppState.currentHymn.db_key === ek) {
-                AppState.currentHymn = AppState.activeHymns.find(h => h.db_key === ek);
-                if (AppState.currentHymn && AppState.currentSlideIndex >= AppState.currentHymn.qtd_slides) AppState.currentSlideIndex = 0;
-                renderSlidesGrid(AppState.currentHymn); updateLocalPreview(); sendStateToProjector();
-            }
-            showToast(`"${t}" updated`);
-        }
-    } else {
-        let ex = getTempHymns(), mid = ex.reduce((mx,h) => Math.max(mx, parseInt(h.id)||0), 0), nid = String(mid+1).padStart(3,'0');
-        addTempHymn({db_key: `temp_${nid}`, id: nid, title: t, library: 'adicionado', isTextual: true, slidesText: s, qtd_slides: s.length, temporary: true});
-        showToast(`"${t}" adicionado temporariamente`);
-    }
-    closeTempHymnModal();
-}
-
+function saveTempHymn() { let t = document.getElementById('temp-hymn-title').value.trim(), l = document.getElementById('temp-hymn-lyrics').value.trim(); if (!t || !l) { alert("Preencha título e letra."); return; } let p = l.split(/\n\s*\n/), s = []; if (p.length) { s.push(`#${t}#\n\n${p[0].trim()}`); for(let i=1;i<p.length;i++) if(p[i].trim()) s.push(p[i].trim()); } else s.push(`#${t}#\n\n${l.trim()}`); let ek = document.getElementById('temp-hymn-modal').getAttribute('data-editing'); if (ek) { let th = getTempHymns(), idx = th.findIndex(h => h.db_key === ek); if (idx !== -1) { th[idx].title = t; th[idx].slidesText = s; th[idx].qtd_slides = s.length; saveTempHymns(th); loadHymnsFromLocalStorage(); switchLibrary(); if (AppState.currentHymn && AppState.currentHymn.db_key === ek) { AppState.currentHymn = AppState.activeHymns.find(h => h.db_key === ek); if (AppState.currentHymn && AppState.currentSlideIndex >= AppState.currentHymn.qtd_slides) AppState.currentSlideIndex = 0; renderSlidesGrid(AppState.currentHymn); updateLocalPreview(); sendStateToProjector(); } showToast(`"${t}" updated`); } } else { let ex = getTempHymns(), mid = ex.reduce((mx,h) => Math.max(mx, parseInt(h.id)||0), 0), nid = String(mid+1).padStart(3,'0'); addTempHymn({db_key: `temp_${nid}`, id: nid, title: t, library: 'adicionado', isTextual: true, slidesText: s, qtd_slides: s.length, temporary: true}); showToast(`"${t}" adicionado temporariamente`); } closeTempHymnModal(); }
 function getImageURL(h, i) { let s = i+1, f = `slide_${String(s).padStart(2,'0')}.${h.format||'jpg'}`, fo = (h.folder||'').replace(/–/g,'-').trim(); return toAbsoluteURL(`${libraryPaths[h.library]||''}${fo}/${f}`.replace(/\/\/+/g,'/')); }
-
-function formatHymnText(t) { 
-    if(!t) return ''; 
-    let e = escapeHtml(t); 
-    e = e.replace(/\((.*?)\)/g, (m,i) => { let w = i.trim().toUpperCase(); if(['CORO','INSTRUMENTOS','INTRO','FINAL'].includes(w)) return `<span class="text-[#fbbf24] font-black">${w}</span>`; return `<span class="text-[#fbbf24] font-black">(${w})</span>`; }); 
-    e = e.replace(/\s*\\\s*/g,'<br><br>'); 
-    return e.replace(/\n/g,'<br>'); 
-}
-
+function formatHymnText(t) { if(!t) return ''; let e = escapeHtml(t); e = e.replace(/\((.*?)\)/g, (m,i) => { let w = i.trim().toUpperCase(); if(['CORO','INSTRUMENTOS','INTRO','FINAL'].includes(w)) return `<span class="text-[#fbbf24] font-black">${w}</span>`; return `<span class="text-[#fbbf24] font-black">(${w})</span>`; }); e = e.replace(/\s*\\\s*/g,'<br><br>'); return e.replace(/\n/g,'<br>'); }
 function getSortedHymns(h) { const o = {coletanea:1, cia:2, avulsos:3, adicionado:4}; return h.sort((a,b) => { if(a.library !== b.library) return (o[a.library]||999) - (o[b.library]||999); return (parseInt(a.id)||0) - (parseInt(b.id)||0); }); }
-
-function loadHymnsFromLocalStorage() {
-    let all = [], sv = localStorage.getItem('maranata_hymns'); if(sv) all.push(...JSON.parse(sv).filter(h => h.library === 'adicionado'));
-    if(typeof bancoLouvores !== 'undefined') all.push(...bancoLouvores);
-    if(typeof bancoAvulsos !== 'undefined') all.push(...bancoAvulsos);
-    if(typeof bancoCias !== 'undefined') all.push(...bancoCias); 
-    if(typeof bancoAdd !== 'undefined') { bancoAdd.forEach(i => { let id = i.id ? String(i.id) : null, t = i.titulo || i.title; if(id && t) { all.push({db_key: `adicionado_${id}`, id, title: t, library: 'adicionado', folder: i.pasta || i.folder || '', qtd_slides: i.qtd_slides, format: i.formato || i.format || 'jpg', isTextual: i.isTextual || false, slidesText: i.slidesText || []}); } }); }
-    let th = getTempHymns(); all.push(...th);
-    let m = new Map(); for(let h of all) if(!m.has(h.db_key)) m.set(h.db_key, h);
-    AppState.activeHymns = Array.from(m.values()); saveHymnsToLocalStorage(); switchLibrary();
-}
-
+function loadHymnsFromLocalStorage() { let all = [], sv = localStorage.getItem('maranata_hymns'); if(sv) all.push(...JSON.parse(sv).filter(h => h.library === 'adicionado')); if(typeof bancoLouvores !== 'undefined') all.push(...bancoLouvores); if(typeof bancoAvulsos !== 'undefined') all.push(...bancoAvulsos); if(typeof bancoCias !== 'undefined') all.push(...bancoCias); if(typeof bancoAdd !== 'undefined') { bancoAdd.forEach(i => { let id = i.id ? String(i.id) : null, t = i.titulo || i.title; if(id && t) { all.push({db_key: `adicionado_${id}`, id, title: t, library: 'adicionado', folder: i.pasta || i.folder || '', qtd_slides: i.qtd_slides, format: i.formato || i.format || 'jpg', isTextual: i.isTextual || false, slidesText: i.slidesText || []}); } }); } let th = getTempHymns(); all.push(...th); let m = new Map(); for(let h of all) if(!m.has(h.db_key)) m.set(h.db_key, h); AppState.activeHymns = Array.from(m.values()); saveHymnsToLocalStorage(); switchLibrary(); }
 function saveHymnsToLocalStorage() { let p = AppState.activeHymns.filter(h => h.library === 'adicionado' && !h.temporary); localStorage.setItem('maranata_hymns', JSON.stringify(p)); }
 function switchLibrary() { let l = document.getElementById('library-selector').value, f = l === 'all' ? AppState.activeHymns : AppState.activeHymns.filter(h => h.library === l); renderHymnsList(getSortedHymns(f)); }
-
 let searchDebounceTimer = null;
-function filterHymns() { 
-    clearTimeout(searchDebounceTimer);
-    searchDebounceTimer = setTimeout(() => {
-        let t = normalizeForSearch(document.getElementById('search-input').value), l = document.getElementById('library-selector').value, b = l === 'all' ? AppState.activeHymns : AppState.activeHymns.filter(h => h.library === l); 
-        if(t) b = b.filter(h => normalizeForSearch(h.title).includes(t) || (h.isTextual && h.slidesText.some(s => normalizeForSearch(s).includes(t)))); 
-        renderHymnsList(getSortedHymns(b));
-    }, 150);
-}
-
+function filterHymns() { clearTimeout(searchDebounceTimer); searchDebounceTimer = setTimeout(() => { let t = normalizeForSearch(document.getElementById('search-input').value), l = document.getElementById('library-selector').value, b = l === 'all' ? AppState.activeHymns : AppState.activeHymns.filter(h => h.library === l); if(t) b = b.filter(h => normalizeForSearch(h.title).includes(t) || (h.isTextual && h.slidesText.some(s => normalizeForSearch(s).includes(t)))); renderHymnsList(getSortedHymns(b)); }, 150); }
 function renderHymnsList(h) { let c = document.getElementById('hymns-list'); AppState.currentHymnsRenderQueue = h; AppState.hymnsRenderIndex = 0; if (!h.length) { c.innerHTML = '<div class="text-center text-slate-600 text-[10px] py-3">Nenhum resultado</div>'; return; } c.innerHTML = ''; c.removeEventListener('scroll', handleHymnsScroll); c.addEventListener('scroll', handleHymnsScroll); renderNextHymnsBatch(); }
 function handleHymnsScroll(e) { let c = e.target; if (c.scrollTop + c.clientHeight >= c.scrollHeight - 50) renderNextHymnsBatch(); }
-function renderNextHymnsBatch() {
-    if (AppState.hymnsRenderIndex >= AppState.currentHymnsRenderQueue.length) return; let c = document.getElementById('hymns-list'), f = document.createDocumentFragment(), e = Math.min(AppState.hymnsRenderIndex + HYMNS_PER_PAGE, AppState.currentHymnsRenderQueue.length);
-    for (let i = AppState.hymnsRenderIndex; i < e; i++) {
-        let h = AppState.currentHymnsRenderQueue[i], d = document.createElement('div'); d.className = "flex justify-between items-center py-2 px-2.5 mb-1 bg-slate-900/60 rounded-md hover:bg-slate-800 cursor-pointer group border border-slate-800/30 transition-colors";
-        d.onclick = (e) => { if(e.target.closest('button')) return; previewHymn(h.db_key); };
-        d.ondblclick = (e) => { if(e.target.closest('button')) return; addToSetlist(h.db_key); };
-        let a = '';
-        if (h.temporary) { a = `<button onclick="event.stopPropagation();editTempHymn('${h.db_key}')" tabindex="-1" class="text-indigo-400 hover:text-indigo-300 mx-1" title="Editar temporário"><i class="fa-regular fa-pen-to-square text-[13px]"></i></button><button onclick="event.stopPropagation();removeTempHymn('${h.db_key}')" tabindex="-1" class="text-red-400 hover:text-red-300 mx-1" title="Remover temporário"><i class="fa-regular fa-trash-can text-[13px]"></i></button>`; }
-        let b = ''; if (document.getElementById('library-selector').value === 'all') { let cor = h.library === 'coletanea' ? 'text-blue-400 border-blue-800/50' : (h.library === 'cia' ? 'text-pink-400 border-pink-800/50' : (h.library === 'avulsos' ? 'text-emerald-400 border-emerald-800/50' : 'text-amber-400 border-amber-800/50')), sg = h.library === 'coletanea' ? 'COL' : (h.library === 'cia' ? 'CIA' : (h.library === 'avulsos' ? 'AVU' : 'ADD')); b = `<span class="ml-2 text-[8px] font-black px-1.5 py-0.5 rounded border ${cor} bg-slate-950">${sg}</span>`; }
-        d.innerHTML = `<div class="flex-1 flex items-center min-w-0 overflow-hidden pointer-events-none"><span class="text-[11px] font-bold text-slate-200 uppercase truncate leading-tight">${h.title}</span>${b}</div><div class="flex disables-context-menu items-center">${a}<button onclick="addToSetlist('${h.db_key}');event.stopPropagation();" tabindex="-1" class="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-white ml-3 transition-opacity" title="Adicionar à Fila"><i class="fa-solid fa-plus text-[14px]"></i></button></div>`;
-        f.appendChild(d);
-    }
-    c.appendChild(f); AppState.hymnsRenderIndex = e;
-}
-
+function renderNextHymnsBatch() { if (AppState.hymnsRenderIndex >= AppState.currentHymnsRenderQueue.length) return; let c = document.getElementById('hymns-list'), f = document.createDocumentFragment(), e = Math.min(AppState.hymnsRenderIndex + HYMNS_PER_PAGE, AppState.currentHymnsRenderQueue.length); for (let i = AppState.hymnsRenderIndex; i < e; i++) { let h = AppState.currentHymnsRenderQueue[i], d = document.createElement('div'); d.className = "flex justify-between items-center py-2 px-2.5 mb-1 bg-slate-900/60 rounded-md hover:bg-slate-800 cursor-pointer group border border-slate-800/30 transition-colors"; d.onclick = (e) => { if(e.target.closest('button')) return; previewHymn(h.db_key); }; d.ondblclick = (e) => { if(e.target.closest('button')) return; addToSetlist(h.db_key); }; let a = ''; if (h.temporary) { a = `<button onclick="event.stopPropagation();editTempHymn('${h.db_key}')" tabindex="-1" class="text-indigo-400 hover:text-indigo-300 mx-1" title="Editar temporário"><i class="fa-regular fa-pen-to-square text-[13px]"></i></button><button onclick="event.stopPropagation();removeTempHymn('${h.db_key}')" tabindex="-1" class="text-red-400 hover:text-red-300 mx-1" title="Remover temporário"><i class="fa-regular fa-trash-can text-[13px]"></i></button>`; } let b = ''; if (document.getElementById('library-selector').value === 'all') { let cor = h.library === 'coletanea' ? 'text-blue-400 border-blue-800/50' : (h.library === 'cia' ? 'text-pink-400 border-pink-800/50' : (h.library === 'avulsos' ? 'text-emerald-400 border-emerald-800/50' : 'text-amber-400 border-amber-800/50')), sg = h.library === 'coletanea' ? 'COL' : (h.library === 'cia' ? 'CIA' : (h.library === 'avulsos' ? 'AVU' : 'ADD')); b = `<span class="ml-2 text-[8px] font-black px-1.5 py-0.5 rounded border ${cor} bg-slate-950">${sg}</span>`; } d.innerHTML = `<div class="flex-1 flex items-center min-w-0 overflow-hidden pointer-events-none"><span class="text-[11px] font-bold text-slate-200 uppercase truncate leading-tight">${h.title}</span>${b}</div><div class="flex disables-context-menu items-center">${a}<button onclick="addToSetlist('${h.db_key}');event.stopPropagation();" tabindex="-1" class="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-white ml-3 transition-opacity" title="Adicionar à Fila"><i class="fa-solid fa-plus text-[14px]"></i></button></div>`; f.appendChild(d); } c.appendChild(f); AppState.hymnsRenderIndex = e; }
 function previewHymn(k) { let h = AppState.activeHymns.find(x => x.db_key === k); if(!h) return; if(AppState.isGalleryMode) toggleGalleryMode(); renderSlidesGrid(h); updateLocalPreview(); atualizarDestaqueSetlist(k); AppState.lastPreviewedHymnDbKey = k; }
-
-async function selectHymnFromSetlist(k) { 
-    if (AppState.isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; } 
-    document.activeElement?.blur(); 
-    let h = AppState.activeHymns.find(x => x.db_key === k); if(!h) return; 
-    if(AppState.isGalleryMode) toggleGalleryMode(); 
-    AppState.isBlank = false; AppState.currentProjectedType = 'louvor'; AppState.currentHymn = h; AppState.currentSlideIndex = 0; 
-    addToHistory({type:'hymn', db_key: h.db_key, id: h.id, title: h.title, library: h.library, isTextual: h.isTextual||false, slidesText: h.slidesText}); 
-    document.getElementById('active-hymn-title').innerText = h.title; 
-    await renderSlidesGrid(AppState.currentHymn); await updateLocalPreview(); await sendStateToProjector(); scrollToActiveSlide(); updateButtonsUI(); atualizarDestaqueSetlist(k); 
-}
-
-async function renderSlidesGrid(h) { 
-    let g = document.getElementById('slides-grid'); if(!h){ g.innerHTML=''; updateRightPanelTitle(); return; } 
-    g.innerHTML=''; updateRightPanelTitle(h); 
-    for(let i=1;i<=h.qtd_slides;i++){ 
-        let a = (h === AppState.currentHymn && i-1 === AppState.currentSlideIndex && AppState.currentProjectedType === 'louvor'), d = document.createElement('div'); 
-        d.className = `slide-thumb p-1.5 rounded-lg border transition-all cursor-pointer shadow-sm overflow-hidden relative ${a?'active bg-indigo-900/60 border-indigo-400 ring-2 ring-indigo-400':'bg-slate-800/40 border-slate-700/50 hover:bg-slate-700 hover:border-slate-500'}`; 
-        d.onclick = async() => { 
-            if(h === AppState.currentHymn){ AppState.currentProjectedType='louvor'; AppState.currentSlideIndex = i-1; await renderSlidesGrid(AppState.currentHymn); await updateLocalPreview(); await sendStateToProjector(); scrollToActiveSlide(); }else showToast("Dê duplo clique na Fila para projetar"); 
-        }; 
-        let th = ''; 
-        if(h.isTextual){ let t = h.slidesText[i-1], c = t.replace(/^#.*#\n\n/,'').trim(), s = formatHymnText(c); th = `<div class="w-full h-full bg-gradient-to-br from-indigo-950 to-slate-900 rounded flex items-center justify-center p-2 relative overflow-hidden border border-slate-800/50 pointer-events-none"><div class="thumb-text text-[9px] text-white text-center font-black z-10 uppercase leading-snug">${s}</div></div>`; }else{ let u = getImageURL(h,i-1); th = `<div class="w-full h-full bg-black rounded flex items-center justify-center overflow-hidden border border-slate-800/50 pointer-events-none"><img src="${u}" data-original-src="${u}" class="w-full h-full object-contain" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20fill%3D%22%23ef4444%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3Eimagem%20n%C3%A3o%20encontrada%3C%2Ftext%3E%3C%2Fsvg%3E';console.error('[ALERTA DE DIRETÓRIO - THUMBNAIL] Arquivo não localizado: '+this.getAttribute('data-original-src'));"></div>`; } 
-        d.innerHTML = `${th}<div class="absolute bottom-2 right-2 bg-black/80 text-white text-[10px] px-2 py-0.5 rounded font-black z-20 shadow pointer-events-none">${i}</div>`; g.appendChild(d); 
-    } 
-}
-
+async function selectHymnFromSetlist(k) { if (AppState.isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; } document.activeElement?.blur(); let h = AppState.activeHymns.find(x => x.db_key === k); if(!h) return; if(AppState.isGalleryMode) toggleGalleryMode(); AppState.isBlank = false; AppState.currentProjectedType = 'louvor'; AppState.currentHymn = h; AppState.currentSlideIndex = 0; addToHistory({type:'hymn', db_key: h.db_key, id: h.id, title: h.title, library: h.library, isTextual: h.isTextual||false, slidesText: h.slidesText}); document.getElementById('active-hymn-title').innerText = h.title; await renderSlidesGrid(AppState.currentHymn); await updateLocalPreview(); await sendStateToProjector(); scrollToActiveSlide(); updateButtonsUI(); atualizarDestaqueSetlist(k); }
+async function renderSlidesGrid(h) { let g = document.getElementById('slides-grid'); if(!h){ g.innerHTML=''; updateRightPanelTitle(); return; } g.innerHTML=''; updateRightPanelTitle(h); for(let i=1;i<=h.qtd_slides;i++){ let a = (h === AppState.currentHymn && i-1 === AppState.currentSlideIndex && AppState.currentProjectedType === 'louvor'), d = document.createElement('div'); d.className = `slide-thumb p-1.5 rounded-lg border transition-all cursor-pointer shadow-sm overflow-hidden relative ${a?'active bg-indigo-900/60 border-indigo-400 ring-2 ring-indigo-400':'bg-slate-800/40 border-slate-700/50 hover:bg-slate-700 hover:border-slate-500'}`; d.onclick = async() => { if(h === AppState.currentHymn){ AppState.currentProjectedType='louvor'; AppState.currentSlideIndex = i-1; await renderSlidesGrid(AppState.currentHymn); await updateLocalPreview(); await sendStateToProjector(); scrollToActiveSlide(); }else showToast("Dê duplo clique na Fila para projetar"); }; let th = ''; if(h.isTextual){ let t = h.slidesText[i-1], c = t.replace(/^#.*#\n\n/,'').trim(), s = formatHymnText(c); th = `<div class="w-full h-full bg-gradient-to-br from-indigo-950 to-slate-900 rounded flex items-center justify-center p-2 relative overflow-hidden border border-slate-800/50 pointer-events-none"><div class="thumb-text text-[9px] text-white text-center font-black z-10 uppercase leading-snug">${s}</div></div>`; }else{ let u = getImageURL(h,i-1); th = `<div class="w-full h-full bg-black rounded flex items-center justify-center overflow-hidden border border-slate-800/50 pointer-events-none"><img src="${u}" data-original-src="${u}" class="w-full h-full object-contain" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20fill%3D%22%23ef4444%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3Eimagem%20n%C3%A3o%20encontrada%3C%2Ftext%3E%3C%2Fsvg%3E';console.error('[ALERTA DE DIRETÓRIO - THUMBNAIL] Arquivo não localizado: '+this.getAttribute('data-original-src'));"></div>`; } d.innerHTML = `${th}<div class="absolute bottom-2 right-2 bg-black/80 text-white text-[10px] px-2 py-0.5 rounded font-black z-20 shadow pointer-events-none">${i}</div>`; g.appendChild(d); } }
 function scrollToActiveSlide() { setTimeout(() => { let c = document.getElementById('slides-grid'), a = document.querySelector('#slides-grid .slide-thumb.active'); if(c&&a){ let t = a.offsetTop - c.offsetTop - (c.clientHeight/2) + (a.clientHeight/2); c.scrollTo({top:t,behavior:'smooth'}); } }, 50); }
-
 function atualizarDestaqueSetlist(r) { document.querySelectorAll('#setlist-container .setlist-item').forEach(el => el.classList.remove('projetando')); if(!r) return; let it = document.querySelectorAll('#setlist-container .setlist-item'); for(let i=0;i<it.length;i++){ if(it[i].dataset.dbkey === r || it[i].dataset.reference === r){ it[i].classList.add('projetando'); break; } } }
 function addToSetlist(k) { let h = AppState.activeHymns.find(x => x.db_key === k); if(h && !AppState.setlist.some(i => i.db_key === k)){ AppState.setlist.push({type:'hymn', db_key: h.db_key, id: h.id, title: h.title, library: h.library, isTextual: h.isTextual||false, slidesText: h.slidesText}); saveSetlist(); renderSetlist(); showToast(`"${h.title}" adicionado`); } else showToast("Já está na fila"); }
