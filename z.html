@@ -51,6 +51,8 @@
         .ctrl-btn-warning:hover { background-color: #9a3412; color: white;}
         .ctrl-btn-primary { background-color: #1e3a8a; border-color: #1e40af; color: #a5b4fc;}
         .ctrl-btn-primary:hover { background-color: #1e40af; color: white;}
+        .ctrl-btn-lema { background-color: #4c1d95; border-color: #6d28d9; color: #ddd6fe;}
+        .ctrl-btn-lema:hover { background-color: #6d28d9; color: white;}
         .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1e293b; color: white; padding: 6px 14px; border-radius: 40px; font-size: 11px; z-index: 1000; animation: fadeOut 2.5s forwards; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
         @keyframes fadeOut { 0% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
         .fade-in { animation: fadeIn 0.3s ease-out; }
@@ -178,7 +180,10 @@
                         <button id="btn-dim" onclick="toggleDim()" class="text-[8px] bg-slate-700 hover:bg-slate-600 text-slate-300 px-1.5 py-0.5 rounded font-bold transition">Ativar</button>
                     </div>
                     
-                    <button id="btn-gallery" onclick="toggleGalleryMode()" tabindex="-1" class="ctrl-btn ctrl-btn-primary w-full mt-1.5"><i class="fa-regular fa-images mr-2"></i> Galeria Externa</button>
+                    <div class="flex gap-1.5 mt-1.5">
+                        <button id="btn-gallery" onclick="toggleGalleryMode()" tabindex="-1" class="ctrl-btn ctrl-btn-primary flex-1"><i class="fa-regular fa-images mr-2"></i> Galeria</button>
+                        <button onclick="projectLema()" tabindex="-1" class="ctrl-btn ctrl-btn-lema flex-1" title="Projetar Lema da Igreja"><i class="fa-solid fa-flag mr-2"></i> Lema</button>
+                    </div>
                 </div>
             </div>
 
@@ -535,6 +540,20 @@ function updateButtonsUI() {
     let clock = document.getElementById('btn-clock'); if(showClock) { clock.classList.add('bg-red-700','text-white'); clock.classList.remove('bg-slate-800','text-emerald-400'); } else { clock.classList.remove('bg-red-700','text-white'); clock.classList.add('bg-slate-800','text-emerald-400'); }
     let freeze = document.getElementById('btn-freeze'); if(isFrozen) { freeze.classList.add('btn-freeze-active'); freeze.innerHTML = `<i class="fa-solid fa-lock mr-2"></i> DESCONGELAR`; } else { freeze.classList.remove('btn-freeze-active'); freeze.innerHTML = `<i class="fa-solid fa-snowflake mr-2"></i> Congelar`; }
     let dimBtn = document.getElementById('btn-dim'); if(dimActive) { dimBtn.classList.add('bg-amber-700','text-white'); dimBtn.classList.remove('bg-slate-700','text-slate-300'); dimBtn.innerText = 'Desativar'; } else { dimBtn.classList.remove('bg-amber-700','text-white'); dimBtn.classList.add('bg-slate-700','text-slate-300'); dimBtn.innerText = 'Ativar'; }
+}
+
+function projectLema() {
+    if (isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; }
+    document.activeElement?.blur();
+    currentProjectedType = 'gallery';
+    activeGalleryImage = toAbsoluteURL('LEMA.PNG');
+    activeGalleryImageId = 'lema_static';
+    isBlank = false;
+    document.getElementById('active-hymn-title').innerText = "LEMA";
+    addToHistory({type:'gallery', id:'lema', title:'LEMA'});
+    updateLocalPreview();
+    sendStateToProjector();
+    updateButtonsUI();
 }
 
 function switchSideTab(tab) {
