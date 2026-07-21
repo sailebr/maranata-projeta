@@ -49,7 +49,7 @@
                         <option value="coletanea">Coletânea</option><option value="cia">CIA</option><option value="avulsos">Avulsos</option><option value="adicionado">Adicionado</option>
                     </select>
                     <div class="relative mt-1">
-                        <input type="text" id="search-input" oninput="filterHymns()" placeholder="Buscar título ou letra..." class="w-full bg-slate-900 border border-slate-700 rounded p-1 pl-6 text-[9px] outline-none focus:border-indigo-500">
+                        <input type="text" id="search-input" oninput="filterHymnsDebounced()" placeholder="Buscar título ou letra..." class="w-full bg-slate-900 border border-slate-700 rounded p-1 pl-6 text-[9px] outline-none focus:border-indigo-500">
                         <i class="fa-solid fa-magnifying-glass absolute left-1.5 top-1.5 text-slate-500 text-[9px]"></i>
                     </div>
                 </div>
@@ -59,7 +59,7 @@
             <div id="tab-content-biblia" class="hidden flex-col flex-1 overflow-hidden">
                 <div class="p-1.5 border-b border-slate-800 shrink-0 space-y-1.5">
                     <div class="relative">
-                        <input type="text" id="bible-fast-search" oninput="handleFastBibleSearch()" onkeydown="handleBibleEnter(event)" placeholder="Busca Rápida (F3/F8). Ex: Jo 3 16 ou Jó 1" class="w-full bg-slate-900 border border-indigo-500/50 rounded p-1 pl-6 text-[10px] text-white font-bold outline-none focus:border-indigo-400 transition">
+                        <input type="text" id="bible-fast-search" oninput="handleFastBibleSearchDebounced()" onkeydown="handleBibleEnter(event)" placeholder="Busca Rápida (F3/F8). Ex: Jo 3 16 ou Jó 1" class="w-full bg-slate-900 border border-indigo-500/50 rounded p-1 pl-6 text-[10px] text-white font-bold outline-none focus:border-indigo-400 transition">
                         <i class="fa-solid fa-bolt absolute left-1.5 top-1.5 text-indigo-400 text-[9px]"></i>
                     </div>
                     <div class="grid grid-cols-2 gap-1">
@@ -182,6 +182,7 @@
         <div class="space-y-2">
             <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Iniciar Projeção (Abre Janela)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">F9</kbd></div>
             <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Passar Slides (Avançar/Voltar)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">Setas ⬅ ➡</kbd></div>
+            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Navegar na Fila de Projeção</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">Setas ⬆ ⬇</kbd></div>
             <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Projetar Item Selecionado (Fila)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">Espaço</kbd></div>
             <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Add à Fila (Louvor/Bíblia)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">+ ou =</kbd></div>
             <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Focar Aviso para o Telão</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">A</kbd></div>
