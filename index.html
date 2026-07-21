@@ -131,13 +131,6 @@
                     <button onclick="setAlert('Dono do veículo placa [   ] favor comparecer à portaria')" tabindex="-1" class="bg-slate-800 text-slate-300 hover:text-white text-[9px] px-2 py-1 rounded transition" title="Veículo"><i class="fa-solid fa-car"></i></button>
                     <button onclick="setAlert('Mãe da criança [   ] favor comparecer à salinha')" tabindex="-1" class="bg-slate-800 text-slate-300 hover:text-white text-[9px] px-2 py-1 rounded transition" title="Criança"><i class="fa-solid fa-child"></i></button>
                 </div>
-                <select id="alert-timer" tabindex="-1" class="bg-slate-900 border border-slate-700 rounded p-1 text-[9px] outline-none cursor-pointer">
-                    <option value="0">Permanente</option>
-                    <option value="15">15s</option>
-                    <option value="30">30s</option>
-                    <option value="60">1min</option>
-                    <option value="300">5min</option>
-                </select>
                 <button onclick="sendPersistentAlert()" tabindex="-1" class="bg-red-700 hover:bg-red-600 text-white px-3 py-1 rounded text-[9px] font-bold shadow transition"><i class="fa-solid fa-paper-plane mr-1"></i>Enviar</button>
                 <button id="btn-clock" onclick="toggleClock()" tabindex="-1" class="bg-slate-800 text-emerald-400 border border-slate-700 px-3 py-1 rounded text-[9px] font-bold transition"><i class="fa-regular fa-clock"></i></button>
                 <button id="btn-countdown" onclick="toggleCountdown()" tabindex="-1" class="bg-slate-800 text-amber-400 border border-slate-700 px-3 py-1 rounded text-[9px] font-bold transition"><i class="fa-solid fa-hourglass-half"></i></button>
@@ -177,6 +170,18 @@
         <div class="mt-5 flex justify-end gap-2">
             <button onclick="closeTempHymnModal()" class="text-xs text-slate-400 px-4 py-2">Cancelar</button>
             <button onclick="saveTempHymn()" class="bg-emerald-600 hover:bg-emerald-500 px-6 py-2 rounded-lg text-xs font-black text-white">SALVAR</button>
+        </div>
+    </div>
+</div>
+
+<div id="countdown-modal" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-xs rounded-2xl p-6 text-center shadow-2xl">
+        <h3 class="text-white font-black text-base mb-2"><i class="fa-solid fa-hourglass-half text-amber-400 mr-2"></i> Cronômetro do Culto</h3>
+        <p class="text-slate-400 text-[10px] mb-4">Digite a hora que o culto vai iniciar (Formato 24h).</p>
+        <input type="time" id="countdown-input" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-center text-lg text-white mb-4" value="19:30">
+        <div class="flex gap-2">
+            <button onclick="closeCountdownModal()" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-lg text-xs font-bold w-full transition">Cancelar</button>
+            <button onclick="startCountdownFromModal()" class="bg-amber-600 hover:bg-amber-500 text-white px-4 py-2 rounded-lg text-xs font-black w-full transition">INICIAR</button>
         </div>
     </div>
 </div>
