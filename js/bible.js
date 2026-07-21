@@ -99,6 +99,8 @@ function handleFastBibleSearch(){
                         setTimeout(()=>selectBibleVerse(idx, cI, vI), 100);
                     }
                 }
+            } else {
+                showToast(`Capítulo ${chap} não existe em ${b[idx].name}`);
             }
         }
     }
