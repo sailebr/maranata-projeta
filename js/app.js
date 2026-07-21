@@ -6,7 +6,7 @@ const AppState = {
     galleryDB: null, galleryImages: [], isGalleryMode: false,
     dimActive: false, dimOpacity: 0.3, lastSentHtml: "", lastConsoleHtml: "",
     currentHymnsRenderQueue: [], hymnsRenderIndex: 0, lastPreviewedHymnDbKey: null,
-    selectedQueueItem: null, peer: null, remoteConn: null
+    selectedQueueItem: null, peer: null, remoteConn: null, countdownTarget: null
 };
 const libraryPaths = { coletanea: localStorage.getItem('path_coletanea') || "COLETANEA/", cia: localStorage.getItem('path_cia') || "CIA/", avulsos: localStorage.getItem('path_avulsos') || "AVULSOS/", adicionado: localStorage.getItem('path_adicionado') || "ADICIONADO/" };
 const HYMNS_PER_PAGE = 30;
