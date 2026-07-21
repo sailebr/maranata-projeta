@@ -93,20 +93,14 @@ function handleSearchClear(e, k) {
     let b = document.getElementById('tab-content-biblia'), l = document.getElementById('tab-content-louvor');
     if (b && !b.classList.contains('hidden')) {
         document.getElementById('bible-fast-search').value = '';
-        if (k === 'F3') {
-            document.getElementById('bible-book').value = '';
-            loadChapters();
-            document.getElementById('bible-fast-search').focus();
-            showToast("Busca limpa");
-        } else {
-            document.getElementById('bible-fast-search').focus();
-            handleFastBibleSearch();
-            showToast("Busca limpa");
-        }
+        document.getElementById('bible-book').value = '';
+        loadChapters(); 
+        document.getElementById('bible-fast-search').focus();
+        showToast("Busca limpa");
     } else if (l && !l.classList.contains('hidden')) {
         document.getElementById('search-input').value = '';
         document.getElementById('search-input').focus();
-        if (k === 'F3') filterHymns();
+        if (k === 'F3') filterHymnsDebounced();
         showToast(k === 'F8' ? "Tela limpa" : "Busca limpa");
     }
 }
