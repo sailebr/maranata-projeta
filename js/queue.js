@@ -1,4 +1,3 @@
-let alertTimerInterval = null;
 let countdownInterval = null;
 
 function switchSideTab(t) {
@@ -180,18 +179,9 @@ function sendPersistentAlert() {
     document.getElementById('alert-text-display').innerText = m;
     document.getElementById('alert-persistent-area').classList.remove('hidden');
     projectSlide();
-
-    if (alertTimerInterval) clearTimeout(alertTimerInterval);
-    let timerVal = parseInt(document.getElementById('alert-timer').value);
-    if (timerVal > 0) {
-        alertTimerInterval = setTimeout(() => {
-            dismissAlert();
-        }, timerVal * 1000);
-    }
 }
 
 function dismissAlert() {
-    if (alertTimerInterval) { clearTimeout(alertTimerInterval); alertTimerInterval = null; }
     AppState.persistentAlertText = "";
     document.getElementById('alert-persistent-area').classList.add('hidden');
     projectSlide();
@@ -199,43 +189,54 @@ function dismissAlert() {
 
 function toggleCountdown() {
     if (AppState.isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; }
-    
     if (AppState.countdownTarget) {
-        AppState.countdownTarget = null;
-        if (countdownInterval) clearInterval(countdownInterval);
-        projectSlide();
-        let btn = document.getElementById('btn-countdown');
-        if(btn) btn.classList.remove('bg-amber-700', 'text-white');
-        showToast("Contagem desativada");
+        stopCountdown();
     } else {
-        let val = prompt("Que horas o culto vai iniciar? (Ex: 19:30)");
-        if (!val) return;
-        let parts = val.split(':');
-        if (parts.length < 2) { showToast("Formato inválido. Use HH:MM"); return; }
-        
-        let now = new Date();
-        let target = new Date();
-        target.setHours(parseInt(parts[0]), parseInt(parts[1]), 0, 0);
-        if (target < now) target.setDate(target.getDate() + 1); 
-        
-        AppState.countdownTarget = target.getTime();
-        
-        if (countdownInterval) clearInterval(countdownInterval);
-        countdownInterval = setInterval(() => {
-            if (AppState.countdownTarget - Date.now() <= 0) {
-                clearInterval(countdownInterval);
-                AppState.countdownTarget = null;
-                let btn = document.getElementById('btn-countdown');
-                if(btn) btn.classList.remove('bg-amber-700', 'text-white');
-                showToast("Hora do culto!");
-            }
-            projectSlide();
-        }, 1000);
-        
-        let btn = document.getElementById('btn-countdown');
-        if(btn) btn.classList.add('bg-amber-700', 'text-white');
-        projectSlide();
+        document.getElementById('countdown-modal').classList.remove('hidden');
+        document.getElementById('countdown-modal').classList.add('flex');
+        document.getElementById('countdown-input').focus();
     }
+}
+
+function closeCountdownModal() {
+    document.getElementById('countdown-modal').classList.add('hidden');
+    document.getElementById('countdown-modal').classList.remove('flex');
+}
+
+function startCountdownFromModal() {
+    let val = document.getElementById('countdown-input').value;
+    if (!val) { showToast("Digite um horário válido"); return; }
+    let parts = val.split(':');
+    if (parts.length < 2) { showToast("Formato inválido."); return; }
+    
+    let now = new Date();
+    let target = new Date();
+    target.setHours(parseInt(parts[0]), parseInt(parts[1]), 0, 0);
+    if (target < now) target.setDate(target.getDate() + 1); 
+    
+    AppState.countdownTarget = target.getTime();
+    
+    if (countdownInterval) clearInterval(countdownInterval);
+    countdownInterval = setInterval(() => {
+        if (AppState.countdownTarget - Date.now() <= 0) {
+            stopCountdown();
+            showToast("Hora do culto!");
+        }
+        sendStateToProjector(true);
+    }, 1000);
+    
+    let btn = document.getElementById('btn-countdown');
+    if(btn) btn.classList.add('bg-amber-700', 'text-white');
+    closeCountdownModal();
+    sendStateToProjector(true);
+}
+
+function stopCountdown() {
+    AppState.countdownTarget = null;
+    if (countdownInterval) clearInterval(countdownInterval);
+    sendStateToProjector(true);
+    let btn = document.getElementById('btn-countdown');
+    if(btn) btn.classList.remove('bg-amber-700', 'text-white');
 }
 
 function navigateSetlist(dir) {
