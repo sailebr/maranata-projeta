@@ -70,19 +70,30 @@ function initBroadcastChannel() {
                     if (ad.innerText !== e.data.alert) ad.innerText = e.data.alert; 
                 } else if(ad) ad.remove(); 
                 
-                let cd = r.querySelector('.projector-clock'); 
+                // Lógica do Relógio (Direita)
+                let cd = r.querySelector('#proj-clock-elem'); 
                 if(e.data.showClock) { 
-                    if(!cd) { cd = document.createElement('div'); cd.className = 'projector-clock fade-in'; document.getElementById('proj-clock-ph').appendChild(cd); } 
+                    if(!cd) { 
+                        cd = document.createElement('div'); 
+                        cd.id = 'proj-clock-elem'; 
+                        cd.className = 'projector-clock fade-in'; 
+                        document.getElementById('proj-clock-ph').appendChild(cd); 
+                    } 
                     const uc = () => { if(cd) cd.innerText = new Date().toLocaleTimeString('pt-BR'); }; 
                     uc(); 
                     if(!window.clockInterval) window.clockInterval = setInterval(uc, 1000); 
-                } else if(cd) { cd.remove(); if(window.clockInterval) { clearInterval(window.clockInterval); window.clockInterval = null; } } 
+                } else if(cd) { 
+                    cd.remove(); 
+                    if(window.clockInterval) { clearInterval(window.clockInterval); window.clockInterval = null; } 
+                } 
                 
-                let cdo = r.querySelector('.projector-countdown'); 
+                // Lógica do Cronômetro (Esquerda)
+                let cdo = r.querySelector('#proj-countdown-elem'); 
                 if(e.data.countdown && e.data.countdown.active) { 
                     if(!cdo) { 
                         cdo = document.createElement('div'); 
-                        cdo.className = 'projector-clock fade-in projector-countdown'; 
+                        cdo.id = 'proj-countdown-elem'; 
+                        cdo.className = 'projector-clock fade-in'; 
                         cdo.style.color = '#fbbf24'; 
                         cdo.style.right = 'auto'; 
                         cdo.style.left = '3%'; 
