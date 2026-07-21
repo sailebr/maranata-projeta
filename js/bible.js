@@ -50,7 +50,6 @@ function projectBibleVerse(bi,ci,vi,v){if(AppState.isFrozen){showToast("Ação B
 function gerarHtmlVersiculo(t,r){return`<div class="preview-bible w-full h-full flex flex-col items-center justify-center p-6"><div class="verse-text-projector" style="text-align:center;">${escapeHtml(t)}</div><div class="verse-ref-projector" style="text-align:center;">${r}</div></div>`}
 
 function handleFastBibleSearch(){
-    // Limpa espaços e pontuação no final da digitação (evita quebrar o regex)
     let val = document.getElementById('bible-fast-search').value.trim().replace(/[\s:.-]+$/, '');
     if(!val) return;
     
@@ -60,33 +59,26 @@ function handleFastBibleSearch(){
     let bookQuery = val;
     let chap = null, verse = null;
     
-    let m = val.match(/^(.*?)[\s:.-]+(\d+)(?:[\s:.-]+(\d+))?$/i);
+    let m = val.match(/^(.*?)(\d+)(?:[\s:.-]+(\d+))?$/);
     if (m) {
-        bookQuery = m[1].trim();
-        chap = parseInt(m[2]);
-        if (m[3]) verse = parseInt(m[3]);
-    } else {
-        m = val.match(/^(\D+?)(\d+)(?::(\d+))?$/i);
-        if (m) {
-            bookQuery = m[1].trim();
+        let possibleBook = m[1].trim();
+        if (possibleBook) {
+            bookQuery = possibleBook;
             chap = parseInt(m[2]);
             if (m[3]) verse = parseInt(m[3]);
-        } else {
-            bookQuery = val;
         }
     }
     
     if (!bookQuery) return;
     
-    // Remove espaços para a busca (ex: "1 Tim" vira "1tim"), achando a abreviação perfeitamente
     let bqn = normalizeForSearch(bookQuery).replace(/\s/g, "");
     let bql = bookQuery.toLowerCase().replace(/\s/g, "");
     
     let idx = BIBLE_ABBREV_MAP[bql];
     if(idx === undefined) idx = BIBLE_ABBREV_MAP[bqn];
-    if(idx === undefined) idx = b.findIndex(bk => normalizeForSearch(bk.name).replace(/\s/g, "") === bqn);
-    if(idx === undefined) idx = b.findIndex(bk => normalizeForSearch(bk.name).replace(/\s/g, "").startsWith(bqn));
-    if(idx === undefined) idx = b.findIndex(bk => normalizeForSearch(bk.name).replace(/\s/g, "").includes(bqn));
+    if(idx === undefined && bqn.length > 0) idx = b.findIndex(bk => normalizeForSearch(bk.name).replace(/\s/g, "") === bqn);
+    if(idx === undefined && bqn.length >= 2) idx = b.findIndex(bk => normalizeForSearch(bk.name).replace(/\s/g, "").startsWith(bqn));
+    if(idx === undefined && bqn.length >= 3) idx = b.findIndex(bk => normalizeForSearch(bk.name).replace(/\s/g, "").includes(bqn));
     
     if(idx !== -1 && idx !== undefined){
         if(String(document.getElementById('bible-book').value) !== String(idx)){
