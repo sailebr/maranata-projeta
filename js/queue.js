@@ -221,22 +221,25 @@ function startCountdownFromModal() {
         if (AppState.countdownTarget - Date.now() <= 0) {
             stopCountdown();
             showToast("Hora do culto!");
+        } else {
+            sendStateToProjector(true);
         }
-        sendStateToProjector(true);
     }, 1000);
     
     let btn = document.getElementById('btn-countdown');
     if(btn) btn.classList.add('bg-amber-700', 'text-white');
     closeCountdownModal();
+    if (typeof updateStatusBadge === 'function') updateStatusBadge();
     sendStateToProjector(true);
 }
 
 function stopCountdown() {
     AppState.countdownTarget = null;
     if (countdownInterval) clearInterval(countdownInterval);
-    sendStateToProjector(true);
     let btn = document.getElementById('btn-countdown');
     if(btn) btn.classList.remove('bg-amber-700', 'text-white');
+    if (typeof updateStatusBadge === 'function') updateStatusBadge();
+    sendStateToProjector(true);
 }
 
 function navigateSetlist(dir) {
