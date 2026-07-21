@@ -16,8 +16,8 @@ body { font-family: 'Inter', sans-serif; background-color: #050811; color: #f1f5
 .left-col { width: 380px; min-width: 380px; flex-shrink: 0; }
 .right-col { width: 250px; min-width: 250px; flex-shrink: 0; } 
 .slide-thumb { 
-    height: calc((100vh - 100px) / 4.15); 
-    min-height: 100px; 
+    height: 160px; 
+    min-height: 120px; 
     flex-shrink: 0; 
     display: flex; 
     flex-direction: column; 
