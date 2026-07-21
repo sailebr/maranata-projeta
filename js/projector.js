@@ -80,7 +80,16 @@ function initBroadcastChannel() {
                 
                 let cdo = r.querySelector('.projector-countdown'); 
                 if(e.data.countdown && e.data.countdown.active) { 
-                    if(!cdo) { cdo = document.createElement('div'); cdo.className = 'projector-clock fade-in projector-countdown'; cdo.style.color = '#fbbf24'; cdo.style.right = '15%'; document.getElementById('proj-clock-ph').appendChild(cdo); } 
+                    if(!cdo) { 
+                        cdo = document.createElement('div'); 
+                        cdo.className = 'projector-clock fade-in projector-countdown'; 
+                        cdo.style.color = '#fbbf24'; 
+                        cdo.style.right = 'auto'; 
+                        cdo.style.left = '3%'; 
+                        cdo.style.borderColor = 'rgba(251, 191, 36, 0.3)'; 
+                        cdo.style.textShadow = '0 0 10px rgba(251, 191, 36, 0.5)'; 
+                        document.getElementById('proj-clock-ph').appendChild(cdo); 
+                    } 
                     if (cdo.innerText !== e.data.countdown.text) cdo.innerText = e.data.countdown.text; 
                 } else if(cdo) cdo.remove(); 
             } 
