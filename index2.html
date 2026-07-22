@@ -437,6 +437,7 @@ function initBible(){
 
 function renderBibleBookList(){
     let b=getSelectedBible(),v=document.getElementById('verses-list');
+    if(!v) return;
     v.innerHTML='';
     let g=document.createElement('div');
     g.className="grid grid-cols-3 gap-1 p-1";
@@ -917,21 +918,10 @@ function execMediaCommandOnContainer(container, action, syncTime) {
 
     let iframes = container.querySelectorAll('iframe');
     iframes.forEach(iframe => {
-        if (action === 'sync-time') {
-            if (syncTime !== undefined && syncTime !== null && syncTime > 0) {
-                iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'seekTo', args: [syncTime, true] }), '*');
-            }
-            return;
-        }
+        if (action === 'sync-time') return;
         if (action === 'play') {
-            if (syncTime !== undefined && syncTime !== null && syncTime > 0) {
-                iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'seekTo', args: [syncTime, true] }), '*');
-            }
             iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: '' }), '*');
         } else if (action === 'pause') {
-            if (syncTime !== undefined && syncTime !== null && syncTime > 0) {
-                iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'seekTo', args: [syncTime, true] }), '*');
-            }
             iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: '' }), '*');
         } else if (action === 'restart') {
             iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'seekTo', args: [0, true] }), '*');
@@ -973,11 +963,13 @@ function scrollToActiveSlide() { setTimeout(() => { let container = document.get
 function atualizarDestaqueSetlist(r) { document.querySelectorAll('#setlist-container .setlist-item').forEach(el => el.classList.remove('projetando')); if(!r) return; let it = document.querySelectorAll('#setlist-container .setlist-item'); for(let i=0;i<it.length;i++){ if(it[i].dataset.dbkey === r || it[i].dataset.reference === r){ it[i].classList.add('projetando'); break; } } }
 function addToSetlist(k) { let h = AppState.activeHymns.find(x => x.db_key === k); if(h && !AppState.setlist.some(i => i.db_key === k)){ AppState.setlist.push({type:'hymn', db_key: h.db_key, id: h.id, title: h.title, library: h.library, isTextual: h.isTextual||false, slidesText: h.slidesText}); saveSetlist(); renderSetlist(); showToast(`"${h.title}" adicionado`); } else showToast("Já está na fila"); }
 
-function waitForCondition(condFn) {
+// Função com Timeout de Segurança para não travar a aplicação se algum arquivo JS externo falhar
+function waitForCondition(condFn, timeout = 2500) {
     return new Promise((resolve) => {
         if (condFn()) return resolve();
+        const start = Date.now();
         const interval = setInterval(() => {
-            if (condFn()) {
+            if (condFn() || (Date.now() - start > timeout)) {
                 clearInterval(interval);
                 resolve();
             }
@@ -1011,7 +1003,7 @@ async function aguardarCiaEInicializar() {
     updateLocalPreview();
     updateStatusBadge();
     renderHistory();
-    setTimeout(initBible, 500);
+    setTimeout(initBible, 300);
 
     if (AppState.currentHymn) atualizarDestaqueSetlist(AppState.currentHymn.db_key);
     else if (AppState.currentBibleState) {
@@ -1036,12 +1028,380 @@ window.addEventListener('beforeunload', (e) => {
     }
 });
 
+window.addEventListener('focus', () => {
+    if (AppState.broadcastChannel) {
+        AppState.broadcastChannel.postMessage({ type: 'request-projector-status' });
+        sendStateToProjector(false);
+    }
+});
+
+document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && AppState.broadcastChannel) {
+        AppState.broadcastChannel.postMessage({ type: 'request-projector-status' });
+    }
+});
+
+const keyboardShortcuts = {
+    'ArrowRight': (e) => { e.preventDefault(); nextSlide(); },
+    'ArrowLeft': (e) => { e.preventDefault(); prevSlide(); },
+    'ArrowUp': (e) => { e.preventDefault(); navigateSetlist(-1); },
+    'ArrowDown': (e) => { e.preventDefault(); navigateSetlist(1); },
+    'KeyB': (e) => { e.preventDefault(); toggleBlank(); },
+    'KeyO': (e) => { e.preventDefault(); toggleDim(); },
+    'F2': (e) => { e.preventDefault(); toggleGalleryMode(); },
+    'F9': (e) => { e.preventDefault(); launchProjectorWindow(); },
+    'F3': (e) => { handleSearchClear(e, 'F3'); },
+    'F8': (e) => { handleSearchClear(e, 'F8'); }
+};
+
+function handleAddShortcut(e) {
+    e.preventDefault();
+    let b = document.getElementById('tab-content-biblia'), l = document.getElementById('tab-content-louvor');
+    if (b && !b.classList.contains('hidden')) {
+        if (AppState.currentBibleState) addBibleVerseToSetlist(AppState.currentBibleState.book, AppState.currentBibleState.chapter, AppState.currentBibleState.verse);
+        else showToast("Selecione um versículo");
+    } else if (l && !l.classList.contains('hidden')) {
+        if (AppState.lastPreviewedHymnDbKey) addToSetlist(AppState.lastPreviewedHymnDbKey);
+        else showToast("Selecione um louvor");
+    }
+}
+
+function handleSearchClear(e, k) {
+    e.preventDefault();
+    document.activeElement?.blur();
+    if (k === 'F8') clearProjectionScreen();
+    let b = document.getElementById('tab-content-biblia'), l = document.getElementById('tab-content-louvor');
+    if (b && !b.classList.contains('hidden')) {
+        document.getElementById('bible-fast-search').value = '';
+        document.getElementById('bible-book').value = '';
+        loadChapters(); 
+        document.getElementById('bible-fast-search').focus();
+        showToast("Busca limpa");
+    } else if (l && !l.classList.contains('hidden')) {
+        document.getElementById('search-input').value = '';
+        document.getElementById('search-input').focus();
+        if (k === 'F3') filterHymnsDebounced();
+        showToast(k === 'F8' ? "Tela limpa" : "Busca limpa");
+    }
+}
+
+document.addEventListener('contextmenu', function(e) { e.preventDefault(); }, false);
+
+window.addEventListener('keydown', (e) => {
+    if (['F1', 'F4', 'F5', 'F6', 'F7', 'F10'].includes(e.key) || e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) || (e.ctrlKey && (e.key === 'u' || e.key === 'U'))) {
+        e.preventDefault();
+        return false;
+    }
+
+    if (e.code === 'Escape') {
+        if (AppState.persistentAlertText) { dismissAlert(); }
+        else if (!document.getElementById('temp-hymn-modal').classList.contains('hidden')) { closeTempHymnModal(); }
+        else if (!document.getElementById('help-modal').classList.contains('hidden')) { closeHelpModal(); }
+        else if (!document.getElementById('online-media-modal').classList.contains('hidden')) { closeOnlineMediaModal(); }
+        else { return; }
+        e.preventDefault();
+        return;
+    }
+
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+    let aIsSI = document.activeElement && document.activeElement.classList.contains('setlist-item');
+    let aIsHI = document.activeElement && document.activeElement.classList.contains('history-item');
+
+    if (!aIsSI && !aIsHI) {
+        if (document.activeElement && (document.activeElement.tagName === 'BUTTON' || document.activeElement.tagName === 'SELECT' || document.activeElement.tagName === 'DIV')) {
+            document.activeElement.blur();
+        }
+    }
+
+    let isI = document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName);
+    if (isI && !['F3', 'F8'].includes(e.code)) return;
+
+    if (e.code === 'Space' || e.code === 'Enter') {
+        if (AppState.selectedQueueItem) {
+            e.preventDefault();
+            handleItemProjection(AppState.selectedQueueItem);
+            if (document.activeElement) document.activeElement.blur();
+            return;
+        }
+    }
+
+    if (e.code === 'NumpadAdd' || e.code === 'Equal') { handleAddShortcut(e); return; }
+
+    if (!isI) {
+        if (e.code === 'KeyA') { e.preventDefault(); document.getElementById('alert-input').focus(); return; }
+        if (e.code === 'KeyL') { e.preventDefault(); toggleModoLeitura(); return; }
+    }
+
+    const a = keyboardShortcuts[e.code];
+    if (a) { a(e); }
+}, true);
+
+const getBaseFontSize = c => { if (!c || c.clientHeight === 0) return 40; return c.clientHeight * 0.07; };
+function adjustFontSize(c, t, b, r) { if (!c || !t) return; const bs = b || getBaseFontSize(c); t.style.whiteSpace = 'normal'; t.style.wordBreak = 'break-word'; t.style.fontSize = bs + 'px'; if (r) r.style.fontSize = bs * 0.6 + 'px'; let s = 0, ts = Math.max(12, bs), cH = c.clientHeight, cW = c.clientWidth; while ((c.scrollHeight > cH + 5 || c.scrollWidth > cW + 5) && ts > 12 && s < 60) { ts *= 0.95; t.style.fontSize = ts + 'px'; if (r) r.style.fontSize = ts * 0.6 + 'px'; s++; void c.offsetHeight; } }
+
+function getCurrentDisplayHTML(isProjector = false) { 
+    if (AppState.isBlank) return '<div class="w-full h-full bg-black"></div>'; 
+    
+    if (AppState.currentProjectedType === 'gallery' && AppState.activeGalleryImage) {
+        return getMediaHTML(AppState.activeGalleryImage, isProjector ? 'projector' : 'preview');
+    } 
+
+    if (AppState.currentProjectedType === 'biblia' && AppState.activeBibleVerseHtml) return AppState.activeBibleVerseHtml; 
+    
+    if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn) { 
+        if (AppState.currentHymn.isTextual) { 
+            let s = AppState.currentHymn.slidesText[AppState.currentSlideIndex], t = '', c = s; 
+            if (s.startsWith('#')) { 
+                let p = s.split('\n\n'); 
+                if(p.length){ 
+                    t = `<div class="textual-title">${escapeHtml(p[0].replace(/^#|#$/g,'').trim())}</div>`; 
+                    c = p.slice(1).join('\n\n')||''; 
+                } 
+            } 
+            return `<div class="preview-textual w-full h-full">${t}<div class="textual-content">${formatHymnText(c)}</div></div>`; 
+        } else { 
+            let u = getImageURL(AppState.currentHymn, AppState.currentSlideIndex); 
+            return `<div class="w-full h-full"><img src="${u}" data-original-src="${u}" class="w-full h-full object-cover"></div>`; 
+        } 
+    } 
+    
+    return '<div class="w-full h-full flex items-center justify-center bg-black default-msg-text" style="color:#64748b;font-weight:900;letter-spacing:0.3em;text-transform:uppercase;text-shadow:2px 2px 4px rgba(0,0,0,0.5);">IGREJA CRISTÃ MARANATA</div>'; 
+}
+
+async function updateLocalPreview() { 
+    if (AppState.isFrozen) return; 
+    let pc = document.getElementById('preview-slide-content'); 
+    if(!pc) return; 
+
+    let currentMediaKey = (AppState.currentProjectedType === 'gallery') 
+        ? AppState.activeGalleryImageId 
+        : (AppState.currentProjectedType + '_' + (AppState.currentHymn ? AppState.currentHymn.db_key : '') + '_' + AppState.currentSlideIndex + '_' + (AppState.currentBibleState ? JSON.stringify(AppState.currentBibleState) : ''));
+
+    let isVideo = isCurrentMediaVideo();
+
+    if (isVideo && AppState.lastRenderedMediaKey === currentMediaKey && pc.querySelector('video, iframe')) {
+        updateStatusBadge();
+        return;
+    }
+
+    let nh = getCurrentDisplayHTML(false);
+    if (AppState.dimActive && !AppState.isBlank && AppState.currentProjectedType !== 'gallery') { 
+        nh = `<div style="opacity:${AppState.dimOpacity};width:100%;height:100%;">${nh}</div>`; 
+    } 
+
+    if (nh !== AppState.lastConsoleHtml || AppState.lastRenderedMediaKey !== currentMediaKey) { 
+        clearContainerMedia(pc); 
+        pc.innerHTML = nh; 
+        AppState.lastConsoleHtml = nh; 
+        AppState.lastRenderedMediaKey = currentMediaKey;
+    } 
+
+    void pc.offsetHeight; 
+    if (AppState.currentProjectedType === 'biblia' && !AppState.isBlank && !AppState.isFrozen) { const c = pc.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); } 
+    if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.isTextual && !AppState.isBlank && !AppState.isFrozen) { const c = pc.querySelector('.preview-textual'); if (c) adjustFontSize(c, c.querySelector('.textual-content'), getBaseFontSize(c)*1.2, c.querySelector('.textual-title')); } 
+    const dt = pc.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (pc.clientHeight * 0.08) + 'px'; 
+    updateStatusBadge(); 
+}
+window.addEventListener('resize', updateLocalPreview);
+
+function updateStatusBadge() { 
+    let b = document.getElementById('status-badge'); 
+    if(!b) return; 
+    let a = []; 
+    if(AppState.isFrozen) a.push('❄️ CONGELADO'); 
+    if(AppState.isBlank) a.push('⬛ TELA PRETA'); 
+    if(AppState.dimActive) a.push(`🌙 ESCURECIDO ${Math.round(AppState.dimOpacity*100)}%`); 
+    if(AppState.currentProjectedType === 'gallery') a.push('🖼️ GALERIA'); 
+    if(AppState.showClock) a.push('⏰ RELÓGIO ATIVO'); 
+    if(AppState.countdownTarget) a.push('⏳ CONTAGEM'); 
+    b.style.display = a.length ? 'block' : 'none'; 
+    b.innerHTML = a.join(' | '); 
+}
+
+async function sendStateToProjector(force) { 
+    if(!AppState.broadcastChannel || (AppState.isFrozen && !force)) return; 
+    let nh = getCurrentDisplayHTML(true); 
+    if (AppState.dimActive && !AppState.isBlank && AppState.currentProjectedType !== 'gallery') { 
+        nh = `<div style="opacity:${AppState.dimOpacity};width:100%;height:100%;">${nh}</div>`; 
+    } 
+    
+    let countdownData = { active: false, text: '' };
+    if (AppState.countdownTarget) {
+        let diff = AppState.countdownTarget - Date.now();
+        if (diff > 0) {
+            let h = Math.floor(diff / 3600000);
+            let m = Math.floor((diff % 3600000) / 60000);
+            let s = Math.floor((diff % 60000) / 1000);
+            countdownData.active = true;
+            countdownData.text = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+        }
+    }
+
+    let mediaKey = (AppState.currentProjectedType === 'gallery') ? AppState.activeGalleryImageId : null;
+
+    if (nh !== AppState.lastSentHtml || force || countdownData.active || AppState.showClock) { 
+        AppState.lastSentHtml = nh; 
+        AppState.broadcastChannel.postMessage({
+            type:'update', 
+            html: nh, 
+            mediaKey: mediaKey,
+            alert: AppState.persistentAlertText, 
+            showClock: AppState.showClock, 
+            countdown: countdownData
+        }); 
+    } 
+}
+
+async function projectSlide() { if (!AppState.isFrozen) { await updateLocalPreview(); await sendStateToProjector(true); } }
+function showDefaultMessage() { if(!AppState.currentHymn && !AppState.isBlank && AppState.currentProjectedType !== 'biblia' && AppState.currentProjectedType !== 'gallery') updateLocalPreview(); }
+
+function initBroadcastChannel() { 
+    AppState.broadcastChannel = new BroadcastChannel('maranata_projetor'); 
+    let lastProjHtml = ""; 
+    let projLastMediaKey = null;
+
+    AppState.broadcastChannel.onmessage = (e) => { 
+        if (e.data.type === 'projector-time-report') {
+            let pc = document.getElementById('preview-slide-content');
+            if (pc) {
+                let vid = pc.querySelector('video');
+                if (vid) {
+                    if (Math.abs(vid.currentTime - e.data.currentTime) > 0.4) {
+                        vid.currentTime = e.data.currentTime;
+                    }
+                    if (e.data.paused && !vid.paused) vid.pause();
+                    if (!e.data.paused && vid.paused) vid.play().catch(err=>{});
+                }
+            }
+            return;
+        }
+
+        if (e.data.type === 'request-projector-status') {
+            let r = document.getElementById('projector-root');
+            if (r) {
+                let vid = r.querySelector('video');
+                if (vid) {
+                    AppState.broadcastChannel.postMessage({
+                        type: 'projector-time-report',
+                        currentTime: vid.currentTime,
+                        paused: vid.paused
+                    });
+                }
+            }
+            return;
+        }
+
+        if (e.data.type === 'media-control') {
+            let r = document.getElementById('projector-root');
+            if (r) execMediaCommandOnContainer(r, e.data.action, e.data.currentTime);
+            return;
+        }
+
+        if(e.data.type === 'update') { 
+            let r = document.getElementById('projector-root'); 
+            if(r) { 
+                let cw = r.querySelector('#proj-content'); 
+                if (!cw) { 
+                    r.innerHTML = ''; 
+                    cw = document.createElement('div'); 
+                    cw.id = 'proj-content'; 
+                    cw.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#000;'; 
+                    r.appendChild(cw); 
+                    let ap = document.createElement('div'); 
+                    ap.id = 'proj-alert-ph'; 
+                    ap.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;'; 
+                    r.appendChild(ap); 
+                    let cp = document.createElement('div'); 
+                    cp.id = 'proj-clock-ph'; 
+                    cp.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9998;'; 
+                    r.appendChild(cp); 
+                } 
+                
+                let isProjVideo = e.data.mediaKey && (e.data.html.includes('<video') || e.data.html.includes('<iframe'));
+
+                if (e.data.html !== lastProjHtml || e.data.mediaKey !== projLastMediaKey) { 
+                    if (!isProjVideo || e.data.mediaKey !== projLastMediaKey) {
+                        clearContainerMedia(cw); 
+                        cw.innerHTML = e.data.html; 
+                        lastProjHtml = e.data.html; 
+                        projLastMediaKey = e.data.mediaKey;
+                    }
+                    
+                    if (e.data.html.includes('iframe')) {
+                        let captionAttempts = 0;
+                        let captionInterval = setInterval(() => {
+                            captionAttempts++;
+                            let iframes = cw.querySelectorAll('iframe');
+                            iframes.forEach(f => {
+                                try {
+                                    f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unloadModule', args: ['captions'] }), '*');
+                                    f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unloadModule', args: ['cc'] }), '*');
+                                    f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'setOption', args: ['captions', 'track', {}] }), '*');
+                                    f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'setOption', args: ['cc', 'track', {}] }), '*');
+                                } catch(err){}
+                            });
+                            if (captionAttempts > 10) clearInterval(captionInterval);
+                        }, 400);
+                    }
+
+                    void cw.offsetHeight; 
+                    if (e.data.html.includes('preview-bible')) { const c = cw.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); } 
+                    if (e.data.html.includes('preview-textual')) { const c = cw.querySelector('.preview-textual'), te = c?.querySelector('.textual-content'), re = c?.querySelector('.textual-title'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c) * 1.2, re); } 
+                    if (e.data.html.includes('default-msg-text')) { const dt = cw.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (r.clientHeight * 0.08) + 'px'; } 
+                } 
+                
+                let ad = r.querySelector('.projector-alert'); 
+                if(e.data.alert && e.data.alert.trim()) { 
+                    if(!ad) { ad = document.createElement('div'); ad.className = 'projector-alert fade-in'; document.getElementById('proj-alert-ph').appendChild(ad); } 
+                    if (ad.innerText !== e.data.alert) ad.innerText = e.data.alert; 
+                } else if(ad) ad.remove(); 
+                
+                let cd = r.querySelector('#proj-clock-elem'); 
+                if(e.data.showClock) { 
+                    if(!cd) { 
+                        cd = document.createElement('div'); 
+                        cd.id = 'proj-clock-elem'; 
+                        cd.className = 'projector-clock fade-in'; 
+                        document.getElementById('proj-clock-ph').appendChild(cd); 
+                    } 
+                    const uc = () => { if(cd) cd.innerText = new Date().toLocaleTimeString('pt-BR'); }; 
+                    uc(); 
+                    if(!window.clockInterval) window.clockInterval = setInterval(uc, 1000); 
+                } else if(cd) { 
+                    cd.remove(); 
+                    if(window.clockInterval) { clearInterval(window.clockInterval); window.clockInterval = null; } 
+                } 
+                
+                let cdo = r.querySelector('#proj-countdown-elem'); 
+                if(e.data.countdown && e.data.countdown.active) { 
+                    if(!cdo) { 
+                        cdo = document.createElement('div'); 
+                        cdo.id = 'proj-countdown-elem'; 
+                        cdo.className = 'projector-clock fade-in'; 
+                        cdo.style.color = '#fbbf24'; 
+                        cdo.style.right = 'auto'; 
+                        cdo.style.left = '3%'; 
+                        cdo.style.borderColor = 'rgba(251, 191, 36, 0.3)'; 
+                        cdo.style.textShadow = '0 0 10px rgba(251, 191, 36, 0.5)'; 
+                        document.getElementById('proj-clock-ph').appendChild(cdo); 
+                    } 
+                    if (cdo.innerText !== e.data.countdown.text) cdo.innerText = e.data.countdown.text; 
+                } else if(cdo) cdo.remove(); 
+            } 
+        } else if(e.data.type === 'requestState') sendStateToProjector(true); 
+        else if(e.data.type === 'projector-ready') sendStateToProjector(true); 
+        else if(e.data.type === 'projector-closed') { document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-slate-600"; document.getElementById('projector-status-text').innerText = "Desconectado"; } 
+    }; 
+}
+
+async function launchProjectorWindow() { if (AppState.projectorWindow && !AppState.projectorWindow.closed) { AppState.projectorWindow.focus(); return; } let u = location.href.split('#')[0].split('?')[0] + '#projetor', l = 0, t = 0, w = 1280, h = 720, si = ""; try { if ('getScreenDetails' in window) { const s = await window.getScreenDetails(); const sc = s.screens.find(s => !s.isPrimary); if (sc) { l = sc.availLeft; t = sc.availTop; w = sc.width; h = sc.height; si = `(Tela 2: ${w}x${h})`; showToast(`Projeção enviada para a segunda tela (${w}x${h})`); } else { const p = s.screens.find(s => s.isPrimary); if (p) { l = p.availLeft + p.availWidth; t = p.availWidth; w = p.availWidth; h = p.availHeight; } si = "(Apenas uma tela)"; showToast("Apenas uma tela detectada. Arraste a janela para o projetor."); } } else throw new Error("API não suportada"); } catch (e) { let pW = window.screen.availWidth, pH = window.screen.availHeight, pL = window.screen.availLeft || 0; l = pL < 0 ? pL - pW : pL + pW; t = window.screen.availTop || 0; w = pW; h = pH; si = "(Fallback manual)"; showToast("Detecção automática falhou. Janela enviada para posição presumida."); } let ah = Math.round(w * 9 / 16); if (ah > h) { w = Math.round(h * 16 / 9); ah = h; } else h = ah; AppState.projectorWindow = window.open(u, "MaranataProjetor", `left=${l},top=${t},width=${w},height=${h},menubar=no,toolbar=no,resizable=yes`); if (!AppState.projectorWindow) { alert("Pop-up bloqueado! Permita pop-ups e tente novamente."); return; } document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-green-500"; document.getElementById('projector-status-text').innerText = "Conectado " + si; if (window.projHeartbeat) clearInterval(window.projHeartbeat); window.projHeartbeat = setInterval(() => { if (AppState.projectorWindow && !AppState.projectorWindow.closed && AppState.broadcastChannel) sendStateToProjector(true); else if (AppState.projectorWindow && AppState.projectorWindow.closed) { clearInterval(window.projHeartbeat); document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-slate-600"; document.getElementById('projector-status-text').innerText = "Desconectado"; if (window.clockInterval) clearInterval(window.clockInterval); } }, 2000); AppState.projectorWindow.addEventListener('beforeunload', () => { if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({type:'projector-closed'}); }); AppState.projectorWindow.addEventListener('load', () => sendStateToProjector(true)); AppState.projectorWindow.addEventListener('focus', () => sendStateToProjector(true)); }
+
 function startProjectorMode() { 
     initBroadcastChannel(); 
     setTimeout(()=>{ AppState.broadcastChannel.postMessage({type:'requestState'}); },100); 
     setTimeout(()=>{ if(AppState.broadcastChannel) AppState.broadcastChannel.postMessage({type:'projector-ready'}); },500); 
 
-    // Relógio Mestre do Projetor: Envia o tempo exato para o console
     setInterval(() => {
         let r = document.getElementById('projector-root');
         if (r && AppState.broadcastChannel) {
@@ -1052,11 +1412,6 @@ function startProjectorMode() {
                     currentTime: vid.currentTime,
                     paused: vid.paused
                 });
-            } else {
-                let iframe = r.querySelector('iframe');
-                if (iframe && iframe.contentWindow) {
-                    iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'infoDelivery', args: '' }), '*');
-                }
             }
         }
     }, 400);
