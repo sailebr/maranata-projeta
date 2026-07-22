@@ -1172,15 +1172,23 @@ function initBroadcastChannel() {
                     cw.innerHTML = e.data.html; 
                     lastProjHtml = e.data.html; 
                     
-                    setTimeout(() => {
-                        let iframes = cw.querySelectorAll('iframe');
-                        iframes.forEach(f => {
-                            try {
-                                f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unloadModule', args: ['captions'] }), '*');
-                                f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'setOption', args: ['captions', 'track', {}] }), '*');
-                            } catch(err){}
-                        });
-                    }, 400);
+                    // Rotina ativa para forçar o descarregamento das legendas do YouTube
+                    if (e.data.html.includes('iframe')) {
+                        let captionAttempts = 0;
+                        let captionInterval = setInterval(() => {
+                            captionAttempts++;
+                            let iframes = cw.querySelectorAll('iframe');
+                            iframes.forEach(f => {
+                                try {
+                                    f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unloadModule', args: ['captions'] }), '*');
+                                    f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unloadModule', args: ['cc'] }), '*');
+                                    f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'setOption', args: ['captions', 'track', {}] }), '*');
+                                    f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'setOption', args: ['cc', 'track', {}] }), '*');
+                                } catch(err){}
+                            });
+                            if (captionAttempts > 10) clearInterval(captionInterval);
+                        }, 400);
+                    }
 
                     void cw.offsetHeight; 
                     if (e.data.html.includes('preview-bible')) { const c = cw.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); } 
