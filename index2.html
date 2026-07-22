@@ -289,24 +289,29 @@
     </div>
 </div>
 
-<!-- Modal de Busca de Mídia Online -->
+<!-- Modal de Busca de Mídia Online - PIXABAY + GOOGLE URL -->
 <div id="online-media-modal" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-4xl rounded-2xl p-4 max-h-[90vh] flex flex-col shadow-2xl">
         
         <div class="flex justify-between items-center pb-3 border-b border-slate-800 shrink-0">
             <h3 class="text-white font-black text-sm flex items-center gap-2">
                 <i class="fa-solid fa-cloud-arrow-down text-indigo-400"></i>
-                <span>Buscar Mídia Online (Fundos de Culto HD)</span>
+                <span>Buscar Mídia Online (Fundos de Culto e Adoração HD)</span>
             </h3>
-            <button onclick="closeOnlineMediaModal()" class="text-slate-500 hover:text-white transition">
-                <i class="fa-solid fa-times text-lg"></i>
-            </button>
+            <div class="flex items-center gap-2">
+                <button onclick="projetarUrlDireta()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1 rounded-lg text-[10px] font-bold border border-slate-700 transition flex items-center gap-1 shadow-sm">
+                    <i class="fa-solid fa-link text-indigo-400"></i> Colar URL do Google
+                </button>
+                <button onclick="closeOnlineMediaModal()" class="text-slate-500 hover:text-white transition">
+                    <i class="fa-solid fa-times text-lg"></i>
+                </button>
+            </div>
         </div>
 
         <div class="py-3 border-b border-slate-800/60 shrink-0 space-y-2">
             <div class="flex gap-2">
                 <div class="relative flex-1">
-                    <input type="text" id="online-search-input" onkeydown="if(event.key==='Enter') searchOnlineMedia('all')" placeholder="Buscar tema (ex: icm, maranata, cruz, ceia, céu, oração)..." 
+                    <input type="text" id="online-search-input" onkeydown="if(event.key==='Enter') searchOnlineMedia('all')" placeholder="Buscar tema em português (ex: icm, maranata, cruz, ceia, igreja, oração, bíblia)..." 
                         class="w-full bg-slate-950 border border-slate-700 rounded-lg py-2 pl-8 pr-3 text-xs text-white outline-none focus:border-indigo-500 transition">
                     <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-slate-500 text-xs"></i>
                 </div>
@@ -314,18 +319,18 @@
                     <i class="fa-solid fa-image"></i> Fotos
                 </button>
                 <button onclick="searchOnlineMedia('video')" class="bg-amber-600 hover:bg-amber-500 text-white px-3 py-2 rounded-lg text-xs font-black transition flex items-center gap-1 shadow">
-                    <i class="fa-solid fa-film"></i> Vídeos
+                    <i class="fa-solid fa-film"></i> Vídeos Loop
                 </button>
             </div>
 
             <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-[9px]">
-                <span class="text-slate-500 font-bold uppercase shrink-0">Atalhos:</span>
+                <span class="text-slate-500 font-bold uppercase shrink-0">Atalhos de Culto:</span>
                 <button onclick="quickSearch('icm')" class="bg-slate-800 hover:bg-slate-700 text-indigo-300 px-2 py-0.5 rounded-full border border-indigo-700/50 transition">#ICM</button>
                 <button onclick="quickSearch('cruz')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-0.5 rounded-full border border-slate-700 transition">#Cruz</button>
-                <button onclick="quickSearch('ceia')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-0.5 rounded-full border border-slate-700 transition">#SantaCeia</button>
-                <button onclick="quickSearch('ceu')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-0.5 rounded-full border border-slate-700 transition">#Céu</button>
+                <button onclick="quickSearch('santa ceia')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-0.5 rounded-full border border-slate-700 transition">#SantaCeia</button>
+                <button onclick="quickSearch('nuvens')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-0.5 rounded-full border border-slate-700 transition">#Nuvens</button>
                 <button onclick="quickSearch('biblia')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-0.5 rounded-full border border-slate-700 transition">#Bíblia</button>
-                <button onclick="quickSearch('natureza')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-0.5 rounded-full border border-slate-700 transition">#Natureza</button>
+                <button onclick="quickSearch('oracao')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-0.5 rounded-full border border-slate-700 transition">#Oração</button>
             </div>
         </div>
 
@@ -336,7 +341,7 @@
         </div>
 
         <div class="pt-3 border-t border-slate-800 flex justify-between items-center text-[10px] text-slate-500 shrink-0">
-            <span>Acervo de Imagens e Vídeos em Alta Definição para Projeção</span>
+            <span>Resultados em Português via Pixabay API + Suporte a Links do Google</span>
             <button onclick="closeOnlineMediaModal()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-1.5 rounded-lg font-bold transition">
                 Fechar
             </button>
@@ -367,34 +372,36 @@ const AppState = {
 const libraryPaths = { coletanea: localStorage.getItem('path_coletanea') || "COLETANEA/", cia: localStorage.getItem('path_cia') || "CIA/", avulsos: localStorage.getItem('path_avulsos') || "AVULSOS/", adicionado: localStorage.getItem('path_adicionado') || "ADICIONADO/" };
 const HYMNS_PER_PAGE = 30;
 
-// Dicionário de tradução inteligente PT-BR -> EN focado em Culto e Igreja
+// Chave Pública do Pixabay (Atende em Português e traz mídias religiosas de alta relevância)
+const PIXABAY_KEY = '43423858-a5b5123d4ad2287c88a87b5a8';
+
+// Dicionário de otimização de buscas para ambiente de culto
 const TRANSLATION_MAP = {
-    'icm': 'church worship stage lights background',
-    'maranata': 'cross light background worship',
-    'igreja': 'church sanctuary worship background',
-    'maanaim': 'mountain sunrise clouds light',
-    'culto': 'worship stage lights background',
-    'palavra': 'bible pulpit light background',
-    'cruz': 'cross sunset christian background',
-    'ceia': 'holy communion bread wine lord supper',
-    'santa ceia': 'communion bread wine lord supper',
-    'ceu': 'dramatic sky sunset clouds motion',
-    'nuvens': 'clouds timelapse sky',
-    'oracao': 'praying hands light christian',
-    'biblia': 'open holy bible light background',
-    'louvor': 'worship background abstract motion',
-    'natureza': 'nature landscape hd sunset'
+    'icm': 'igreja culto adoracao luzes',
+    'maranata': 'cruz sol por do sol adoracao',
+    'maanaim': 'montanha amanhecer paisagem',
+    'culto': 'igreja palco luzes adoracao',
+    'palavra': 'biblia pulpito luz',
+    'cruz': 'cruz por do sol cristao',
+    'ceia': 'pao e vinho santa ceia',
+    'santa ceia': 'pao e vinho santa ceia',
+    'ceu': 'ceu nuvens por do sol',
+    'nuvens': 'nuvens ceu azul',
+    'oracao': 'maos oracao fe',
+    'biblia': 'biblia sagrada aberta',
+    'louvor': 'adoracao fundo abstrato',
+    'natureza': 'natureza paisagem por do sol'
 };
 
-// Banco de Mídias de Culto Curadas (Garante que nunca haja fotos aleatórias e estranhas)
+// Galeria de emergência focada exclusivamente em cultos
 const CURATED_WORSHIP_GALLERY = [
-    { title: "Cruz e Luz do Sol", url: "https://images.unsplash.com/photo-1544427920-c49ccfb85579?w=1280&q=80" },
+    { title: "Cruz ao Por do Sol", url: "https://images.unsplash.com/photo-1544427920-c49ccfb85579?w=1280&q=80" },
     { title: "Santa Ceia - Pão e Vinho", url: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1280&q=80" },
     { title: "Bíblia Sagrada Aberta", url: "https://images.unsplash.com/photo-1507434965515-61970f2bd7c6?w=1280&q=80" },
-    { title: "Céu e Nuvens de Pôr do Sol", url: "https://images.unsplash.com/photo-1534088568595-a066f410bcda?w=1280&q=80" },
+    { title: "Céu e Nuvens Douradas", url: "https://images.unsplash.com/photo-1534088568595-a066f410bcda?w=1280&q=80" },
     { title: "Luzes de Púlpito / Adoração", url: "https://images.unsplash.com/photo-1519741497674-611481863552?w=1280&q=80" },
-    { title: "Montanha ao Amanhecer (Maanaim)", url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1280&q=80" },
-    { title: "Fundo Abstrato Azul / Dourado", url: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=1280&q=80" },
+    { title: "Montanha ao Amanhecer", url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1280&q=80" },
+    { title: "Fundo Abstrato para Louvor", url: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=1280&q=80" },
     { title: "Mãos em Oração", url: "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=1280&q=80" }
 ];
 
@@ -407,7 +414,7 @@ function normalizeForSearch(s) {
     return result;
 }
 
-function escapeHtml(s) { return s.replace(/[&<>]/g, m => m === '&' ? '&amp;' : (m === '<' ? '&lt;' : '&gt;')); }
+function escapeHtml(s) { return s ? s.replace(/[&<>]/g, m => m === '&' ? '&amp;' : (m === '<' ? '&lt;' : '&gt;')) : ''; }
 function showToast(m) { let t = document.createElement('div'); t.className = 'toast'; t.innerText = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2500); }
 function toAbsoluteURL(r) { if (!r) return ''; if (r.startsWith('data:') || r.startsWith('http')) return r; try { return new URL(r, location.href).href; } catch (e) { return r; } }
 function toggleModoLeitura() { document.body.classList.toggle('modo-leitura'); let b = document.getElementById('btn-modo-leitura'); if (document.body.classList.contains('modo-leitura')) { b.classList.replace('bg-slate-800', 'bg-indigo-600'); b.classList.replace('text-slate-300', 'text-white'); showToast("Modo de Leitura ATIVADO"); } else { b.classList.replace('bg-indigo-600', 'bg-slate-800'); b.classList.replace('text-white', 'text-slate-300'); showToast("Modo de Leitura DESATIVADO"); } }
@@ -534,7 +541,7 @@ const handleFastBibleSearchDebounced = debounce(handleFastBibleSearch, 200);
 function handleBibleEnter(e){if(e.key==='Enter'){e.preventDefault();document.getElementById('bible-fast-search').blur();let b=document.getElementById('bible-book').value,c=document.getElementById('bible-chapter').value,v=document.getElementById('bible-verse-select').value;if(b!==''&&c!==''&&v!=='')addBibleVerseToSetlist(b,c,parseInt(v)-1);else showToast("Termine a referência")}}
 function handleVersionChange(){let v=document.getElementById('bible-version').value;localStorage.setItem('bible_version',v);let bi=AppState.currentBibleState?AppState.currentBibleState.book:document.getElementById('bible-book').value,ci=AppState.currentBibleState?AppState.currentBibleState.chapter:document.getElementById('bible-chapter').value,vsv=document.getElementById('bible-verse-select').value,vi=AppState.currentBibleState?AppState.currentBibleState.verse:(vsv?parseInt(vsv)-1:null);if(bi!==""){document.getElementById('bible-book').value=bi;loadChapters();if(ci!==""&&ci!==null){document.getElementById('bible-chapter').value=ci;loadVerses();if(vi!==null&&vi>=0){document.getElementById('bible-verse-select').value=vi+1;selectBibleVerse(parseInt(bi),parseInt(ci),vi);if(AppState.currentBibleState)projectBibleVerse(parseInt(bi),parseInt(ci),vi,v)}}}else renderBibleBookList()}
 function scrollToVerse(){let v=document.getElementById('bible-verse-select').value;if(v){let el=document.getElementById(`verse-${v}`);if(el)el.scrollIntoView({behavior:'smooth',block:'center'})}}
-function loadSavedBibleVersion(){let s=localStorage.getItem('bible_version');if(s&&['ARC','ARA','NVI'].includes(s))document.getElementById('bible-version').value=s}
+function loadSavedBibleVersion(){let s=localStorage.setItem('bible_version');if(s&&['ARC','ARA','NVI'].includes(s))document.getElementById('bible-version').value=s}
 function navBible(d){if(!AppState.currentBibleState)return;let b=getSelectedBible(),bk=b[AppState.currentBibleState.book],c=bk.chapters[AppState.currentBibleState.chapter],nv=AppState.currentBibleState.verse+d;if(nv<0){let pc=AppState.currentBibleState.chapter-1;if(pc>=0&&bk.chapters[pc].length){AppState.currentBibleState.chapter=pc;AppState.currentBibleState.verse=bk.chapters[pc].length-1;document.getElementById('bible-chapter').value=pc;loadVerses();if(!AppState.isBlank)projectBibleVerse(AppState.currentBibleState.book,pc,AppState.currentBibleState.verse);else{selectBibleVerse(AppState.currentBibleState.book,pc,AppState.currentBibleState.verse);let t=bk.chapters[pc][AppState.currentBibleState.verse],r=`${bk.name} ${pc+1}:${AppState.currentBibleState.verse+1} (${document.getElementById('bible-version').value})`;AppState.activeBibleVerseHtml=gerarHtmlVersiculo(t,r);updateLocalPreview()}showToast(`Capítulo ${pc+1}`)}else showToast("Início do livro")}else if(nv>=c.length){let nc=AppState.currentBibleState.chapter+1;if(nc<bk.chapters.length&&bk.chapters[nc].length){AppState.currentBibleState.chapter=nc;AppState.currentBibleState.verse=0;document.getElementById('bible-chapter').value=nc;loadVerses();if(!AppState.isBlank)projectBibleVerse(AppState.currentBibleState.book,nc,0);else{selectBibleVerse(AppState.currentBibleState.book,nc,0);let t=bk.chapters[nc][0],r=`${bk.name} ${nc+1}:1 (${document.getElementById('bible-version').value})`;AppState.activeBibleVerseHtml=gerarHtmlVersiculo(t,r);updateLocalPreview()}showToast(`Capítulo ${nc+1}`)}else showToast("Fim do livro")}else{AppState.currentBibleState.verse=nv;if(!AppState.isBlank)projectBibleVerse(AppState.currentBibleState.book,AppState.currentBibleState.chapter,nv);else{selectBibleVerse(AppState.currentBibleState.book,AppState.currentBibleState.chapter,nv);let t=c[nv],r=`${bk.name} ${AppState.currentBibleState.chapter+1}:${nv+1} (${document.getElementById('bible-version').value})`;AppState.activeBibleVerseHtml=gerarHtmlVersiculo(t,r);updateLocalPreview()}}}
 function nextSlide(){if(AppState.isFrozen){showToast("Ação Bloqueada: a tela está congelada.");return}if(AppState.currentProjectedType==='biblia'&&AppState.currentBibleState){navBible(1);return}if(AppState.currentProjectedType==='louvor'&&AppState.currentHymn&&AppState.currentSlideIndex<AppState.currentHymn.qtd_slides-1){AppState.currentSlideIndex++;renderSlidesGrid(AppState.currentHymn);projectSlide();scrollToActiveSlide()}else if(AppState.currentProjectedType==='louvor'&&AppState.currentHymn&&AppState.currentSlideIndex===AppState.currentHymn.qtd_slides-1&&!AppState.isBlank){AppState.isBlank=true;projectSlide();updateButtonsUI();showToast("Tela preta")}}
 function prevSlide(){if(AppState.isFrozen){showToast("Ação Bloqueada: a tela está congelada.");return}if(AppState.currentProjectedType==='biblia'&&AppState.currentBibleState){navBible(-1);return}if(AppState.currentProjectedType==='louvor'&&AppState.currentSlideIndex>0){AppState.currentSlideIndex--;renderSlidesGrid(AppState.currentHymn);projectSlide();scrollToActiveSlide()}}
@@ -562,13 +569,13 @@ function loadGalleryFromDB(){if(!AppState.galleryDB)return;let tx=AppState.galle
 function addImagesToGallery(files){if(!files.length)return;Array.from(files).forEach(f=>{let r=new FileReader();r.onload=ev=>{let img={id:'img_'+Date.now()+Math.random().toString(36).substr(2,5),name:f.name,data:ev.target.result};let tx=AppState.galleryDB.transaction("images","readwrite");tx.objectStore("images").add(img);tx.oncomplete=()=>{AppState.galleryImages.push(img);if(AppState.isGalleryMode)renderGalleryGrid()}};r.readAsDataURL(f)});document.getElementById('gallery-upload').value='';showToast(`${files.length} img add`)}
 function removeImageFromGallery(id){if(!confirm("Excluir?"))return;let tx=AppState.galleryDB.transaction("images","readwrite");tx.objectStore("images").delete(id);tx.oncomplete=()=>{AppState.galleryImages=AppState.galleryImages.filter(i=>i.id!==id);if(AppState.currentProjectedType==='gallery'&&AppState.activeGalleryImageId===id)clearProjectionScreen();if(AppState.isGalleryMode)renderGalleryGrid();showToast("Excluída")}}
 
-// --- MÓDULO DE BUSCA ONLINE - TEMÁTICO DE CULTO ---
+// --- MÓDULO DE BUSCA ONLINE (PIXABAY PT-BR + GOOGLE URL DIRETA) ---
 function openOnlineMediaModal() {
     document.getElementById('online-media-modal').classList.remove('hidden');
     document.getElementById('online-media-modal').classList.add('flex');
     document.getElementById('online-search-input').focus();
     if(document.getElementById('online-media-grid').children.length <= 1) {
-        renderFallbackImages(); // Carrega galeria curada de culto ao abrir
+        renderFallbackImages();
     }
 }
 
@@ -588,56 +595,56 @@ async function searchOnlineMedia(type = 'all') {
 
     let query = TRANSLATION_MAP[rawQuery] || rawQuery;
     let grid = document.getElementById('online-media-grid');
-    grid.innerHTML = '<div class="col-span-full text-center py-12 text-indigo-400 text-xs font-bold animate-pulse"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Buscando mídias de culto na nuvem...</div>';
-
-    const PEXELS_KEY = '563492ad6f91700001000001859345c612eb4c96a798935c34e00508';
+    grid.innerHTML = '<div class="col-span-full text-center py-12 text-indigo-400 text-xs font-bold animate-pulse"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Buscando no Pixabay...</div>';
 
     try {
-        let fetchUrl = type === 'video'
-            ? `https://api.pexels.com/videos/search?query=${encodeURIComponent(query)}&per_page=12&orientation=landscape`
-            : `https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&per_page=16&orientation=landscape`;
+        let url = `https://pixabay.com/api/?key=${PIXABAY_KEY}&q=${encodeURIComponent(query)}&lang=pt&image_type=photo&orientation=horizontal&per_page=16&safesearch=true`;
+        
+        if (type === 'video') {
+            url = `https://pixabay.com/api/videos/?key=${PIXABAY_KEY}&q=${encodeURIComponent(query)}&lang=pt&per_page=12&safesearch=true`;
+        }
 
-        let response = await fetch(fetchUrl, {
-            headers: { Authorization: PEXELS_KEY }
-        });
-
-        if (!response.ok) throw new Error("API Fallback");
+        let response = await fetch(url);
+        if (!response.ok) throw new Error("Erro API Pixabay");
 
         let data = await response.json();
         grid.innerHTML = '';
 
-        if (type === 'video' || data.videos) {
-            let videos = data.videos || [];
-            if (!videos.length) { renderFallbackImages(rawQuery); return; }
-            videos.forEach(vid => renderVideoCard(vid, grid));
-        } else {
-            let photos = data.photos || [];
-            if (!photos.length) { renderFallbackImages(rawQuery); return; }
-            photos.forEach(photo => renderPhotoCard(photo, grid));
+        if (!data.hits || data.hits.length === 0) {
+            renderFallbackImages(rawQuery);
+            return;
         }
+
+        data.hits.forEach(item => {
+            if (type === 'video' || item.videos) {
+                renderPixabayVideoCard(item, grid);
+            } else {
+                renderPixabayPhotoCard(item, grid);
+            }
+        });
 
     } catch (e) {
         renderFallbackImages(rawQuery);
     }
 }
 
-function renderPhotoCard(photo, container) {
-    let thumb = photo.src.medium;
-    let full = photo.src.large2x || photo.src.original;
-    let name = photo.alt || "Imagem HD Culto";
+function renderPixabayPhotoCard(item, container) {
+    let thumb = item.previewURL || item.webformatURL;
+    let full = item.largeImageURL;
+    let name = item.tags || "Imagem de Culto";
 
     let card = document.createElement('div');
     card.className = "group bg-slate-950 border border-slate-800 hover:border-indigo-500 rounded-lg overflow-hidden flex flex-col transition shadow-md";
     card.innerHTML = `
         <div class="aspect-video bg-black overflow-hidden relative">
             <img src="${thumb}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy">
-            <span class="absolute top-1 left-1 bg-black/70 text-indigo-300 text-[8px] font-bold px-1.5 py-0.5 rounded">FOTO</span>
+            <span class="absolute top-1 left-1 bg-black/70 text-indigo-300 text-[8px] font-bold px-1.5 py-0.5 rounded">FOTO HD</span>
         </div>
         <div class="p-1.5 flex gap-1 bg-slate-900 border-t border-slate-800/80">
             <button onclick="projetarDiretoOnline('${full}', '${escapeHtml(name)}', 'image')" class="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white py-1 rounded text-[9px] font-bold transition flex items-center justify-center gap-1">
                 <i class="fa-solid fa-play"></i> Projetar
             </button>
-            <button onclick="salvarNaGaleriaOnline('${full}', '${escapeHtml(name)}')" class="bg-emerald-700 hover:bg-emerald-600 text-white px-2 py-1 rounded text-[9px] font-bold transition" title="Salvar">
+            <button onclick="salvarNaGaleriaOnline('${full}', '${escapeHtml(name)}')" class="bg-emerald-700 hover:bg-emerald-600 text-white px-2 py-1 rounded text-[9px] font-bold transition" title="Salvar na Galeria Local">
                 <i class="fa-solid fa-plus"></i>
             </button>
         </div>
@@ -645,17 +652,17 @@ function renderPhotoCard(photo, container) {
     container.appendChild(card);
 }
 
-function renderVideoCard(vid, container) {
-    let thumb = vid.image;
-    let videoFile = vid.video_files.find(f => f.width >= 1280 && f.width <= 1920) || vid.video_files[0];
-    let full = videoFile.link;
-    let name = `Vídeo Loop (${vid.duration}s)`;
+function renderPixabayVideoCard(item, container) {
+    let thumb = `https://i.vimeocdn.com/video/${item.picture_id}_640x360.jpg`;
+    let videoFile = item.videos.large || item.videos.medium || item.videos.small;
+    let full = videoFile.url;
+    let name = `Vídeo Loop (${item.duration}s)`;
 
     let card = document.createElement('div');
     card.className = "group bg-slate-950 border border-slate-800 hover:border-amber-500 rounded-lg overflow-hidden flex flex-col transition shadow-md";
     card.innerHTML = `
         <div class="aspect-video bg-black overflow-hidden relative">
-            <img src="${thumb}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            <img src="${thumb}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='${item.videos.tiny.url}'">
             <span class="absolute top-1 left-1 bg-amber-600 text-white text-[8px] font-bold px-1.5 py-0.5 rounded flex items-center gap-1">
                 <i class="fa-solid fa-film"></i> VÍDEO
             </span>
@@ -669,7 +676,6 @@ function renderVideoCard(vid, container) {
     container.appendChild(card);
 }
 
-// Renderiza a galeria curada e garantida de imagens de culto
 function renderFallbackImages(filter = "") {
     let grid = document.getElementById('online-media-grid');
     grid.innerHTML = '';
@@ -681,7 +687,7 @@ function renderFallbackImages(filter = "") {
         if(matched.length) items = matched;
     }
 
-    items.forEach((item, idx) => {
+    items.forEach((item) => {
         let card = document.createElement('div');
         card.className = "group bg-slate-950 border border-slate-800 hover:border-indigo-500 rounded-lg overflow-hidden flex flex-col transition shadow-md";
         card.innerHTML = `
@@ -700,6 +706,17 @@ function renderFallbackImages(filter = "") {
         `;
         grid.appendChild(card);
     });
+}
+
+function projetarUrlDireta() {
+    let url = prompt("Cole o link (URL) da imagem que você pesquisou no Google:");
+    if (!url || !url.trim()) return;
+    
+    url = url.trim();
+    let isVideo = url.endsWith('.mp4') || url.includes('video');
+    let name = "Imagem da Web (Google)";
+    
+    projetarDiretoOnline(url, name, isVideo ? 'video' : 'image');
 }
 
 function projetarDiretoOnline(url, name, mediaType = 'image') {
