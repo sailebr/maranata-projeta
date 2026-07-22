@@ -42,7 +42,7 @@
             z-index: 100; 
             box-shadow: 0 15px 40px rgba(0,0,0,0.95); 
         }
-        .ctrl-btn { background-color: #1e293b; border: 1px solid #334155; border-radius: 0.3rem; color: white; font-size: 0.7rem; font-weight: bold; cursor: pointer; text-align: center; transition: 0.2s; padding: 0.4rem 0.2rem; width: 100%; display: flex; align-items: center; justify-content: center; }
+        .ctrl-btn { background-color: #1e293b; border: 1px solid #334155; border-radius: 0.3rem; color: white; font-size: 0.7rem; font-weight: bold; cursor: pointer; text-align: center; transition: 0.2s; padding: 0.4rem 0.2rem; width: 100%; display: flex; items-center: center; justify-content: center; }
         .ctrl-btn:hover { background-color: #334155; }
         .ctrl-btn-danger { background-color: #7f1d1d; border-color: #991b1b; }
         .ctrl-btn-danger:hover { background-color: #991b1b; }
@@ -164,21 +164,21 @@
                     </div>
 
                     <!-- Controles de Slide Padrão (Louvor e Bíblia) -->
-                    <div id="slide-nav-controls" class="flex gap-1.5 flex-1">
-                        <button onclick="prevSlide()" tabindex="-1" class="ctrl-btn flex-1"><i class="fa-solid fa-arrow-left mr-2"></i> Anterior</button>
-                        <button onclick="nextSlide()" tabindex="-1" class="ctrl-btn flex-1">Próximo <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                    <div id="slide-nav-controls" class="flex gap-1.5 flex-1 items-center">
+                        <button onclick="prevSlide()" tabindex="-1" class="ctrl-btn flex-1 h-full"><i class="fa-solid fa-arrow-left mr-2"></i> Anterior</button>
+                        <button onclick="nextSlide()" tabindex="-1" class="ctrl-btn flex-1 h-full">Próximo <i class="fa-solid fa-arrow-right ml-2"></i></button>
                     </div>
 
                     <!-- Controles Dinâmicos de Vídeo (Exibidos APENAS quando for Vídeo/YouTube) -->
-                    <div id="video-nav-controls" class="hidden flex gap-1 flex-1">
-                        <button onclick="controlMedia('play')" class="ctrl-btn bg-emerald-950 border-emerald-800 hover:bg-emerald-900 text-emerald-300 flex-1 text-[9px]" title="Reproduzir Vídeo"><i class="fa-solid fa-play mr-1"></i> Play</button>
-                        <button onclick="controlMedia('pause')" class="ctrl-btn bg-amber-950 border-amber-800 hover:bg-amber-900 text-amber-300 flex-1 text-[9px]" title="Pausar Vídeo"><i class="fa-solid fa-pause mr-1"></i> Pausa</button>
-                        <button onclick="controlMedia('restart')" class="ctrl-btn bg-slate-800 border-slate-700 hover:bg-slate-700 text-slate-300 px-2 text-[9px]" title="Reiniciar do Início"><i class="fa-solid fa-rotate-left"></i></button>
+                    <div id="video-nav-controls" class="hidden flex gap-1.5 flex-1 items-center">
+                        <button onclick="controlMedia('play')" class="ctrl-btn bg-emerald-950 border-emerald-800 hover:bg-emerald-900 text-emerald-300 flex-1 h-full text-[10px] font-bold" title="Reproduzir Vídeo"><i class="fa-solid fa-play mr-1"></i> Play</button>
+                        <button onclick="controlMedia('pause')" class="ctrl-btn bg-amber-950 border-amber-800 hover:bg-amber-900 text-amber-300 flex-1 h-full text-[10px] font-bold" title="Pausar Vídeo"><i class="fa-solid fa-pause mr-1"></i> Pausa</button>
+                        <button onclick="controlMedia('restart')" class="ctrl-btn bg-slate-800 border-slate-700 hover:bg-slate-700 text-slate-300 flex-1 h-full text-[10px] font-bold" title="Reiniciar do Início"><i class="fa-solid fa-rotate-left mr-1"></i> Início</button>
                     </div>
 
-                    <div class="flex gap-1.5 flex-1 mt-1.5">
-                        <button id="btn-freeze" onclick="toggleFreeze()" tabindex="-1" class="ctrl-btn ctrl-btn-warning flex-1"><i class="fa-solid fa-snowflake mr-2"></i> Congelar</button>
-                        <button onclick="toggleBlank()" id="btn-blank" tabindex="-1" class="ctrl-btn ctrl-btn-danger flex-1"><i class="fa-regular fa-eye-slash mr-2"></i> Tela Preta</button>
+                    <div class="flex gap-1.5 flex-1 mt-1.5 items-center">
+                        <button id="btn-freeze" onclick="toggleFreeze()" tabindex="-1" class="ctrl-btn ctrl-btn-warning flex-1 h-full"><i class="fa-solid fa-snowflake mr-2"></i> Congelar</button>
+                        <button onclick="toggleBlank()" id="btn-blank" tabindex="-1" class="ctrl-btn ctrl-btn-danger flex-1 h-full"><i class="fa-regular fa-eye-slash mr-2"></i> Tela Preta</button>
                     </div>
                     
                     <div class="flex items-center gap-1 mt-1.5">
@@ -187,9 +187,9 @@
                         <button id="btn-dim" onclick="toggleDim()" class="text-[8px] bg-slate-700 hover:bg-slate-600 text-slate-300 px-1.5 py-0.5 rounded font-bold transition">Ativar</button>
                     </div>
                     
-                    <div class="flex gap-1.5 mt-1.5">
-                        <button id="btn-gallery" onclick="toggleGalleryMode()" tabindex="-1" class="ctrl-btn ctrl-btn-primary flex-1"><i class="fa-regular fa-images mr-2"></i> Galeria</button>
-                        <button onclick="projectLema()" tabindex="-1" class="ctrl-btn ctrl-btn-lema flex-1" title="Projetar Lema da Igreja"><i class="fa-solid fa-flag mr-2"></i> Lema</button>
+                    <div class="flex gap-1.5 mt-1.5 items-center">
+                        <button id="btn-gallery" onclick="toggleGalleryMode()" tabindex="-1" class="ctrl-btn ctrl-btn-primary flex-1 h-full"><i class="fa-regular fa-images mr-2"></i> Galeria</button>
+                        <button onclick="projectLema()" tabindex="-1" class="ctrl-btn ctrl-btn-lema flex-1 h-full" title="Projetar Lema da Igreja"><i class="fa-solid fa-flag mr-2"></i> Lema</button>
                     </div>
                 </div>
             </div>
@@ -816,22 +816,39 @@ function salvarCustomUrlNaGaleria() {
     }
 }
 
+// Controle remoto de mídia com sincronia exata de tempo
 function controlMedia(action) {
     if (AppState.isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; }
     
-    execMediaCommandOnContainer(document.getElementById('preview-slide-content'), action);
+    let pc = document.getElementById('preview-slide-content');
+    let currentTime = 0;
+
+    if (pc) {
+        let vid = pc.querySelector('video');
+        if (vid) currentTime = vid.currentTime || 0;
+        execMediaCommandOnContainer(pc, action, currentTime);
+    }
 
     if (AppState.broadcastChannel) {
-        AppState.broadcastChannel.postMessage({ type: 'media-control', action: action });
+        AppState.broadcastChannel.postMessage({ 
+            type: 'media-control', 
+            action: action, 
+            currentTime: currentTime 
+        });
     }
 
     showToast(action === 'play' ? 'Vídeo Iniciado' : (action === 'pause' ? 'Vídeo Pausado' : 'Vídeo Reiniciado'));
 }
 
-function execMediaCommandOnContainer(container, action) {
+function execMediaCommandOnContainer(container, action, syncTime) {
     if (!container) return;
     let vids = container.querySelectorAll('video');
     vids.forEach(vid => {
+        if (syncTime !== undefined && syncTime !== null && action !== 'restart') {
+            if (Math.abs(vid.currentTime - syncTime) > 0.3) {
+                vid.currentTime = syncTime;
+            }
+        }
         if (action === 'play') vid.play().catch(e=>console.log(e));
         else if (action === 'pause') vid.pause();
         else if (action === 'restart') { vid.currentTime = 0; vid.play().catch(e=>console.log(e)); }
@@ -840,8 +857,14 @@ function execMediaCommandOnContainer(container, action) {
     let iframes = container.querySelectorAll('iframe');
     iframes.forEach(iframe => {
         if (action === 'play') {
+            if (syncTime !== undefined && syncTime !== null && syncTime > 0) {
+                iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'seekTo', args: [syncTime, true] }), '*');
+            }
             iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: '' }), '*');
         } else if (action === 'pause') {
+            if (syncTime !== undefined && syncTime !== null && syncTime > 0) {
+                iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'seekTo', args: [syncTime, true] }), '*');
+            }
             iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: '' }), '*');
         } else if (action === 'restart') {
             iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'seekTo', args: [0, true] }), '*');
@@ -1143,7 +1166,7 @@ function initBroadcastChannel() {
     AppState.broadcastChannel.onmessage = (e) => { 
         if (e.data.type === 'media-control') {
             let r = document.getElementById('projector-root');
-            if (r) execMediaCommandOnContainer(r, e.data.action);
+            if (r) execMediaCommandOnContainer(r, e.data.action, e.data.currentTime);
             return;
         }
 
@@ -1172,7 +1195,6 @@ function initBroadcastChannel() {
                     cw.innerHTML = e.data.html; 
                     lastProjHtml = e.data.html; 
                     
-                    // Rotina ativa para forçar o descarregamento das legendas do YouTube
                     if (e.data.html.includes('iframe')) {
                         let captionAttempts = 0;
                         let captionInterval = setInterval(() => {
@@ -1248,26 +1270,32 @@ function toggleClock() { if(AppState.isFrozen){ showToast("Ação Bloqueada: a t
 
 function updateButtonsUI() { 
     let b = document.getElementById('btn-blank'); 
-    b.innerHTML = `<i class="fa-regular fa-eye-slash mr-2"></i> ${AppState.isBlank ? "Restaurar" : "Tela Preta"}`; 
+    if(b) b.innerHTML = `<i class="fa-regular fa-eye-slash mr-2"></i> ${AppState.isBlank ? "Restaurar" : "Tela Preta"}`; 
     let c = document.getElementById('btn-clock'); 
-    if(AppState.showClock) { c.classList.add('bg-red-700','text-white'); c.classList.remove('bg-slate-800','text-emerald-400'); } 
-    else { c.classList.remove('bg-red-700','text-white'); c.classList.add('bg-slate-800','text-emerald-400'); } 
+    if(c) {
+        if(AppState.showClock) { c.classList.add('bg-red-700','text-white'); c.classList.remove('bg-slate-800','text-emerald-400'); } 
+        else { c.classList.remove('bg-red-700','text-white'); c.classList.add('bg-slate-800','text-emerald-400'); } 
+    }
     let f = document.getElementById('btn-freeze'); 
-    if(AppState.isFrozen) { f.classList.add('btn-freeze-active'); f.innerHTML = `<i class="fa-solid fa-lock mr-2"></i> DESCONGELAR`; } 
-    else { f.classList.remove('btn-freeze-active'); f.innerHTML = `<i class="fa-solid fa-snowflake mr-2"></i> Congelar`; } 
+    if(f) {
+        if(AppState.isFrozen) { f.classList.add('btn-freeze-active'); f.innerHTML = `<i class="fa-solid fa-lock mr-2"></i> DESCONGELAR`; } 
+        else { f.classList.remove('btn-freeze-active'); f.innerHTML = `<i class="fa-solid fa-snowflake mr-2"></i> Congelar`; } 
+    }
     let d = document.getElementById('btn-dim'); 
-    if(AppState.dimActive) { d.classList.add('bg-amber-700','text-white'); d.classList.remove('bg-slate-700','text-slate-300'); d.innerText = 'Desativar'; } 
-    else { d.classList.remove('bg-amber-700','text-white'); d.classList.add('bg-slate-700','text-slate-300'); d.innerText = 'Ativar'; }
+    if(d) {
+        if(AppState.dimActive) { d.classList.add('bg-amber-700','text-white'); d.classList.remove('bg-slate-700','text-slate-300'); d.innerText = 'Desativar'; } 
+        else { d.classList.remove('bg-amber-700','text-white'); d.classList.add('bg-slate-700','text-slate-300'); d.innerText = 'Ativar'; }
+    }
 
     let isVideoActive = isCurrentMediaVideo();
     let slideCtrl = document.getElementById('slide-nav-controls');
     let videoCtrl = document.getElementById('video-nav-controls');
     if (isVideoActive) {
         if(slideCtrl) slideCtrl.classList.add('hidden');
-        if(videoCtrl) videoCtrl.classList.remove('hidden');
+        if(videoCtrl) { videoCtrl.classList.remove('hidden'); videoCtrl.classList.add('flex'); }
     } else {
         if(slideCtrl) slideCtrl.classList.remove('hidden');
-        if(videoCtrl) videoCtrl.classList.add('hidden');
+        if(videoCtrl) { videoCtrl.classList.add('hidden'); videoCtrl.classList.remove('flex'); }
     }
 }
 
