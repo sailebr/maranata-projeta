@@ -163,13 +163,14 @@
                         <span id="active-hymn-title" class="text-[10px] font-bold text-slate-200 uppercase truncate w-full text-center">Nenhum Louvor</span>
                     </div>
 
-                    <div class="flex gap-1.5 flex-1">
+                    <!-- Controles de Slide Padrão (Louvor e Bíblia) -->
+                    <div id="slide-nav-controls" class="flex gap-1.5 flex-1">
                         <button onclick="prevSlide()" tabindex="-1" class="ctrl-btn flex-1"><i class="fa-solid fa-arrow-left mr-2"></i> Anterior</button>
                         <button onclick="nextSlide()" tabindex="-1" class="ctrl-btn flex-1">Próximo <i class="fa-solid fa-arrow-right ml-2"></i></button>
                     </div>
 
-                    <!-- Controles Remotos de Vídeo e YouTube -->
-                    <div class="flex gap-1 mt-1.5">
+                    <!-- Controles Dinâmicos de Vídeo (Exibidos APENAS quando for Vídeo/YouTube) -->
+                    <div id="video-nav-controls" class="hidden flex gap-1 flex-1">
                         <button onclick="controlMedia('play')" class="ctrl-btn bg-emerald-950 border-emerald-800 hover:bg-emerald-900 text-emerald-300 flex-1 text-[9px]" title="Reproduzir Vídeo"><i class="fa-solid fa-play mr-1"></i> Play</button>
                         <button onclick="controlMedia('pause')" class="ctrl-btn bg-amber-950 border-amber-800 hover:bg-amber-900 text-amber-300 flex-1 text-[9px]" title="Pausar Vídeo"><i class="fa-solid fa-pause mr-1"></i> Pausa</button>
                         <button onclick="controlMedia('restart')" class="ctrl-btn bg-slate-800 border-slate-700 hover:bg-slate-700 text-slate-300 px-2 text-[9px]" title="Reiniciar do Início"><i class="fa-solid fa-rotate-left"></i></button>
@@ -297,7 +298,7 @@
     </div>
 </div>
 
-<!-- Modal de URL/Link -->
+<!-- Modal 100% Interno para Entrada de URL / Link -->
 <div id="online-media-modal" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-2xl rounded-2xl p-5 shadow-2xl flex flex-col gap-4">
         
@@ -573,7 +574,32 @@ function loadGalleryFromDB(){if(!AppState.galleryDB)return;let tx=AppState.galle
 function addImagesToGallery(files){if(!files.length)return;Array.from(files).forEach(f=>{let r=new FileReader();r.onload=ev=>{let img={id:'img_'+Date.now()+Math.random().toString(36).substr(2,5),name:f.name,data:ev.target.result};let tx=AppState.galleryDB.transaction("images","readwrite");tx.objectStore("images").add(img);tx.oncomplete=()=>{AppState.galleryImages.push(img);if(AppState.isGalleryMode)renderGalleryGrid()}};r.readAsDataURL(f)});document.getElementById('gallery-upload').value='';showToast(`${files.length} img add`)}
 function removeImageFromGallery(id){if(!confirm("Excluir?"))return;let tx=AppState.galleryDB.transaction("images","readwrite");tx.objectStore("images").delete(id);tx.oncomplete=()=>{AppState.galleryImages=AppState.galleryImages.filter(i=>i.id!==id);if(AppState.currentProjectedType==='gallery'&&AppState.activeGalleryImageId===id)clearProjectionScreen();if(AppState.isGalleryMode)renderGalleryGrid();showToast("Excluída")}}
 
-// --- MÓDULO DE CONTROLE DE MÍDIA / YOUTUBE (SEM LEGENDAS / SEM VÍDEO DUPLICADO) ---
+// --- DESTRUÍDOR DE MÍDIA ANTERIOR (EVITA SOBREPOSIÇÃO E DUPLICAÇÃO DE ÁUDIO) ---
+function clearContainerMedia(container) {
+    if (!container) return;
+    try {
+        let vids = container.querySelectorAll('video');
+        vids.forEach(v => {
+            try {
+                v.pause();
+                v.removeAttribute('src');
+                v.load();
+            } catch(e){}
+        });
+        let iframes = container.querySelectorAll('iframe');
+        iframes.forEach(f => {
+            try {
+                f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: '' }), '*');
+                f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'stopVideo', args: '' }), '*');
+            } catch(e){}
+            f.src = 'about:blank';
+        });
+    } catch(e) {
+        console.error("Erro ao interromper mídia:", e);
+    }
+}
+
+// --- MÓDULO DE MÍDIA/YOUTUBE COM SUPORTE A TEMPO, SEM LEGENDAS E COM ÁUDIO ATIVO NO TELÃO ---
 function openOnlineMediaModal() {
     document.getElementById('online-media-modal').classList.remove('hidden');
     document.getElementById('online-media-modal').classList.add('flex');
@@ -614,17 +640,6 @@ function getYouTubeVideoId(url) {
     return (match && match[2].length === 11) ? match[2] : null;
 }
 
-// Para e limpa mídias antigas no contêiner antes de trocar para evitar áudio/vídeo sobreposto
-function stopMediaInContainer(container) {
-    if (!container) return;
-    container.querySelectorAll('video').forEach(v => {
-        try { v.pause(); v.src = ''; v.load(); } catch(e){}
-    });
-    container.querySelectorAll('iframe').forEach(f => {
-        try { f.src = 'about:blank'; } catch(e){}
-    });
-}
-
 function updateCustomUrlPreview() {
     let url = document.getElementById('custom-media-url').value.trim();
     let startTime = parseTimeToSeconds(document.getElementById('custom-media-start').value);
@@ -632,19 +647,17 @@ function updateCustomUrlPreview() {
     let isVideoRadio = document.getElementById('media-type-video').checked;
     let ytId = getYouTubeVideoId(url);
 
-    stopMediaInContainer(previewContainer);
+    clearContainerMedia(previewContainer);
 
     if (!url) {
         previewContainer.innerHTML = '<div class="text-slate-600 text-xs font-semibold">Cole um link de imagem, vídeo (.mp4) ou YouTube acima para visualizar</div>';
         return;
     }
 
-    let origin = encodeURIComponent(window.location.origin || 'http://localhost');
-
     if (ytId) {
         if (isVideoRadio) {
-            // cc_load_policy=0 e iv_load_policy=3 desativam legendas e cards do YouTube
-            previewContainer.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&loop=1&playlist=${ytId}&controls=0&mute=1&cc_load_policy=0&cc_lang_pref=off&iv_load_policy=3&start=${startTime}&enablejsapi=1&origin=${origin}" class="w-full h-full border-0 pointer-events-none" allow="autoplay"></iframe>`;
+            // Mudo no preview do console para não fazer eco com o áudio do projetor
+            previewContainer.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&loop=1&playlist=${ytId}&controls=0&mute=1&cc_load_policy=0&cc_lang_pref=off&hl=pt&iv_load_policy=3&start=${startTime}&enablejsapi=1" class="w-full h-full border-0 pointer-events-none" allow="autoplay"></iframe>`;
         } else {
             let thumbUrl = `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg`;
             previewContainer.innerHTML = `<img src="${thumbUrl}" class="w-full h-full object-contain">`;
@@ -680,18 +693,17 @@ function projetarCustomUrl() {
     AppState.activeGalleryImageId = 'url_' + Date.now();
     AppState.isBlank = false;
 
-    let origin = encodeURIComponent(window.location.origin || 'http://localhost');
-
     if (ytId) {
         if (isVideoRadio) {
-            AppState.activeGalleryImage = `<iframe id="proj-yt-player" src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&loop=1&playlist=${ytId}&controls=0&mute=1&cc_load_policy=0&cc_lang_pref=off&iv_load_policy=3&start=${startTime}&enablejsapi=1&origin=${origin}" class="w-full h-full border-0 pointer-events-none" allow="autoplay; encrypted-media"></iframe>`;
+            // Áudio ativo no telão (mute=0), sem legendas (cc_load_policy=0, cc_lang_pref=off, hl=pt)
+            AppState.activeGalleryImage = `<iframe id="proj-yt-player" src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&loop=1&playlist=${ytId}&controls=0&mute=0&cc_load_policy=0&cc_lang_pref=off&hl=pt&iv_load_policy=3&start=${startTime}&enablejsapi=1" class="w-full h-full border-0 pointer-events-none" allow="autoplay; encrypted-media"></iframe>`;
         } else {
             AppState.activeGalleryImage = `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg`;
         }
     } else {
         let isVideo = isVideoRadio || url.match(/\.(mp4|webm|mov)(\?.*)?$/i);
         if (isVideo) {
-            AppState.activeGalleryImage = `<video id="proj-video-player" src="${url}#t=${startTime}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>`;
+            AppState.activeGalleryImage = `<video id="proj-video-player" src="${url}#t=${startTime}" autoplay loop playsinline class="w-full h-full object-cover"></video>`;
         } else {
             AppState.activeGalleryImage = url;
         }
@@ -719,17 +731,16 @@ function salvarCustomUrlNaGaleria() {
         return;
     }
 
-    let origin = encodeURIComponent(window.location.origin || 'http://localhost');
     let mediaData = "";
     if (ytId) {
         if (isVideoRadio) {
-            mediaData = `<iframe id="proj-yt-player" src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&loop=1&playlist=${ytId}&controls=0&mute=1&cc_load_policy=0&cc_lang_pref=off&iv_load_policy=3&start=${startTime}&enablejsapi=1&origin=${origin}" class="w-full h-full border-0 pointer-events-none" allow="autoplay; encrypted-media"></iframe>`;
+            mediaData = `<iframe id="proj-yt-player" src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&loop=1&playlist=${ytId}&controls=0&mute=0&cc_load_policy=0&cc_lang_pref=off&hl=pt&iv_load_policy=3&start=${startTime}&enablejsapi=1" class="w-full h-full border-0 pointer-events-none" allow="autoplay; encrypted-media"></iframe>`;
         } else {
             mediaData = `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg`;
         }
     } else {
         let isVideo = isVideoRadio || url.match(/\.(mp4|webm|mov)(\?.*)?$/i);
-        mediaData = isVideo ? `<video id="proj-video-player" src="${url}#t=${startTime}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>` : url;
+        mediaData = isVideo ? `<video id="proj-video-player" src="${url}#t=${startTime}" autoplay loop playsinline class="w-full h-full object-cover"></video>` : url;
     }
 
     let img = {
@@ -750,7 +761,6 @@ function salvarCustomUrlNaGaleria() {
     }
 }
 
-// Envia comandos de Play, Pause e Restart sem recarregar a tela do projetor
 function controlMedia(action) {
     if (AppState.isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; }
     
@@ -774,12 +784,13 @@ function execMediaCommandOnContainer(container, action) {
 
     let iframes = container.querySelectorAll('iframe');
     iframes.forEach(iframe => {
-        if (action === 'restart') {
+        if (action === 'play') {
+            iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: '' }), '*');
+        } else if (action === 'pause') {
+            iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: '' }), '*');
+        } else if (action === 'restart') {
             iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'seekTo', args: [0, true] }), '*');
             iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: '' }), '*');
-        } else {
-            let ytCmd = action === 'play' ? 'playVideo' : 'pauseVideo';
-            iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: ytCmd, args: '' }), '*');
         }
     });
 }
@@ -979,14 +990,28 @@ window.addEventListener('keydown', (e) => {
 const getBaseFontSize = c => { if (!c || c.clientHeight === 0) return 40; return c.clientHeight * 0.07; };
 function adjustFontSize(c, t, b, r) { if (!c || !t) return; const bs = b || getBaseFontSize(c); t.style.whiteSpace = 'normal'; t.style.wordBreak = 'break-word'; t.style.fontSize = bs + 'px'; if (r) r.style.fontSize = bs * 0.6 + 'px'; let s = 0, ts = Math.max(12, bs), cH = c.clientHeight, cW = c.clientWidth; while ((c.scrollHeight > cH + 5 || c.scrollWidth > cW + 5) && ts > 12 && s < 60) { ts *= 0.95; t.style.fontSize = ts + 'px'; if (r) r.style.fontSize = ts * 0.6 + 'px'; s++; void c.offsetHeight; } }
 
-function getCurrentDisplayHTML() { 
+function getCurrentDisplayHTML(isProjector = false) { 
     if (AppState.isBlank) return '<div class="w-full h-full bg-black"></div>'; 
     
     if (AppState.currentProjectedType === 'gallery' && AppState.activeGalleryImage) {
-        if (AppState.activeGalleryImage.startsWith('<video') || AppState.activeGalleryImage.startsWith('<iframe')) {
-            return `<div class="w-full h-full relative overflow-hidden">${AppState.activeGalleryImage}</div>`;
+        let media = AppState.activeGalleryImage;
+        
+        if (media.startsWith('<video')) {
+            if (!isProjector) {
+                return `<div class="w-full h-full relative overflow-hidden flex items-center justify-center">${media.replace('<video', '<video muted')}</div>`;
+            }
+            return `<div class="w-full h-full relative overflow-hidden flex items-center justify-center">${media.replace('muted', '')}</div>`;
         }
-        return `<div class="w-full h-full"><img src="${AppState.activeGalleryImage}" class="w-full h-full object-cover"></div>`;
+        
+        if (media.startsWith('<iframe')) {
+            if (!isProjector) {
+                return `<div class="w-full h-full relative overflow-hidden flex items-center justify-center">${media.replace('mute=0', 'mute=1')}</div>`;
+            } else {
+                return `<div class="w-full h-full relative overflow-hidden flex items-center justify-center">${media.replace('mute=1', 'mute=0')}</div>`;
+            }
+        }
+        
+        return `<div class="w-full h-full"><img src="${media}" class="w-full h-full object-cover"></div>`;
     } 
 
     if (AppState.currentProjectedType === 'biblia' && AppState.activeBibleVerseHtml) return AppState.activeBibleVerseHtml; 
@@ -1015,39 +1040,43 @@ async function updateLocalPreview() {
     if (AppState.isFrozen) return; 
     let pc = document.getElementById('preview-slide-content'); 
     if(!pc) return; 
-    
-    let nh = getCurrentDisplayHTML(); 
+    let nh = getCurrentDisplayHTML(false); // Renderiza versão do console (sem áudio na prévia)
     if (AppState.dimActive && !AppState.isBlank && AppState.currentProjectedType !== 'gallery') { 
         nh = `<div style="opacity:${AppState.dimOpacity};width:100%;height:100%;">${nh}</div>`; 
     } 
-    
     if (nh !== AppState.lastConsoleHtml) { 
-        stopMediaInContainer(pc);
+        clearContainerMedia(pc); 
         pc.innerHTML = nh; 
         AppState.lastConsoleHtml = nh; 
     } 
-    
     void pc.offsetHeight; 
-    if (AppState.currentProjectedType === 'biblia' && !AppState.isBlank && !AppState.isFrozen) { 
-        const c = pc.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); 
-        if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); 
-    } 
-    if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.isTextual && !AppState.isBlank && !AppState.isFrozen) { 
-        const c = pc.querySelector('.preview-textual'); 
-        if (c) adjustFontSize(c, c.querySelector('.textual-content'), getBaseFontSize(c)*1.2, c.querySelector('.textual-title')); 
-    } 
-    const dt = pc.querySelector('.default-msg-text'); 
-    if (dt) dt.style.fontSize = (pc.clientHeight * 0.08) + 'px'; 
+    if (AppState.currentProjectedType === 'biblia' && !AppState.isBlank && !AppState.isFrozen) { const c = pc.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); } 
+    if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.isTextual && !AppState.isBlank && !AppState.isFrozen) { const c = pc.querySelector('.preview-textual'); if (c) adjustFontSize(c, c.querySelector('.textual-content'), getBaseFontSize(c)*1.2, c.querySelector('.textual-title')); } 
+    const dt = pc.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (pc.clientHeight * 0.08) + 'px'; 
     updateStatusBadge(); 
 }
-
 window.addEventListener('resize', updateLocalPreview);
-function updateStatusBadge() { let b = document.getElementById('status-badge'); if(!b) return; let a = []; if(AppState.isFrozen) a.push('❄️ CONGELADO'); if(AppState.isBlank) a.push('⬛ TELA PRETA'); if(AppState.dimActive) a.push(`🌙 ESCURECIDO ${Math.round(AppState.dimOpacity*100)}%`); if(AppState.currentProjectedType === 'gallery') a.push('🖼️ GALERIA'); if(AppState.showClock) a.push('⏰ RELÓGIO ATIVO'); if(AppState.countdownTarget) a.push('⏳ CONTAGEM'); b.style.display = a.length ? 'block' : 'none'; b.innerHTML = a.join(' | '); }
+
+function updateStatusBadge() { 
+    let b = document.getElementById('status-badge'); 
+    if(!b) return; 
+    let a = []; 
+    if(AppState.isFrozen) a.push('❄️ CONGELADO'); 
+    if(AppState.isBlank) a.push('⬛ TELA PRETA'); 
+    if(AppState.dimActive) a.push(`🌙 ESCURECIDO ${Math.round(AppState.dimOpacity*100)}%`); 
+    if(AppState.currentProjectedType === 'gallery') a.push('🖼️ GALERIA'); 
+    if(AppState.showClock) a.push('⏰ RELÓGIO ATIVO'); 
+    if(AppState.countdownTarget) a.push('⏳ CONTAGEM'); 
+    b.style.display = a.length ? 'block' : 'none'; 
+    b.innerHTML = a.join(' | '); 
+}
 
 async function sendStateToProjector(force) { 
     if(!AppState.broadcastChannel || (AppState.isFrozen && !force)) return; 
-    let nh = getCurrentDisplayHTML(); 
-    if (AppState.dimActive && !AppState.isBlank && AppState.currentProjectedType !== 'gallery') { nh = `<div style="opacity:${AppState.dimOpacity};width:100%;height:100%;">${nh}</div>`; } 
+    let nh = getCurrentDisplayHTML(true); // Renderiza versão completa do projetor (com som ativado)
+    if (AppState.dimActive && !AppState.isBlank && AppState.currentProjectedType !== 'gallery') { 
+        nh = `<div style="opacity:${AppState.dimOpacity};width:100%;height:100%;">${nh}</div>`; 
+    } 
     
     let countdownData = { active: false, text: '' };
     if (AppState.countdownTarget) {
@@ -1073,17 +1102,7 @@ function showDefaultMessage() { if(!AppState.currentHymn && !AppState.isBlank &&
 function initBroadcastChannel() { 
     AppState.broadcastChannel = new BroadcastChannel('maranata_projetor'); 
     let lastProjHtml = ""; 
-    
     AppState.broadcastChannel.onmessage = (e) => { 
-        let isP = window.name === "MaranataProjetor" || location.search.includes('projetor=1') || location.hash.includes('projetor');
-
-        if (e.data.type === 'close-old-projectors' && isP) {
-            let r = document.getElementById('projector-root');
-            stopMediaInContainer(r);
-            window.close();
-            return;
-        }
-
         if (e.data.type === 'media-control') {
             let r = document.getElementById('projector-root');
             if (r) execMediaCommandOnContainer(r, e.data.action);
@@ -1111,9 +1130,20 @@ function initBroadcastChannel() {
                 } 
                 
                 if (e.data.html !== lastProjHtml) { 
-                    stopMediaInContainer(cw);
+                    clearContainerMedia(cw); 
                     cw.innerHTML = e.data.html; 
                     lastProjHtml = e.data.html; 
+                    
+                    // Garante remoção total de legendas do YouTube no projetor
+                    setTimeout(() => {
+                        let iframes = cw.querySelectorAll('iframe');
+                        iframes.forEach(f => {
+                            try {
+                                f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unloadModule', args: ['captions'] }), '*');
+                            } catch(err){}
+                        });
+                    }, 500);
+
                     void cw.offsetHeight; 
                     if (e.data.html.includes('preview-bible')) { const c = cw.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); } 
                     if (e.data.html.includes('preview-textual')) { const c = cw.querySelector('.preview-textual'), te = c?.querySelector('.textual-content'), re = c?.querySelector('.textual-title'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c) * 1.2, re); } 
@@ -1164,65 +1194,38 @@ function initBroadcastChannel() {
     }; 
 }
 
-async function launchProjectorWindow() { 
-    // Fecha qualquer telão antigo duplicado antes de abrir um novo
-    if (AppState.broadcastChannel) {
-        AppState.broadcastChannel.postMessage({ type: 'close-old-projectors' });
-    }
-    if (AppState.projectorWindow && !AppState.projectorWindow.closed) { 
-        try { AppState.projectorWindow.close(); } catch(e){}
-    } 
-
-    let u = location.href.split('#')[0].split('?')[0] + '#projetor', l = 0, t = 0, w = 1280, h = 720, si = ""; 
-    try { 
-        if ('getScreenDetails' in window) { 
-            const s = await window.getScreenDetails(); 
-            const sc = s.screens.find(s => !s.isPrimary); 
-            if (sc) { 
-                l = sc.availLeft; t = sc.availTop; w = sc.width; h = sc.height; si = `(Tela 2: ${w}x${h})`; 
-                showToast(`Projeção enviada para a segunda tela (${w}x${h})`); 
-            } else { 
-                const p = s.screens.find(s => s.isPrimary); 
-                if (p) { l = p.availLeft + p.availWidth; t = p.availWidth; w = p.availWidth; h = p.availHeight; } 
-                si = "(Apenas uma tela)"; 
-                showToast("Apenas uma tela detectada. Arraste a janela para o projetor."); 
-            } 
-        } else throw new Error("API não suportada"); 
-    } catch (e) { 
-        let pW = window.screen.availWidth, pH = window.screen.availHeight, pL = window.screen.availLeft || 0; 
-        l = pL < 0 ? pL - pW : pL + pW; t = window.screen.availTop || 0; w = pW; h = pH; si = "(Fallback manual)"; 
-        showToast("Detecção automática falhou. Janela enviada para posição presumida."); 
-    } 
-
-    let ah = Math.round(w * 9 / 16); 
-    if (ah > h) { w = Math.round(h * 16 / 9); ah = h; } else h = ah; 
-
-    AppState.projectorWindow = window.open(u, "MaranataProjetor", `left=${l},top=${t},width=${w},height=${h},menubar=no,toolbar=no,resizable=yes`); 
-    if (!AppState.projectorWindow) { alert("Pop-up bloqueado! Permita pop-ups e tente novamente."); return; } 
-
-    document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-green-500"; 
-    document.getElementById('projector-status-text').innerText = "Conectado " + si; 
-
-    if (window.projHeartbeat) clearInterval(window.projHeartbeat); 
-    window.projHeartbeat = setInterval(() => { 
-        if (AppState.projectorWindow && AppState.projectorWindow.closed) { 
-            clearInterval(window.projHeartbeat); 
-            document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-slate-600"; 
-            document.getElementById('projector-status-text').innerText = "Desconectado"; 
-            if (window.clockInterval) clearInterval(window.clockInterval); 
-        } 
-    }, 2000); 
-
-    AppState.projectorWindow.addEventListener('beforeunload', () => { if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({type:'projector-closed'}); }); 
-    AppState.projectorWindow.addEventListener('load', () => sendStateToProjector(true)); 
-    AppState.projectorWindow.addEventListener('focus', () => sendStateToProjector(true)); 
-}
-
+async function launchProjectorWindow() { if (AppState.projectorWindow && !AppState.projectorWindow.closed) { AppState.projectorWindow.focus(); return; } let u = location.href.split('#')[0].split('?')[0] + '#projetor', l = 0, t = 0, w = 1280, h = 720, si = ""; try { if ('getScreenDetails' in window) { const s = await window.getScreenDetails(); const sc = s.screens.find(s => !s.isPrimary); if (sc) { l = sc.availLeft; t = sc.availTop; w = sc.width; h = sc.height; si = `(Tela 2: ${w}x${h})`; showToast(`Projeção enviada para a segunda tela (${w}x${h})`); } else { const p = s.screens.find(s => s.isPrimary); if (p) { l = p.availLeft + p.availWidth; t = p.availWidth; w = p.availWidth; h = p.availHeight; } si = "(Apenas uma tela)"; showToast("Apenas uma tela detectada. Arraste a janela para o projetor."); } } else throw new Error("API não suportada"); } catch (e) { let pW = window.screen.availWidth, pH = window.screen.availHeight, pL = window.screen.availLeft || 0; l = pL < 0 ? pL - pW : pL + pW; t = window.screen.availTop || 0; w = pW; h = pH; si = "(Fallback manual)"; showToast("Detecção automática falhou. Janela enviada para posição presumida."); } let ah = Math.round(w * 9 / 16); if (ah > h) { w = Math.round(h * 16 / 9); ah = h; } else h = ah; AppState.projectorWindow = window.open(u, "MaranataProjetor", `left=${l},top=${t},width=${w},height=${h},menubar=no,toolbar=no,resizable=yes`); if (!AppState.projectorWindow) { alert("Pop-up bloqueado! Permita pop-ups e tente novamente."); return; } document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-green-500"; document.getElementById('projector-status-text').innerText = "Conectado " + si; if (window.projHeartbeat) clearInterval(window.projHeartbeat); window.projHeartbeat = setInterval(() => { if (AppState.projectorWindow && !AppState.projectorWindow.closed && AppState.broadcastChannel) sendStateToProjector(true); else if (AppState.projectorWindow && AppState.projectorWindow.closed) { clearInterval(window.projHeartbeat); document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-slate-600"; document.getElementById('projector-status-text').innerText = "Desconectado"; if (window.clockInterval) clearInterval(window.clockInterval); } }, 2000); AppState.projectorWindow.addEventListener('beforeunload', () => { if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({type:'projector-closed'}); }); AppState.projectorWindow.addEventListener('load', () => sendStateToProjector(true)); AppState.projectorWindow.addEventListener('focus', () => sendStateToProjector(true)); }
 function startProjectorMode() { initBroadcastChannel(); setTimeout(()=>{ AppState.broadcastChannel.postMessage({type:'requestState'}); },100); setTimeout(()=>{ if(AppState.broadcastChannel) AppState.broadcastChannel.postMessage({type:'projector-ready'}); },500); }
 function toggleBlank() { if(AppState.isFrozen){ showToast("Ação Bloqueada: a tela está congelada."); return; } AppState.isBlank=!AppState.isBlank; projectSlide(); updateButtonsUI(); }
-async function toggleFreeze() { if (!AppState.isFrozen && !AppState.currentHymn && AppState.currentProjectedType !== 'biblia' && AppState.currentProjectedType !== 'gallery' && !AppState.isBlank) { showToast("Nada para congelar"); return; } AppState.isFrozen = !AppState.isFrozen; if(AppState.isFrozen){ AppState.frozenState = {html: getCurrentDisplayHTML()}; await updateLocalPreview(); showToast("Tela congelada"); } else { AppState.frozenState = null; await updateLocalPreview(); await sendStateToProjector(true); showToast("Descongelado"); } updateButtonsUI(); updateStatusBadge(); }
+async function toggleFreeze() { if (!AppState.isFrozen && !AppState.currentHymn && AppState.currentProjectedType !== 'biblia' && AppState.currentProjectedType !== 'gallery' && !AppState.isBlank) { showToast("Nada para congelar"); return; } AppState.isFrozen = !AppState.isFrozen; if(AppState.isFrozen){ AppState.frozenState = {html: getCurrentDisplayHTML(false)}; await updateLocalPreview(); showToast("Tela congelada"); } else { AppState.frozenState = null; await updateLocalPreview(); await sendStateToProjector(true); showToast("Descongelado"); } updateButtonsUI(); updateStatusBadge(); }
 function toggleClock() { if(AppState.isFrozen){ showToast("Ação Bloqueada: a tela está congelada."); return; } AppState.showClock = !AppState.showClock; updateButtonsUI(); updateStatusBadge(); sendStateToProjector(true); }
-function updateButtonsUI() { let b = document.getElementById('btn-blank'); b.innerHTML = `<i class="fa-regular fa-eye-slash mr-2"></i> ${AppState.isBlank ? "Restaurar" : "Tela Preta"}`; let c = document.getElementById('btn-clock'); if(AppState.showClock) { c.classList.add('bg-red-700','text-white'); c.classList.remove('bg-slate-800','text-emerald-400'); } else { c.classList.remove('bg-red-700','text-white'); c.classList.add('bg-slate-800','text-emerald-400'); } let f = document.getElementById('btn-freeze'); if(AppState.isFrozen) { f.classList.add('btn-freeze-active'); f.innerHTML = `<i class="fa-solid fa-lock mr-2"></i> DESCONGELAR`; } else { f.classList.remove('btn-freeze-active'); f.innerHTML = `<i class="fa-solid fa-snowflake mr-2"></i> Congelar`; } let d = document.getElementById('btn-dim'); if(AppState.dimActive) { d.classList.add('bg-amber-700','text-white'); d.classList.remove('bg-slate-700','text-slate-300'); d.innerText = 'Desativar'; } else { d.classList.remove('bg-amber-700','text-white'); d.classList.add('bg-slate-700','text-slate-300'); d.innerText = 'Ativar'; } }
+
+function updateButtonsUI() { 
+    let b = document.getElementById('btn-blank'); 
+    b.innerHTML = `<i class="fa-regular fa-eye-slash mr-2"></i> ${AppState.isBlank ? "Restaurar" : "Tela Preta"}`; 
+    let c = document.getElementById('btn-clock'); 
+    if(AppState.showClock) { c.classList.add('bg-red-700','text-white'); c.classList.remove('bg-slate-800','text-emerald-400'); } 
+    else { c.classList.remove('bg-red-700','text-white'); c.classList.add('bg-slate-800','text-emerald-400'); } 
+    let f = document.getElementById('btn-freeze'); 
+    if(AppState.isFrozen) { f.classList.add('btn-freeze-active'); f.innerHTML = `<i class="fa-solid fa-lock mr-2"></i> DESCONGELAR`; } 
+    else { f.classList.remove('btn-freeze-active'); f.innerHTML = `<i class="fa-solid fa-snowflake mr-2"></i> Congelar`; } 
+    let d = document.getElementById('btn-dim'); 
+    if(AppState.dimActive) { d.classList.add('bg-amber-700','text-white'); d.classList.remove('bg-slate-700','text-slate-300'); d.innerText = 'Desativar'; } 
+    else { d.classList.remove('bg-amber-700','text-white'); d.classList.add('bg-slate-700','text-slate-300'); d.innerText = 'Ativar'; }
+
+    // Alterna dinamicamente entre os botões de Slide (Louvor/Bíblia) e Vídeo
+    let isVideoActive = (AppState.currentProjectedType === 'gallery' && AppState.activeGalleryImage && (AppState.activeGalleryImage.includes('<video') || AppState.activeGalleryImage.includes('<iframe')));
+    let slideCtrl = document.getElementById('slide-nav-controls');
+    let videoCtrl = document.getElementById('video-nav-controls');
+    if (isVideoActive) {
+        if(slideCtrl) slideCtrl.classList.add('hidden');
+        if(videoCtrl) videoCtrl.classList.remove('hidden');
+    } else {
+        if(slideCtrl) slideCtrl.classList.remove('hidden');
+        if(videoCtrl) videoCtrl.classList.add('hidden');
+    }
+}
+
 function projectLema() { if (AppState.isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; } document.activeElement?.blur(); AppState.currentProjectedType = 'gallery'; AppState.activeGalleryImage = toAbsoluteURL('LEMA.PNG'); AppState.activeGalleryImageId = 'lema_static'; AppState.isBlank = false; document.getElementById('active-hymn-title').innerText = "LEMA"; addToHistory({type:'gallery', id:'lema', title:'LEMA'}); updateLocalPreview(); sendStateToProjector(true); updateButtonsUI(); }
 
 let countdownInterval = null;
@@ -1283,7 +1286,11 @@ function renderHistory() {
 function clearSetlistOnly() { AppState.setlist = []; saveSetlist(); renderSetlist(); AppState.selectedQueueItem = null; showToast("Fila limpa"); }
 
 function clearProjectionScreen() {
-    document.activeElement?.blur(); AppState.currentHymn = null; if (!AppState.isGalleryMode) renderSlidesGrid(null);
+    document.activeElement?.blur();
+    let pc = document.getElementById('preview-slide-content');
+    if (pc) clearContainerMedia(pc);
+    AppState.currentHymn = null; 
+    if (!AppState.isGalleryMode) renderSlidesGrid(null);
     AppState.activeBibleVerseHtml = ''; AppState.currentBibleState = null; AppState.activeGalleryImage = null; AppState.activeGalleryImageId = null; AppState.currentProjectedType = 'louvor';
     document.getElementById('active-hymn-title').innerText = "NADA SELECIONADO";
     document.querySelectorAll('#verses-list > div').forEach(el => { el.classList.remove('bg-indigo-900/60', 'border-indigo-500'); el.classList.add('border-transparent'); });
