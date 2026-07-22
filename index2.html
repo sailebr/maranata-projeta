@@ -289,27 +289,25 @@
     </div>
 </div>
 
-<!-- Modal 100% Interno para Entrada de URL / Link de Imagem ou Vídeo -->
+<!-- Modal 100% Interno para Entrada de URL / Link (Com suporte nativo a YouTube) -->
 <div id="online-media-modal" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-2xl rounded-2xl p-5 shadow-2xl flex flex-col gap-4">
         
-        <!-- Cabeçalho do Modal -->
         <div class="flex justify-between items-center pb-3 border-b border-slate-800 shrink-0">
             <h3 class="text-white font-black text-sm flex items-center gap-2">
                 <i class="fa-solid fa-link text-indigo-400"></i>
-                <span>Adicionar Mídia por Link / URL da Web</span>
+                <span>Adicionar Mídia por Link / URL (Imagem, Vídeo ou YouTube)</span>
             </h3>
             <button onclick="closeOnlineMediaModal()" class="text-slate-500 hover:text-white transition">
                 <i class="fa-solid fa-times text-lg"></i>
             </button>
         </div>
 
-        <!-- Formulário Interno -->
         <div class="space-y-3">
             <div>
-                <label class="text-xs font-bold text-indigo-400 block mb-1">Link / URL da Imagem ou Vídeo *</label>
+                <label class="text-xs font-bold text-indigo-400 block mb-1">Link / URL da Mídia *</label>
                 <div class="relative">
-                    <input type="text" id="custom-media-url" oninput="updateCustomUrlPreview()" placeholder="Cole aqui o link (ex: https://site.com/foto.jpg ou video.mp4)" 
+                    <input type="text" id="custom-media-url" oninput="updateCustomUrlPreview()" placeholder="Cole aqui o link (ex: imagem.jpg, video.mp4 ou https://www.youtube.com/watch?v=...)" 
                         class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 pl-8 text-xs text-white outline-none focus:border-indigo-500 font-mono transition">
                     <i class="fa-solid fa-globe absolute left-2.5 top-3 text-slate-500 text-xs"></i>
                 </div>
@@ -318,15 +316,15 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                     <label class="text-xs font-bold text-slate-400 block mb-1">Nome / Descrição (Opcional)</label>
-                    <input type="text" id="custom-media-title" placeholder="Ex: Fundo Ceia / Logo ICM" 
+                    <input type="text" id="custom-media-title" placeholder="Ex: Fundo Ceia / Logo ICM / Vídeo Louvor" 
                         class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none focus:border-indigo-500 transition">
                 </div>
                 <div>
-                    <label class="text-xs font-bold text-slate-400 block mb-1">Tipo de Mídia</label>
+                    <label class="text-xs font-bold text-slate-400 block mb-1">Modo de Exibição</label>
                     <div class="flex gap-2 pt-0.5">
                         <label class="flex-1 bg-slate-950 border border-slate-800 rounded-lg p-2 flex items-center gap-2 cursor-pointer hover:border-slate-600 transition">
                             <input type="radio" name="media_type_radio" id="media-type-image" checked onchange="updateCustomUrlPreview()" class="accent-indigo-500">
-                            <span class="text-xs text-slate-200 font-bold"><i class="fa-solid fa-image text-indigo-400 mr-1"></i> Foto</span>
+                            <span class="text-xs text-slate-200 font-bold"><i class="fa-solid fa-image text-indigo-400 mr-1"></i> Foto / Capa</span>
                         </label>
                         <label class="flex-1 bg-slate-950 border border-slate-800 rounded-lg p-2 flex items-center gap-2 cursor-pointer hover:border-slate-600 transition">
                             <input type="radio" name="media_type_radio" id="media-type-video" onchange="updateCustomUrlPreview()" class="accent-amber-500">
@@ -337,15 +335,13 @@
             </div>
         </div>
 
-        <!-- Área de Pré-Visualização ao Vivo -->
         <div>
             <label class="text-[10px] font-black text-slate-500 uppercase tracking-wider block mb-1">Pré-Visualização ao Vivo</label>
             <div id="custom-media-preview" class="w-full aspect-video bg-black rounded-xl border border-slate-800 flex items-center justify-center overflow-hidden relative shadow-inner">
-                <div class="text-slate-600 text-xs font-semibold">Cole um link de imagem ou vídeo acima para visualizar</div>
+                <div class="text-slate-600 text-xs font-semibold">Cole um link de imagem, vídeo ou YouTube acima para visualizar</div>
             </div>
         </div>
 
-        <!-- Ações do Modal -->
         <div class="pt-2 border-t border-slate-800 flex justify-end gap-2 shrink-0">
             <button onclick="clearCustomUrlForm()" class="text-xs text-slate-400 hover:text-white px-3 py-2 transition">
                 Limpar
@@ -519,7 +515,7 @@ const handleFastBibleSearchDebounced = debounce(handleFastBibleSearch, 200);
 function handleBibleEnter(e){if(e.key==='Enter'){e.preventDefault();document.getElementById('bible-fast-search').blur();let b=document.getElementById('bible-book').value,c=document.getElementById('bible-chapter').value,v=document.getElementById('bible-verse-select').value;if(b!==''&&c!==''&&v!=='')addBibleVerseToSetlist(b,c,parseInt(v)-1);else showToast("Termine a referência")}}
 function handleVersionChange(){let v=document.getElementById('bible-version').value;localStorage.setItem('bible_version',v);let bi=AppState.currentBibleState?AppState.currentBibleState.book:document.getElementById('bible-book').value,ci=AppState.currentBibleState?AppState.currentBibleState.chapter:document.getElementById('bible-chapter').value,vsv=document.getElementById('bible-verse-select').value,vi=AppState.currentBibleState?AppState.currentBibleState.verse:(vsv?parseInt(vsv)-1:null);if(bi!==""){document.getElementById('bible-book').value=bi;loadChapters();if(ci!==""&&ci!==null){document.getElementById('bible-chapter').value=ci;loadVerses();if(vi!==null&&vi>=0){document.getElementById('bible-verse-select').value=vi+1;selectBibleVerse(parseInt(bi),parseInt(ci),vi);if(AppState.currentBibleState)projectBibleVerse(parseInt(bi),parseInt(ci),vi,v)}}}else renderBibleBookList()}
 function scrollToVerse(){let v=document.getElementById('bible-verse-select').value;if(v){let el=document.getElementById(`verse-${v}`);if(el)el.scrollIntoView({behavior:'smooth',block:'center'})}}
-function loadSavedBibleVersion(){let s=localStorage.getItem('bible_version');if(s&&['ARC','ARA','NVI'].includes(s))document.getElementById('bible-version').value=s}
+function loadSavedBibleVersion(){let s=localStorage.setItem('bible_version');if(s&&['ARC','ARA','NVI'].includes(s))document.getElementById('bible-version').value=s}
 function navBible(d){if(!AppState.currentBibleState)return;let b=getSelectedBible(),bk=b[AppState.currentBibleState.book],c=bk.chapters[AppState.currentBibleState.chapter],nv=AppState.currentBibleState.verse+d;if(nv<0){let pc=AppState.currentBibleState.chapter-1;if(pc>=0&&bk.chapters[pc].length){AppState.currentBibleState.chapter=pc;AppState.currentBibleState.verse=bk.chapters[pc].length-1;document.getElementById('bible-chapter').value=pc;loadVerses();if(!AppState.isBlank)projectBibleVerse(AppState.currentBibleState.book,pc,AppState.currentBibleState.verse);else{selectBibleVerse(AppState.currentBibleState.book,pc,AppState.currentBibleState.verse);let t=bk.chapters[pc][AppState.currentBibleState.verse],r=`${bk.name} ${pc+1}:${AppState.currentBibleState.verse+1} (${document.getElementById('bible-version').value})`;AppState.activeBibleVerseHtml=gerarHtmlVersiculo(t,r);updateLocalPreview()}showToast(`Capítulo ${pc+1}`)}else showToast("Início do livro")}else if(nv>=c.length){let nc=AppState.currentBibleState.chapter+1;if(nc<bk.chapters.length&&bk.chapters[nc].length){AppState.currentBibleState.chapter=nc;AppState.currentBibleState.verse=0;document.getElementById('bible-chapter').value=nc;loadVerses();if(!AppState.isBlank)projectBibleVerse(AppState.currentBibleState.book,nc,0);else{selectBibleVerse(AppState.currentBibleState.book,nc,0);let t=bk.chapters[nc][0],r=`${bk.name} ${nc+1}:1 (${document.getElementById('bible-version').value})`;AppState.activeBibleVerseHtml=gerarHtmlVersiculo(t,r);updateLocalPreview()}showToast(`Capítulo ${nc+1}`)}else showToast("Fim do livro")}else{AppState.currentBibleState.verse=nv;if(!AppState.isBlank)projectBibleVerse(AppState.currentBibleState.book,AppState.currentBibleState.chapter,nv);else{selectBibleVerse(AppState.currentBibleState.book,AppState.currentBibleState.chapter,nv);let t=c[nv],r=`${bk.name} ${AppState.currentBibleState.chapter+1}:${nv+1} (${document.getElementById('bible-version').value})`;AppState.activeBibleVerseHtml=gerarHtmlVersiculo(t,r);updateLocalPreview()}}}
 function nextSlide(){if(AppState.isFrozen){showToast("Ação Bloqueada: a tela está congelada.");return}if(AppState.currentProjectedType==='biblia'&&AppState.currentBibleState){navBible(1);return}if(AppState.currentProjectedType==='louvor'&&AppState.currentHymn&&AppState.currentSlideIndex<AppState.currentHymn.qtd_slides-1){AppState.currentSlideIndex++;renderSlidesGrid(AppState.currentHymn);projectSlide();scrollToActiveSlide()}else if(AppState.currentProjectedType==='louvor'&&AppState.currentHymn&&AppState.currentSlideIndex===AppState.currentHymn.qtd_slides-1&&!AppState.isBlank){AppState.isBlank=true;projectSlide();updateButtonsUI();showToast("Tela preta")}}
 function prevSlide(){if(AppState.isFrozen){showToast("Ação Bloqueada: a tela está congelada.");return}if(AppState.currentProjectedType==='biblia'&&AppState.currentBibleState){navBible(-1);return}if(AppState.currentProjectedType==='louvor'&&AppState.currentSlideIndex>0){AppState.currentSlideIndex--;renderSlidesGrid(AppState.currentHymn);projectSlide();scrollToActiveSlide()}}
@@ -540,16 +536,31 @@ function toggleGalleryMode(){
     }
 }
 
-function renderGalleryGrid(){let g=document.getElementById('slides-grid');g.innerHTML='';if(!AppState.galleryImages.length){g.innerHTML='<div class="text-center text-slate-600 text-[10px] py-4">Nenhuma imagem. Clique em ADD ou LINK</div>';return}AppState.galleryImages.forEach((img,i)=>{let a=(AppState.currentProjectedType==='gallery'&&AppState.activeGalleryImageId===img.id),d=document.createElement('div');d.className=`slide-thumb p-1.5 rounded-lg border relative group cursor-pointer shadow-sm overflow-hidden shrink-0 ${a?'active bg-indigo-900/60 border-indigo-500 ring-2 ring-indigo-400':'bg-slate-800/50 border-slate-700 hover:bg-slate-700 hover:border-slate-500'}`;
-let content = img.data && img.data.startsWith('<video') ? img.data : `<img src="${img.data}" class="w-full h-full object-contain">`;
-d.innerHTML=`<div class="w-full h-full aspect-video bg-black rounded flex items-center justify-center overflow-hidden border border-slate-800/50 pointer-events-none">${content}</div><button onclick="removeImageFromGallery('${img.id}');event.stopPropagation();" class="absolute top-0 right-0 bg-red-600 hover:bg-red-500 text-white rounded-bl-lg w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-[10px]"><i class="fa-solid fa-times"></i></button><div class="absolute bottom-2 right-2 bg-black/80 text-white text-[9px] px-1.5 py-0.5 rounded font-black z-20 shadow pointer-events-none">${i+1}</div>`;d.ondblclick=()=>{safeDoubleClickHandler(()=>{AppState.isBlank=false;projectGalleryImage(img.id)})};g.appendChild(d)})}
+function renderGalleryGrid(){
+    let g=document.getElementById('slides-grid');
+    g.innerHTML='';
+    if(!AppState.galleryImages.length){
+        g.innerHTML='<div class="text-center text-slate-600 text-[10px] py-4">Nenhuma imagem. Clique em ADD ou LINK</div>';
+        return;
+    }
+    AppState.galleryImages.forEach((img,i)=>{
+        let a=(AppState.currentProjectedType==='gallery'&&AppState.activeGalleryImageId===img.id);
+        let d=document.createElement('div');
+        d.className=`slide-thumb p-1.5 rounded-lg border relative group cursor-pointer shadow-sm overflow-hidden shrink-0 ${a?'active bg-indigo-900/60 border-indigo-500 ring-2 ring-indigo-400':'bg-slate-800/50 border-slate-700 hover:bg-slate-700 hover:border-slate-500'}`;
+        let content = (img.data && (img.data.startsWith('<video') || img.data.startsWith('<iframe'))) ? img.data : `<img src="${img.data}" class="w-full h-full object-contain">`;
+        d.innerHTML=`<div class="w-full h-full aspect-video bg-black rounded flex items-center justify-center overflow-hidden border border-slate-800/50 pointer-events-none">${content}</div><button onclick="removeImageFromGallery('${img.id}');event.stopPropagation();" class="absolute top-0 right-0 bg-red-600 hover:bg-red-500 text-white rounded-bl-lg w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-[10px]"><i class="fa-solid fa-times"></i></button><div class="absolute bottom-2 right-2 bg-black/80 text-white text-[9px] px-1.5 py-0.5 rounded font-black z-20 shadow pointer-events-none">${i+1}</div>`;
+        d.ondblclick=()=>{safeDoubleClickHandler(()=>{AppState.isBlank=false;projectGalleryImage(img.id)})};
+        g.appendChild(d);
+    });
+}
+
 function projectGalleryImage(id){if(AppState.isFrozen){showToast("Ação Bloqueada: a tela está congelada.");return}document.activeElement?.blur();let img=AppState.galleryImages.find(i=>i.id===id);if(!img)return;AppState.currentProjectedType='gallery';AppState.activeGalleryImage=img.data;AppState.activeGalleryImageId=img.id;AppState.isBlank=false;document.getElementById('active-hymn-title').innerText=img.name;addToHistory({type:'gallery',id:img.id,title:img.name});updateLocalPreview();sendStateToProjector(true);updateButtonsUI();if(AppState.isGalleryMode)renderGalleryGrid()}
 let requestDB=indexedDB.open("MaranataMediaDB",1);requestDB.onupgradeneeded=e=>{let db=e.target.result;if(!db.objectStoreNames.contains("images"))db.createObjectStore("images",{keyPath:"id"})};requestDB.onsuccess=e=>{AppState.galleryDB=e.target.result;loadGalleryFromDB()};
 function loadGalleryFromDB(){if(!AppState.galleryDB)return;let tx=AppState.galleryDB.transaction("images","readonly");tx.objectStore("images").getAll().onsuccess=e=>{AppState.galleryImages=e.target.result;if(AppState.isGalleryMode)renderGalleryGrid()}}
 function addImagesToGallery(files){if(!files.length)return;Array.from(files).forEach(f=>{let r=new FileReader();r.onload=ev=>{let img={id:'img_'+Date.now()+Math.random().toString(36).substr(2,5),name:f.name,data:ev.target.result};let tx=AppState.galleryDB.transaction("images","readwrite");tx.objectStore("images").add(img);tx.oncomplete=()=>{AppState.galleryImages.push(img);if(AppState.isGalleryMode)renderGalleryGrid()}};r.readAsDataURL(f)});document.getElementById('gallery-upload').value='';showToast(`${files.length} img add`)}
 function removeImageFromGallery(id){if(!confirm("Excluir?"))return;let tx=AppState.galleryDB.transaction("images","readwrite");tx.objectStore("images").delete(id);tx.oncomplete=()=>{AppState.galleryImages=AppState.galleryImages.filter(i=>i.id!==id);if(AppState.currentProjectedType==='gallery'&&AppState.activeGalleryImageId===id)clearProjectionScreen();if(AppState.isGalleryMode)renderGalleryGrid();showToast("Excluída")}}
 
-// --- MÓDULO DE MÍDIA POR URL / LINK DIRETO 100% INTERNO ---
+// --- MÓDULO DE MÍDIA COM SUPORTE A YOUTUBE, FOTOS E VÍDEOS ---
 function openOnlineMediaModal() {
     document.getElementById('online-media-modal').classList.remove('hidden');
     document.getElementById('online-media-modal').classList.add('flex');
@@ -570,27 +581,49 @@ function clearCustomUrlForm() {
     updateCustomUrlPreview();
 }
 
+// Extrator de ID do YouTube
+function getYouTubeVideoId(url) {
+    if (!url) return null;
+    let regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+    let match = url.match(regExp);
+    return (match && match[2].length === 11) ? match[2] : null;
+}
+
 function updateCustomUrlPreview() {
     let url = document.getElementById('custom-media-url').value.trim();
     let previewContainer = document.getElementById('custom-media-preview');
-    let isVideo = document.getElementById('media-type-video').checked || url.match(/\.(mp4|webm|mov)(\?.*)?$/i);
+    let isVideoRadio = document.getElementById('media-type-video').checked;
+    let ytId = getYouTubeVideoId(url);
 
     if (!url) {
-        previewContainer.innerHTML = '<div class="text-slate-600 text-xs font-semibold">Cole um link de imagem ou vídeo acima para visualizar</div>';
+        previewContainer.innerHTML = '<div class="text-slate-600 text-xs font-semibold">Cole um link de imagem, vídeo (.mp4) ou YouTube acima para visualizar</div>';
         return;
     }
 
+    if (ytId) {
+        if (isVideoRadio) {
+            previewContainer.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1&loop=1&playlist=${ytId}&controls=0&mute=1" class="w-full h-full border-0 pointer-events-none" allow="autoplay"></iframe>`;
+        } else {
+            let thumbUrl = `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg`;
+            previewContainer.innerHTML = `<img src="${thumbUrl}" class="w-full h-full object-contain">`;
+        }
+        return;
+    }
+
+    let isVideo = isVideoRadio || url.match(/\.(mp4|webm|mov)(\?.*)?$/i);
+
     if (isVideo) {
-        previewContainer.innerHTML = `<video src="${url}" autoplay loop muted playsinline class="w-full h-full object-contain" onerror="this.outerHTML='<div class=\"text-red-400 text-xs font-bold p-4 text-center\">Erro ao carregar o vídeo. Verifique se a URL termina com .mp4 ou é um link direto.</div>'"></video>`;
+        previewContainer.innerHTML = `<video src="${url}" autoplay loop muted playsinline class="w-full h-full object-contain"></video>`;
     } else {
-        previewContainer.innerHTML = `<img src="${url}" class="w-full h-full object-contain" onerror="this.outerHTML='<div class=\"text-red-400 text-xs font-bold p-4 text-center\">Erro ao carregar a imagem. Verifique se o link está correto.</div>'">`;
+        previewContainer.innerHTML = `<img src="${url}" class="w-full h-full object-contain">`;
     }
 }
 
 function projetarCustomUrl() {
     let url = document.getElementById('custom-media-url').value.trim();
     let title = document.getElementById('custom-media-title').value.trim() || 'Mídia Externa';
-    let isVideo = document.getElementById('media-type-video').checked || url.match(/\.(mp4|webm|mov)(\?.*)?$/i);
+    let isVideoRadio = document.getElementById('media-type-video').checked;
+    let ytId = getYouTubeVideoId(url);
 
     if (!url) {
         showToast("Informe o link da mídia!");
@@ -604,10 +637,19 @@ function projetarCustomUrl() {
     AppState.activeGalleryImageId = 'url_' + Date.now();
     AppState.isBlank = false;
 
-    if (isVideo) {
-        AppState.activeGalleryImage = `<video src="${url}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>`;
+    if (ytId) {
+        if (isVideoRadio) {
+            AppState.activeGalleryImage = `<iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1&loop=1&playlist=${ytId}&controls=0&mute=1&enablejsapi=1" class="w-full h-full border-0 pointer-events-none" allow="autoplay; encrypted-media"></iframe>`;
+        } else {
+            AppState.activeGalleryImage = `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg`;
+        }
     } else {
-        AppState.activeGalleryImage = url;
+        let isVideo = isVideoRadio || url.match(/\.(mp4|webm|mov)(\?.*)?$/i);
+        if (isVideo) {
+            AppState.activeGalleryImage = `<video src="${url}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>`;
+        } else {
+            AppState.activeGalleryImage = url;
+        }
     }
 
     document.getElementById('active-hymn-title').innerText = title.toUpperCase();
@@ -617,20 +659,31 @@ function projetarCustomUrl() {
     sendStateToProjector(true);
     updateButtonsUI();
     closeOnlineMediaModal();
-    showToast(`Projetando ${isVideo ? 'Vídeo Loop' : 'Imagem'}`);
+    showToast(`Projetando Mídia`);
 }
 
 function salvarCustomUrlNaGaleria() {
     let url = document.getElementById('custom-media-url').value.trim();
     let title = document.getElementById('custom-media-title').value.trim() || 'Mídia Salva';
-    let isVideo = document.getElementById('media-type-video').checked || url.match(/\.(mp4|webm|mov)(\?.*)?$/i);
+    let isVideoRadio = document.getElementById('media-type-video').checked;
+    let ytId = getYouTubeVideoId(url);
 
     if (!url) {
         showToast("Informe o link da mídia para salvar!");
         return;
     }
 
-    let mediaData = isVideo ? `<video src="${url}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>` : url;
+    let mediaData = "";
+    if (ytId) {
+        if (isVideoRadio) {
+            mediaData = `<iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1&loop=1&playlist=${ytId}&controls=0&mute=1&enablejsapi=1" class="w-full h-full border-0 pointer-events-none" allow="autoplay; encrypted-media"></iframe>`;
+        } else {
+            mediaData = `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg`;
+        }
+    } else {
+        let isVideo = isVideoRadio || url.match(/\.(mp4|webm|mov)(\?.*)?$/i);
+        mediaData = isVideo ? `<video src="${url}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>` : url;
+    }
 
     let img = {
         id: 'img_' + Date.now() + Math.random().toString(36).substr(2, 5),
@@ -849,8 +902,8 @@ function getCurrentDisplayHTML() {
     if (AppState.isBlank) return '<div class="w-full h-full bg-black"></div>'; 
     
     if (AppState.currentProjectedType === 'gallery' && AppState.activeGalleryImage) {
-        if (AppState.activeGalleryImage.startsWith('<video')) {
-            return `<div class="w-full h-full">${AppState.activeGalleryImage}</div>`;
+        if (AppState.activeGalleryImage.startsWith('<video') || AppState.activeGalleryImage.startsWith('<iframe')) {
+            return `<div class="w-full h-full relative overflow-hidden">${AppState.activeGalleryImage}</div>`;
         }
         return `<div class="w-full h-full"><img src="${AppState.activeGalleryImage}" class="w-full h-full object-cover"></div>`;
     } 
