@@ -7,7 +7,6 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://www.youtube.com/iframe_api"></script>
     
     <style>
         * { box-sizing: border-box; }
@@ -170,7 +169,7 @@
                         <button onclick="nextSlide()" tabindex="-1" class="ctrl-btn flex-1 h-full">Próximo <i class="fa-solid fa-arrow-right ml-2"></i></button>
                     </div>
 
-                    <!-- Controles Dinâmicos de Vídeo com Proporção Simétrica e Perfeita -->
+                    <!-- Controles Dinâmicos de Vídeo Simétricos -->
                     <div id="video-nav-controls" class="hidden flex gap-1.5 h-[38px] w-full">
                         <button onclick="controlMedia('play')" class="ctrl-btn bg-emerald-950 border-emerald-800 hover:bg-emerald-900 text-emerald-300 flex-1 h-full text-[10px] font-bold" title="Reproduzir"><i class="fa-solid fa-play mr-1"></i> Play</button>
                         <button onclick="controlMedia('pause')" class="ctrl-btn bg-amber-950 border-amber-800 hover:bg-amber-900 text-amber-300 flex-1 h-full text-[10px] font-bold" title="Pausar"><i class="fa-solid fa-pause mr-1"></i> Pausa</button>
@@ -554,6 +553,7 @@ function toggleGalleryMode(){
 
 function renderGalleryGrid(){
     let g=document.getElementById('slides-grid');
+    if(!g) return;
     g.innerHTML='';
     if(!AppState.galleryImages.length){
         g.innerHTML='<div class="text-center text-slate-600 text-[10px] py-4">Nenhuma imagem. Clique em ADD ou LINK</div>';
@@ -743,7 +743,7 @@ function openOnlineMediaModal() {
     document.getElementById('online-media-modal').classList.remove('hidden');
     document.getElementById('online-media-modal').classList.add('flex');
     let input = document.getElementById('custom-media-url');
-    input.focus();
+    if (input) input.focus();
     updateCustomUrlPreview();
 }
 
@@ -764,6 +764,7 @@ function updateCustomUrlPreview() {
     let url = document.getElementById('custom-media-url').value.trim();
     let startTime = parseTimeToSeconds(document.getElementById('custom-media-start').value);
     let previewContainer = document.getElementById('custom-media-preview');
+    if (!previewContainer) return;
     let isVideoRadio = document.getElementById('media-type-video').checked;
     let ytId = getYouTubeVideoId(url);
 
@@ -863,7 +864,7 @@ function salvarCustomUrlNaGaleria() {
     }
 }
 
-// Controle remoto de mídia
+// Controle remoto de mídia sem colidir com Live
 function controlMedia(action) {
     if (AppState.isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; }
     
@@ -879,38 +880,24 @@ function controlMedia(action) {
     }
 
     let pc = document.getElementById('preview-slide-content');
-    let currentTime = 0;
-
     if (pc) {
-        let vid = pc.querySelector('video');
-        if (vid) currentTime = vid.currentTime || 0;
-        execMediaCommandOnContainer(pc, action, currentTime);
+        execMediaCommandOnContainer(pc, action);
     }
 
     if (AppState.broadcastChannel) {
         AppState.broadcastChannel.postMessage({ 
             type: 'media-control', 
-            action: action, 
-            currentTime: currentTime 
+            action: action
         });
     }
 
     showToast(action === 'play' ? 'Vídeo Iniciado' : (action === 'pause' ? 'Vídeo Pausado' : 'Vídeo Reiniciado'));
 }
 
-function execMediaCommandOnContainer(container, action, syncTime) {
+function execMediaCommandOnContainer(container, action) {
     if (!container) return;
     let vids = container.querySelectorAll('video');
     vids.forEach(vid => {
-        if (action === 'sync-time') {
-            if (syncTime !== undefined && syncTime !== null && Math.abs(vid.currentTime - syncTime) > 0.4) {
-                vid.currentTime = syncTime;
-            }
-            return;
-        }
-        if (syncTime !== undefined && syncTime !== null && action !== 'restart') {
-            if (Math.abs(vid.currentTime - syncTime) > 0.3) vid.currentTime = syncTime;
-        }
         if (action === 'play') vid.play().catch(e=>console.log(e));
         else if (action === 'pause') vid.pause();
         else if (action === 'restart') { vid.currentTime = 0; vid.play().catch(e=>console.log(e)); }
@@ -918,7 +905,6 @@ function execMediaCommandOnContainer(container, action, syncTime) {
 
     let iframes = container.querySelectorAll('iframe');
     iframes.forEach(iframe => {
-        if (action === 'sync-time') return;
         if (action === 'play') {
             iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: '' }), '*');
         } else if (action === 'pause') {
@@ -963,7 +949,6 @@ function scrollToActiveSlide() { setTimeout(() => { let container = document.get
 function atualizarDestaqueSetlist(r) { document.querySelectorAll('#setlist-container .setlist-item').forEach(el => el.classList.remove('projetando')); if(!r) return; let it = document.querySelectorAll('#setlist-container .setlist-item'); for(let i=0;i<it.length;i++){ if(it[i].dataset.dbkey === r || it[i].dataset.reference === r){ it[i].classList.add('projetando'); break; } } }
 function addToSetlist(k) { let h = AppState.activeHymns.find(x => x.db_key === k); if(h && !AppState.setlist.some(i => i.db_key === k)){ AppState.setlist.push({type:'hymn', db_key: h.db_key, id: h.id, title: h.title, library: h.library, isTextual: h.isTextual||false, slidesText: h.slidesText}); saveSetlist(); renderSetlist(); showToast(`"${h.title}" adicionado`); } else showToast("Já está na fila"); }
 
-// Função com Timeout de Segurança para não travar a aplicação se algum arquivo JS externo falhar
 function waitForCondition(condFn, timeout = 2500) {
     return new Promise((resolve) => {
         if (condFn()) return resolve();
@@ -1025,19 +1010,6 @@ window.addEventListener('beforeunload', (e) => {
     if (AppState.persistentAlertText || (AppState.projectorWindow && !AppState.projectorWindow.closed) || (AppState.currentProjectedType === 'gallery' && AppState.activeGalleryImage)) {
         e.preventDefault();
         e.returnValue = 'Você tem uma projeção ativa. Deseja realmente sair?';
-    }
-});
-
-window.addEventListener('focus', () => {
-    if (AppState.broadcastChannel) {
-        AppState.broadcastChannel.postMessage({ type: 'request-projector-status' });
-        sendStateToProjector(false);
-    }
-});
-
-document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && AppState.broadcastChannel) {
-        AppState.broadcastChannel.postMessage({ type: 'request-projector-status' });
     }
 });
 
@@ -1176,10 +1148,11 @@ async function updateLocalPreview() {
 
     let currentMediaKey = (AppState.currentProjectedType === 'gallery') 
         ? AppState.activeGalleryImageId 
-        : (AppState.currentProjectedType + '_' + (AppState.currentHymn ? AppState.currentHymn.db_key : '') + '_' + AppState.currentSlideIndex + '_' + (AppState.currentBibleState ? JSON.stringify(AppState.currentBibleState) : ''));
+        : (AppState.currentProjectedType + '_' + (AppState.currentHymn ? AppState.currentHymn.db_key : '') + '_' + AppState.currentSlideIndex);
 
     let isVideo = isCurrentMediaVideo();
 
+    // TRAVA DE DOM: Se o mesmo vídeo já está rodando, não destrói o DOM do console
     if (isVideo && AppState.lastRenderedMediaKey === currentMediaKey && pc.querySelector('video, iframe')) {
         updateStatusBadge();
         return;
@@ -1262,39 +1235,9 @@ function initBroadcastChannel() {
     let projLastMediaKey = null;
 
     AppState.broadcastChannel.onmessage = (e) => { 
-        if (e.data.type === 'projector-time-report') {
-            let pc = document.getElementById('preview-slide-content');
-            if (pc) {
-                let vid = pc.querySelector('video');
-                if (vid) {
-                    if (Math.abs(vid.currentTime - e.data.currentTime) > 0.4) {
-                        vid.currentTime = e.data.currentTime;
-                    }
-                    if (e.data.paused && !vid.paused) vid.pause();
-                    if (!e.data.paused && vid.paused) vid.play().catch(err=>{});
-                }
-            }
-            return;
-        }
-
-        if (e.data.type === 'request-projector-status') {
-            let r = document.getElementById('projector-root');
-            if (r) {
-                let vid = r.querySelector('video');
-                if (vid) {
-                    AppState.broadcastChannel.postMessage({
-                        type: 'projector-time-report',
-                        currentTime: vid.currentTime,
-                        paused: vid.paused
-                    });
-                }
-            }
-            return;
-        }
-
         if (e.data.type === 'media-control') {
             let r = document.getElementById('projector-root');
-            if (r) execMediaCommandOnContainer(r, e.data.action, e.data.currentTime);
+            if (r) execMediaCommandOnContainer(r, e.data.action);
             return;
         }
 
@@ -1320,6 +1263,7 @@ function initBroadcastChannel() {
                 
                 let isProjVideo = e.data.mediaKey && (e.data.html.includes('<video') || e.data.html.includes('<iframe'));
 
+                // Só reinicia o player do telão se a MÍDIA real for trocada!
                 if (e.data.html !== lastProjHtml || e.data.mediaKey !== projLastMediaKey) { 
                     if (!isProjVideo || e.data.mediaKey !== projLastMediaKey) {
                         clearContainerMedia(cw); 
@@ -1329,20 +1273,15 @@ function initBroadcastChannel() {
                     }
                     
                     if (e.data.html.includes('iframe')) {
-                        let captionAttempts = 0;
-                        let captionInterval = setInterval(() => {
-                            captionAttempts++;
+                        setTimeout(() => {
                             let iframes = cw.querySelectorAll('iframe');
                             iframes.forEach(f => {
                                 try {
                                     f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unloadModule', args: ['captions'] }), '*');
                                     f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unloadModule', args: ['cc'] }), '*');
-                                    f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'setOption', args: ['captions', 'track', {}] }), '*');
-                                    f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'setOption', args: ['cc', 'track', {}] }), '*');
                                 } catch(err){}
                             });
-                            if (captionAttempts > 10) clearInterval(captionInterval);
-                        }, 400);
+                        }, 500);
                     }
 
                     void cw.offsetHeight; 
@@ -1401,20 +1340,6 @@ function startProjectorMode() {
     initBroadcastChannel(); 
     setTimeout(()=>{ AppState.broadcastChannel.postMessage({type:'requestState'}); },100); 
     setTimeout(()=>{ if(AppState.broadcastChannel) AppState.broadcastChannel.postMessage({type:'projector-ready'}); },500); 
-
-    setInterval(() => {
-        let r = document.getElementById('projector-root');
-        if (r && AppState.broadcastChannel) {
-            let vid = r.querySelector('video');
-            if (vid) {
-                AppState.broadcastChannel.postMessage({
-                    type: 'projector-time-report',
-                    currentTime: vid.currentTime,
-                    paused: vid.paused
-                });
-            }
-        }
-    }, 400);
 }
 
 function toggleBlank() { if(AppState.isFrozen){ showToast("Ação Bloqueada: a tela está congelada."); return; } AppState.isBlank=!AppState.isBlank; projectSlide(); updateButtonsUI(); }
