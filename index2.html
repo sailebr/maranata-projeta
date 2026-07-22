@@ -157,37 +157,37 @@
                     </div>
                 </div>
                 
-                <div class="flex-1 flex flex-col bg-slate-900/40 p-2 rounded-lg border border-slate-800">
+                <div class="flex-1 flex flex-col bg-slate-900/40 p-2 rounded-lg border border-slate-800 justify-between">
                     <div class="flex flex-col items-center bg-slate-950/80 p-1.5 rounded-md border border-slate-800 mb-2 shrink-0 shadow-sm">
                         <span class="bg-indigo-600 text-white px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-wider mb-1 w-full text-center"><i class="fa-solid fa-play mr-1"></i> Projetando</span>
                         <span id="active-hymn-title" class="text-[10px] font-bold text-slate-200 uppercase truncate w-full text-center">Nenhum Louvor</span>
                     </div>
 
                     <!-- Controles de Slide Padrão (Louvor e Bíblia) -->
-                    <div id="slide-nav-controls" class="flex gap-1.5 flex-1 items-center">
+                    <div id="slide-nav-controls" class="flex gap-1.5 h-[38px] w-full">
                         <button onclick="prevSlide()" tabindex="-1" class="ctrl-btn flex-1 h-full"><i class="fa-solid fa-arrow-left mr-2"></i> Anterior</button>
                         <button onclick="nextSlide()" tabindex="-1" class="ctrl-btn flex-1 h-full">Próximo <i class="fa-solid fa-arrow-right ml-2"></i></button>
                     </div>
 
-                    <!-- Controles Dinâmicos de Vídeo (Exibidos APENAS quando for Vídeo/YouTube) -->
-                    <div id="video-nav-controls" class="hidden flex gap-1.5 flex-1 items-center">
+                    <!-- Controles Dinâmicos de Vídeo com Proporção Identica -->
+                    <div id="video-nav-controls" class="hidden flex gap-1.5 h-[38px] w-full">
                         <button onclick="controlMedia('play')" class="ctrl-btn bg-emerald-950 border-emerald-800 hover:bg-emerald-900 text-emerald-300 flex-1 h-full text-[10px] font-bold" title="Reproduzir Vídeo"><i class="fa-solid fa-play mr-1"></i> Play</button>
                         <button onclick="controlMedia('pause')" class="ctrl-btn bg-amber-950 border-amber-800 hover:bg-amber-900 text-amber-300 flex-1 h-full text-[10px] font-bold" title="Pausar Vídeo"><i class="fa-solid fa-pause mr-1"></i> Pausa</button>
                         <button onclick="controlMedia('restart')" class="ctrl-btn bg-slate-800 border-slate-700 hover:bg-slate-700 text-slate-300 flex-1 h-full text-[10px] font-bold" title="Reiniciar do Início"><i class="fa-solid fa-rotate-left mr-1"></i> Início</button>
                     </div>
 
-                    <div class="flex gap-1.5 flex-1 mt-1.5 items-center">
+                    <div class="flex gap-1.5 h-[38px] w-full mt-1.5">
                         <button id="btn-freeze" onclick="toggleFreeze()" tabindex="-1" class="ctrl-btn ctrl-btn-warning flex-1 h-full"><i class="fa-solid fa-snowflake mr-2"></i> Congelar</button>
                         <button onclick="toggleBlank()" id="btn-blank" tabindex="-1" class="ctrl-btn ctrl-btn-danger flex-1 h-full"><i class="fa-regular fa-eye-slash mr-2"></i> Tela Preta</button>
                     </div>
                     
-                    <div class="flex items-center gap-1 mt-1.5">
+                    <div class="flex items-center gap-1 mt-1">
                         <span class="text-[8px] text-slate-500 font-bold">Escurecer</span>
                         <input type="range" id="dim-slider" class="dim-slider flex-1" min="0.1" max="1" step="0.05" value="0.3" oninput="updateDimOpacity()">
                         <button id="btn-dim" onclick="toggleDim()" class="text-[8px] bg-slate-700 hover:bg-slate-600 text-slate-300 px-1.5 py-0.5 rounded font-bold transition">Ativar</button>
                     </div>
                     
-                    <div class="flex gap-1.5 mt-1.5 items-center">
+                    <div class="flex gap-1.5 h-[38px] w-full mt-1.5">
                         <button id="btn-gallery" onclick="toggleGalleryMode()" tabindex="-1" class="ctrl-btn ctrl-btn-primary flex-1 h-full"><i class="fa-regular fa-images mr-2"></i> Galeria</button>
                         <button onclick="projectLema()" tabindex="-1" class="ctrl-btn ctrl-btn-lema flex-1 h-full" title="Projetar Lema da Igreja"><i class="fa-solid fa-flag mr-2"></i> Lema</button>
                     </div>
@@ -386,9 +386,9 @@ const AppState = {
     activeBibleVerseHtml: '', activeGalleryImage: null, activeGalleryImageId: null, currentBibleState: null,
     projectorWindow: null, isBlank: false, isFrozen: false, frozenState: null, persistentAlertText: "", showClock: false, broadcastChannel: null,
     galleryDB: null, galleryImages: [], isGalleryMode: false,
-    dimActive: false, dimOpacity: 0.3, lastSentHtml: "", lastConsoleHtml: "",
+    dimActive: false, dimOpacity: 0.3, lastSentHtml: "", lastConsoleHtml: "", lastRenderedMediaKey: null,
     currentHymnsRenderQueue: [], hymnsRenderIndex: 0, lastPreviewedHymnDbKey: null,
-    selectedQueueItem: null, peer: null, remoteConn: null, countdownTarget: null
+    selectedQueueItem: null, peer: null, remoteConn: null, countdownTarget: null, syncTicker: null
 };
 const libraryPaths = { coletanea: localStorage.getItem('path_coletanea') || "COLETANEA/", cia: localStorage.getItem('path_cia') || "CIA/", avulsos: localStorage.getItem('path_avulsos') || "AVULSOS/", adicionado: localStorage.getItem('path_adicionado') || "ADICIONADO/" };
 const HYMNS_PER_PAGE = 30;
@@ -775,6 +775,7 @@ function projetarCustomUrl() {
     sendStateToProjector(true);
     updateButtonsUI();
     closeOnlineMediaModal();
+    startMediaSyncTicker();
     showToast(`Projetando Mídia`);
 }
 
@@ -816,7 +817,31 @@ function salvarCustomUrlNaGaleria() {
     }
 }
 
-// Controle remoto de mídia com sincronia exata de tempo
+// Loop de Sincronia Contínua do Tempo (Evita que o Console e o Telão fiquem em segundos diferentes)
+function startMediaSyncTicker() {
+    stopMediaSyncTicker();
+    AppState.syncTicker = setInterval(() => {
+        if (!isCurrentMediaVideo() || AppState.isFrozen) return;
+        let pc = document.getElementById('preview-slide-content');
+        if (!pc) return;
+        let vid = pc.querySelector('video');
+        if (vid && !vid.paused && AppState.broadcastChannel) {
+            AppState.broadcastChannel.postMessage({
+                type: 'media-control',
+                action: 'sync-time',
+                currentTime: vid.currentTime
+            });
+        }
+    }, 1000);
+}
+
+function stopMediaSyncTicker() {
+    if (AppState.syncTicker) {
+        clearInterval(AppState.syncTicker);
+        AppState.syncTicker = null;
+    }
+}
+
 function controlMedia(action) {
     if (AppState.isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; }
     
@@ -844,10 +869,14 @@ function execMediaCommandOnContainer(container, action, syncTime) {
     if (!container) return;
     let vids = container.querySelectorAll('video');
     vids.forEach(vid => {
-        if (syncTime !== undefined && syncTime !== null && action !== 'restart') {
-            if (Math.abs(vid.currentTime - syncTime) > 0.3) {
+        if (action === 'sync-time') {
+            if (syncTime !== undefined && syncTime !== null && Math.abs(vid.currentTime - syncTime) > 0.5) {
                 vid.currentTime = syncTime;
             }
+            return;
+        }
+        if (syncTime !== undefined && syncTime !== null && action !== 'restart') {
+            if (Math.abs(vid.currentTime - syncTime) > 0.3) vid.currentTime = syncTime;
         }
         if (action === 'play') vid.play().catch(e=>console.log(e));
         else if (action === 'pause') vid.pause();
@@ -856,6 +885,7 @@ function execMediaCommandOnContainer(container, action, syncTime) {
 
     let iframes = container.querySelectorAll('iframe');
     iframes.forEach(iframe => {
+        if (action === 'sync-time') return;
         if (action === 'play') {
             if (syncTime !== undefined && syncTime !== null && syncTime > 0) {
                 iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'seekTo', args: [syncTime, true] }), '*');
@@ -1101,15 +1131,31 @@ async function updateLocalPreview() {
     if (AppState.isFrozen) return; 
     let pc = document.getElementById('preview-slide-content'); 
     if(!pc) return; 
+
+    let currentMediaKey = (AppState.currentProjectedType === 'gallery') 
+        ? AppState.activeGalleryImageId 
+        : (AppState.currentProjectedType + '_' + (AppState.currentHymn ? AppState.currentHymn.db_key : '') + '_' + AppState.currentSlideIndex + '_' + (AppState.currentBibleState ? JSON.stringify(AppState.currentBibleState) : ''));
+
+    let isVideo = isCurrentMediaVideo();
+
+    // Trava de DOM para Vídeos/YouTube: Impede que o vídeo do console trave ou resete com ações de interface
+    if (isVideo && AppState.lastRenderedMediaKey === currentMediaKey && pc.querySelector('video, iframe')) {
+        updateStatusBadge();
+        return;
+    }
+
     let nh = getCurrentDisplayHTML(false);
     if (AppState.dimActive && !AppState.isBlank && AppState.currentProjectedType !== 'gallery') { 
         nh = `<div style="opacity:${AppState.dimOpacity};width:100%;height:100%;">${nh}</div>`; 
     } 
-    if (nh !== AppState.lastConsoleHtml) { 
+
+    if (nh !== AppState.lastConsoleHtml || AppState.lastRenderedMediaKey !== currentMediaKey) { 
         clearContainerMedia(pc); 
         pc.innerHTML = nh; 
         AppState.lastConsoleHtml = nh; 
+        AppState.lastRenderedMediaKey = currentMediaKey;
     } 
+
     void pc.offsetHeight; 
     if (AppState.currentProjectedType === 'biblia' && !AppState.isBlank && !AppState.isFrozen) { const c = pc.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); } 
     if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.isTextual && !AppState.isBlank && !AppState.isFrozen) { const c = pc.querySelector('.preview-textual'); if (c) adjustFontSize(c, c.querySelector('.textual-content'), getBaseFontSize(c)*1.2, c.querySelector('.textual-title')); } 
@@ -1151,9 +1197,18 @@ async function sendStateToProjector(force) {
         }
     }
 
+    let mediaKey = (AppState.currentProjectedType === 'gallery') ? AppState.activeGalleryImageId : null;
+
     if (nh !== AppState.lastSentHtml || force || countdownData.active || AppState.showClock) { 
         AppState.lastSentHtml = nh; 
-        AppState.broadcastChannel.postMessage({type:'update', html: nh, alert: AppState.persistentAlertText, showClock: AppState.showClock, countdown: countdownData}); 
+        AppState.broadcastChannel.postMessage({
+            type:'update', 
+            html: nh, 
+            mediaKey: mediaKey,
+            alert: AppState.persistentAlertText, 
+            showClock: AppState.showClock, 
+            countdown: countdownData
+        }); 
     } 
 }
 
@@ -1163,6 +1218,8 @@ function showDefaultMessage() { if(!AppState.currentHymn && !AppState.isBlank &&
 function initBroadcastChannel() { 
     AppState.broadcastChannel = new BroadcastChannel('maranata_projetor'); 
     let lastProjHtml = ""; 
+    let projLastMediaKey = null;
+
     AppState.broadcastChannel.onmessage = (e) => { 
         if (e.data.type === 'media-control') {
             let r = document.getElementById('projector-root');
@@ -1190,10 +1247,15 @@ function initBroadcastChannel() {
                     r.appendChild(cp); 
                 } 
                 
-                if (e.data.html !== lastProjHtml) { 
-                    clearContainerMedia(cw); 
-                    cw.innerHTML = e.data.html; 
-                    lastProjHtml = e.data.html; 
+                let isProjVideo = e.data.mediaKey && (e.data.html.includes('<video') || e.data.html.includes('<iframe'));
+
+                if (e.data.html !== lastProjHtml || e.data.mediaKey !== projLastMediaKey) { 
+                    if (!isProjVideo || e.data.mediaKey !== projLastMediaKey) {
+                        clearContainerMedia(cw); 
+                        cw.innerHTML = e.data.html; 
+                        lastProjHtml = e.data.html; 
+                        projLastMediaKey = e.data.mediaKey;
+                    }
                     
                     if (e.data.html.includes('iframe')) {
                         let captionAttempts = 0;
@@ -1360,11 +1422,12 @@ function clearSetlistOnly() { AppState.setlist = []; saveSetlist(); renderSetlis
 
 function clearProjectionScreen() {
     document.activeElement?.blur();
+    stopMediaSyncTicker();
     let pc = document.getElementById('preview-slide-content');
     if (pc) clearContainerMedia(pc);
     AppState.currentHymn = null; 
     if (!AppState.isGalleryMode) renderSlidesGrid(null);
-    AppState.activeBibleVerseHtml = ''; AppState.currentBibleState = null; AppState.activeGalleryImage = null; AppState.activeGalleryImageId = null; AppState.currentProjectedType = 'louvor';
+    AppState.activeBibleVerseHtml = ''; AppState.currentBibleState = null; AppState.activeGalleryImage = null; AppState.activeGalleryImageId = null; AppState.lastRenderedMediaKey = null; AppState.currentProjectedType = 'louvor';
     document.getElementById('active-hymn-title').innerText = "NADA SELECIONADO";
     document.querySelectorAll('#verses-list > div').forEach(el => { el.classList.remove('bg-indigo-900/60', 'border-indigo-500'); el.classList.add('border-transparent'); });
     document.querySelectorAll('#setlist-container .setlist-item').forEach(el => el.classList.remove('projetando'));
