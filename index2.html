@@ -469,52 +469,62 @@ function addBibleVerseToSetlist(bi,ci,vi){let bin=parseInt(bi),cin=parseInt(ci),
 function projectBibleVerse(bi,ci,vi,v){if(AppState.isFrozen){showToast("Ação Bloqueada: a tela está congelada.");return}document.activeElement?.blur();let bin=parseInt(bi),cin=parseInt(ci),vin=parseInt(vi);if(v)document.getElementById('bible-version').value=v;AppState.isBlank=false;AppState.currentProjectedType='biblia';AppState.currentBibleState={book:bin,chapter:cin,verse:vin};selectBibleVerse(bin,cin,vin);let b=getSelectedBible(),bk=b[bin];if(!bk||!bk.chapters||!bk.chapters[cin]||!bk.chapters[cin][vin]){showToast("Versículo não encontrado.");return}let t=bk.chapters[cin][vin],r=`${bk.name} ${cin+1}:${vin+1} (${document.getElementById('bible-version').value})`;addToHistory({type:'bible',id:r,title:r,bookIndex:bin,chapterIndex:cin,verseIndex:vin,version:document.getElementById('bible-version').value});document.getElementById('active-hymn-title').innerText=r;AppState.activeBibleVerseHtml=gerarHtmlVersiculo(t,r);updateLocalPreview();sendStateToProjector();updateButtonsUI();atualizarDestaqueSetlist(`${bk.name} ${cin+1}:${vin+1}`)}
 function gerarHtmlVersiculo(t,r){return`<div class="preview-bible w-full h-full flex flex-col items-center justify-center p-6"><div class="verse-text-projector" style="text-align:center;">${escapeHtml(t)}</div><div class="verse-ref-projector" style="text-align:center;">${r}</div></div>`}
 
+// NOVO MOTOR DE BUSCA BÍBLIA - MAIS RÁPIDO E INTELIGENTE
 function handleFastBibleSearch(){
-    let val = document.getElementById('bible-fast-search').value.trim().replace(/[\s:.-]+$/, '');
+    let val = document.getElementById('bible-fast-search').value.trim();
     if(!val) return;
-    
     let b = getSelectedBible();
     if(!b) return;
-    
-    let bookQuery = val;
+
     let chap = null, verse = null;
-    
-    let m = val.match(/^(.*?)(\d+)(?:[\s:.-]+(\d+))?$/);
-    if (m) {
-        let possibleBook = m[1].trim();
-        if (possibleBook) {
-            bookQuery = possibleBook;
-            chap = parseInt(m[2]);
-            if (m[3]) verse = parseInt(m[3]);
+    let bookStr = val;
+
+    // 1. Tenta achar números no final da string (Capítulo e Versículo)
+    let numMatch = val.match(/(\d+)\s*[:.]?\s*(\d+)?\s*$/);
+    if (numMatch) {
+        bookStr = val.substring(0, numMatch.index).trim();
+        chap = parseInt(numMatch[1]);
+        if (numMatch[2]) verse = parseInt(numMatch[2]);
+    }
+
+    // 2. Se o usuário digitou apenas números (ex: "3 16"), assumimos o livro atualmente selecionado
+    if (!bookStr) {
+        let currentBookIdx = document.getElementById('bible-book').value;
+        if (currentBookIdx !== "" && b[currentBookIdx]) {
+            bookStr = b[currentBookIdx].name;
+        } else {
+            return; // Não dá para adivinhar o livro
         }
     }
-    
-    if (!bookQuery) return;
-    
-    let bqn = normalizeForSearch(bookQuery).replace(/\s/g, "");
-    let bql = bookQuery.toLowerCase().replace(/\s/g, "");
-    
+
+    // 3. Limpa a string do livro para buscar no MAPA
+    let bql = bookStr.toLowerCase().replace(/\s/g, "");
+    let bqn = normalizeForSearch(bookStr).replace(/\s/g, "");
+
     let idx = BIBLE_ABBREV_MAP[bql];
     if(idx === undefined) idx = BIBLE_ABBREV_MAP[bqn];
+    
+    // 4. Busca aproximada se não achou no mapa
     if(idx === undefined && bqn.length > 0) idx = b.findIndex(bk => normalizeForSearch(bk.name).replace(/\s/g, "") === bqn);
     if(idx === undefined && bqn.length >= 2) idx = b.findIndex(bk => normalizeForSearch(bk.name).replace(/\s/g, "").startsWith(bqn));
     if(idx === undefined && bqn.length >= 3) idx = b.findIndex(bk => normalizeForSearch(bk.name).replace(/\s/g, "").includes(bqn));
-    
-    if(idx !== -1 && idx !== undefined){
-        if(String(document.getElementById('bible-book').value) !== String(idx)){
+
+    // 5. Se encontrou o livro, aplica na interface
+    if(idx !== -1 && idx !== undefined) {
+        if(String(document.getElementById('bible-book').value) !== String(idx)) {
             document.getElementById('bible-book').value = idx;
             loadChapters();
         }
-        if(chap !== null && chap > 0){
+        if(chap !== null && chap > 0) {
             let cI = chap - 1;
-            if(cI < b[idx].chapters.length){
-                if(String(document.getElementById('bible-chapter').value) !== String(cI)){
+            if(cI < b[idx].chapters.length) {
+                if(String(document.getElementById('bible-chapter').value) !== String(cI)) {
                     document.getElementById('bible-chapter').value = cI;
                     loadVerses();
                 }
-                if(verse && verse > 0){
+                if(verse && verse > 0) {
                     let vI = verse - 1;
-                    if(vI < b[idx].chapters[cI].length){
+                    if(vI < b[idx].chapters[cI].length) {
                         document.getElementById('bible-verse-select').value = verse;
                         setTimeout(()=>selectBibleVerse(idx, cI, vI), 100);
                     }
@@ -525,7 +535,7 @@ function handleFastBibleSearch(){
         }
     }
 }
-const handleFastBibleSearchDebounced = debounce(handleFastBibleSearch, 200);
+const handleFastBibleSearchDebounced = debounce(handleFastBibleSearch, 250);
 
 function handleBibleEnter(e){if(e.key==='Enter'){e.preventDefault();document.getElementById('bible-fast-search').blur();let b=document.getElementById('bible-book').value,c=document.getElementById('bible-chapter').value,v=document.getElementById('bible-verse-select').value;if(b!==''&&c!==''&&v!=='')addBibleVerseToSetlist(b,c,parseInt(v)-1);else showToast("Termine a referência")}}
 function handleVersionChange(){let v=document.getElementById('bible-version').value;localStorage.setItem('bible_version',v);let bi=AppState.currentBibleState?AppState.currentBibleState.book:document.getElementById('bible-book').value,ci=AppState.currentBibleState?AppState.currentBibleState.chapter:document.getElementById('bible-chapter').value,vsv=document.getElementById('bible-verse-select').value,vi=AppState.currentBibleState?AppState.currentBibleState.verse:(vsv?parseInt(vsv)-1:null);if(bi!==""){document.getElementById('bible-book').value=bi;loadChapters();if(ci!==""&&ci!==null){document.getElementById('bible-chapter').value=ci;loadVerses();if(vi!==null&&vi>=0){document.getElementById('bible-verse-select').value=vi+1;selectBibleVerse(parseInt(bi),parseInt(ci),vi);if(AppState.currentBibleState)projectBibleVerse(parseInt(bi),parseInt(ci),vi,v)}}}else renderBibleBookList()}
@@ -668,30 +678,34 @@ function getMediaHTML(mediaInput, context) {
     if (!m) return '<div class="w-full h-full bg-black"></div>';
 
     if (m.type === 'youtube') {
-        if (context === 'grid') {
+        if (context === 'grid' || context === 'preview') { // O CONSOLE NÃO TOCA VÍDEO, SÓ MOSTRA A CAPA
             return `<div class="w-full h-full relative overflow-hidden bg-black flex items-center justify-center">
                         <img src="https://img.youtube.com/vi/${m.ytId}/hqdefault.jpg" class="w-full h-full object-cover">
-                        <span class="absolute top-1 left-1 bg-red-600 text-white text-[8px] font-black px-1.5 py-0.5 rounded shadow">YOUTUBE</span>
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/30">
+                            <i class="fa-solid fa-play-circle text-white text-5xl opacity-80 drop-shadow-lg"></i>
+                        </div>
+                        ${context === 'grid' ? '<span class="absolute top-1 left-1 bg-red-600 text-white text-[8px] font-black px-1.5 py-0.5 rounded shadow">YOUTUBE</span>' : ''}
                     </div>`;
         }
-        let isMuted = (context !== 'projector') ? 1 : 0;
-        return `<iframe id="${context === 'projector' ? 'proj-yt-player' : 'prev-yt-player'}" 
-                    src="https://www.youtube-nocookie.com/embed/${m.ytId}?autoplay=1&loop=1&playlist=${m.ytId}&controls=0&mute=${isMuted}&cc_load_policy=0&cc_lang_pref=off&hl=pt&iv_load_policy=3&start=${m.startTime||0}&enablejsapi=1" 
+        return `<iframe id="proj-yt-player" 
+                    src="https://www.youtube-nocookie.com/embed/${m.ytId}?autoplay=1&loop=1&playlist=${m.ytId}&controls=0&mute=0&cc_load_policy=0&cc_lang_pref=off&hl=pt&iv_load_policy=3&start=${m.startTime||0}&enablejsapi=1" 
                     class="w-full h-full border-0 pointer-events-none" 
                     allow="autoplay; encrypted-media"></iframe>`;
     }
 
     if (m.type === 'video') {
         let src = m.src || m.url;
-        if (context === 'grid') {
+        if (context === 'grid' || context === 'preview') { // O CONSOLE NÃO TOCA VÍDEO, SÓ MOSTRA A CAPA
             return `<div class="w-full h-full relative overflow-hidden bg-black flex items-center justify-center">
                         <video src="${src}#t=${m.startTime||0}" muted class="w-full h-full object-cover pointer-events-none"></video>
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/30">
+                            <i class="fa-solid fa-play-circle text-white text-5xl opacity-80 drop-shadow-lg"></i>
+                        </div>
                         <span class="absolute top-1 left-1 bg-amber-600 text-white text-[8px] font-black px-1.5 py-0.5 rounded shadow"><i class="fa-solid fa-film"></i> VÍDEO</span>
                     </div>`;
         }
-        let mutedAttr = (context !== 'projector') ? 'muted' : '';
-        return `<video id="${context === 'projector' ? 'proj-video-player' : 'prev-video-player'}" 
-                    src="${src}#t=${m.startTime||0}" autoplay loop ${mutedAttr} playsinline 
+        return `<video id="proj-video-player" 
+                    src="${src}#t=${m.startTime||0}" autoplay loop playsinline 
                     class="w-full h-full object-cover"></video>`;
     }
 
@@ -864,7 +878,7 @@ function salvarCustomUrlNaGaleria() {
     }
 }
 
-// Controle remoto de mídia sem colidir com Live
+// Controle remoto de mídia sem colisão
 function controlMedia(action) {
     if (AppState.isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; }
     
@@ -875,15 +889,19 @@ function controlMedia(action) {
         if (m && (m.type === 'video' || m.type === 'youtube')) {
             AppState.isBlank = false;
             projectGalleryImage(AppState.selectedGalleryItem.id);
-            isProjectingVideo = true;
+            // projectGalleryImage sends state to projector, which loads the video
+            // Give it a brief moment to initialize before sending the play command
+            setTimeout(() => {
+                if (AppState.broadcastChannel) {
+                    AppState.broadcastChannel.postMessage({ type: 'media-control', action: 'play' });
+                }
+            }, 1000);
+            showToast('Vídeo Iniciado');
+            return;
         }
     }
 
-    let pc = document.getElementById('preview-slide-content');
-    if (pc) {
-        execMediaCommandOnContainer(pc, action);
-    }
-
+    // Envia direto para o projetor
     if (AppState.broadcastChannel) {
         AppState.broadcastChannel.postMessage({ 
             type: 'media-control', 
@@ -1146,28 +1164,15 @@ async function updateLocalPreview() {
     let pc = document.getElementById('preview-slide-content'); 
     if(!pc) return; 
 
-    let currentMediaKey = (AppState.currentProjectedType === 'gallery') 
-        ? AppState.activeGalleryImageId 
-        : (AppState.currentProjectedType + '_' + (AppState.currentHymn ? AppState.currentHymn.db_key : '') + '_' + AppState.currentSlideIndex);
-
-    let isVideo = isCurrentMediaVideo();
-
-    // TRAVA DE DOM: Se o mesmo vídeo já está rodando, não destrói o DOM do console
-    if (isVideo && AppState.lastRenderedMediaKey === currentMediaKey && pc.querySelector('video, iframe')) {
-        updateStatusBadge();
-        return;
-    }
-
     let nh = getCurrentDisplayHTML(false);
     if (AppState.dimActive && !AppState.isBlank && AppState.currentProjectedType !== 'gallery') { 
         nh = `<div style="opacity:${AppState.dimOpacity};width:100%;height:100%;">${nh}</div>`; 
     } 
 
-    if (nh !== AppState.lastConsoleHtml || AppState.lastRenderedMediaKey !== currentMediaKey) { 
+    if (nh !== AppState.lastConsoleHtml) { 
         clearContainerMedia(pc); 
         pc.innerHTML = nh; 
         AppState.lastConsoleHtml = nh; 
-        AppState.lastRenderedMediaKey = currentMediaKey;
     } 
 
     void pc.offsetHeight; 
@@ -1261,16 +1266,11 @@ function initBroadcastChannel() {
                     r.appendChild(cp); 
                 } 
                 
-                let isProjVideo = e.data.mediaKey && (e.data.html.includes('<video') || e.data.html.includes('<iframe'));
-
-                // Só reinicia o player do telão se a MÍDIA real for trocada!
                 if (e.data.html !== lastProjHtml || e.data.mediaKey !== projLastMediaKey) { 
-                    if (!isProjVideo || e.data.mediaKey !== projLastMediaKey) {
-                        clearContainerMedia(cw); 
-                        cw.innerHTML = e.data.html; 
-                        lastProjHtml = e.data.html; 
-                        projLastMediaKey = e.data.mediaKey;
-                    }
+                    clearContainerMedia(cw); 
+                    cw.innerHTML = e.data.html; 
+                    lastProjHtml = e.data.html; 
+                    projLastMediaKey = e.data.mediaKey;
                     
                     if (e.data.html.includes('iframe')) {
                         setTimeout(() => {
@@ -1334,7 +1334,10 @@ function initBroadcastChannel() {
     }; 
 }
 
-async function launchProjectorWindow() { if (AppState.projectorWindow && !AppState.projectorWindow.closed) { AppState.projectorWindow.focus(); return; } let u = location.href.split('#')[0].split('?')[0] + '#projetor', l = 0, t = 0, w = 1280, h = 720, si = ""; try { if ('getScreenDetails' in window) { const s = await window.getScreenDetails(); const sc = s.screens.find(s => !s.isPrimary); if (sc) { l = sc.availLeft; t = sc.availTop; w = sc.width; h = sc.height; si = `(Tela 2: ${w}x${h})`; showToast(`Projeção enviada para a segunda tela (${w}x${h})`); } else { const p = s.screens.find(s => s.isPrimary); if (p) { l = p.availLeft + p.availWidth; t = p.availWidth; w = p.availWidth; h = p.availHeight; } si = "(Apenas uma tela)"; showToast("Apenas uma tela detectada. Arraste a janela para o projetor."); } } else throw new Error("API não suportada"); } catch (e) { let pW = window.screen.availWidth, pH = window.screen.availHeight, pL = window.screen.availLeft || 0; l = pL < 0 ? pL - pW : pL + pW; t = window.screen.availTop || 0; w = pW; h = pH; si = "(Fallback manual)"; showToast("Detecção automática falhou. Janela enviada para posição presumida."); } let ah = Math.round(w * 9 / 16); if (ah > h) { w = Math.round(h * 16 / 9); ah = h; } else h = ah; AppState.projectorWindow = window.open(u, "MaranataProjetor", `left=${l},top=${t},width=${w},height=${h},menubar=no,toolbar=no,resizable=yes`); if (!AppState.projectorWindow) { alert("Pop-up bloqueado! Permita pop-ups e tente novamente."); return; } document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-green-500"; document.getElementById('projector-status-text').innerText = "Conectado " + si; if (window.projHeartbeat) clearInterval(window.projHeartbeat); window.projHeartbeat = setInterval(() => { if (AppState.projectorWindow && !AppState.projectorWindow.closed && AppState.broadcastChannel) sendStateToProjector(true); else if (AppState.projectorWindow && AppState.projectorWindow.closed) { clearInterval(window.projHeartbeat); document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-slate-600"; document.getElementById('projector-status-text').innerText = "Desconectado"; if (window.clockInterval) clearInterval(window.clockInterval); } }, 2000); AppState.projectorWindow.addEventListener('beforeunload', () => { if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({type:'projector-closed'}); }); AppState.projectorWindow.addEventListener('load', () => sendStateToProjector(true)); AppState.projectorWindow.addEventListener('focus', () => sendStateToProjector(true)); }
+async function launchProjectorWindow() { if (AppState.projectorWindow && !AppState.projectorWindow.closed) { AppState.projectorWindow.focus(); return; } let u = location.href.split('#')[0].split('?')[0] + '#projetor', l = 0, t = 0, w = 1280, h = 720, si = ""; try { if ('getScreenDetails' in window) { const s = await window.getScreenDetails(); const sc = s.screens.find(s => !s.isPrimary); if (sc) { l = sc.availLeft; t = sc.availTop; w = sc.width; h = sc.height; si = `(Tela 2: ${w}x${h})`; showToast(`Projeção enviada para a segunda tela (${w}x${h})`); } else { const p = s.screens.find(s => s.isPrimary); if (p) { l = p.availLeft + p.availWidth; t = p.availWidth; w = p.availWidth; h = p.availHeight; } si = "(Apenas uma tela)"; showToast("Apenas uma tela detectada. Arraste a janela para o projetor."); } } else throw new Error("API não suportada"); } catch (e) { let pW = window.screen.availWidth, pH = window.screen.availHeight, pL = window.screen.availLeft || 0; l = pL < 0 ? pL - pW : pL + pW; t = window.screen.availTop || 0; w = pW; h = pH; si = "(Fallback manual)"; showToast("Detecção automática falhou. Janela enviada para posição presumida."); } let ah = Math.round(w * 9 / 16); if (ah > h) { w = Math.round(h * 16 / 9); ah = h; } else h = ah; AppState.projectorWindow = window.open(u, "MaranataProjetor", `left=${l},top=${t},width=${w},height=${h},menubar=no,toolbar=no,resizable=yes`); if (!AppState.projectorWindow) { alert("Pop-up bloqueado! Permita pop-ups e tente novamente."); return; } document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-green-500"; document.getElementById('projector-status-text').innerText = "Conectado " + si; if (window.projHeartbeat) clearInterval(window.projHeartbeat); window.projHeartbeat = setInterval(() => { if (AppState.projectorWindow && !AppState.projectorWindow.closed && AppState.broadcastChannel) { 
+    // CORREÇÃO: Não perturba o projetor se um vídeo estiver tocando
+    if (!isCurrentMediaVideo()) sendStateToProjector(true); 
+} else if (AppState.projectorWindow && AppState.projectorWindow.closed) { clearInterval(window.projHeartbeat); document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-slate-600"; document.getElementById('projector-status-text').innerText = "Desconectado"; if (window.clockInterval) clearInterval(window.clockInterval); } }, 2000); AppState.projectorWindow.addEventListener('beforeunload', () => { if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({type:'projector-closed'}); }); AppState.projectorWindow.addEventListener('load', () => sendStateToProjector(true)); AppState.projectorWindow.addEventListener('focus', () => sendStateToProjector(true)); }
 
 function startProjectorMode() { 
     initBroadcastChannel(); 
