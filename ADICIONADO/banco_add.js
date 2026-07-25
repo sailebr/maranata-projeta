@@ -310,5 +310,21 @@ const bancoAdd = [
     ],
     "pasta": "adicional",
     "formato": "txt"
+  },
+  {
+    "id": "023",
+    "titulo": "Vim para Adorar-Te",
+    "qtd_slides": 6,
+    "isTextual": true,
+    "slidesText": [
+      "#Vim para Adorar-Te#\n\nLuz do mundo vieste a Terra\nPara que eu pudesse Te ver\nTua beleza me leva a adorar-Te\nQuero contigo viver",
+      "(CORO)\nVim para adorar-Te\nVim para prostrar-me\nVim para dizer que és meu Deus\nÉs totalmente amável\nTotalmente digno\nTão maravilhoso para mim",
+      "Eterno rei exaltado nas alturas\nGlorioso nos céu\nHumilde vieste a Terra que criaste\nPor amor pobre se fez",
+      "(CORO 2X)\nVim para adorar-Te\nVim para prostrar-me\nVim para dizer que és meu Deus\nÉs totalmente amável\nTotalmente digno\nTão maravilhoso para mim",
+      "Eu nunca saberei o preço\nDos meus pecados lá na cruz\n\\(Cantar 6x)",
+      "(CORO 5X)\nVim para adorar-Te\nVim para prostrar-me\nVim para dizer que és meu Deus\nÉs totalmente amável\nTotalmente digno\nTão maravilhoso para mim"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
   }
 ];
