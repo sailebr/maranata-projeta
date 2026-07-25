@@ -7,6 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://www.youtube.com/iframe_api"></script>
     
     <style>
         * { box-sizing: border-box; }
@@ -80,13 +81,6 @@
         body.modo-leitura #active-hymn-title { font-size: 14px !important; }
         body.modo-leitura #tab-louvor-btn, body.modo-leitura #tab-biblia-btn, body.modo-leitura #tab-setlist-btn, body.modo-leitura #tab-history-btn { font-size: 12px !important; }
         .queue-selected { outline: none; border-color: #6366f1 !important; box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.5); background-color: rgba(30, 41, 59, 0.8) !important; }
-
-        /* Status do Vídeo no Console */
-        .console-video-status { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.95)); padding: 8px 6px 4px; display: none; z-index: 20; }
-        .console-video-status.active { display: block; }
-        .console-video-status .progress-bg { width: 100%; height: 4px; background: rgba(255,255,255,0.2); border-radius: 4px; overflow: hidden; }
-        .console-video-status .progress-bar { height: 100%; background: #ef4444; width: 0%; transition: width 0.2s linear; }
-        .console-video-status .time-info { font-size: 9px; font-weight: bold; color: white; display: flex; justify-content: space-between; margin-bottom: 2px; font-family: monospace; }
     </style>
 </head>
 <body>
@@ -162,16 +156,6 @@
                         <div id="preview-slide-content" class="w-full h-full"></div>
                         <div id="status-badge" class="status-badge" style="display:none"></div>
                     </div>
-                    <!-- Painel de Status do Vídeo para o Operador -->
-                    <div id="console-video-status" class="console-video-status">
-                        <div class="time-info">
-                            <span id="vid-state" class="text-emerald-400">TOCANDO</span>
-                            <span id="vid-time">00:00 / 00:00</span>
-                        </div>
-                        <div class="progress-bg">
-                            <div id="vid-progress-bar" class="progress-bar"></div>
-                        </div>
-                    </div>
                 </div>
                 
                 <div class="flex-1 flex flex-col bg-slate-900/40 p-2 rounded-lg border border-slate-800 justify-between">
@@ -180,11 +164,13 @@
                         <span id="active-hymn-title" class="text-[10px] font-bold text-slate-200 uppercase truncate w-full text-center">Nenhum Louvor</span>
                     </div>
 
+                    <!-- Controles de Slide Padrão (Louvor e Bíblia) -->
                     <div id="slide-nav-controls" class="flex gap-1.5 h-[38px] w-full">
                         <button onclick="prevSlide()" tabindex="-1" class="ctrl-btn flex-1 h-full"><i class="fa-solid fa-arrow-left mr-2"></i> Anterior</button>
                         <button onclick="nextSlide()" tabindex="-1" class="ctrl-btn flex-1 h-full">Próximo <i class="fa-solid fa-arrow-right ml-2"></i></button>
                     </div>
 
+                    <!-- Controles Dinâmicos de Vídeo com Proporção Simétrica e Perfeita -->
                     <div id="video-nav-controls" class="hidden flex gap-1.5 h-[38px] w-full">
                         <button onclick="controlMedia('play')" class="ctrl-btn bg-emerald-950 border-emerald-800 hover:bg-emerald-900 text-emerald-300 flex-1 h-full text-[10px] font-bold" title="Reproduzir"><i class="fa-solid fa-play mr-1"></i> Play</button>
                         <button onclick="controlMedia('pause')" class="ctrl-btn bg-amber-950 border-amber-800 hover:bg-amber-900 text-amber-300 flex-1 h-full text-[10px] font-bold" title="Pausar"><i class="fa-solid fa-pause mr-1"></i> Pausa</button>
@@ -485,55 +471,51 @@ function projectBibleVerse(bi,ci,vi,v){if(AppState.isFrozen){showToast("Ação B
 function gerarHtmlVersiculo(t,r){return`<div class="preview-bible w-full h-full flex flex-col items-center justify-center p-6"><div class="verse-text-projector" style="text-align:center;">${escapeHtml(t)}</div><div class="verse-ref-projector" style="text-align:center;">${r}</div></div>`}
 
 function handleFastBibleSearch(){
-    let val = document.getElementById('bible-fast-search').value.trim();
+    let val = document.getElementById('bible-fast-search').value.trim().replace(/[\s:.-]+$/, '');
     if(!val) return;
+    
     let b = getSelectedBible();
     if(!b) return;
-
+    
+    let bookQuery = val;
     let chap = null, verse = null;
-    let bookStr = val;
-
-    let numMatch = val.match(/(\d+)\s*[:.]?\s*(\d+)?\s*$/);
-    if (numMatch) {
-        bookStr = val.substring(0, numMatch.index).trim();
-        chap = parseInt(numMatch[1]);
-        if (numMatch[2]) verse = parseInt(numMatch[2]);
-    }
-
-    if (!bookStr) {
-        let currentBookIdx = document.getElementById('bible-book').value;
-        if (currentBookIdx !== "" && b[currentBookIdx]) {
-            bookStr = b[currentBookIdx].name;
-        } else {
-            return;
+    
+    let m = val.match(/^(.*?)(\d+)(?:[\s:.-]+(\d+))?$/);
+    if (m) {
+        let possibleBook = m[1].trim();
+        if (possibleBook) {
+            bookQuery = possibleBook;
+            chap = parseInt(m[2]);
+            if (m[3]) verse = parseInt(m[3]);
         }
     }
-
-    let bql = bookStr.toLowerCase().replace(/\s/g, "");
-    let bqn = normalizeForSearch(bookStr).replace(/\s/g, "");
-
+    
+    if (!bookQuery) return;
+    
+    let bqn = normalizeForSearch(bookQuery).replace(/\s/g, "");
+    let bql = bookQuery.toLowerCase().replace(/\s/g, "");
+    
     let idx = BIBLE_ABBREV_MAP[bql];
     if(idx === undefined) idx = BIBLE_ABBREV_MAP[bqn];
-    
     if(idx === undefined && bqn.length > 0) idx = b.findIndex(bk => normalizeForSearch(bk.name).replace(/\s/g, "") === bqn);
     if(idx === undefined && bqn.length >= 2) idx = b.findIndex(bk => normalizeForSearch(bk.name).replace(/\s/g, "").startsWith(bqn));
     if(idx === undefined && bqn.length >= 3) idx = b.findIndex(bk => normalizeForSearch(bk.name).replace(/\s/g, "").includes(bqn));
-
-    if(idx !== -1 && idx !== undefined) {
-        if(String(document.getElementById('bible-book').value) !== String(idx)) {
+    
+    if(idx !== -1 && idx !== undefined){
+        if(String(document.getElementById('bible-book').value) !== String(idx)){
             document.getElementById('bible-book').value = idx;
             loadChapters();
         }
-        if(chap !== null && chap > 0) {
+        if(chap !== null && chap > 0){
             let cI = chap - 1;
-            if(cI < b[idx].chapters.length) {
-                if(String(document.getElementById('bible-chapter').value) !== String(cI)) {
+            if(cI < b[idx].chapters.length){
+                if(String(document.getElementById('bible-chapter').value) !== String(cI)){
                     document.getElementById('bible-chapter').value = cI;
                     loadVerses();
                 }
-                if(verse && verse > 0) {
+                if(verse && verse > 0){
                     let vI = verse - 1;
-                    if(vI < b[idx].chapters[cI].length) {
+                    if(vI < b[idx].chapters[cI].length){
                         document.getElementById('bible-verse-select').value = verse;
                         setTimeout(()=>selectBibleVerse(idx, cI, vI), 100);
                     }
@@ -544,7 +526,7 @@ function handleFastBibleSearch(){
         }
     }
 }
-const handleFastBibleSearchDebounced = debounce(handleFastBibleSearch, 250);
+const handleFastBibleSearchDebounced = debounce(handleFastBibleSearch, 200);
 
 function handleBibleEnter(e){if(e.key==='Enter'){e.preventDefault();document.getElementById('bible-fast-search').blur();let b=document.getElementById('bible-book').value,c=document.getElementById('bible-chapter').value,v=document.getElementById('bible-verse-select').value;if(b!==''&&c!==''&&v!=='')addBibleVerseToSetlist(b,c,parseInt(v)-1);else showToast("Termine a referência")}}
 function handleVersionChange(){let v=document.getElementById('bible-version').value;localStorage.setItem('bible_version',v);let bi=AppState.currentBibleState?AppState.currentBibleState.book:document.getElementById('bible-book').value,ci=AppState.currentBibleState?AppState.currentBibleState.chapter:document.getElementById('bible-chapter').value,vsv=document.getElementById('bible-verse-select').value,vi=AppState.currentBibleState?AppState.currentBibleState.verse:(vsv?parseInt(vsv)-1:null);if(bi!==""){document.getElementById('bible-book').value=bi;loadChapters();if(ci!==""&&ci!==null){document.getElementById('bible-chapter').value=ci;loadVerses();if(vi!==null&&vi>=0){document.getElementById('bible-verse-select').value=vi+1;selectBibleVerse(parseInt(bi),parseInt(ci),vi);if(AppState.currentBibleState)projectBibleVerse(parseInt(bi),parseInt(ci),vi,v)}}}else renderBibleBookList()}
@@ -634,7 +616,7 @@ function loadGalleryFromDB(){if(!AppState.galleryDB)return;let tx=AppState.galle
 function addImagesToGallery(files){if(!files.length)return;Array.from(files).forEach(f=>{let r=new FileReader();r.onload=ev=>{let img={id:'img_'+Date.now()+Math.random().toString(36).substr(2,5),name:f.name,data:ev.target.result};let tx=AppState.galleryDB.transaction("images","readwrite");tx.objectStore("images").add(img);tx.oncomplete=()=>{AppState.galleryImages.push(img);if(AppState.isGalleryMode)renderGalleryGrid()}};r.readAsDataURL(f)});document.getElementById('gallery-upload').value='';showToast(`${files.length} img add`)}
 function removeImageFromGallery(id){if(!confirm("Excluir?"))return;let tx=AppState.galleryDB.transaction("images","readwrite");tx.objectStore("images").delete(id);tx.oncomplete=()=>{AppState.galleryImages=AppState.galleryImages.filter(i=>i.id!==id);if(AppState.currentProjectedType==='gallery'&&AppState.activeGalleryImageId===id)clearProjectionScreen();if(AppState.isGalleryMode)renderGalleryGrid();showToast("Excluída")}}
 
-// --- GERENCIADOR INTELIGENTE DE MÍDIA ---
+// --- GERENCIADOR INTELIGENTE DE MÍDIA E THUMBNAILS ESTATICOS NO CONSOLE ---
 function getYouTubeVideoId(url) {
     if (!url) return null;
     let regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|shorts\/|live\/|watch\?v=|\&v=)([^#\&\?]*).*/;
@@ -686,38 +668,40 @@ function getMediaHTML(mediaInput, context) {
     let m = parseMediaInput(mediaInput);
     if (!m) return '<div class="w-full h-full bg-black"></div>';
 
+    // Se for Youtube
     if (m.type === 'youtube') {
+        // Thumbnail Estática no Console (Preview ou Grid) -> Não trava o Navegador
         if (context === 'grid' || context === 'preview') {
-            return `<div class="w-full h-full relative overflow-hidden bg-black flex items-center justify-center">
-                        <img src="https://img.youtube.com/vi/${m.ytId}/hqdefault.jpg" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 flex items-center justify-center bg-black/30">
-                            <i class="fa-solid fa-play-circle text-white text-5xl opacity-80 drop-shadow-lg"></i>
-                        </div>
-                        ${context === 'grid' ? '<span class="absolute top-1 left-1 bg-red-600 text-white text-[8px] font-black px-1.5 py-0.5 rounded shadow">YOUTUBE</span>' : ''}
+            return `<div class="w-full h-full relative overflow-hidden bg-slate-900 flex items-center justify-center border border-slate-700">
+                        <img src="https://img.youtube.com/vi/${m.ytId}/hqdefault.jpg" class="w-full h-full object-cover opacity-60">
+                        <i class="fa-brands fa-youtube text-5xl text-red-600 absolute shadow-lg"></i>
+                        ${context === 'grid' ? `<span class="absolute top-1 left-1 bg-red-600 text-white text-[8px] font-black px-1.5 py-0.5 rounded shadow">YOUTUBE</span>` : ''}
                     </div>`;
         }
+        // Vídeo Real no Telão (Projector) -> Autoplay nativo sem legendas
         return `<iframe id="proj-yt-player" 
                     src="https://www.youtube-nocookie.com/embed/${m.ytId}?autoplay=1&loop=1&playlist=${m.ytId}&controls=0&mute=0&cc_load_policy=0&cc_lang_pref=off&hl=pt&iv_load_policy=3&start=${m.startTime||0}&enablejsapi=1" 
                     class="w-full h-full border-0 pointer-events-none" 
                     allow="autoplay; encrypted-media"></iframe>`;
     }
 
+    // Se for Vídeo MP4
     if (m.type === 'video') {
         let src = m.src || m.url;
+        // Placeholder Estático no Console -> Evita Throttling de abas em segundo plano
         if (context === 'grid' || context === 'preview') {
-            return `<div class="w-full h-full relative overflow-hidden bg-black flex items-center justify-center">
-                        <video src="${src}#t=${m.startTime||0}" muted class="w-full h-full object-cover pointer-events-none"></video>
-                        <div class="absolute inset-0 flex items-center justify-center bg-black/30">
-                            <i class="fa-solid fa-play-circle text-white text-5xl opacity-80 drop-shadow-lg"></i>
-                        </div>
-                        <span class="absolute top-1 left-1 bg-amber-600 text-white text-[8px] font-black px-1.5 py-0.5 rounded shadow"><i class="fa-solid fa-film"></i> VÍDEO</span>
+            return `<div class="w-full h-full relative overflow-hidden bg-slate-900 flex flex-col items-center justify-center border border-slate-700">
+                        <i class="fa-solid fa-film text-4xl text-amber-500 mb-2 drop-shadow-md"></i>
+                        <span class="text-slate-300 text-[10px] font-black tracking-widest uppercase bg-black/50 px-2 py-1 rounded">VÍDEO NO TELÃO</span>
                     </div>`;
         }
+        // Vídeo Real no Telão
         return `<video id="proj-video-player" 
                     src="${src}#t=${m.startTime||0}" autoplay loop playsinline 
                     class="w-full h-full object-cover"></video>`;
     }
 
+    // Se for Imagem
     let url = m.url || mediaInput;
     if (context === 'grid') {
         return `<img src="${url}" class="w-full h-full object-contain">`;
@@ -887,7 +871,7 @@ function salvarCustomUrlNaGaleria() {
     }
 }
 
-// Controle remoto de mídia sem colisão
+// Controle remoto de mídia -> Manda apenas o comando para o Projetor
 function controlMedia(action) {
     if (AppState.isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; }
     
@@ -898,85 +882,18 @@ function controlMedia(action) {
         if (m && (m.type === 'video' || m.type === 'youtube')) {
             AppState.isBlank = false;
             projectGalleryImage(AppState.selectedGalleryItem.id);
-            setTimeout(() => {
-                if (AppState.broadcastChannel) {
-                    AppState.broadcastChannel.postMessage({ type: 'media-control', action: 'play' });
-                }
-            }, 1000);
-            showToast('Vídeo Iniciado');
-            return;
+            isProjectingVideo = true;
         }
     }
 
     if (AppState.broadcastChannel) {
         AppState.broadcastChannel.postMessage({ 
             type: 'media-control', 
-            action: action
+            action: action 
         });
     }
 
-    let stateText = action === 'play' ? 'TOCANDO' : (action === 'pause' ? 'PAUSADO' : 'REINICIANDO');
-    let stateEl = document.getElementById('vid-state');
-    if (stateEl) {
-        stateEl.innerText = stateText;
-        stateEl.className = action === 'play' ? 'text-emerald-400' : 'text-amber-400';
-    }
-
-    showToast(action === 'play' ? 'Vídeo Iniciado' : (action === 'pause' ? 'Vídeo Pausado' : 'Vídeo Reiniciado'));
-}
-
-function execMediaCommandOnContainer(container, action) {
-    if (!container) return;
-    let vids = container.querySelectorAll('video');
-    vids.forEach(vid => {
-        if (action === 'play') vid.play().catch(e=>console.log(e));
-        else if (action === 'pause') vid.pause();
-        else if (action === 'restart') { vid.currentTime = 0; vid.play().catch(e=>console.log(e)); }
-    });
-
-    let iframes = container.querySelectorAll('iframe');
-    iframes.forEach(iframe => {
-        if (action === 'play') {
-            iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: '' }), '*');
-        } else if (action === 'pause') {
-            iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: '' }), '*');
-        } else if (action === 'restart') {
-            iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'seekTo', args: [0, true] }), '*');
-            iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: '' }), '*');
-        }
-    });
-}
-
-// Atualiza o painel de status do operador
-function updateConsoleMediaStatus(status) {
-    let statusEl = document.getElementById('console-video-status');
-    if (!statusEl) return;
-    
-    if (status && status.isVideo) {
-        statusEl.classList.add('active');
-        let stateEl = document.getElementById('vid-state');
-        let timeEl = document.getElementById('vid-time');
-        let progressBar = document.getElementById('vid-progress-bar');
-
-        if (stateEl) {
-            stateEl.innerText = status.state === 'playing' ? 'TOCANDO' : 'PAUSADO';
-            stateEl.className = status.state === 'playing' ? 'text-emerald-400' : 'text-amber-400';
-        }
-        if (timeEl && typeof status.time === 'number' && typeof status.duration === 'number') {
-            let formatTime = (s) => {
-                if (isNaN(s)) return '00:00';
-                let m = Math.floor(s / 60);
-                let sec = Math.floor(s % 60);
-                return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
-            };
-            timeEl.innerText = `${formatTime(status.time)} / ${formatTime(status.duration)}`;
-        }
-        if (progressBar && typeof status.time === 'number' && typeof status.duration === 'number' && status.duration > 0) {
-            progressBar.style.width = `${(status.time / status.duration) * 100}%`;
-        }
-    } else {
-        statusEl.classList.remove('active');
-    }
+    showToast(action === 'play' ? 'Comando: Play' : (action === 'pause' ? 'Comando: Pausa' : 'Comando: Início'));
 }
 
 function getTempHymns() { try { return JSON.parse(localStorage.getItem('maranata_temp_hymns') || '[]'); } catch(e) { return []; } }
@@ -1012,6 +929,7 @@ function scrollToActiveSlide() { setTimeout(() => { let container = document.get
 function atualizarDestaqueSetlist(r) { document.querySelectorAll('#setlist-container .setlist-item').forEach(el => el.classList.remove('projetando')); if(!r) return; let it = document.querySelectorAll('#setlist-container .setlist-item'); for(let i=0;i<it.length;i++){ if(it[i].dataset.dbkey === r || it[i].dataset.reference === r){ it[i].classList.add('projetando'); break; } } }
 function addToSetlist(k) { let h = AppState.activeHymns.find(x => x.db_key === k); if(h && !AppState.setlist.some(i => i.db_key === k)){ AppState.setlist.push({type:'hymn', db_key: h.db_key, id: h.id, title: h.title, library: h.library, isTextual: h.isTextual||false, slidesText: h.slidesText}); saveSetlist(); renderSetlist(); showToast(`"${h.title}" adicionado`); } else showToast("Já está na fila"); }
 
+// Função com Timeout de Segurança para não travar a aplicação se algum arquivo JS externo falhar
 function waitForCondition(condFn, timeout = 2500) {
     return new Promise((resolve) => {
         if (condFn()) return resolve();
@@ -1209,28 +1127,26 @@ async function updateLocalPreview() {
     let pc = document.getElementById('preview-slide-content'); 
     if(!pc) return; 
 
+    let currentMediaKey = (AppState.currentProjectedType === 'gallery') 
+        ? AppState.activeGalleryImageId 
+        : (AppState.currentProjectedType + '_' + (AppState.currentHymn ? AppState.currentHymn.db_key : '') + '_' + AppState.currentSlideIndex + '_' + (AppState.currentBibleState ? JSON.stringify(AppState.currentBibleState) : ''));
+
     let nh = getCurrentDisplayHTML(false);
     if (AppState.dimActive && !AppState.isBlank && AppState.currentProjectedType !== 'gallery') { 
         nh = `<div style="opacity:${AppState.dimOpacity};width:100%;height:100%;">${nh}</div>`; 
     } 
 
-    if (nh !== AppState.lastConsoleHtml) { 
+    if (nh !== AppState.lastConsoleHtml || AppState.lastRenderedMediaKey !== currentMediaKey) { 
         clearContainerMedia(pc); 
         pc.innerHTML = nh; 
         AppState.lastConsoleHtml = nh; 
+        AppState.lastRenderedMediaKey = currentMediaKey;
     } 
 
     void pc.offsetHeight; 
     if (AppState.currentProjectedType === 'biblia' && !AppState.isBlank && !AppState.isFrozen) { const c = pc.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); } 
     if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.isTextual && !AppState.isBlank && !AppState.isFrozen) { const c = pc.querySelector('.preview-textual'); if (c) adjustFontSize(c, c.querySelector('.textual-content'), getBaseFontSize(c)*1.2, c.querySelector('.textual-title')); } 
     const dt = pc.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (pc.clientHeight * 0.08) + 'px'; 
-    
-    // Atualiza painel de status de vídeo no console
-    let isVideo = isCurrentMediaVideo();
-    if (!isVideo) {
-        updateConsoleMediaStatus({ isVideo: false });
-    }
-
     updateStatusBadge(); 
 }
 window.addEventListener('resize', updateLocalPreview);
@@ -1290,18 +1206,17 @@ function initBroadcastChannel() {
     AppState.broadcastChannel = new BroadcastChannel('maranata_projetor'); 
     let lastProjHtml = ""; 
     let projLastMediaKey = null;
-    let videoHeartbeatInterval = null;
 
     AppState.broadcastChannel.onmessage = (e) => { 
-        // Recebeu status do vídeo do projetor
-        if (e.data.type === 'media-status') {
-            updateConsoleMediaStatus(e.data);
-            return;
-        }
-
         if (e.data.type === 'media-control') {
             let r = document.getElementById('projector-root');
-            if (r) execMediaCommandOnContainer(r, e.data.action);
+            if (r) {
+                let iframes = r.querySelectorAll('iframe');
+                iframes.forEach(iframe => {
+                    if (e.data.action === 'play') iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: '' }), '*');
+                    else if (e.data.action === 'pause') iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: '' }), '*');
+                });
+            }
             return;
         }
 
@@ -1325,14 +1240,22 @@ function initBroadcastChannel() {
                     r.appendChild(cp); 
                 } 
                 
+                let isProjVideo = e.data.mediaKey && (e.data.html.includes('<video') || e.data.html.includes('<iframe'));
+
+                // O Projetor só recria a tela se o HTML ou a Chave da Mídia mudarem.
                 if (e.data.html !== lastProjHtml || e.data.mediaKey !== projLastMediaKey) { 
-                    clearContainerMedia(cw); 
-                    cw.innerHTML = e.data.html; 
-                    lastProjHtml = e.data.html; 
-                    projLastMediaKey = e.data.mediaKey;
+                    if (!isProjVideo || e.data.mediaKey !== projLastMediaKey) {
+                        clearContainerMedia(cw); 
+                        cw.innerHTML = e.data.html; 
+                        lastProjHtml = e.data.html; 
+                        projLastMediaKey = e.data.mediaKey;
+                    }
                     
+                    // Disparo Ativo de Remoção de Legendas (CC e Captions) na Janela do Projetor
                     if (e.data.html.includes('iframe')) {
-                        setTimeout(() => {
+                        let captionAttempts = 0;
+                        let captionInterval = setInterval(() => {
+                            captionAttempts++;
                             let iframes = cw.querySelectorAll('iframe');
                             iframes.forEach(f => {
                                 try {
@@ -1340,33 +1263,14 @@ function initBroadcastChannel() {
                                     f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unloadModule', args: ['cc'] }), '*');
                                 } catch(err){}
                             });
-                        }, 500);
+                            if (captionAttempts > 10) clearInterval(captionInterval);
+                        }, 400);
                     }
 
                     void cw.offsetHeight; 
                     if (e.data.html.includes('preview-bible')) { const c = cw.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); } 
                     if (e.data.html.includes('preview-textual')) { const c = cw.querySelector('.preview-textual'), te = c?.querySelector('.textual-content'), re = c?.querySelector('.textual-title'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c) * 1.2, re); } 
                     if (e.data.html.includes('default-msg-text')) { const dt = cw.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (r.clientHeight * 0.08) + 'px'; } 
-
-                    // Lógica de feedback do vídeo para o operador (no telão)
-                    if(videoHeartbeatInterval) clearInterval(videoHeartbeatInterval);
-                    let projVid = cw.querySelector('#proj-video-player');
-                    if (projVid) {
-                        let sendStatus = () => {
-                            AppState.broadcastChannel.postMessage({
-                                type: 'media-status',
-                                isVideo: true,
-                                state: projVid.paused ? 'paused' : 'playing',
-                                time: projVid.currentTime,
-                                duration: projVid.duration
-                            });
-                        };
-                        videoHeartbeatInterval = setInterval(sendStatus, 1000);
-                        projVid.ontimeupdate = sendStatus;
-                        projVid.onplay = sendStatus;
-                        projVid.onpause = sendStatus;
-                        sendStatus();
-                    }
                 } 
                 
                 let ad = r.querySelector('.projector-alert'); 
@@ -1413,9 +1317,7 @@ function initBroadcastChannel() {
     }; 
 }
 
-async function launchProjectorWindow() { if (AppState.projectorWindow && !AppState.projectorWindow.closed) { AppState.projectorWindow.focus(); return; } let u = location.href.split('#')[0].split('?')[0] + '#projetor', l = 0, t = 0, w = 1280, h = 720, si = ""; try { if ('getScreenDetails' in window) { const s = await window.getScreenDetails(); const sc = s.screens.find(s => !s.isPrimary); if (sc) { l = sc.availLeft; t = sc.availTop; w = sc.width; h = sc.height; si = `(Tela 2: ${w}x${h})`; showToast(`Projeção enviada para a segunda tela (${w}x${h})`); } else { const p = s.screens.find(s => s.isPrimary); if (p) { l = p.availLeft + p.availWidth; t = p.availWidth; w = p.availWidth; h = p.availHeight; } si = "(Apenas uma tela)"; showToast("Apenas uma tela detectada. Arraste a janela para o projetor."); } } else throw new Error("API não suportada"); } catch (e) { let pW = window.screen.availWidth, pH = window.screen.availHeight, pL = window.screen.availLeft || 0; l = pL < 0 ? pL - pW : pL + pW; t = window.screen.availTop || 0; w = pW; h = pH; si = "(Fallback manual)"; showToast("Detecção automática falhou. Janela enviada para posição presumida."); } let ah = Math.round(w * 9 / 16); if (ah > h) { w = Math.round(h * 16 / 9); ah = h; } else h = ah; AppState.projectorWindow = window.open(u, "MaranataProjetor", `left=${l},top=${t},width=${w},height=${h},menubar=no,toolbar=no,resizable=yes`); if (!AppState.projectorWindow) { alert("Pop-up bloqueado! Permita pop-ups e tente novamente."); return; } document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-green-500"; document.getElementById('projector-status-text').innerText = "Conectado " + si; if (window.projHeartbeat) clearInterval(window.projHeartbeat); window.projHeartbeat = setInterval(() => { if (AppState.projectorWindow && !AppState.projectorWindow.closed && AppState.broadcastChannel) { 
-    if (!isCurrentMediaVideo()) sendStateToProjector(true); 
-} else if (AppState.projectorWindow && AppState.projectorWindow.closed) { clearInterval(window.projHeartbeat); document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-slate-600"; document.getElementById('projector-status-text').innerText = "Desconectado"; if (window.clockInterval) clearInterval(window.clockInterval); } }, 2000); AppState.projectorWindow.addEventListener('beforeunload', () => { if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({type:'projector-closed'}); }); AppState.projectorWindow.addEventListener('load', () => sendStateToProjector(true)); AppState.projectorWindow.addEventListener('focus', () => sendStateToProjector(true)); }
+async function launchProjectorWindow() { if (AppState.projectorWindow && !AppState.projectorWindow.closed) { AppState.projectorWindow.focus(); return; } let u = location.href.split('#')[0].split('?')[0] + '#projetor', l = 0, t = 0, w = 1280, h = 720, si = ""; try { if ('getScreenDetails' in window) { const s = await window.getScreenDetails(); const sc = s.screens.find(s => !s.isPrimary); if (sc) { l = sc.availLeft; t = sc.availTop; w = sc.width; h = sc.height; si = `(Tela 2: ${w}x${h})`; showToast(`Projeção enviada para a segunda tela (${w}x${h})`); } else { const p = s.screens.find(s => s.isPrimary); if (p) { l = p.availLeft + p.availWidth; t = p.availWidth; w = p.availWidth; h = p.availHeight; } si = "(Apenas uma tela)"; showToast("Apenas uma tela detectada. Arraste a janela para o projetor."); } } else throw new Error("API não suportada"); } catch (e) { let pW = window.screen.availWidth, pH = window.screen.availHeight, pL = window.screen.availLeft || 0; l = pL < 0 ? pL - pW : pL + pW; t = window.screen.availTop || 0; w = pW; h = pH; si = "(Fallback manual)"; showToast("Detecção automática falhou. Janela enviada para posição presumida."); } let ah = Math.round(w * 9 / 16); if (ah > h) { w = Math.round(h * 16 / 9); ah = h; } else h = ah; AppState.projectorWindow = window.open(u, "MaranataProjetor", `left=${l},top=${t},width=${w},height=${h},menubar=no,toolbar=no,resizable=yes`); if (!AppState.projectorWindow) { alert("Pop-up bloqueado! Permita pop-ups e tente novamente."); return; } document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-green-500"; document.getElementById('projector-status-text').innerText = "Conectado " + si; if (window.projHeartbeat) clearInterval(window.projHeartbeat); window.projHeartbeat = setInterval(() => { if (AppState.projectorWindow && !AppState.projectorWindow.closed && AppState.broadcastChannel) { if (!isCurrentMediaVideo()) sendStateToProjector(true); } else if (AppState.projectorWindow && AppState.projectorWindow.closed) { clearInterval(window.projHeartbeat); document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-slate-600"; document.getElementById('projector-status-text').innerText = "Desconectado"; if (window.clockInterval) clearInterval(window.clockInterval); } }, 2000); AppState.projectorWindow.addEventListener('beforeunload', () => { if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({type:'projector-closed'}); }); AppState.projectorWindow.addEventListener('load', () => sendStateToProjector(true)); AppState.projectorWindow.addEventListener('focus', () => sendStateToProjector(true)); }
 
 function startProjectorMode() { 
     initBroadcastChannel(); 
@@ -1455,8 +1357,6 @@ function updateButtonsUI() {
     } else {
         if(slideCtrl) slideCtrl.classList.remove('hidden');
         if(videoCtrl) { videoCtrl.classList.add('hidden'); videoCtrl.classList.remove('flex'); }
-        let statusEl = document.getElementById('console-video-status');
-        if (statusEl) statusEl.classList.remove('active');
     }
 }
 
