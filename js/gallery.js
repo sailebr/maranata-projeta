@@ -22,9 +22,12 @@ function renderGalleryGrid(){
         return;
     }
     AppState.galleryImages.forEach((img,i)=>{
-        let a=(AppState.currentProjectedType==='gallery'&&AppState.activeGalleryImageId===img.id);
+        let isProj=(AppState.currentProjectedType==='gallery'&&AppState.activeGalleryImageId===img.id);
+        let isSel=(AppState.selectedGalleryImageId===img.id);
+        let cls = isProj ? 'active bg-indigo-900/60 border-indigo-500 ring-2 ring-indigo-400' : (isSel ? 'bg-indigo-900/40 border-indigo-500' : 'bg-slate-800/50 border-slate-700 hover:bg-slate-700 hover:border-slate-500');
+        
         let d=document.createElement('div');
-        d.className=`slide-thumb p-1.5 rounded-lg border relative group cursor-pointer shadow-sm overflow-hidden shrink-0 ${a?'active bg-indigo-900/60 border-indigo-500 ring-2 ring-indigo-400':'bg-slate-800/50 border-slate-700 hover:bg-slate-700 hover:border-slate-500'}`;
+        d.className=`slide-thumb p-1.5 rounded-lg border relative group cursor-pointer shadow-sm overflow-hidden shrink-0 ${cls}`;
         
         let content = `<img src="${img.data}" class="w-full h-full object-contain">`;
         if (typeof SmartMediaSystem !== 'undefined') {
@@ -32,6 +35,12 @@ function renderGalleryGrid(){
         }
         
         d.innerHTML=`<div class="w-full h-full aspect-video bg-black rounded flex items-center justify-center overflow-hidden border border-slate-800/50 pointer-events-none">${content}</div><button onclick="removeImageFromGallery('${img.id}');event.stopPropagation();" class="absolute top-0 right-0 bg-red-600 hover:bg-red-500 text-white rounded-bl-lg w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-[10px]"><i class="fa-solid fa-times"></i></button><div class="absolute bottom-2 right-2 bg-black/80 text-white text-[9px] px-1.5 py-0.5 rounded font-black z-20 shadow pointer-events-none">${i+1}</div>`;
+        
+        d.onclick = () => {
+            AppState.selectedGalleryImageId = img.id;
+            renderGalleryGrid();
+        };
+        
         d.ondblclick=()=>{safeDoubleClickHandler(()=>{AppState.isBlank=false;projectGalleryImage(img.id)})};
         g.appendChild(d);
     });
@@ -45,12 +54,14 @@ function projectGalleryImage(id){
     AppState.currentProjectedType='gallery';
     AppState.activeMediaURL=img.data;
     AppState.activeGalleryImageId=img.id;
+    AppState.selectedGalleryImageId=img.id;
     AppState.isBlank=false;
     document.getElementById('active-hymn-title').innerText=img.name;
     addToHistory({type:'gallery',id:img.id,title:img.name});
     updateLocalPreview();
     sendStateToProjector(true);
     updateButtonsUI();
+    if(AppState.isGalleryMode)renderGalleryGrid();
 }
 
 let requestDB=indexedDB.open("MaranataMediaDB",1);requestDB.onupgradeneeded=e=>{let db=e.target.result;if(!db.objectStoreNames.contains("images"))db.createObjectStore("images",{keyPath:"id"})};requestDB.onsuccess=e=>{AppState.galleryDB=e.target.result;loadGalleryFromDB()};
@@ -89,6 +100,7 @@ function projetarCustomUrl() {
 
     AppState.currentProjectedType = 'gallery';
     AppState.activeGalleryImageId = 'url_' + Date.now();
+    AppState.selectedGalleryImageId = AppState.activeGalleryImageId;
     AppState.isBlank = false;
 
     let m = (typeof SmartMediaSystem !== 'undefined') ? SmartMediaSystem.parseMedia(url) : { type: 'image', url: url };
