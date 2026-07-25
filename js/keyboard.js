@@ -55,7 +55,7 @@ if (document.readyState === 'loading') {
 }
 
 window.addEventListener('beforeunload', (e) => {
-    if (AppState.persistentAlertText || (AppState.projectorWindow && !AppState.projectorWindow.closed) || (AppState.currentProjectedType === 'gallery' && AppState.activeGalleryImage)) {
+    if (AppState.persistentAlertText || (AppState.projectorWindow && !AppState.projectorWindow.closed) || (AppState.currentProjectedType === 'gallery' && AppState.activeMediaURL)) {
         e.preventDefault();
         e.returnValue = 'Você tem uma projeção ativa. Deseja realmente sair?';
     }
@@ -117,6 +117,8 @@ window.addEventListener('keydown', (e) => {
         if (AppState.persistentAlertText) { dismissAlert(); }
         else if (!document.getElementById('temp-hymn-modal').classList.contains('hidden')) { closeTempHymnModal(); }
         else if (!document.getElementById('help-modal').classList.contains('hidden')) { closeHelpModal(); }
+        else if (!document.getElementById('countdown-modal').classList.contains('hidden')) { closeCountdownModal(); }
+        else if (!document.getElementById('online-media-modal').classList.contains('hidden')) { closeOnlineMediaModal(); }
         else { return; }
         e.preventDefault();
         return;
