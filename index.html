@@ -90,7 +90,6 @@
                         <span id="active-hymn-title" class="text-[10px] font-bold text-slate-200 uppercase truncate w-full text-center">Nenhum Louvor</span>
                     </div>
 
-                    <!-- Controles Dinâmicos (Slide vs Mídia) -->
                     <div id="slide-controls" class="flex gap-1.5 flex-1 mt-1.5">
                         <button onclick="prevSlide()" tabindex="-1" class="ctrl-btn flex-1"><i class="fa-solid fa-arrow-left mr-2"></i> Anterior</button>
                         <button onclick="nextSlide()" tabindex="-1" class="ctrl-btn flex-1">Próximo <i class="fa-solid fa-arrow-right ml-2"></i></button>
@@ -102,9 +101,9 @@
                         <button onclick="sendMediaCommand('play')" tabindex="-1" class="ctrl-btn ctrl-btn-primary flex-1"><i class="fa-solid fa-play mr-2"></i> Play</button>
                     </div>
 
-                    <div id="media-progress-container" class="hidden mt-1.5 w-full bg-slate-800 rounded-full h-2 overflow-hidden relative">
-                        <div id="media-progress-bar" class="bg-indigo-500 h-full transition-all duration-1000 ease-linear" style="width: 0%;"></div>
-                        <div id="media-time-display" class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-[8px] text-white font-bold">00:00 / 00:00</div>
+                    <div id="media-progress-container" class="hidden mt-1.5 w-full bg-slate-900/80 border border-slate-700 rounded-full h-4 overflow-hidden relative">
+                        <div id="media-progress-bar" class="bg-indigo-500 h-full transition-all duration-1000 ease-linear rounded-full" style="width: 0%;"></div>
+                        <div id="media-time-display" class="absolute inset-0 flex items-center justify-center text-[11px] text-white font-bold" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.9);">00:00 / 00:00</div>
                     </div>
 
                     <div class="flex gap-1.5 flex-1 mt-1.5">
