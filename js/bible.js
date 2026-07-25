@@ -112,5 +112,49 @@ function handleVersionChange(){let v=document.getElementById('bible-version').va
 function scrollToVerse(){let v=document.getElementById('bible-verse-select').value;if(v){let el=document.getElementById(`verse-${v}`);if(el)el.scrollIntoView({behavior:'smooth',block:'center'})}}
 function loadSavedBibleVersion(){let s=localStorage.getItem('bible_version');if(s&&['ARC','ARA','NVI'].includes(s))document.getElementById('bible-version').value=s}
 function navBible(d){if(!AppState.currentBibleState)return;let b=getSelectedBible(),bk=b[AppState.currentBibleState.book],c=bk.chapters[AppState.currentBibleState.chapter],nv=AppState.currentBibleState.verse+d;if(nv<0){let pc=AppState.currentBibleState.chapter-1;if(pc>=0&&bk.chapters[pc].length){AppState.currentBibleState.chapter=pc;AppState.currentBibleState.verse=bk.chapters[pc].length-1;document.getElementById('bible-chapter').value=pc;loadVerses();if(!AppState.isBlank)projectBibleVerse(AppState.currentBibleState.book,pc,AppState.currentBibleState.verse);else{selectBibleVerse(AppState.currentBibleState.book,pc,AppState.currentBibleState.verse);let t=bk.chapters[pc][AppState.currentBibleState.verse],r=`${bk.name} ${pc+1}:${AppState.currentBibleState.verse+1} (${document.getElementById('bible-version').value})`;AppState.activeBibleVerseHtml=gerarHtmlVersiculo(t,r);updateLocalPreview()}showToast(`Capítulo ${pc+1}`)}else showToast("Início do livro")}else if(nv>=c.length){let nc=AppState.currentBibleState.chapter+1;if(nc<bk.chapters.length&&bk.chapters[nc].length){AppState.currentBibleState.chapter=nc;AppState.currentBibleState.verse=0;document.getElementById('bible-chapter').value=nc;loadVerses();if(!AppState.isBlank)projectBibleVerse(AppState.currentBibleState.book,nc,0);else{selectBibleVerse(AppState.currentBibleState.book,nc,0);let t=bk.chapters[nc][0],r=`${bk.name} ${nc+1}:1 (${document.getElementById('bible-version').value})`;AppState.activeBibleVerseHtml=gerarHtmlVersiculo(t,r);updateLocalPreview()}showToast(`Capítulo ${nc+1}`)}else showToast("Fim do livro")}else{AppState.currentBibleState.verse=nv;if(!AppState.isBlank)projectBibleVerse(AppState.currentBibleState.book,AppState.currentBibleState.chapter,nv);else{selectBibleVerse(AppState.currentBibleState.book,AppState.currentBibleState.chapter,nv);let t=c[nv],r=`${bk.name} ${AppState.currentBibleState.chapter+1}:${nv+1} (${document.getElementById('bible-version').value})`;AppState.activeBibleVerseHtml=gerarHtmlVersiculo(t,r);updateLocalPreview()}}}
-function nextSlide(){if(AppState.isFrozen){showToast("Ação Bloqueada: a tela está congelada.");return}if(AppState.currentProjectedType==='biblia'&&AppState.currentBibleState){navBible(1);return}if(AppState.currentProjectedType==='louvor'&&AppState.currentHymn&&AppState.currentSlideIndex<AppState.currentHymn.qtd_slides-1){AppState.currentSlideIndex++;renderSlidesGrid(AppState.currentHymn);projectSlide();scrollToActiveSlide()}else if(AppState.currentProjectedType==='louvor'&&AppState.currentHymn&&AppState.currentSlideIndex===AppState.currentHymn.qtd_slides-1&&!AppState.isBlank){AppState.isBlank=true;projectSlide();updateButtonsUI();showToast("Tela preta")}}
-function prevSlide(){if(AppState.isFrozen){showToast("Ação Bloqueada: a tela está congelada.");return}if(AppState.currentProjectedType==='biblia'&&AppState.currentBibleState){navBible(-1);return}if(AppState.currentProjectedType==='louvor'&&AppState.currentSlideIndex>0){AppState.currentSlideIndex--;renderSlidesGrid(AppState.currentHymn);projectSlide();scrollToActiveSlide()}}
+
+function nextSlide(){
+    if(AppState.isFrozen){ showToast("Ação Bloqueada: a tela está congelada."); return; }
+    
+    if(AppState.isGalleryMode){
+        let imgs = AppState.galleryImages;
+        if(imgs.length === 0) return;
+        let currentIdx = imgs.findIndex(i => i.id === AppState.activeGalleryImageId);
+        let nextIdx = currentIdx + 1;
+        if(nextIdx >= imgs.length) nextIdx = 0;
+        AppState.selectedQueueItem = imgs[nextIdx];
+        renderGalleryGrid();
+        let items = document.querySelectorAll('#slides-grid .slide-thumb');
+        if(items[nextIdx]) items[nextIdx].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+    }
+
+    if(AppState.currentProjectedType==='biblia'&&AppState.currentBibleState){navBible(1);return}
+    if(AppState.currentProjectedType==='louvor'&&AppState.currentHymn&&AppState.currentSlideIndex<AppState.currentHymn.qtd_slides-1){
+        AppState.currentSlideIndex++;renderSlidesGrid(AppState.currentHymn);projectSlide();scrollToActiveSlide();
+    } else if(AppState.currentProjectedType==='louvor'&&AppState.currentHymn&&AppState.currentSlideIndex===AppState.currentHymn.qtd_slides-1&&!AppState.isBlank){
+        AppState.isBlank=true;projectSlide();updateButtonsUI();showToast("Tela preta");
+    }
+}
+
+function prevSlide(){
+    if(AppState.isFrozen){ showToast("Ação Bloqueada: a tela está congelada."); return; }
+
+    if(AppState.isGalleryMode){
+        let imgs = AppState.galleryImages;
+        if(imgs.length === 0) return;
+        let currentIdx = imgs.findIndex(i => i.id === AppState.activeGalleryImageId);
+        let prevIdx = currentIdx - 1;
+        if(prevIdx < 0) prevIdx = imgs.length - 1;
+        AppState.selectedQueueItem = imgs[prevIdx];
+        renderGalleryGrid();
+        let items = document.querySelectorAll('#slides-grid .slide-thumb');
+        if(items[prevIdx]) items[prevIdx].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+    }
+
+    if(AppState.currentProjectedType==='biblia'&&AppState.currentBibleState){navBible(-1);return}
+    if(AppState.currentProjectedType==='louvor'&&AppState.currentSlideIndex>0){
+        AppState.currentSlideIndex--;renderSlidesGrid(AppState.currentHymn);projectSlide();scrollToActiveSlide();
+    }
+}
