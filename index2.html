@@ -1352,11 +1352,25 @@ function createYTPlayer(ytId, startTime) {
             rel: 0,
             modestbranding: 1,
             iv_load_policy: 3,
-            cc_load_policy: 0
+            cc_load_policy: 0,
+            loop: 1,
+            playlist: ytId
         },
         events: {
-            'onReady': (e) => e.target.playVideo(),
-            'onStateChange': (e) => sendYTStatus()
+            'onReady': (e) => {
+                e.target.playVideo();
+                // FORÇA DESLIGAR LEGENDAS
+                try { e.target.unloadModule('captions'); } catch(err) {}
+                try { e.target.setOption('captions', 'track', {}); } catch(err) {}
+            },
+            'onStateChange': (e) => {
+                // SE O VÍDEO ACABOU (State 0), TOCA NOVAMENTE PARA EVITAR TELA DE PRÓXIMOS VÍDEOS
+                if (e.data === YT.PlayerState.ENDED) {
+                    e.target.seekTo(0);
+                    e.target.playVideo();
+                }
+                sendYTStatus();
+            }
         }
     });
     
