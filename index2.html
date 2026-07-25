@@ -270,7 +270,7 @@
         </div>
         <div class="mt-5 flex justify-end gap-2">
             <button onclick="closeTempHymnModal()" class="text-xs text-slate-400 px-4 py-2">Cancelar</button>
-            <button onclick="saveTempHymn()" class="bg-emerald-600 hover:bg-emerald-500 px-6 py-2 rounded-lg text-xs font-black text-white">SALVAR</button>
+            <button onclick="saveTempHymn()" class="bg-emerald-600 hover:bg-emerald-500 px6 py-2 rounded-lg text-xs font-black text-white">SALVAR</button>
         </div>
     </div>
 </div>
@@ -696,11 +696,8 @@ function getMediaHTML(mediaInput, context) {
                         ${context === 'grid' ? '<span class="absolute top-1 left-1 bg-red-600 text-white text-[8px] font-black px-1.5 py-0.5 rounded shadow">YOUTUBE</span>' : ''}
                     </div>`;
         }
-        // CORREÇÃO DAS LEGENDAS: Removido cc_lang_pref e mantido cc_load_policy=0
-        return `<iframe id="proj-yt-player" 
-                    src="https://www.youtube-nocookie.com/embed/${m.ytId}?autoplay=1&loop=1&playlist=${m.ytId}&controls=0&mute=0&cc_load_policy=0&iv_load_policy=3&start=${m.startTime||0}&enablejsapi=1&rel=0&modestbranding=1" 
-                    class="w-full h-full border-0 pointer-events-none" 
-                    allow="autoplay; encrypted-media"></iframe>`;
+        // No telão, usamos um div que a API do YT vai preencher
+        return `<div id="proj-yt-player" data-ytid="${m.ytId}" data-start="${m.startTime||0}" style="width:100%;height:100%;"></div>`;
     }
 
     if (m.type === 'video') {
@@ -729,6 +726,10 @@ function getMediaHTML(mediaInput, context) {
 function clearContainerMedia(container) {
     if (!container) return;
     try {
+        if (window.activeYTPlayer) {
+            window.activeYTPlayer.destroy();
+            window.activeYTPlayer = null;
+        }
         let vids = container.querySelectorAll('video');
         vids.forEach(v => {
             try {
@@ -888,7 +889,7 @@ function salvarCustomUrlNaGaleria() {
     }
 }
 
-// Controle remoto de mídia sem colisão
+// Controle remoto de mídia
 function controlMedia(action) {
     if (AppState.isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; }
     
@@ -928,6 +929,17 @@ function controlMedia(action) {
 
 function execMediaCommandOnContainer(container, action) {
     if (!container) return;
+    
+    // Controle via API do YouTube
+    if (window.activeYTPlayer) {
+        try {
+            if (action === 'play') window.activeYTPlayer.playVideo();
+            else if (action === 'pause') window.activeYTPlayer.pauseVideo();
+            else if (action === 'restart') { window.activeYTPlayer.seekTo(0, true); window.activeYTPlayer.playVideo(); }
+        } catch(e) { console.log("YT Control Error:", e); }
+    }
+
+    // Controle de vídeo local MP4
     let vids = container.querySelectorAll('video');
     vids.forEach(vid => {
         if (action === 'play') vid.play().catch(e=>console.log(e));
@@ -935,6 +947,7 @@ function execMediaCommandOnContainer(container, action) {
         else if (action === 'restart') { vid.currentTime = 0; vid.play().catch(e=>console.log(e)); }
     });
 
+    // Fallback para iframes brutos (caso a API não carregue)
     let iframes = container.querySelectorAll('iframe');
     iframes.forEach(iframe => {
         if (action === 'play') {
@@ -963,17 +976,27 @@ function updateConsoleMediaStatus(status) {
             stateEl.innerText = status.state === 'playing' ? 'TOCANDO' : 'PAUSADO';
             stateEl.className = status.state === 'playing' ? 'text-emerald-400' : 'text-amber-400';
         }
-        if (timeEl && typeof status.time === 'number' && typeof status.duration === 'number') {
-            let formatTime = (s) => {
-                if (isNaN(s)) return '00:00';
-                let m = Math.floor(s / 60);
-                let sec = Math.floor(s % 60);
-                return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
-            };
-            timeEl.innerText = `${formatTime(status.time)} / ${formatTime(status.duration)}`;
-        }
-        if (progressBar && typeof status.time === 'number' && typeof status.duration === 'number' && status.duration > 0) {
-            progressBar.style.width = `${(status.time / status.duration) * 100}%`;
+        
+        if (status.isLive) {
+            if (timeEl) timeEl.innerText = 'AO VIVO';
+            if (timeEl) timeEl.className = 'text-red-500 font-black';
+            if (progressBar) progressBar.style.width = '100%';
+            if (progressBar) progressBar.style.background = '#ef4444';
+        } else {
+            if (timeEl) timeEl.className = 'text-white';
+            if (timeEl && typeof status.time === 'number' && typeof status.duration === 'number') {
+                let formatTime = (s) => {
+                    if (isNaN(s)) return '00:00';
+                    let m = Math.floor(s / 60);
+                    let sec = Math.floor(s % 60);
+                    return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+                };
+                timeEl.innerText = `${formatTime(status.time)} / ${formatTime(status.duration)}`;
+            }
+            if (progressBar && typeof status.time === 'number' && typeof status.duration === 'number' && status.duration > 0) {
+                progressBar.style.width = `${(status.time / status.duration) * 100}%`;
+                progressBar.style.background = '#ef4444';
+            }
         }
     } else {
         statusEl.classList.remove('active');
@@ -1226,7 +1249,7 @@ async function updateLocalPreview() {
     if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.isTextual && !AppState.isBlank && !AppState.isFrozen) { const c = pc.querySelector('.preview-textual'); if (c) adjustFontSize(c, c.querySelector('.textual-content'), getBaseFontSize(c)*1.2, c.querySelector('.textual-title')); } 
     const dt = pc.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (pc.clientHeight * 0.08) + 'px'; 
     
-    // Garante que o painel de status aparece imediatamente no console ao projetar vídeo
+    // Mostra painel de status imediatamente
     let isVideo = isCurrentMediaVideo();
     if (isVideo) {
         updateConsoleMediaStatus({ isVideo: true, state: 'playing' });
@@ -1289,11 +1312,83 @@ async function sendStateToProjector(force) {
 async function projectSlide() { if (!AppState.isFrozen) { await updateLocalPreview(); await sendStateToProjector(true); } }
 function showDefaultMessage() { if(!AppState.currentHymn && !AppState.isBlank && AppState.currentProjectedType !== 'biblia' && AppState.currentProjectedType !== 'gallery') updateLocalPreview(); }
 
+// ====================================================================
+// INICIALIZAÇÃO DA API DO YOUTUBE NO TELÃO
+// ====================================================================
+function initYTAPIScript() {
+    if (!document.getElementById('yt-iframe-api')) {
+        let tag = document.createElement('script');
+        tag.id = 'yt-iframe-api';
+        tag.src = "https://www.youtube.com/iframe_api";
+        document.head.appendChild(tag);
+    }
+}
+window.onYouTubeIframeAPIReady = function() {
+    console.log("YT API Pronta");
+    if (window.pendingYTVideo) {
+        createYTPlayer(window.pendingYTVideo.ytId, window.pendingYTVideo.startTime);
+        window.pendingYTVideo = null;
+    }
+};
+
+function createYTPlayer(ytId, startTime) {
+    if (!window.YT || !window.YT.Player) {
+        window.pendingYTVideo = { ytId, startTime };
+        return;
+    }
+    if (window.activeYTPlayer) {
+        window.activeYTPlayer.loadVideoById({
+            videoId: ytId,
+            startSeconds: startTime || 0
+        });
+        return;
+    }
+    window.activeYTPlayer = new YT.Player('proj-yt-player', {
+        videoId: ytId,
+        playerVars: {
+            autoplay: 1,
+            controls: 0,
+            start: startTime || 0,
+            rel: 0,
+            modestbranding: 1,
+            iv_load_policy: 3,
+            cc_load_policy: 0
+        },
+        events: {
+            'onReady': (e) => e.target.playVideo(),
+            'onStateChange': (e) => sendYTStatus()
+        }
+    });
+    
+    if (window.ytHeartbeat) clearInterval(window.ytHeartbeat);
+    window.ytHeartbeat = setInterval(sendYTStatus, 1000);
+}
+
+function sendYTStatus() {
+    if (!window.activeYTPlayer || !AppState.broadcastChannel) return;
+    try {
+        let time = window.activeYTPlayer.getCurrentTime();
+        let duration = window.activeYTPlayer.getDuration();
+        let state = window.activeYTPlayer.getPlayerState(); // 1=playing, 2=paused
+        
+        let isLive = (duration === 0 || duration > 100000 || !isFinite(duration));
+
+        AppState.broadcastChannel.postMessage({
+            type: 'media-status',
+            isVideo: true,
+            isLive: isLive,
+            state: state === 1 ? 'playing' : 'paused',
+            time: time,
+            duration: duration
+        });
+    } catch(e) { console.log("Erro lendo YT", e); }
+}
+// ====================================================================
+
 function initBroadcastChannel() { 
     AppState.broadcastChannel = new BroadcastChannel('maranata_projetor'); 
     let lastProjHtml = ""; 
     let projLastMediaKey = null;
-    let videoHeartbeatInterval = null;
 
     AppState.broadcastChannel.onmessage = (e) => { 
         if (e.data.type === 'media-status') {
@@ -1333,37 +1428,35 @@ function initBroadcastChannel() {
                     lastProjHtml = e.data.html; 
                     projLastMediaKey = e.data.mediaKey;
                     
-                    if (e.data.html.includes('iframe')) {
-                        setTimeout(() => {
-                            let iframes = cw.querySelectorAll('iframe');
-                            iframes.forEach(f => {
-                                try {
-                                    f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unloadModule', args: ['captions'] }), '*');
-                                    f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unloadModule', args: ['cc'] }), '*');
-                                } catch(err){}
-                            });
-                        }, 500);
-                    }
-
                     void cw.offsetHeight; 
                     if (e.data.html.includes('preview-bible')) { const c = cw.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); } 
                     if (e.data.html.includes('preview-textual')) { const c = cw.querySelector('.preview-textual'), te = c?.querySelector('.textual-content'), re = c?.querySelector('.textual-title'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c) * 1.2, re); } 
                     if (e.data.html.includes('default-msg-text')) { const dt = cw.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (r.clientHeight * 0.08) + 'px'; } 
 
-                    // Lógica de feedback do vídeo para o operador (no telão)
-                    if(videoHeartbeatInterval) clearInterval(videoHeartbeatInterval);
+                    // Lógica de inicialização do player do YouTube no telão
+                    let ytDiv = cw.querySelector('#proj-yt-player');
+                    if (ytDiv) {
+                        let ytid = ytDiv.getAttribute('data-ytid');
+                        let start = parseInt(ytDiv.getAttribute('data-start')) || 0;
+                        initYTAPIScript();
+                        createYTPlayer(ytid, start);
+                    }
+
+                    // Lógica de feedback do vídeo MP4 local para o operador (no telão)
                     let projVid = cw.querySelector('#proj-video-player');
                     if (projVid) {
                         let sendStatus = () => {
                             AppState.broadcastChannel.postMessage({
                                 type: 'media-status',
                                 isVideo: true,
+                                isLive: !isFinite(projVid.duration) || projVid.duration > 100000,
                                 state: projVid.paused ? 'paused' : 'playing',
                                 time: projVid.currentTime,
                                 duration: projVid.duration
                             });
                         };
-                        videoHeartbeatInterval = setInterval(sendStatus, 1000);
+                        if (window.mp4Heartbeat) clearInterval(window.mp4Heartbeat);
+                        window.mp4Heartbeat = setInterval(sendStatus, 1000);
                         projVid.ontimeupdate = sendStatus;
                         projVid.onplay = sendStatus;
                         projVid.onpause = sendStatus;
