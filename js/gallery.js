@@ -26,8 +26,11 @@ function renderGalleryGrid(){
         let d=document.createElement('div');
         d.className=`slide-thumb p-1.5 rounded-lg border relative group cursor-pointer shadow-sm overflow-hidden shrink-0 ${a?'active bg-indigo-900/60 border-indigo-500 ring-2 ring-indigo-400':'bg-slate-800/50 border-slate-700 hover:bg-slate-700 hover:border-slate-500'}`;
         
-        // Usa o SmartMediaSystem para desenhar a miniatura (leve)
-        let content = SmartMediaSystem.getHTML(img.data, 'thumb');
+        let content = `<img src="${img.data}" class="w-full h-full object-contain">`;
+        if (typeof SmartMediaSystem !== 'undefined') {
+            content = SmartMediaSystem.getHTML(img.data, 'thumb');
+        }
+        
         d.innerHTML=`<div class="w-full h-full aspect-video bg-black rounded flex items-center justify-center overflow-hidden border border-slate-800/50 pointer-events-none">${content}</div><button onclick="removeImageFromGallery('${img.id}');event.stopPropagation();" class="absolute top-0 right-0 bg-red-600 hover:bg-red-500 text-white rounded-bl-lg w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-[10px]"><i class="fa-solid fa-times"></i></button><div class="absolute bottom-2 right-2 bg-black/80 text-white text-[9px] px-1.5 py-0.5 rounded font-black z-20 shadow pointer-events-none">${i+1}</div>`;
         d.ondblclick=()=>{safeDoubleClickHandler(()=>{AppState.isBlank=false;projectGalleryImage(img.id)})};
         g.appendChild(d);
@@ -40,7 +43,7 @@ function projectGalleryImage(id){
     let img=AppState.galleryImages.find(i=>i.id===id);
     if(!img)return;
     AppState.currentProjectedType='gallery';
-    AppState.activeMediaURL=img.data; // Guarda a URL para o projetor processar
+    AppState.activeMediaURL=img.data;
     AppState.activeGalleryImageId=img.id;
     AppState.isBlank=false;
     document.getElementById('active-hymn-title').innerText=img.name;
@@ -55,7 +58,6 @@ function loadGalleryFromDB(){if(!AppState.galleryDB)return;let tx=AppState.galle
 function addImagesToGallery(files){if(!files.length)return;Array.from(files).forEach(f=>{let r=new FileReader();r.onload=ev=>{let img={id:'img_'+Date.now()+Math.random().toString(36).substr(2,5),name:f.name,data:ev.target.result};let tx=AppState.galleryDB.transaction("images","readwrite");tx.objectStore("images").add(img);tx.oncomplete=()=>{AppState.galleryImages.push(img);if(AppState.isGalleryMode)renderGalleryGrid()}};r.readAsDataURL(f)});document.getElementById('gallery-upload').value='';showToast(`${files.length} img add`)}
 function removeImageFromGallery(id){if(!confirm("Excluir?"))return;let tx=AppState.galleryDB.transaction("images","readwrite");tx.objectStore("images").delete(id);tx.oncomplete=()=>{AppState.galleryImages=AppState.galleryImages.filter(i=>i.id!==id);if(AppState.currentProjectedType==='gallery'&&AppState.activeGalleryImageId===id)clearProjectionScreen();if(AppState.isGalleryMode)renderGalleryGrid();showToast("Excluída")}}
 
-// Modal de Link
 function openOnlineMediaModal() { document.getElementById('online-media-modal').classList.remove('hidden'); document.getElementById('online-media-modal').classList.add('flex'); document.getElementById('custom-media-url').focus(); updateCustomUrlPreview(); }
 function closeOnlineMediaModal() { document.getElementById('online-media-modal').classList.add('hidden'); document.getElementById('online-media-modal').classList.remove('flex'); }
 function clearCustomUrlForm() { document.getElementById('custom-media-url').value = ''; document.getElementById('custom-media-title').value = ''; document.getElementById('media-type-image').checked = true; updateCustomUrlPreview(); }
@@ -64,24 +66,22 @@ function updateCustomUrlPreview() {
     let url = document.getElementById('custom-media-url').value.trim();
     let previewContainer = document.getElementById('custom-media-preview');
     let isVideoRadio = document.getElementById('media-type-video').checked;
-    let m = SmartMediaSystem.parseMedia(url);
-
+    
     if (!url) { previewContainer.innerHTML = '<div class="text-slate-600 text-xs font-semibold">Cole um link acima para visualizar</div>'; return; }
 
-    // Se o SmartMediaSystem detectou YouTube ou MP4, ele manda o thumb. Se for imagem, manda o thumb da imagem.
-    // Se for link de imagem mas o radio de vídeo estiver marcado, forçamos o parse como vídeo.
-    if (m && m.type === 'image' && isVideoRadio) {
-        m.type = 'video'; m.src = url;
+    if (typeof SmartMediaSystem !== 'undefined') {
+        let m = SmartMediaSystem.parseMedia(url);
+        if (m && m.type === 'image' && isVideoRadio) { m.type = 'video'; m.src = url; }
+        previewContainer.innerHTML = SmartMediaSystem.getHTML(m.url || m.src, 'thumb');
+    } else {
+        previewContainer.innerHTML = `<img src="${url}" class="w-full h-full object-contain">`;
     }
-
-    previewContainer.innerHTML = SmartMediaSystem.getHTML(m.url || m.src, 'thumb');
 }
 
 function projetarCustomUrl() {
     let url = document.getElementById('custom-media-url').value.trim();
     let title = document.getElementById('custom-media-title').value.trim() || 'Mídia Externa';
     let isVideoRadio = document.getElementById('media-type-video').checked;
-    let m = SmartMediaSystem.parseMedia(url);
 
     if (!url) { showToast("Informe o link da mídia!"); return; }
     if (AppState.isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; }
@@ -91,11 +91,11 @@ function projetarCustomUrl() {
     AppState.activeGalleryImageId = 'url_' + Date.now();
     AppState.isBlank = false;
 
-    // Se for imagem mas o operador marcou "Vídeo Loop", sobrescreve o tipo
+    let m = (typeof SmartMediaSystem !== 'undefined') ? SmartMediaSystem.parseMedia(url) : { type: 'image', url: url };
     if (m && m.type === 'image' && isVideoRadio) {
         AppState.activeMediaURL = `<video src="${url}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>`;
     } else {
-        AppState.activeMediaURL = url; // O Projetor vai usar o parseMedia para decidir o que fazer
+        AppState.activeMediaURL = url;
     }
 
     document.getElementById('active-hymn-title').innerText = title.toUpperCase();
@@ -111,15 +111,13 @@ function salvarCustomUrlNaGaleria() {
     let url = document.getElementById('custom-media-url').value.trim();
     let title = document.getElementById('custom-media-title').value.trim() || 'Mídia Salva';
     let isVideoRadio = document.getElementById('media-type-video').checked;
-    let m = SmartMediaSystem.parseMedia(url);
 
     if (!url) { showToast("Informe o link da mídia para salvar!"); return; }
 
-    let mediaData = "";
+    let mediaData = url;
+    let m = (typeof SmartMediaSystem !== 'undefined') ? SmartMediaSystem.parseMedia(url) : { type: 'image', url: url };
     if (m && m.type === 'image' && isVideoRadio) {
         mediaData = `<video src="${url}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>`;
-    } else {
-        mediaData = url;
     }
 
     let img = { id: 'img_' + Date.now() + Math.random().toString(36).substr(2, 5), name: title, data: mediaData };
