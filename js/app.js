@@ -4,7 +4,7 @@ const AppState = {
     activeBibleVerseHtml: '', activeGalleryImage: null, activeGalleryImageId: null, activeMediaURL: null, currentBibleState: null,
     projectorWindow: null, isBlank: false, isFrozen: false, frozenState: null, persistentAlertText: "", showClock: false, broadcastChannel: null,
     galleryDB: null, galleryImages: [], isGalleryMode: false,
-    dimActive: false, dimOpacity: 0.3, lastSentHtml: "", lastConsoleHtml: "",
+    dimActive: false, dimOpacity: 0.3, lastSentHtml: "", lastConsoleHtml: "", lastSentMedia: null,
     currentHymnsRenderQueue: [], hymnsRenderIndex: 0, lastPreviewedHymnDbKey: null,
     selectedQueueItem: null, peer: null, remoteConn: null, countdownTarget: null
 };
