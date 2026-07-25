@@ -80,13 +80,6 @@
         body.modo-leitura #active-hymn-title { font-size: 14px !important; }
         body.modo-leitura #tab-louvor-btn, body.modo-leitura #tab-biblia-btn, body.modo-leitura #tab-setlist-btn, body.modo-leitura #tab-history-btn { font-size: 12px !important; }
         .queue-selected { outline: none; border-color: #6366f1 !important; box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.5); background-color: rgba(30, 41, 59, 0.8) !important; }
-
-        /* Status do Vídeo no Console */
-        .console-video-status { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.95)); padding: 8px 6px 4px; display: none; z-index: 20; }
-        .console-video-status.active { display: block; }
-        .console-video-status .progress-bg { width: 100%; height: 4px; background: rgba(255,255,255,0.2); border-radius: 4px; overflow: hidden; }
-        .console-video-status .progress-bar { height: 100%; background: #ef4444; width: 0%; transition: width 0.2s linear; }
-        .console-video-status .time-info { font-size: 9px; font-weight: bold; color: white; display: flex; justify-content: space-between; margin-bottom: 2px; font-family: monospace; }
     </style>
 </head>
 <body>
@@ -162,22 +155,23 @@
                         <div id="preview-slide-content" class="w-full h-full"></div>
                         <div id="status-badge" class="status-badge" style="display:none"></div>
                     </div>
-                    <!-- Painel de Status do Vídeo para o Operador -->
-                    <div id="console-video-status" class="console-video-status">
-                        <div class="time-info">
-                            <span id="vid-state" class="text-emerald-400">TOCANDO</span>
-                            <span id="vid-time">00:00 / 00:00</span>
-                        </div>
-                        <div class="progress-bg">
-                            <div id="vid-progress-bar" class="progress-bar"></div>
-                        </div>
-                    </div>
                 </div>
                 
                 <div class="flex-1 flex flex-col bg-slate-900/40 p-2 rounded-lg border border-slate-800 justify-between">
                     <div class="flex flex-col items-center bg-slate-950/80 p-1.5 rounded-md border border-slate-800 mb-2 shrink-0 shadow-sm">
                         <span class="bg-indigo-600 text-white px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-wider mb-1 w-full text-center"><i class="fa-solid fa-play mr-1"></i> Projetando</span>
                         <span id="active-hymn-title" class="text-[10px] font-bold text-slate-200 uppercase truncate w-full text-center">Nenhum Louvor</span>
+                    </div>
+
+                    <!-- PAINEL DE STATUS DO VÍDEO DESTACADO -->
+                    <div id="video-info-panel" class="hidden flex-col gap-1 mb-2 bg-slate-950 p-2 rounded-md border border-amber-500/30 shadow-sm shrink-0">
+                        <div class="flex justify-between items-center">
+                            <span id="vid-state-panel" class="text-emerald-400 text-sm font-black tracking-wider uppercase"><i class="fa-solid fa-circle-play mr-1"></i>Tocando</span>
+                            <span id="vid-time-panel" class="text-white text-sm font-mono font-bold">00:00 / 00:00</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-slate-700 rounded-full overflow-hidden mt-1">
+                            <div id="vid-progress-bar-panel" class="h-full bg-red-500 w-0% transition-all duration-200 ease-linear"></div>
+                        </div>
                     </div>
 
                     <div id="slide-nav-controls" class="flex gap-1.5 h-[38px] w-full">
@@ -696,7 +690,6 @@ function getMediaHTML(mediaInput, context) {
                         ${context === 'grid' ? '<span class="absolute top-1 left-1 bg-red-600 text-white text-[8px] font-black px-1.5 py-0.5 rounded shadow">YOUTUBE</span>' : ''}
                     </div>`;
         }
-        // No telão, usamos um div que a API do YT vai preencher
         return `<div id="proj-yt-player" data-ytid="${m.ytId}" data-start="${m.startTime||0}" style="width:100%;height:100%;"></div>`;
     }
 
@@ -917,20 +910,12 @@ function controlMedia(action) {
         });
     }
 
-    let stateText = action === 'play' ? 'TOCANDO' : (action === 'pause' ? 'PAUSADO' : 'REINICIANDO');
-    let stateEl = document.getElementById('vid-state');
-    if (stateEl) {
-        stateEl.innerText = stateText;
-        stateEl.className = action === 'play' ? 'text-emerald-400' : 'text-amber-400';
-    }
-
     showToast(action === 'play' ? 'Vídeo Iniciado' : (action === 'pause' ? 'Vídeo Pausado' : 'Vídeo Reiniciado'));
 }
 
 function execMediaCommandOnContainer(container, action) {
     if (!container) return;
     
-    // Controle via API do YouTube
     if (window.activeYTPlayer) {
         try {
             if (action === 'play') window.activeYTPlayer.playVideo();
@@ -939,7 +924,6 @@ function execMediaCommandOnContainer(container, action) {
         } catch(e) { console.log("YT Control Error:", e); }
     }
 
-    // Controle de vídeo local MP4
     let vids = container.querySelectorAll('video');
     vids.forEach(vid => {
         if (action === 'play') vid.play().catch(e=>console.log(e));
@@ -947,7 +931,6 @@ function execMediaCommandOnContainer(container, action) {
         else if (action === 'restart') { vid.currentTime = 0; vid.play().catch(e=>console.log(e)); }
     });
 
-    // Fallback para iframes brutos (caso a API não carregue)
     let iframes = container.querySelectorAll('iframe');
     iframes.forEach(iframe => {
         if (action === 'play') {
@@ -961,45 +944,63 @@ function execMediaCommandOnContainer(container, action) {
     });
 }
 
-// Atualiza o painel de status do operador
+// Atualiza o painel de status do operador (AGORA DESTACADO)
 function updateConsoleMediaStatus(status) {
-    let statusEl = document.getElementById('console-video-status');
-    if (!statusEl) return;
-    
-    if (status && status.isVideo) {
-        statusEl.classList.add('active');
-        let stateEl = document.getElementById('vid-state');
-        let timeEl = document.getElementById('vid-time');
-        let progressBar = document.getElementById('vid-progress-bar');
+    let infoPanel = document.getElementById('video-info-panel');
+    if (!infoPanel) return;
 
-        if (stateEl) {
-            stateEl.innerText = status.state === 'playing' ? 'TOCANDO' : 'PAUSADO';
-            stateEl.className = status.state === 'playing' ? 'text-emerald-400' : 'text-amber-400';
+    if (status && status.isVideo) {
+        infoPanel.classList.remove('hidden');
+        infoPanel.classList.add('flex');
+
+        let statePanel = document.getElementById('vid-state-panel');
+        let timePanel = document.getElementById('vid-time-panel');
+        let progressBarPanel = document.getElementById('vid-progress-bar-panel');
+
+        if (statePanel) {
+            if (status.isLive) {
+                statePanel.innerHTML = '<i class="fa-solid fa-tower-broadcast mr-1"></i>AO VIVO';
+                statePanel.className = 'text-red-500 text-sm font-black tracking-wider uppercase animate-pulse';
+            } else {
+                statePanel.innerHTML = status.state === 'playing' ? '<i class="fa-solid fa-circle-play mr-1"></i>Tocando' : '<i class="fa-solid fa-circle-pause mr-1"></i>Pausado';
+                statePanel.className = status.state === 'playing' ? 'text-emerald-400 text-sm font-black tracking-wider uppercase' : 'text-amber-400 text-sm font-black tracking-wider uppercase';
+            }
         }
-        
-        if (status.isLive) {
-            if (timeEl) timeEl.innerText = 'AO VIVO';
-            if (timeEl) timeEl.className = 'text-red-500 font-black';
-            if (progressBar) progressBar.style.width = '100%';
-            if (progressBar) progressBar.style.background = '#ef4444';
-        } else {
-            if (timeEl) timeEl.className = 'text-white';
-            if (timeEl && typeof status.time === 'number' && typeof status.duration === 'number') {
+
+        if (timePanel) {
+            if (status.isLive) {
+                timePanel.innerText = 'TRANSMISSÃO ATIVA';
+                timePanel.className = 'text-red-400 text-xs font-black';
+            } else {
                 let formatTime = (s) => {
                     if (isNaN(s)) return '00:00';
                     let m = Math.floor(s / 60);
                     let sec = Math.floor(s % 60);
                     return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
                 };
-                timeEl.innerText = `${formatTime(status.time)} / ${formatTime(status.duration)}`;
+                if (typeof status.time === 'number' && typeof status.duration === 'number') {
+                    timePanel.innerText = `${formatTime(status.time)} / ${formatTime(status.duration)}`;
+                }
+                timePanel.className = 'text-white text-sm font-mono font-bold';
             }
-            if (progressBar && typeof status.time === 'number' && typeof status.duration === 'number' && status.duration > 0) {
-                progressBar.style.width = `${(status.time / status.duration) * 100}%`;
-                progressBar.style.background = '#ef4444';
+        }
+
+        if (progressBarPanel) {
+            if (status.isLive) {
+                progressBarPanel.style.width = '100%';
+                progressBarPanel.className = 'h-full bg-red-500 w-full transition-all duration-200 ease-linear animate-pulse';
+            } else {
+                if (typeof status.time === 'number' && typeof status.duration === 'number' && status.duration > 0) {
+                    progressBarPanel.style.width = `${(status.time / status.duration) * 100}%`;
+                } else {
+                    progressBarPanel.style.width = '0%';
+                }
+                progressBarPanel.className = 'h-full bg-red-500 w-0% transition-all duration-200 ease-linear';
             }
         }
     } else {
-        statusEl.classList.remove('active');
+        infoPanel.classList.add('hidden');
+        infoPanel.classList.remove('flex');
     }
 }
 
@@ -1249,7 +1250,6 @@ async function updateLocalPreview() {
     if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.isTextual && !AppState.isBlank && !AppState.isFrozen) { const c = pc.querySelector('.preview-textual'); if (c) adjustFontSize(c, c.querySelector('.textual-content'), getBaseFontSize(c)*1.2, c.querySelector('.textual-title')); } 
     const dt = pc.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (pc.clientHeight * 0.08) + 'px'; 
     
-    // Mostra painel de status imediatamente
     let isVideo = isCurrentMediaVideo();
     if (isVideo) {
         updateConsoleMediaStatus({ isVideo: true, state: 'playing' });
@@ -1433,7 +1433,6 @@ function initBroadcastChannel() {
                     if (e.data.html.includes('preview-textual')) { const c = cw.querySelector('.preview-textual'), te = c?.querySelector('.textual-content'), re = c?.querySelector('.textual-title'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c) * 1.2, re); } 
                     if (e.data.html.includes('default-msg-text')) { const dt = cw.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (r.clientHeight * 0.08) + 'px'; } 
 
-                    // Lógica de inicialização do player do YouTube no telão
                     let ytDiv = cw.querySelector('#proj-yt-player');
                     if (ytDiv) {
                         let ytid = ytDiv.getAttribute('data-ytid');
@@ -1442,7 +1441,6 @@ function initBroadcastChannel() {
                         createYTPlayer(ytid, start);
                     }
 
-                    // Lógica de feedback do vídeo MP4 local para o operador (no telão)
                     let projVid = cw.querySelector('#proj-video-player');
                     if (projVid) {
                         let sendStatus = () => {
@@ -1544,14 +1542,15 @@ function updateButtonsUI() {
     let isVideoActive = isCurrentMediaVideo();
     let slideCtrl = document.getElementById('slide-nav-controls');
     let videoCtrl = document.getElementById('video-nav-controls');
+    let videoInfo = document.getElementById('video-info-panel');
     if (isVideoActive) {
         if(slideCtrl) slideCtrl.classList.add('hidden');
         if(videoCtrl) { videoCtrl.classList.remove('hidden'); videoCtrl.classList.add('flex'); }
+        if(videoInfo) { videoInfo.classList.remove('hidden'); videoInfo.classList.add('flex'); }
     } else {
         if(slideCtrl) slideCtrl.classList.remove('hidden');
         if(videoCtrl) { videoCtrl.classList.add('hidden'); videoCtrl.classList.remove('flex'); }
-        let statusEl = document.getElementById('console-video-status');
-        if (statusEl) statusEl.classList.remove('active');
+        if(videoInfo) { videoInfo.classList.add('hidden'); videoInfo.classList.remove('flex'); }
     }
 }
 
