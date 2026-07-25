@@ -1,13 +1,18 @@
 const getBaseFontSize = c => { if (!c || c.clientHeight === 0) return 40; return c.clientHeight * 0.07; };
 function adjustFontSize(c, t, b, r) { if (!c || !t) return; const bs = b || getBaseFontSize(c); t.style.whiteSpace = 'normal'; t.style.wordBreak = 'break-word'; t.style.fontSize = bs + 'px'; if (r) r.style.fontSize = bs * 0.6 + 'px'; let s = 0, ts = Math.max(12, bs), cH = c.clientHeight, cW = c.clientWidth; while ((c.scrollHeight > cH + 5 || c.scrollWidth > cW + 5) && ts > 12 && s < 60) { ts *= 0.95; t.style.fontSize = ts + 'px'; if (r) r.style.fontSize = ts * 0.6 + 'px'; s++; void c.offsetHeight; } }
 
-// Console usa o contexto 'thumb' (leve) para não travar o PC
 function getCurrentDisplayHTML() { 
     if (AppState.isBlank) return '<div class="w-full h-full bg-black"></div>'; 
+    
     if (AppState.currentProjectedType === 'gallery' && AppState.activeMediaURL) {
-        return `<div class="w-full h-full relative overflow-hidden">${SmartMediaSystem.getHTML(AppState.activeMediaURL, 'thumb')}</div>`;
+        if (typeof SmartMediaSystem !== 'undefined') {
+            return `<div class="w-full h-full relative overflow-hidden">${SmartMediaSystem.getHTML(AppState.activeMediaURL, 'thumb')}</div>`;
+        }
+        return `<div class="w-full h-full"><img src="${AppState.activeMediaURL}" class="w-full h-full object-cover"></div>`;
     } 
+
     if (AppState.currentProjectedType === 'biblia' && AppState.activeBibleVerseHtml) return AppState.activeBibleVerseHtml; 
+    
     if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn) { 
         if (AppState.currentHymn.isTextual) { 
             let s = AppState.currentHymn.slidesText[AppState.currentSlideIndex], t = '', c = s; 
@@ -31,13 +36,13 @@ async function updateLocalPreview() {
     if (AppState.currentProjectedType === 'biblia' && !AppState.isBlank && !AppState.isFrozen) { const c = pc.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); } 
     if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.isTextual && !AppState.isBlank && !AppState.isFrozen) { const c = pc.querySelector('.preview-textual'); if (c) adjustFontSize(c, c.querySelector('.textual-content'), getBaseFontSize(c)*1.2, c.querySelector('.textual-title')); } 
     const dt = pc.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (pc.clientHeight * 0.08) + 'px'; 
+    if (typeof updateMediaControlsUI === 'function') updateMediaControlsUI(); 
     updateStatusBadge(); 
 }
 window.addEventListener('resize', updateLocalPreview);
 
 function updateStatusBadge() { let b = document.getElementById('status-badge'); if(!b) return; let a = []; if(AppState.isFrozen) a.push('❄️ CONGELADO'); if(AppState.isBlank) a.push('⬛ TELA PRETA'); if(AppState.dimActive) a.push(`🌙 ESCURECIDO ${Math.round(AppState.dimOpacity*100)}%`); if(AppState.currentProjectedType === 'gallery') a.push('🖼️ GALERIA'); if(AppState.showClock) a.push('⏰ RELÓGIO ATIVO'); if(AppState.countdownTarget) a.push('⏳ CONTAGEM'); b.style.display = a.length ? 'block' : 'none'; b.innerHTML = a.join(' | '); }
 
-// Em vez de enviar HTML, enviamos a URL para o telão processar com a API pesada
 async function sendStateToProjector(force) { 
     if(!AppState.broadcastChannel || (AppState.isFrozen && !force)) return; 
     
@@ -78,48 +83,44 @@ function initBroadcastChannel() {
                 let cw = r.querySelector('#proj-content'); 
                 if (!cw) { 
                     r.innerHTML = ''; 
-                    cw = document.createElement('div'); 
-                    cw.id = 'proj-content'; 
-                    cw.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#000;'; 
-                    r.appendChild(cw); 
+                    cw = document.createElement('div'); cw.id = 'proj-content'; cw.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#000;'; r.appendChild(cw); 
                     let ap = document.createElement('div'); ap.id = 'proj-alert-ph'; ap.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;'; r.appendChild(ap); 
                     let cp = document.createElement('div'); cp.id = 'proj-clock-ph'; cp.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9998;'; r.appendChild(cp); 
                 } 
                 
-                // Lógica de Mídia Pesada (Executa no Projetor)
                 if (e.data.mediaURL && e.data.mediaURL !== lastProjMedia) {
-                    SmartMediaSystem.destroy(cw); // Limpa vídeo anterior
-                    cw.innerHTML = SmartMediaSystem.getHTML(e.data.mediaURL, 'player');
-                    lastProjMedia = e.data.mediaURL;
-                    
-                    let m = SmartMediaSystem.parseMedia(e.data.mediaURL);
-                    if (m && m.type === 'youtube') {
-                        let playerDiv = cw.querySelector(`#yt-player-${m.ytId}`);
-                        if (playerDiv) {
-                            SmartMediaSystem.initYouTubeAPI(playerDiv.id, m.ytId, m.startTime, (data) => {
-                                // Envia heartbeat de volta para o console
-                                AppState.broadcastChannel.postMessage({type: 'media_heartbeat', data: data});
-                            });
+                    if (typeof SmartMediaSystem !== 'undefined') {
+                        SmartMediaSystem.destroy(cw);
+                        cw.innerHTML = SmartMediaSystem.getHTML(e.data.mediaURL, 'player');
+                        let m = SmartMediaSystem.parseMedia(e.data.mediaURL);
+                        if (m && m.type === 'youtube') {
+                            let playerDiv = cw.querySelector(`#yt-player-${m.ytId}`);
+                            if (playerDiv) {
+                                SmartMediaSystem.initYouTubeAPI(playerDiv.id, m.ytId, m.startTime, (data) => {
+                                    AppState.broadcastChannel.postMessage({type: 'media_heartbeat', data: data});
+                                });
+                            }
                         }
+                    } else {
+                        cw.innerHTML = `<img src="${e.data.mediaURL}" class="w-full h-full object-cover">`;
                     }
+                    lastProjMedia = e.data.mediaURL;
                 } else if (!e.data.mediaURL && lastProjMedia) {
-                    SmartMediaSystem.destroy(cw); // Limpa se voltar para louvor/bíblia
+                    if (typeof SmartMediaSystem !== 'undefined') SmartMediaSystem.destroy(cw);
                     lastProjMedia = "";
                 }
 
-                // Lógica de Bíblia e Imagens
                 if (e.data.bibleHtml) { cw.innerHTML = e.data.bibleHtml; void cw.offsetHeight; const c = cw.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); }
                 if (e.data.isBlank) { cw.innerHTML = '<div class="w-full h-full bg-black"></div>'; }
                 
-                // Alertas, Relógio, Cronômetro...
-                let ad = r.querySelector('.projector-alert'); 
-                if(e.data.alert && e.data.alert.trim()) { if(!ad) { ad = document.createElement('div'); ad.className = 'projector-alert fade-in'; document.getElementById('proj-alert-ph').appendChild(ad); } if (ad.innerText !== e.data.alert) ad.innerText = e.data.alert; } else if(ad) ad.remove(); 
+                let ad = r.querySelector('.projector-alert'); if(e.data.alert && e.data.alert.trim()) { if(!ad) { ad = document.createElement('div'); ad.className = 'projector-alert fade-in'; document.getElementById('proj-alert-ph').appendChild(ad); } if (ad.innerText !== e.data.alert) ad.innerText = e.data.alert; } else if(ad) ad.remove(); 
                 let cd = r.querySelector('#proj-clock-elem'); if(e.data.showClock) { if(!cd) { cd = document.createElement('div'); cd.id = 'proj-clock-elem'; cd.className = 'projector-clock fade-in'; document.getElementById('proj-clock-ph').appendChild(cd); } const uc = () => { if(cd) cd.innerText = new Date().toLocaleTimeString('pt-BR'); }; uc(); if(!window.clockInterval) window.clockInterval = setInterval(uc, 1000); } else if(cd) { cd.remove(); if(window.clockInterval) { clearInterval(window.clockInterval); window.clockInterval = null; } } 
                 let cdo = r.querySelector('#proj-countdown-elem'); if(e.data.countdown && e.data.countdown.active) { if(!cdo) { cdo = document.createElement('div'); cdo.id = 'proj-countdown-elem'; cdo.className = 'projector-clock fade-in'; cdo.style.color = '#fbbf24'; cdo.style.right = 'auto'; cdo.style.left = '3%'; cdo.style.borderColor = 'rgba(251, 191, 36, 0.3)'; cdo.style.textShadow = '0 0 10px rgba(251, 191, 36, 0.5)'; document.getElementById('proj-clock-ph').appendChild(cdo); } if (cdo.innerText !== e.data.countdown.text) cdo.innerText = e.data.countdown.text; } else if(cdo) cdo.remove(); 
             } 
         } else if(e.data.type === 'media_control') {
-            // Recebe comando de Play/Pause do console
-            SmartMediaSystem.control(e.data.action);
+            if (typeof SmartMediaSystem !== 'undefined') SmartMediaSystem.control(e.data.action);
+        } else if(e.data.type === 'media_heartbeat') {
+            if (typeof handleMediaHeartbeat === 'function') handleMediaHeartbeat(e.data.data);
         } else if(e.data.type === 'requestState') sendStateToProjector(true); 
         else if(e.data.type === 'projector-ready') sendStateToProjector(true); 
         else if(e.data.type === 'projector-closed') { document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-slate-600"; document.getElementById('projector-status-text').innerText = "Desconectado"; } 
