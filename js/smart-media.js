@@ -20,29 +20,29 @@ const SmartMediaSystem = {
 
     getHTML: function(url, context = 'thumb') {
         let m = this.parseMedia(url);
-        if (!m) return '<div style="width:100%;height:100%;background:#000;"></div>';
+        if (!m) return '<div class="w-full h-full bg-black"></div>';
 
         if (m.type === 'youtube') {
             if (context === 'thumb') {
-                return `<div style="position:relative;width:100%;height:100%;background:#000;overflow:hidden;">
-                            <img src="https://img.youtube.com/vi/${m.ytId}/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover;opacity:0.7;">
-                            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:40px;color:#fff;">▶</div>
+                return `<div class="w-full h-full bg-black overflow-hidden relative flex items-center justify-center">
+                            <img src="https://img.youtube.com/vi/${m.ytId}/hqdefault.jpg" class="w-full h-full object-cover opacity-70">
+                            <div class="absolute text-white text-4xl pointer-events-none">▶</div>
                         </div>`;
             }
-            return `<div id="yt-player-${m.ytId}" data-ytid="${m.ytId}" data-start="${m.startTime||0}" style="width:100%;height:100%;pointer-events:none;"></div>`;
+            return `<div id="yt-player-${m.ytId}" data-ytid="${m.ytId}" data-start="${m.startTime||0}" class="w-full h-full pointer-events-none"></div>`;
         }
 
         if (m.type === 'video') {
             if (context === 'thumb') {
-                return `<div style="position:relative;width:100%;height:100%;background:#000;overflow:hidden;">
-                            <video src="${m.src}" muted style="width:100%;height:100%;object-fit:cover;opacity:0.7;"></video>
-                            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:40px;color:#fff;">▶</div>
+                return `<div class="w-full h-full bg-black overflow-hidden relative flex items-center justify-center">
+                            <video src="${m.src}" muted class="w-full h-full object-cover opacity-70"></video>
+                            <div class="absolute text-white text-4xl pointer-events-none">▶</div>
                         </div>`;
             }
-            return `<video src="${m.src}#t=${m.startTime||0}" autoplay loop playsinline style="width:100%;height:100%;object-fit:cover;pointer-events:none;"></video>`;
+            return `<video src="${m.src}#t=${m.startTime||0}" autoplay loop playsinline class="w-full h-full object-cover pointer-events-none"></video>`;
         }
 
-        return `<img src="${m.url}" style="width:100%;height:100%;object-fit:contain;">`;
+        return `<img src="${m.url}" class="w-full h-full object-contain">`;
     },
 
     initYouTubeAPI: function(playerDivId, ytId, startTime, onTimeUpdate) {
