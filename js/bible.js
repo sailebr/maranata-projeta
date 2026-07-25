@@ -115,7 +115,18 @@ function navBible(d){if(!AppState.currentBibleState)return;let b=getSelectedBibl
 
 function nextSlide(){
     if(AppState.isFrozen){ showToast("Ação Bloqueada: a tela está congelada."); return; }
-    
+
+    if(AppState.currentProjectedType==='biblia' && AppState.currentBibleState){ navBible(1); return; }
+
+    if(AppState.currentProjectedType==='louvor' && AppState.currentHymn){
+        if(AppState.currentSlideIndex < AppState.currentHymn.qtd_slides-1){
+            AppState.currentSlideIndex++; renderSlidesGrid(AppState.currentHymn); projectSlide(); scrollToActiveSlide();
+        } else if(AppState.currentSlideIndex === AppState.currentHymn.qtd_slides-1 && !AppState.isBlank){
+            AppState.isBlank=true; projectSlide(); updateButtonsUI(); showToast("Tela preta");
+        }
+        return;
+    }
+
     if(AppState.isGalleryMode){
         let imgs = AppState.galleryImages;
         if(imgs.length === 0) return;
@@ -138,17 +149,17 @@ function nextSlide(){
         }
         return;
     }
-
-    if(AppState.currentProjectedType==='biblia'&&AppState.currentBibleState){navBible(1);return}
-    if(AppState.currentProjectedType==='louvor'&&AppState.currentHymn&&AppState.currentSlideIndex<AppState.currentHymn.qtd_slides-1){
-        AppState.currentSlideIndex++;renderSlidesGrid(AppState.currentHymn);projectSlide();scrollToActiveSlide();
-    } else if(AppState.currentProjectedType==='louvor'&&AppState.currentHymn&&AppState.currentSlideIndex===AppState.currentHymn.qtd_slides-1&&!AppState.isBlank){
-        AppState.isBlank=true;projectSlide();updateButtonsUI();showToast("Tela preta");
-    }
 }
 
 function prevSlide(){
     if(AppState.isFrozen){ showToast("Ação Bloqueada: a tela está congelada."); return; }
+
+    if(AppState.currentProjectedType==='biblia' && AppState.currentBibleState){ navBible(-1); return; }
+
+    if(AppState.currentProjectedType==='louvor' && AppState.currentSlideIndex > 0){
+        AppState.currentSlideIndex--; renderSlidesGrid(AppState.currentHymn); projectSlide(); scrollToActiveSlide();
+        return;
+    }
 
     if(AppState.isGalleryMode){
         let imgs = AppState.galleryImages;
@@ -171,10 +182,5 @@ function prevSlide(){
             container.scrollTo({ top: scrollPos, behavior: 'smooth' });
         }
         return;
-    }
-
-    if(AppState.currentProjectedType==='biblia'&&AppState.currentBibleState){navBible(-1);return}
-    if(AppState.currentProjectedType==='louvor'&&AppState.currentSlideIndex>0){
-        AppState.currentSlideIndex--;renderSlidesGrid(AppState.currentHymn);projectSlide();scrollToActiveSlide();
     }
 }
