@@ -1,31 +1,67 @@
 const getBaseFontSize = c => { if (!c || c.clientHeight === 0) return 40; return c.clientHeight * 0.07; };
 function adjustFontSize(c, t, b, r) { if (!c || !t) return; const bs = b || getBaseFontSize(c); t.style.whiteSpace = 'normal'; t.style.wordBreak = 'break-word'; t.style.fontSize = bs + 'px'; if (r) r.style.fontSize = bs * 0.6 + 'px'; let s = 0, ts = Math.max(12, bs), cH = c.clientHeight, cW = c.clientWidth; while ((c.scrollHeight > cH + 5 || c.scrollWidth > cW + 5) && ts > 12 && s < 60) { ts *= 0.95; t.style.fontSize = ts + 'px'; if (r) r.style.fontSize = ts * 0.6 + 'px'; s++; void c.offsetHeight; } }
-function getCurrentDisplayHTML() { if (AppState.isBlank) return '<div class="w-full h-full bg-black"></div>'; if (AppState.currentProjectedType === 'gallery' && AppState.activeGalleryImage) return `<div class="w-full h-full"><img src="${AppState.activeGalleryImage}" class="w-full h-full object-cover"></div>`; if (AppState.currentProjectedType === 'biblia' && AppState.activeBibleVerseHtml) return AppState.activeBibleVerseHtml; if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn) { if (AppState.currentHymn.isTextual) { let s = AppState.currentHymn.slidesText[AppState.currentSlideIndex], t = '', c = s; if (s.startsWith('#')) { let p = s.split('\n\n'); if(p.length){ t = `<div class="textual-title">${escapeHtml(p[0].replace(/^#|#$/g,'').trim())}</div>`; c = p.slice(1).join('\n\n')||''; } } return `<div class="preview-textual w-full h-full">${t}<div class="textual-content">${formatHymnText(c)}</div></div>`; } else { let u = getImageURL(AppState.currentHymn, AppState.currentSlideIndex); return `<div class="w-full h-full"><img src="${u}" data-original-src="${u}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20fill%3D%22%23ef4444%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3Eimagem%20n%C3%A3o%20encontrada%3C%2Ftext%3E%3C%2Fsvg%3E';console.error('[ALERTA DE DIRETÓRIO] Arquivo não localizado: '+this.getAttribute('data-original-src'));if(!window._imageErrorNotified){window._imageErrorNotified=true;showToast('Algumas imagens falharam. Verifique o console (F12) para a lista exata.');}"></div>`; } } return '<div class="w-full h-full flex items-center justify-center bg-black default-msg-text" style="color:#64748b;font-weight:900;letter-spacing:0.3em;text-transform:uppercase;text-shadow:2px 2px 4px rgba(0,0,0,0.5);">IGREJA CRISTÃ MARANATA</div>'; }
-async function updateLocalPreview() { if (AppState.isFrozen) return; let pc = document.getElementById('preview-slide-content'); if(!pc) return; let nh = getCurrentDisplayHTML(); if (AppState.dimActive && !AppState.isBlank && AppState.currentProjectedType !== 'gallery') { nh = `<div style="opacity:${AppState.dimOpacity};width:100%;height:100%;">${nh}</div>`; } if (nh !== AppState.lastConsoleHtml) { pc.innerHTML = nh; AppState.lastConsoleHtml = nh; } void pc.offsetHeight; if (AppState.currentProjectedType === 'biblia' && !AppState.isBlank && !AppState.isFrozen) { const c = pc.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); } if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.isTextual && !AppState.isBlank && !AppState.isFrozen) { const c = pc.querySelector('.preview-textual'); if (c) adjustFontSize(c, c.querySelector('.textual-content'), getBaseFontSize(c)*1.2, c.querySelector('.textual-title')); } const dt = pc.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (pc.clientHeight * 0.08) + 'px'; updateStatusBadge(); }
-window.addEventListener('resize', updateLocalPreview);
-function updateStatusBadge() { let b = document.getElementById('status-badge'); if(!b) return; let a = []; if(AppState.isFrozen) a.push('❄️ CONGELADO'); if(AppState.isBlank) a.push('⬛ TELA PRETA'); if(AppState.dimActive) a.push(`🌙 ESCURECIDO ${Math.round(AppState.dimOpacity*100)}%`); if(AppState.currentProjectedType === 'gallery') a.push('🖼️ GALERIA'); if(AppState.showClock) a.push('⏰ RELÓGIO ATIVO'); if(AppState.countdownTarget) a.push('⏳ CONTAGEM'); b.style.display = a.length ? 'block' : 'none'; b.innerHTML = a.join(' | '); }
 
-async function sendStateToProjector(force) { 
-    if(!AppState.broadcastChannel || (AppState.isFrozen && !force)) return; 
+// Console usa o contexto 'thumb' (leve) para não travar o PC
+function getCurrentDisplayHTML() { 
+    if (AppState.isBlank) return '<div class="w-full h-full bg-black"></div>'; 
+    if (AppState.currentProjectedType === 'gallery' && AppState.activeMediaURL) {
+        return `<div class="w-full h-full relative overflow-hidden">${SmartMediaSystem.getHTML(AppState.activeMediaURL, 'thumb')}</div>`;
+    } 
+    if (AppState.currentProjectedType === 'biblia' && AppState.activeBibleVerseHtml) return AppState.activeBibleVerseHtml; 
+    if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn) { 
+        if (AppState.currentHymn.isTextual) { 
+            let s = AppState.currentHymn.slidesText[AppState.currentSlideIndex], t = '', c = s; 
+            if (s.startsWith('#')) { let p = s.split('\n\n'); if(p.length){ t = `<div class="textual-title">${escapeHtml(p[0].replace(/^#|#$/g,'').trim())}</div>`; c = p.slice(1).join('\n\n')||''; } } 
+            return `<div class="preview-textual w-full h-full">${t}<div class="textual-content">${formatHymnText(c)}</div></div>`; 
+        } else { 
+            let u = getImageURL(AppState.currentHymn, AppState.currentSlideIndex); 
+            return `<div class="w-full h-full"><img src="${u}" data-original-src="${u}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20fill%3D%22%23ef4444%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3Eimagem%20n%C3%A3o%20encontrada%3C%2Ftext%3E%3C%2Fsvg%3E';console.error('[ALERTA DE DIRETÓRIO] Arquivo não localizado: '+this.getAttribute('data-original-src'));if(!window._imageErrorNotified){window._imageErrorNotified=true;showToast('Algumas imagens falharam. Verifique o console (F12) para a lista exata.');}"></div>`; 
+        } 
+    } 
+    return '<div class="w-full h-full flex items-center justify-center bg-black default-msg-text" style="color:#64748b;font-weight:900;letter-spacing:0.3em;text-transform:uppercase;text-shadow:2px 2px 4px rgba(0,0,0,0.5);">IGREJA CRISTÃ MARANATA</div>'; 
+}
+
+async function updateLocalPreview() { 
+    if (AppState.isFrozen) return; 
+    let pc = document.getElementById('preview-slide-content'); if(!pc) return; 
     let nh = getCurrentDisplayHTML(); 
     if (AppState.dimActive && !AppState.isBlank && AppState.currentProjectedType !== 'gallery') { nh = `<div style="opacity:${AppState.dimOpacity};width:100%;height:100%;">${nh}</div>`; } 
+    if (nh !== AppState.lastConsoleHtml) { pc.innerHTML = nh; AppState.lastConsoleHtml = nh; } 
+    void pc.offsetHeight; 
+    if (AppState.currentProjectedType === 'biblia' && !AppState.isBlank && !AppState.isFrozen) { const c = pc.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); } 
+    if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.isTextual && !AppState.isBlank && !AppState.isFrozen) { const c = pc.querySelector('.preview-textual'); if (c) adjustFontSize(c, c.querySelector('.textual-content'), getBaseFontSize(c)*1.2, c.querySelector('.textual-title')); } 
+    const dt = pc.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (pc.clientHeight * 0.08) + 'px'; 
+    updateStatusBadge(); 
+}
+window.addEventListener('resize', updateLocalPreview);
+
+function updateStatusBadge() { let b = document.getElementById('status-badge'); if(!b) return; let a = []; if(AppState.isFrozen) a.push('❄️ CONGELADO'); if(AppState.isBlank) a.push('⬛ TELA PRETA'); if(AppState.dimActive) a.push(`🌙 ESCURECIDO ${Math.round(AppState.dimOpacity*100)}%`); if(AppState.currentProjectedType === 'gallery') a.push('🖼️ GALERIA'); if(AppState.showClock) a.push('⏰ RELÓGIO ATIVO'); if(AppState.countdownTarget) a.push('⏳ CONTAGEM'); b.style.display = a.length ? 'block' : 'none'; b.innerHTML = a.join(' | '); }
+
+// Em vez de enviar HTML, enviamos a URL para o telão processar com a API pesada
+async function sendStateToProjector(force) { 
+    if(!AppState.broadcastChannel || (AppState.isFrozen && !force)) return; 
     
     let countdownData = { active: false, text: '' };
     if (AppState.countdownTarget) {
         let diff = AppState.countdownTarget - Date.now();
         if (diff > 0) {
-            let h = Math.floor(diff / 3600000);
-            let m = Math.floor((diff % 3600000) / 60000);
-            let s = Math.floor((diff % 60000) / 1000);
+            let h = Math.floor(diff / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
             countdownData.active = true;
             countdownData.text = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
         }
     }
 
-    if (nh !== AppState.lastSentHtml || force || countdownData.active || AppState.showClock) { 
-        AppState.lastSentHtml = nh; 
-        AppState.broadcastChannel.postMessage({type:'update', html: nh, alert: AppState.persistentAlertText, showClock: AppState.showClock, countdown: countdownData}); 
-    } 
+    AppState.broadcastChannel.postMessage({
+        type:'update', 
+        mediaURL: AppState.currentProjectedType === 'gallery' ? AppState.activeMediaURL : null,
+        bibleHtml: AppState.currentProjectedType === 'biblia' ? AppState.activeBibleVerseHtml : null,
+        isBlank: AppState.isBlank,
+        dimActive: AppState.dimActive,
+        dimOpacity: AppState.dimOpacity,
+        alert: AppState.persistentAlertText, 
+        showClock: AppState.showClock, 
+        countdown: countdownData
+    }); 
 }
 
 async function projectSlide() { if (!AppState.isFrozen) { await updateLocalPreview(); await sendStateToProjector(); } }
@@ -33,7 +69,8 @@ function showDefaultMessage() { if(!AppState.currentHymn && !AppState.isBlank &&
 
 function initBroadcastChannel() { 
     AppState.broadcastChannel = new BroadcastChannel('maranata_projetor'); 
-    let lastProjHtml = ""; 
+    let lastProjMedia = ""; 
+    
     AppState.broadcastChannel.onmessage = (e) => { 
         if(e.data.type === 'update') { 
             let r = document.getElementById('projector-root'); 
@@ -45,63 +82,44 @@ function initBroadcastChannel() {
                     cw.id = 'proj-content'; 
                     cw.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#000;'; 
                     r.appendChild(cw); 
-                    let ap = document.createElement('div'); 
-                    ap.id = 'proj-alert-ph'; 
-                    ap.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;'; 
-                    r.appendChild(ap); 
-                    let cp = document.createElement('div'); 
-                    cp.id = 'proj-clock-ph'; 
-                    cp.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9998;'; 
-                    r.appendChild(cp); 
+                    let ap = document.createElement('div'); ap.id = 'proj-alert-ph'; ap.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;'; r.appendChild(ap); 
+                    let cp = document.createElement('div'); cp.id = 'proj-clock-ph'; cp.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9998;'; r.appendChild(cp); 
                 } 
                 
-                if (e.data.html !== lastProjHtml) { 
-                    cw.innerHTML = e.data.html; 
-                    lastProjHtml = e.data.html; 
-                    void cw.offsetHeight; 
-                    if (e.data.html.includes('preview-bible')) { const c = cw.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); } 
-                    if (e.data.html.includes('preview-textual')) { const c = cw.querySelector('.preview-textual'), te = c?.querySelector('.textual-content'), re = c?.querySelector('.textual-title'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c) * 1.2, re); } 
-                    if (e.data.html.includes('default-msg-text')) { const dt = cw.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (r.clientHeight * 0.08) + 'px'; } 
-                } 
+                // Lógica de Mídia Pesada (Executa no Projetor)
+                if (e.data.mediaURL && e.data.mediaURL !== lastProjMedia) {
+                    SmartMediaSystem.destroy(cw); // Limpa vídeo anterior
+                    cw.innerHTML = SmartMediaSystem.getHTML(e.data.mediaURL, 'player');
+                    lastProjMedia = e.data.mediaURL;
+                    
+                    let m = SmartMediaSystem.parseMedia(e.data.mediaURL);
+                    if (m && m.type === 'youtube') {
+                        let playerDiv = cw.querySelector(`#yt-player-${m.ytId}`);
+                        if (playerDiv) {
+                            SmartMediaSystem.initYouTubeAPI(playerDiv.id, m.ytId, m.startTime, (data) => {
+                                // Envia heartbeat de volta para o console
+                                AppState.broadcastChannel.postMessage({type: 'media_heartbeat', data: data});
+                            });
+                        }
+                    }
+                } else if (!e.data.mediaURL && lastProjMedia) {
+                    SmartMediaSystem.destroy(cw); // Limpa se voltar para louvor/bíblia
+                    lastProjMedia = "";
+                }
+
+                // Lógica de Bíblia e Imagens
+                if (e.data.bibleHtml) { cw.innerHTML = e.data.bibleHtml; void cw.offsetHeight; const c = cw.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); }
+                if (e.data.isBlank) { cw.innerHTML = '<div class="w-full h-full bg-black"></div>'; }
                 
+                // Alertas, Relógio, Cronômetro...
                 let ad = r.querySelector('.projector-alert'); 
-                if(e.data.alert && e.data.alert.trim()) { 
-                    if(!ad) { ad = document.createElement('div'); ad.className = 'projector-alert fade-in'; document.getElementById('proj-alert-ph').appendChild(ad); } 
-                    if (ad.innerText !== e.data.alert) ad.innerText = e.data.alert; 
-                } else if(ad) ad.remove(); 
-                
-                let cd = r.querySelector('#proj-clock-elem'); 
-                if(e.data.showClock) { 
-                    if(!cd) { 
-                        cd = document.createElement('div'); 
-                        cd.id = 'proj-clock-elem'; 
-                        cd.className = 'projector-clock fade-in'; 
-                        document.getElementById('proj-clock-ph').appendChild(cd); 
-                    } 
-                    const uc = () => { if(cd) cd.innerText = new Date().toLocaleTimeString('pt-BR'); }; 
-                    uc(); 
-                    if(!window.clockInterval) window.clockInterval = setInterval(uc, 1000); 
-                } else if(cd) { 
-                    cd.remove(); 
-                    if(window.clockInterval) { clearInterval(window.clockInterval); window.clockInterval = null; } 
-                } 
-                
-                let cdo = r.querySelector('#proj-countdown-elem'); 
-                if(e.data.countdown && e.data.countdown.active) { 
-                    if(!cdo) { 
-                        cdo = document.createElement('div'); 
-                        cdo.id = 'proj-countdown-elem'; 
-                        cdo.className = 'projector-clock fade-in'; 
-                        cdo.style.color = '#fbbf24'; 
-                        cdo.style.right = 'auto'; 
-                        cdo.style.left = '3%'; 
-                        cdo.style.borderColor = 'rgba(251, 191, 36, 0.3)'; 
-                        cdo.style.textShadow = '0 0 10px rgba(251, 191, 36, 0.5)'; 
-                        document.getElementById('proj-clock-ph').appendChild(cdo); 
-                    } 
-                    if (cdo.innerText !== e.data.countdown.text) cdo.innerText = e.data.countdown.text; 
-                } else if(cdo) cdo.remove(); 
+                if(e.data.alert && e.data.alert.trim()) { if(!ad) { ad = document.createElement('div'); ad.className = 'projector-alert fade-in'; document.getElementById('proj-alert-ph').appendChild(ad); } if (ad.innerText !== e.data.alert) ad.innerText = e.data.alert; } else if(ad) ad.remove(); 
+                let cd = r.querySelector('#proj-clock-elem'); if(e.data.showClock) { if(!cd) { cd = document.createElement('div'); cd.id = 'proj-clock-elem'; cd.className = 'projector-clock fade-in'; document.getElementById('proj-clock-ph').appendChild(cd); } const uc = () => { if(cd) cd.innerText = new Date().toLocaleTimeString('pt-BR'); }; uc(); if(!window.clockInterval) window.clockInterval = setInterval(uc, 1000); } else if(cd) { cd.remove(); if(window.clockInterval) { clearInterval(window.clockInterval); window.clockInterval = null; } } 
+                let cdo = r.querySelector('#proj-countdown-elem'); if(e.data.countdown && e.data.countdown.active) { if(!cdo) { cdo = document.createElement('div'); cdo.id = 'proj-countdown-elem'; cdo.className = 'projector-clock fade-in'; cdo.style.color = '#fbbf24'; cdo.style.right = 'auto'; cdo.style.left = '3%'; cdo.style.borderColor = 'rgba(251, 191, 36, 0.3)'; cdo.style.textShadow = '0 0 10px rgba(251, 191, 36, 0.5)'; document.getElementById('proj-clock-ph').appendChild(cdo); } if (cdo.innerText !== e.data.countdown.text) cdo.innerText = e.data.countdown.text; } else if(cdo) cdo.remove(); 
             } 
+        } else if(e.data.type === 'media_control') {
+            // Recebe comando de Play/Pause do console
+            SmartMediaSystem.control(e.data.action);
         } else if(e.data.type === 'requestState') sendStateToProjector(true); 
         else if(e.data.type === 'projector-ready') sendStateToProjector(true); 
         else if(e.data.type === 'projector-closed') { document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-slate-600"; document.getElementById('projector-status-text').innerText = "Desconectado"; } 
@@ -114,4 +132,4 @@ function toggleBlank() { if(AppState.isFrozen){ showToast("Ação Bloqueada: a t
 async function toggleFreeze() { if (!AppState.isFrozen && !AppState.currentHymn && AppState.currentProjectedType !== 'biblia' && AppState.currentProjectedType !== 'gallery' && !AppState.isBlank) { showToast("Nada para congelar"); return; } AppState.isFrozen = !AppState.isFrozen; if(AppState.isFrozen){ AppState.frozenState = {html: getCurrentDisplayHTML()}; await updateLocalPreview(); showToast("Tela congelada"); } else { AppState.frozenState = null; await updateLocalPreview(); await sendStateToProjector(true); showToast("Descongelado"); } updateButtonsUI(); updateStatusBadge(); }
 function toggleClock() { if(AppState.isFrozen){ showToast("Ação Bloqueada: a tela está congelada."); return; } AppState.showClock = !AppState.showClock; updateButtonsUI(); updateStatusBadge(); sendStateToProjector(true); }
 function updateButtonsUI() { let b = document.getElementById('btn-blank'); b.innerHTML = `<i class="fa-regular fa-eye-slash mr-2"></i> ${AppState.isBlank ? "Restaurar" : "Tela Preta"}`; let c = document.getElementById('btn-clock'); if(AppState.showClock) { c.classList.add('bg-red-700','text-white'); c.classList.remove('bg-slate-800','text-emerald-400'); } else { c.classList.remove('bg-red-700','text-white'); c.classList.add('bg-slate-800','text-emerald-400'); } let f = document.getElementById('btn-freeze'); if(AppState.isFrozen) { f.classList.add('btn-freeze-active'); f.innerHTML = `<i class="fa-solid fa-lock mr-2"></i> DESCONGELAR`; } else { f.classList.remove('btn-freeze-active'); f.innerHTML = `<i class="fa-solid fa-snowflake mr-2"></i> Congelar`; } let d = document.getElementById('btn-dim'); if(AppState.dimActive) { d.classList.add('bg-amber-700','text-white'); d.classList.remove('bg-slate-700','text-slate-300'); d.innerText = 'Desativar'; } else { d.classList.remove('bg-amber-700','text-white'); d.classList.add('bg-slate-700','text-slate-300'); d.innerText = 'Ativar'; } }
-function projectLema() { if (AppState.isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; } document.activeElement?.blur(); AppState.currentProjectedType = 'gallery'; AppState.activeGalleryImage = toAbsoluteURL('LEMA.PNG'); AppState.activeGalleryImageId = 'lema_static'; AppState.isBlank = false; document.getElementById('active-hymn-title').innerText = "LEMA"; addToHistory({type:'gallery', id:'lema', title:'LEMA'}); updateLocalPreview(); sendStateToProjector(); updateButtonsUI(); }
+function projectLema() { if (AppState.isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; } document.activeElement?.blur(); AppState.currentProjectedType = 'gallery'; AppState.activeMediaURL = toAbsoluteURL('LEMA.PNG'); AppState.activeGalleryImageId = 'lema_static'; AppState.isBlank = false; document.getElementById('active-hymn-title').innerText = "LEMA"; addToHistory({type:'gallery', id:'lema', title:'LEMA'}); updateLocalPreview(); sendStateToProjector(); updateButtonsUI(); }
