@@ -57,7 +57,7 @@ function clearSetlistOnly() { AppState.setlist = []; saveSetlist(); renderSetlis
 
 function clearProjectionScreen() {
     document.activeElement?.blur(); AppState.currentHymn = null; if (!AppState.isGalleryMode) renderSlidesGrid(null);
-    AppState.activeBibleVerseHtml = ''; AppState.currentBibleState = null; AppState.activeGalleryImage = null; AppState.activeMediaURL = null; AppState.activeGalleryImageId = null; AppState.currentProjectedType = 'louvor';
+    AppState.activeBibleVerseHtml = ''; AppState.currentBibleState = null; AppState.activeGalleryImage = null; AppState.activeMediaURL = null; AppState.activeGalleryImageId = null; AppState.selectedGalleryImageId = null; AppState.currentProjectedType = 'louvor';
     document.getElementById('active-hymn-title').innerText = "NADA SELECIONADO";
     document.querySelectorAll('#verses-list > div').forEach(el => { el.classList.remove('bg-indigo-900/60', 'border-indigo-500'); el.classList.add('border-transparent'); });
     document.querySelectorAll('#setlist-container .setlist-item').forEach(el => el.classList.remove('projetando'));
@@ -300,9 +300,7 @@ function updateMediaControlsUI() {
     if (AppState.currentProjectedType === 'gallery' && AppState.activeMediaURL) {
         if (typeof SmartMediaSystem !== 'undefined') {
             let m = SmartMediaSystem.parseMedia(AppState.activeMediaURL);
-            if (m && (m.type === 'youtube' || m.type === 'video')) {
-                isVideo = true;
-            } else if (typeof AppState.activeMediaURL === 'string' && AppState.activeMediaURL.startsWith('<video')) {
+            if (m && (m.type === 'youtube' || m.type === 'video' || m.type === 'raw_html')) {
                 isVideo = true;
             }
         } else if (typeof AppState.activeMediaURL === 'string' && AppState.activeMediaURL.startsWith('<video')) {
