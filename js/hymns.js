@@ -9,19 +9,19 @@ function safeDoubleClickHandler(cb) { if(AppState.isFrozen){ showToast("Ação B
 function saveTempHymn() { let t = document.getElementById('temp-hymn-title').value.trim(), l = document.getElementById('temp-hymn-lyrics').value.trim(); if (!t || !l) { alert("Preencha título e letra."); return; } let p = l.split(/\n\s*\n/), s = []; if (p.length) { s.push(`#${t}#\n\n${p[0].trim()}`); for(let i=1;i<p.length;i++) if(p[i].trim()) s.push(p[i].trim()); } else s.push(`#${t}#\n\n${l.trim()}`); let ek = document.getElementById('temp-hymn-modal').getAttribute('data-editing'); if (ek) { let th = getTempHymns(), idx = th.findIndex(h => h.db_key === ek); if (idx !== -1) { th[idx].title = t; th[idx].slidesText = s; th[idx].qtd_slides = s.length; saveTempHymns(th); loadHymnsFromLocalStorage(); switchLibrary(); if (AppState.currentHymn && AppState.currentHymn.db_key === ek) { AppState.currentHymn = AppState.activeHymns.find(h => h.db_key === ek); if (AppState.currentHymn && AppState.currentSlideIndex >= AppState.currentHymn.qtd_slides) AppState.currentSlideIndex = 0; renderSlidesGrid(AppState.currentHymn); updateLocalPreview(); sendStateToProjector(); } showToast(`"${t}" updated`); } } else { let ex = getTempHymns(), mid = ex.reduce((mx,h) => Math.max(mx, parseInt(h.id)||0), 0), nid = String(mid+1).padStart(3,'0'); addTempHymn({db_key: `temp_${nid}`, id: nid, title: t, library: 'adicionado', isTextual: true, slidesText: s, qtd_slides: s.length, temporary: true}); showToast(`"${t}" adicionado temporariamente`); } closeTempHymnModal(); }
 function getImageURL(h, i) { let s = i+1, f = `slide_${String(s).padStart(2,'0')}.${h.format||'jpg'}`, fo = (h.folder||'').replace(/–/g,'-').trim(); return toAbsoluteURL(`${libraryPaths[h.library]||''}${fo}/${f}`.replace(/\/\/+/g,'/')); }
 
+// ========== NOVA VERSÃO: toda expressão entre parênteses vira bloco centralizado ==========
 function formatHymnText(t) {
     if (!t) return '';
     let e = escapeHtml(t);
+    // Converte qualquer (texto) em <div class="hymn-tag"> centralizado
     e = e.replace(/\((.*?)\)/g, (m, i) => {
         let w = i.trim().toUpperCase();
-        if (['CORO', 'INSTRUMENTOS', 'INTRO', 'FINAL'].includes(w)) {
-            return `<div class="hymn-tag">${w}</div>`;
-        }
-        return `<span class="text-[#fbbf24] font-black">(${w})</span>`;
+        return `<div class="hymn-tag">${w}</div>`;
     });
     e = e.replace(/\s*\\\s*/g, '<br><br>');
     return e.replace(/\n/g, '<br>');
 }
+// =======================================================================================
 
 function getSortedHymns(h) { const o = {coletanea:1, cia:2, avulsos:3, adicionado:4}; return h.sort((a,b) => { if(a.library !== b.library) return (o[a.library]||999) - (o[b.library]||999); return (parseInt(a.id)||0) - (parseInt(b.id)||0); }); }
 function loadHymnsFromLocalStorage() { let all = [], sv = localStorage.getItem('maranata_hymns'); if(sv) all.push(...JSON.parse(sv).filter(h => h.library === 'adicionado')); if(typeof bancoLouvores !== 'undefined') all.push(...bancoLouvores); if(typeof bancoAvulsos !== 'undefined') all.push(...bancoAvulsos); if(typeof bancoCias !== 'undefined') all.push(...bancoCias); if(typeof bancoAdd !== 'undefined') { bancoAdd.forEach(i => { let id = i.id ? String(i.id) : null, t = i.titulo || i.title; if(id && t) { all.push({db_key: `adicionado_${id}`, id, title: t, library: 'adicionado', folder: i.pasta || i.folder || '', qtd_slides: i.qtd_slides, format: i.formato || i.format || 'jpg', isTextual: i.isTextual || false, slidesText: i.slidesText || []}); } }); } let th = getTempHymns(); all.push(...th); let m = new Map(); for(let h of all) if(!m.has(h.db_key)) m.set(h.db_key, h); AppState.activeHymns = Array.from(m.values()); saveHymnsToLocalStorage(); switchLibrary(); }
