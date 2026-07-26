@@ -98,7 +98,9 @@ function handleAddShortcut(e) {
 
 function handleSearchClear(e, k) {
     e.preventDefault();
-    document.activeElement?.blur();
+    let isInput = document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName);
+    if (!isInput) document.activeElement?.blur();
+    
     if (k === 'F8') {
         clearProjectionScreen();
         return;
@@ -145,14 +147,14 @@ window.addEventListener('keydown', (e) => {
 
     let aIsSI = document.activeElement && document.activeElement.classList.contains('setlist-item');
     let aIsHI = document.activeElement && document.activeElement.classList.contains('history-item');
+    let isI = document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName);
 
-    if (!aIsSI && !aIsHI) {
-        if (document.activeElement && (document.activeElement.tagName === 'BUTTON' || document.activeElement.tagName === 'SELECT' || document.activeElement.tagName === 'DIV')) {
+    if (!aIsSI && !aIsHI && !isI) {
+        if (document.activeElement && (document.activeElement.tagName === 'BUTTON' || document.activeElement.tagName === 'DIV')) {
             document.activeElement.blur();
         }
     }
 
-    let isI = document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName);
     if (isI && !['F3', 'F8'].includes(e.code)) return;
 
     if (e.code === 'Space' || e.code === 'Enter') {
