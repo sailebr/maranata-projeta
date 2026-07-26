@@ -1,22 +1,32 @@
-function waitForCondition(condFn) {
-    return new Promise((resolve) => {
+function waitForCondition(condFn, timeout = 10000) {
+    return new Promise((resolve, reject) => {
         if (condFn()) return resolve();
         const interval = setInterval(() => {
             if (condFn()) {
                 clearInterval(interval);
+                clearTimeout(timer);
                 resolve();
             }
         }, 50);
+        const timer = setTimeout(() => {
+            clearInterval(interval);
+            showToast("Erro ao carregar bancos de dados. Recarregue a página.");
+            reject(new Error("Timeout na inicialização"));
+        }, timeout);
     });
 }
 
 async function aguardarCiaEInicializar() {
-    await Promise.all([
-        waitForCondition(() => typeof bancoCias !== 'undefined'),
-        waitForCondition(() => typeof bancoLouvores !== 'undefined'),
-        waitForCondition(() => typeof bancoAvulsos !== 'undefined'),
-        waitForCondition(() => typeof bancoAdd !== 'undefined')
-    ]);
+    try {
+        await Promise.all([
+            waitForCondition(() => typeof bancoCias !== 'undefined'),
+            waitForCondition(() => typeof bancoLouvores !== 'undefined'),
+            waitForCondition(() => typeof bancoAvulsos !== 'undefined'),
+            waitForCondition(() => typeof bancoAdd !== 'undefined')
+        ]);
+    } catch (e) {
+        return;
+    }
 
     let isP = window.name === "MaranataProjetor" || location.search.includes('projetor=1') || location.hash.includes('projetor');
     if (isP) {
