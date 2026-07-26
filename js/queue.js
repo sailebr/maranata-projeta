@@ -219,9 +219,17 @@ function startCountdownFromModal() {
     let parts = val.split(':');
     if (parts.length < 2) { showToast("Formato inválido."); return; }
     
+    let h = parseInt(parts[0]);
+    let m = parseInt(parts[1]);
+    
+    if (isNaN(h) || isNaN(m) || h < 0 || h > 23 || m < 0 || m > 59) {
+        showToast("Horário inválido. Use HH:MM (ex: 19:30).");
+        return;
+    }
+    
     let now = new Date();
     let target = new Date();
-    target.setHours(parseInt(parts[0]), parseInt(parts[1]), 0, 0);
+    target.setHours(h, m, 0, 0);
     if (target < now) target.setDate(target.getDate() + 1); 
     
     AppState.countdownTarget = target.getTime();
