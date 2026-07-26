@@ -39,10 +39,12 @@ body { font-family: 'Inter', sans-serif; background-color: #050811; color: #f1f5
     text-shadow: 3px 3px 8px rgba(0,0,0,0.9); 
     flex-grow: 1; 
     display: flex; 
+    flex-direction: column;
     align-items: center; 
     justify-content: center; 
     width: 100%; 
     overflow: hidden;
+    text-align: center;
 }
 
 .hymn-tag {
@@ -51,7 +53,7 @@ body { font-family: 'Inter', sans-serif; background-color: #050811; color: #f1f5
     text-align: center;
     width: 100%;
     display: block;
-    margin: 1vh 0;
+    margin: 0.5vh 0;
     text-transform: uppercase;
 }
 
