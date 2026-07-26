@@ -118,7 +118,11 @@ function handleSearchClear(e, k) {
     }
 }
 
-document.addEventListener('contextmenu', function(e) { e.preventDefault(); }, false);
+document.addEventListener('contextmenu', function(e) {
+    if (!['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) {
+        e.preventDefault();
+    }
+}, false);
 
 window.addEventListener('keydown', (e) => {
     if (['F1', 'F4', 'F5', 'F6', 'F7', 'F10'].includes(e.key) || e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) || (e.ctrlKey && (e.key === 'u' || e.key === 'U'))) {
