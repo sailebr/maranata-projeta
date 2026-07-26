@@ -48,7 +48,7 @@ function renderHistory() {
         d.ondblclick = (e) => { if (e.target.closest('button')) return; clearTimeout(t); handleItemProjection(i); };
         
         let ic = i.type === 'bible' ? '<i class="fa-solid fa-book-bible text-slate-500 mr-2 text-[10px]"></i>' : (i.type === 'gallery' ? '<i class="fa-regular fa-image text-slate-500 mr-2 text-[10px]"></i>' : '<i class="fa-solid fa-music text-slate-500 mr-2 text-[10px]"></i>');
-        d.innerHTML = `<div class="flex-1 flex items-center overflow-hidden text-slate-400 pointer-events-none">${ic}<span class="text-[9px] font-bold uppercase truncate">${i.title}</span></div>`;
+        d.innerHTML = `<div class="flex-1 flex items-center overflow-hidden text-slate-400 pointer-events-none">${ic}<span class="text-[9px] font-bold uppercase truncate">${escapeHtml(i.title)}</span></div>`;
         c.appendChild(d);
     });
 }
@@ -116,7 +116,7 @@ function renderSetlist() {
         d.ondblclick = (e) => { if (e.target.closest('button')) return; clearTimeout(t); handleItemProjection(i); };
         
         let ic = i.type === 'bible' ? '<i class="fa-solid fa-book-bible text-indigo-400 mr-1.5 text-[10px]"></i>' : (i.isTextual ? '<i class="fa-regular fa-file-lines text-indigo-400 mr-1.5 text-[10px]"></i>' : '<i class="fa-solid fa-music text-indigo-400 mr-1.5 text-[10px]"></i>');
-        d.innerHTML = `<div class="flex-1 flex items-center min-w-0 pr-1 pointer-events-none">${ic}<span class="text-[9px] font-bold text-slate-200 uppercase truncate">${i.title}</span></div><div class="flex gap-1 opacity-10 group-hover:opacity-100 transition-opacity"><button onclick="moveSetlistItem(${idx},-1);event.stopPropagation();" tabindex="-1" class="text-slate-400 hover:text-white px-1.5"><i class="fa-solid fa-chevron-up text-[9px]"></i></button><button onclick="moveSetlistItem(${idx},1);event.stopPropagation();" tabindex="-1" class="text-slate-400 hover:text-white px-1.5"><i class="fa-solid fa-chevron-down text-[9px]"></i></button><button onclick="removeFromSetlist(${idx});event.stopPropagation();" tabindex="-1" class="text-red-400 hover:text-red-300 pl-1.5 border-l border-slate-600"><i class="fa-regular fa-trash-can text-[10px]"></i></button></div>`;
+        d.innerHTML = `<div class="flex-1 flex items-center min-w-0 pr-1 pointer-events-none">${ic}<span class="text-[9px] font-bold text-slate-200 uppercase truncate">${escapeHtml(i.title)}</span></div><div class="flex gap-1 opacity-10 group-hover:opacity-100 transition-opacity"><button onclick="moveSetlistItem(${idx},-1);event.stopPropagation();" tabindex="-1" class="text-slate-400 hover:text-white px-1.5"><i class="fa-solid fa-chevron-up text-[9px]"></i></button><button onclick="moveSetlistItem(${idx},1);event.stopPropagation();" tabindex="-1" class="text-slate-400 hover:text-white px-1.5"><i class="fa-solid fa-chevron-down text-[9px]"></i></button><button onclick="removeFromSetlist(${idx});event.stopPropagation();" tabindex="-1" class="text-red-400 hover:text-red-300 pl-1.5 border-l border-slate-600"><i class="fa-regular fa-trash-can text-[10px]"></i></button></div>`;
         c.appendChild(d);
     });
 }
