@@ -45,7 +45,6 @@ body { font-family: 'Inter', sans-serif; background-color: #050811; color: #f1f5
     overflow: hidden;
 }
 
-/* NOVA CLASSE: centraliza QUALQUER indicação entre parênteses */
 .hymn-tag {
     color: #fbbf24;
     font-weight: 900;
