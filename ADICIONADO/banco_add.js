@@ -326,5 +326,20 @@ const bancoAdd = [
     ],
     "pasta": "adicional",
     "formato": "txt"
+  },
+  {
+    "id": "024",
+    "titulo": "Andai na minha presença",
+    "qtd_slides": 5,
+    "isTextual": true,
+    "slidesText": [
+      "#Andai na minha presença#\n\n(CORO) (2X)\nAndai na minha presença,\nAndai na minha presença\nE vos guiarei",
+      "E vos levarei a um lugar\nCheio de gozo e de paz.\nFome e sede jamais tereis,\nPois comereis do Pão da Vida",
+      "(CORO) (2X)\nAndai na minha presença,\nAndai na minha presença\nE vos guiarei",
+      "E o meu Espírito vos conduzirá\nÀ pátria celestial.\nLutas e dores nunca mais tereis,\nPois vivereis com o vosso Rei.",
+      "(CORO) (2X)\nAndai na minha presença,\nAndai na minha presença\nE vos guiarei"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
   }
 ];
