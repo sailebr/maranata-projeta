@@ -36,8 +36,30 @@ function getActiveTab() {
 function showToast(m) { let t = document.createElement('div'); t.className = 'toast'; t.innerText = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2500); }
 function toAbsoluteURL(r) { if (!r) return ''; if (r.startsWith('data:') || r.startsWith('http')) return r; try { return new URL(r, location.href).href; } catch (e) { return r; } }
 function toggleModoLeitura() { document.body.classList.toggle('modo-leitura'); let b = document.getElementById('btn-modo-leitura'); if (document.body.classList.contains('modo-leitura')) { b.classList.replace('bg-slate-800', 'bg-indigo-600'); b.classList.replace('text-slate-300', 'text-white'); showToast("Modo de Leitura ATIVADO"); } else { b.classList.replace('bg-indigo-600', 'bg-slate-800'); b.classList.replace('text-white', 'text-slate-300'); showToast("Modo de Leitura DESATIVADO"); } }
-function openHelpModal() { document.getElementById('help-modal').classList.remove('hidden'); document.getElementById('help-modal').classList.add('flex'); }
-function closeHelpModal() { document.getElementById('help-modal').classList.add('hidden'); document.getElementById('help-modal').classList.remove('flex'); }
+
+// --- FUNÇÕES DE ACESSIBILIDADE (WAI-ARIA) ---
+function openModal(modalId) {
+    let modal = document.getElementById(modalId);
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    // Foca no primeiro elemento interativo
+    let firstInput = modal.querySelector('input, textarea, select, button');
+    if (firstInput) setTimeout(() => firstInput.focus(), 50);
+}
+
+function closeModal(modalId) {
+    let modal = document.getElementById(modalId);
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    // Devolve o foco para o body para não ficar preso
+    document.body.focus();
+}
+// ---------------------------------------------
+
+function openHelpModal() { openModal('help-modal'); }
+function closeHelpModal() { closeModal('help-modal'); }
 
 function debounce(fn, delay) {
     let timer;
