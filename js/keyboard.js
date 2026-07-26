@@ -86,11 +86,11 @@ const keyboardShortcuts = {
 
 function handleAddShortcut(e) {
     e.preventDefault();
-    let b = document.getElementById('tab-content-biblia'), l = document.getElementById('tab-content-louvor');
-    if (b && !b.classList.contains('hidden')) {
+    let activeTab = getActiveTab();
+    if (activeTab === 'biblia') {
         if (AppState.currentBibleState) addBibleVerseToSetlist(AppState.currentBibleState.book, AppState.currentBibleState.chapter, AppState.currentBibleState.verse);
         else showToast("Selecione um versículo");
-    } else if (l && !l.classList.contains('hidden')) {
+    } else if (activeTab === 'louvor') {
         if (AppState.lastPreviewedHymnDbKey) addToSetlist(AppState.lastPreviewedHymnDbKey);
         else showToast("Selecione um louvor");
     }
@@ -103,14 +103,14 @@ function handleSearchClear(e, k) {
         clearProjectionScreen();
         return;
     }
-    let b = document.getElementById('tab-content-biblia'), l = document.getElementById('tab-content-louvor');
-    if (b && !b.classList.contains('hidden')) {
+    let activeTab = getActiveTab();
+    if (activeTab === 'biblia') {
         document.getElementById('bible-fast-search').value = '';
         document.getElementById('bible-book').value = '';
         loadChapters(); 
         document.getElementById('bible-fast-search').focus();
         showToast("Busca limpa");
-    } else if (l && !l.classList.contains('hidden')) {
+    } else if (activeTab === 'louvor') {
         document.getElementById('search-input').value = '';
         document.getElementById('search-input').focus();
         if (k === 'F3') filterHymnsDebounced();
