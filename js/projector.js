@@ -1,6 +1,13 @@
 const getBaseFontSize = c => { if (!c || c.clientHeight === 0) return 40; return c.clientHeight * 0.07; };
 function adjustFontSize(c, t, b, r) { if (!c || !t) return; const bs = b || getBaseFontSize(c); t.style.whiteSpace = 'normal'; t.style.wordBreak = 'break-word'; t.style.fontSize = bs + 'px'; if (r) r.style.fontSize = bs * 0.6 + 'px'; let s = 0, ts = Math.max(12, bs), cH = c.clientHeight, cW = c.clientWidth; while ((c.scrollHeight > cH + 5 || c.scrollWidth > cW + 5) && ts > 12 && s < 60) { ts *= 0.95; t.style.fontSize = ts + 'px'; if (r) r.style.fontSize = ts * 0.6 + 'px'; s++; void c.offsetHeight; } }
 
+function applyDim(html) {
+    if (AppState.dimActive && !AppState.isBlank && AppState.currentProjectedType !== 'gallery') {
+        return `<div style="opacity:${AppState.dimOpacity};width:100%;height:100%;">${html}</div>`;
+    }
+    return html;
+}
+
 function getCurrentDisplayHTML() { 
     if (AppState.isBlank) return '<div class="w-full h-full bg-black"></div>'; 
     if (AppState.currentProjectedType === 'gallery' && AppState.activeMediaURL) {
@@ -26,8 +33,7 @@ function getCurrentDisplayHTML() {
 async function updateLocalPreview() { 
     if (AppState.isFrozen) return; 
     let pc = document.getElementById('preview-slide-content'); if(!pc) return; 
-    let nh = getCurrentDisplayHTML(); 
-    if (AppState.dimActive && !AppState.isBlank && AppState.currentProjectedType !== 'gallery') { nh = `<div style="opacity:${AppState.dimOpacity};width:100%;height:100%;">${nh}</div>`; } 
+    let nh = applyDim(getCurrentDisplayHTML()); 
     if (nh !== AppState.lastConsoleHtml) { pc.innerHTML = nh; AppState.lastConsoleHtml = nh; } 
     void pc.offsetHeight; 
     if (AppState.currentProjectedType === 'biblia' && !AppState.isBlank && !AppState.isFrozen) { const c = pc.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); } 
@@ -43,8 +49,7 @@ function updateStatusBadge() { let b = document.getElementById('status-badge'); 
 async function sendStateToProjector(force) { 
     if(!AppState.broadcastChannel || (AppState.isFrozen && !force)) return; 
     
-    let nh = getCurrentDisplayHTML(); 
-    if (AppState.dimActive && !AppState.isBlank && AppState.currentProjectedType !== 'gallery') { nh = `<div style="opacity:${AppState.dimOpacity};width:100%;height:100%;">${nh}</div>`; } 
+    let nh = applyDim(getCurrentDisplayHTML()); 
     
     let countdownData = { active: false, text: '' };
     if (AppState.countdownTarget) {
