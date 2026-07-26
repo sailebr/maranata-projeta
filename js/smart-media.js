@@ -6,6 +6,8 @@ const SmartMediaSystem = {
     parseMedia: function(url) {
         if (!url) return null;
         let str = String(url).trim();
+        
+        if (str.startsWith('<video') || str.startsWith('<iframe')) return { type: 'raw_html', html: str };
 
         let ytMatch = str.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|shorts\/|live\/|watch\?v=|\&v=)([^#\&\?]*).*/);
         let ytId = (ytMatch && ytMatch[2].length === 11) ? ytMatch[2] : null;
@@ -22,27 +24,34 @@ const SmartMediaSystem = {
         let m = this.parseMedia(url);
         if (!m) return '<div class="w-full h-full bg-black"></div>';
 
+        if (m.type === 'raw_html') return m.html;
+
         if (m.type === 'youtube') {
+            let safeYtId = m.ytId.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+            let safeStartTime = String(m.startTime || 0).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
             if (context === 'thumb') {
                 return `<div class="w-full h-full bg-black overflow-hidden relative flex items-center justify-center">
-                            <img src="https://img.youtube.com/vi/${m.ytId}/hqdefault.jpg" class="w-full h-full object-cover opacity-70">
+                            <img src="https://img.youtube.com/vi/${safeYtId}/hqdefault.jpg" class="w-full h-full object-cover opacity-70">
                             <div class="absolute text-white text-4xl pointer-events-none">▶</div>
                         </div>`;
             }
-            return `<div id="yt-player-${m.ytId}" data-ytid="${m.ytId}" data-start="${m.startTime||0}" class="w-full h-full pointer-events-none"></div>`;
+            return `<div id="yt-player-${safeYtId}" data-ytid="${safeYtId}" data-start="${safeStartTime}" class="w-full h-full pointer-events-none"></div>`;
         }
 
         if (m.type === 'video') {
+            let safeSrc = m.src.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+            let safeStartTime = String(m.startTime || 0).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
             if (context === 'thumb') {
                 return `<div class="w-full h-full bg-black overflow-hidden relative flex items-center justify-center">
-                            <video src="${m.src}" muted class="w-full h-full object-cover opacity-70"></video>
+                            <video src="${safeSrc}" muted class="w-full h-full object-cover opacity-70"></video>
                             <div class="absolute text-white text-4xl pointer-events-none">▶</div>
                         </div>`;
             }
-            return `<video src="${m.src}#t=${m.startTime||0}" autoplay loop playsinline class="w-full h-full object-cover pointer-events-none"></video>`;
+            return `<video src="${safeSrc}#t=${safeStartTime}" autoplay loop playsinline class="w-full h-full object-cover pointer-events-none"></video>`;
         }
 
-        return `<img src="${m.url}" class="w-full h-full object-contain">`;
+        let safeUrl = m.url.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        return `<img src="${safeUrl}" class="w-full h-full object-contain">`;
     },
 
     initYouTubeAPI: function(playerDivId, ytId, startTime, onTimeUpdate) {
