@@ -69,7 +69,17 @@ function clearProjectionScreen() {
 }
 
 const saveSetlist = () => localStorage.setItem('maranata_img_setlist', JSON.stringify(AppState.setlist));
-const loadSavedSetlist = () => { let s = localStorage.getItem('maranata_img_setlist'); if (s) { AppState.setlist = JSON.parse(s); renderSetlist(); } };
+const loadSavedSetlist = () => { 
+    let s = localStorage.getItem('maranata_img_setlist'); 
+    if (s) { 
+        try { 
+            AppState.setlist = JSON.parse(s); 
+            renderSetlist(); 
+        } catch(e) { 
+            AppState.setlist = []; 
+        } 
+    } 
+};
 
 function renderSetlist() {
     let c = document.getElementById('setlist-container');
