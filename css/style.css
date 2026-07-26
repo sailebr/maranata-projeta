@@ -45,7 +45,7 @@ body { font-family: 'Inter', sans-serif; background-color: #050811; color: #f1f5
     overflow: hidden;
 }
 
-/* Tags de seção (CORO, INTRO, etc.) centralizadas */
+/* NOVA CLASSE: centraliza QUALQUER indicação entre parênteses */
 .hymn-tag {
     color: #fbbf24;
     font-weight: 900;
@@ -54,15 +54,6 @@ body { font-family: 'Inter', sans-serif; background-color: #050811; color: #f1f5
     display: block;
     margin: 1vh 0;
     text-transform: uppercase;
-}
-
-/* Fallback para spans amarelos gerados pelo formato antigo */
-.preview-textual .textual-content span[style*="color:#fbbf24"],
-.preview-textual .textual-content span.text-\[\#fbbf24\] {
-    display: block;
-    text-align: center;
-    width: 100%;
-    margin: 0.5vh 0;
 }
 
 .preview-bible { 
