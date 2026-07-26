@@ -7,14 +7,19 @@ function adjustFontSize(c, t, b, r) {
     t.style.fontSize = bs + 'px'; 
     if (r) r.style.fontSize = bs + 'px'; 
     
-    let s = 0, ts = Math.max(12, bs), cH = c.clientHeight, cW = c.clientWidth; 
+    let s = 0, ts = Math.max(12, bs); 
+    let cH = c.clientHeight;
+    let cW = c.clientWidth;
     
-    while ((c.scrollHeight > cH + 5 || c.scrollWidth > cW + 5) && ts > 12 && s < 60) { 
+    let reservedH = r ? (cH * 0.2) : 0;
+    let maxH = cH - reservedH;
+    
+    while ((t.scrollHeight > maxH + 5 || t.scrollWidth > cW + 5) && ts > 12 && s < 60) { 
         ts *= 0.95; 
         t.style.fontSize = ts + 'px'; 
         if (r) r.style.fontSize = ts + 'px'; 
         s++; 
-        void c.offsetHeight; 
+        void t.offsetHeight; 
     } 
 }
 
