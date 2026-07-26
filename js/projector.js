@@ -1,5 +1,22 @@
 const getBaseFontSize = c => { if (!c || c.clientHeight === 0) return 40; return c.clientHeight * 0.07; };
-function adjustFontSize(c, t, b, r) { if (!c || !t) return; const bs = b || getBaseFontSize(c); t.style.whiteSpace = 'normal'; t.style.wordBreak = 'break-word'; t.style.fontSize = bs + 'px'; if (r) r.style.fontSize = bs * 0.6 + 'px'; let s = 0, ts = Math.max(12, bs), cH = c.clientHeight, cW = c.clientWidth; while ((c.scrollHeight > cH + 5 || c.scrollWidth > cW + 5) && ts > 12 && s < 60) { ts *= 0.95; t.style.fontSize = ts + 'px'; if (r) r.style.fontSize = ts * 0.6 + 'px'; s++; void c.offsetHeight; } }
+function adjustFontSize(c, t, b, r) { 
+    if (!c || !t) return; 
+    const bs = b || getBaseFontSize(c); 
+    t.style.whiteSpace = 'normal'; 
+    t.style.wordBreak = 'break-word'; 
+    t.style.fontSize = bs + 'px'; 
+    if (r) r.style.fontSize = bs + 'px'; 
+    
+    let s = 0, ts = Math.max(12, bs), cH = c.clientHeight, cW = c.clientWidth; 
+    
+    while ((c.scrollHeight > cH + 5 || c.scrollWidth > cW + 5) && ts > 12 && s < 60) { 
+        ts *= 0.95; 
+        t.style.fontSize = ts + 'px'; 
+        if (r) r.style.fontSize = ts + 'px'; 
+        s++; 
+        void c.offsetHeight; 
+    } 
+}
 
 function applyDim(html) {
     if (AppState.dimActive && !AppState.isBlank && AppState.currentProjectedType !== 'gallery') {
