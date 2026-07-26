@@ -64,10 +64,47 @@ function projectGalleryImage(id){
     if(AppState.isGalleryMode)renderGalleryGrid();
 }
 
-let requestDB=indexedDB.open("MaranataMediaDB",1);requestDB.onupgradeneeded=e=>{let db=e.target.result;if(!db.objectStoreNames.contains("images"))db.createObjectStore("images",{keyPath:"id"})};requestDB.onsuccess=e=>{AppState.galleryDB=e.target.result;loadGalleryFromDB()};
-function loadGalleryFromDB(){if(!AppState.galleryDB)return;let tx=AppState.galleryDB.transaction("images","readonly");tx.objectStore("images").getAll().onsuccess=e=>{AppState.galleryImages=e.target.result;if(AppState.isGalleryMode)renderGalleryGrid()}}
-function addImagesToGallery(files){if(!files.length)return;Array.from(files).forEach(f=>{let r=new FileReader();r.onload=ev=>{let img={id:'img_'+Date.now()+Math.random().toString(36).substr(2,5),name:f.name,data:ev.target.result};let tx=AppState.galleryDB.transaction("images","readwrite");tx.objectStore("images").add(img);tx.oncomplete=()=>{AppState.galleryImages.push(img);if(AppState.isGalleryMode)renderGalleryGrid()}};r.readAsDataURL(f)});document.getElementById('gallery-upload').value='';showToast(`${files.length} img add`)}
-function removeImageFromGallery(id){if(!confirm("Excluir?"))return;let tx=AppState.galleryDB.transaction("images","readwrite");tx.objectStore("images").delete(id);tx.oncomplete=()=>{AppState.galleryImages=AppState.galleryImages.filter(i=>i.id!==id);if(AppState.currentProjectedType==='gallery'&&AppState.activeGalleryImageId===id)clearProjectionScreen();if(AppState.isGalleryMode)renderGalleryGrid();showToast("Excluída")}}
+let requestDB=indexedDB.open("MaranataMediaDB",1);
+requestDB.onupgradeneeded=e=>{let db=e.target.result;if(!db.objectStoreNames.contains("images"))db.createObjectStore("images",{keyPath:"id"})};
+requestDB.onerror=()=>{showToast("Erro ao abrir banco de imagens local.");};
+requestDB.onsuccess=e=>{AppState.galleryDB=e.target.result;loadGalleryFromDB()};
+
+function loadGalleryFromDB(){
+    if(!AppState.galleryDB)return;
+    let tx=AppState.galleryDB.transaction("images","readonly");
+    tx.onerror=()=>{showToast("Erro ao ler galeria.");};
+    tx.objectStore("images").getAll().onsuccess=e=>{AppState.galleryImages=e.target.result;if(AppState.isGalleryMode)renderGalleryGrid()};
+}
+
+function addImagesToGallery(files){
+    if(!files.length)return;
+    Array.from(files).forEach(f=>{
+        let r=new FileReader();
+        r.onload=ev=>{
+            let img={id:'img_'+Date.now()+Math.random().toString(36).substr(2,5),name:f.name,data:ev.target.result};
+            let tx=AppState.galleryDB.transaction("images","readwrite");
+            tx.onerror=()=>{showToast("Erro ao salvar imagem. Armazenamento cheio?");};
+            tx.objectStore("images").add(img);
+            tx.oncomplete=()=>{AppState.galleryImages.push(img);if(AppState.isGalleryMode)renderGalleryGrid()};
+        };
+        r.readAsDataURL(f);
+    });
+    document.getElementById('gallery-upload').value='';
+    showToast(`${files.length} img add`);
+}
+
+function removeImageFromGallery(id){
+    if(!confirm("Excluir?"))return;
+    let tx=AppState.galleryDB.transaction("images","readwrite");
+    tx.onerror=()=>{showToast("Erro ao excluir imagem.");};
+    tx.objectStore("images").delete(id);
+    tx.oncomplete=()=>{
+        AppState.galleryImages=AppState.galleryImages.filter(i=>i.id!==id);
+        if(AppState.currentProjectedType==='gallery'&&AppState.activeGalleryImageId===id)clearProjectionScreen();
+        if(AppState.isGalleryMode)renderGalleryGrid();
+        showToast("Excluída");
+    };
+}
 
 function openOnlineMediaModal() { document.getElementById('online-media-modal').classList.remove('hidden'); document.getElementById('online-media-modal').classList.add('flex'); document.getElementById('custom-media-url').focus(); updateCustomUrlPreview(); }
 function closeOnlineMediaModal() { document.getElementById('online-media-modal').classList.add('hidden'); document.getElementById('online-media-modal').classList.remove('flex'); }
@@ -136,7 +173,13 @@ function salvarCustomUrlNaGaleria() {
 
     if (AppState.galleryDB) {
         let tx = AppState.galleryDB.transaction("images", "readwrite");
+        tx.onerror = () => { showToast("Erro ao salvar imagem. Armazenamento cheio?"); };
         tx.objectStore("images").add(img);
-        tx.oncomplete = () => { AppState.galleryImages.push(img); if (AppState.isGalleryMode) renderGalleryGrid(); showToast("Salvo na Galeria Local!"); closeOnlineMediaModal(); };
+        tx.oncomplete = () => { 
+            AppState.galleryImages.push(img); 
+            if (AppState.isGalleryMode) renderGalleryGrid(); 
+            showToast("Salvo na Galeria Local!"); 
+            closeOnlineMediaModal(); 
+        };
     }
 }
