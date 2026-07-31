@@ -341,5 +341,20 @@ const bancoAdd = [
     ],
     "pasta": "adicional",
     "formato": "txt"
+  },
+  {
+    "id": "025",
+    "titulo": "Eu Encontrei Um Deus Poderoso",
+    "qtd_slides": 5,
+    "isTextual": true,
+    "slidesText": [
+      "#Eu Encontrei Um Deus Poderoso#\n\nEu encontrei um Deus poderoso\nQue abre o mar pra me fazer passar\nEu encontrei um Deus que me dá plena comunhão\nQue enche de paz meu coração\nDeixando em minha vida, as marcas do seu poder.",
+      "(CORO)\nEu encontrei Jesus o meu Deus\nEu encontrei Jesus Senhor da vida\nNão há nada que ele não possa fazer\nOs milagres prometidos eu já posso ver.",
+      "Este é o meu Deus que em meio a tempestade,\nMe faz cantar, posso nele confiar.\nE quando passando estou por um vale de aflições\nSinto seu amor tão perto\nOuço a sua voz a me dizer, estou aqui.",
+      "(CORO)\nEu encontrei Jesus o meu Deus\nEu encontrei Jesus Senhor da vida\nNão há nada que ele não possa fazer\nOs milagres prometidos eu já posso ver.",
+      "(FINAL)\nQuero louvar-Te meu Jesus\nPois Tu conheces tudo em mim\nNão há nada que Tu não possa fazer\nMinha vida em tuas mãos,\nEis o que eu quero ter."
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
   }
 ];
