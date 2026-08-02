@@ -356,5 +356,65 @@ const bancoAdd = [
     ],
     "pasta": "adicional",
     "formato": "txt"
+  },
+  {
+    "id": "026",
+    "titulo": "Alguém está Agora (À porta do teu Coração)",
+    "qtd_slides": 5,
+    "isTextual": true,
+    "slidesText": [
+      "#Alguém está Agora (À porta do teu Coração)#\n\nAlguém está agora\nÀ porta do teu coração\nE com uma voz tão meiga te diz:\n\"Filho meu, ó quanto eu te amei,\nMeu sangue derramei pra te salvar\"",
+      "Este alguém é Jesus, Ele te ama\nEle te chama e quer te salvar \nJesus está a te esperar, Ele te ama\nEle te chama e quer te salvar",
+      "Jesus está agora\nÀ porta do teu coração (deixa-o entrar)\nDeixa-o entrar (deixa-o viver)\nDeixa-o viver e reinar em teu ser",
+      "Jesus está a te esperar, Ele te ama\nEle te chama e quer te salvar\nJesus está a te esperar, Ele te ama\nEle te chama e quer te salvar\n\\\n(INSTRUMENTOS)",
+      "Jesus está a te esperar, Ele te ama\nEle te chama e quer te salvar\nJesus está a te esperar, Ele te ama\nEle te chama e quer te salvar"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "027",
+    "titulo": "Deus Excelso",
+    "qtd_slides": 4,
+    "isTextual": true,
+    "slidesText": [
+      "#Deus Excelso#\n\nO meu Deus é dono de todo poder\nAbriu o mar e fez o povo passar \nE no deserto fez cair o maná\nO meu Deus fez o cego voltar a ver\nO paralítico se levantar\nE é o Deus que agora quer operar.",
+      "És o Deus excelso o Deus criador\nSanto, Santo Oleiro Deus de paz e perdão\nEle é o Alfa e o Ômega, Princípio e o Fim\nEsse é o meu Deus que fez a terra existir.\nDeus que me amou primeiro antes de eu nascer\nQue te ama também e quer falar com você\nEle é o grande EU SOU o Deus El Shaddai\nMaravilhoso Deus Excelso é o Senhor.",
+      "O meu Deus cuida da minha família \nAbre porta onde não há saída\nMe ensina a perseverar.\nO meu Deus nunca desampara os seus servos\nNa fornalha Ele está presente\nNa batalha Ele dá vitória\nO meu Deus cumpre as suas promessas \nPorque é Fiel, sim é Fiel.",
+      "(bis)\nÉs o Deus excelso o Deus criador\nSanto, Santo Oleiro Deus de paz e perdão\nEle é o Alfa e o Ômega, Princípio e o Fim\nEsse é o meu Deus que fez a terra existir.\nDeus que me amou primeiro antes de eu nascer\nQue te ama também e quer falar com você\nEle é o grande EU SOU o Deus El Shaddai\nMaravilhoso Deus Excelso é o Senhor.\n\\\n(FINAL)\nA DEUS SEJA O LOUVOR"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "028",
+    "titulo": "Aos Teus Pés Senhor",
+    "qtd_slides": 3,
+    "isTextual": true,
+    "slidesText": [
+      "#Aos Teus Pés Senhor#\n\nQuando me coloco aos Teus pés Senhor\nSuplicando a Ti ó Pai que ouça a minha oração\nToma ó Deus minha vida em tuas mãos\nPois confio em ti, faz em mim teu querer.",
+      "(CORO)\nOuça, estou junto a ti meu filho amado\nE não há nada que Eu não possa fazer\nPor te amar Eu morri numa cruz, mas vivo Eu estou\nBasta crer e em mim confiar\n\\\n(INSTRUMENTOS)",
+      "(FINAL)\nPor te amar Eu morri numa cruz, mas vivo Eu estou\nBasta crer e em Mim Confiar!\nBasta Somente crer, e sua vida a Mim confiar!"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "029",
+    "titulo": "Vivo Por Fé",
+    "qtd_slides": 8,
+    "isTextual": true,
+    "slidesText": [
+      "#Vivo Por Fé#\n\nNão tenho cuidado, não tenho temor\nDo que me espera aqui\nConfio somente em meu Salvador\nE sei que ele cuida de mim",
+      "(CORO)\nVivo por fé, em meu Salvador\nNão temerei, me guarda o Senhor\nNas aflições, ao meu lado estará\nSe vivo por fé, ele me susterá",
+      "Eu sei que tormentas virão me abalar\nO brilho do Sol faltará\nAmigos também poderão me deixar\nJesus sempre me susterá",
+      "(CORO)\nVivo por fé, em meu Salvador\nNão temerei, me guarda o Senhor\nNas aflições, ao meu lado estará\nSe vivo por fé, ele me susterá",
+      "Eu sei que tormentas virão me abalar\nO brilho do Sol faltará\nAmigos também poderão me deixar\nJesus sempre me susterá",
+      "(CORO)\nVivo por fé, em meu Salvador\nNão temerei, me guarda o Senhor\nNas aflições, ao meu lado estará\nSe vivo por fé, ele me susterá",
+      "Um dia virá outra vez o Senhor\nE ao céu Ele me levará\nAli cessarão a tristeza e a dor\nPois Deus tudo dominará",
+      "(CORO)\nVivo por fé, em meu Salvador\nNão temerei, me guarda o Senhor\nNas aflições, ao meu lado estará\nSe vivo por fé, ele me susterá"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
   }
 ];
