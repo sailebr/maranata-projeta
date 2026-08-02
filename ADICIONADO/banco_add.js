@@ -188,10 +188,10 @@ const bancoAdd = [
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
-      "#Quem irá?#\n\nQuem irá? Quem irá? \nLevar a preciosa semente?  (bis)",
-      "Aquele que leva a preciosa semente\nAndando e chorando\nVoltará, sim, com alegria\nTrazendo consigo os seus molhos  (bis)",
-      "Eu ire, sim, irei \nLevar a Palavra de Deus  (bis)",
-      "Aquele que leva a preciosa semente\nAndando e chorando\nVoltará, sim, com alegria\nTrazendo consigo os seus molhos (3x)"
+      "#Quem irá?#\n\n(bis)\nQuem irá? Quem irá?\nLevar a preciosa semente?",
+      "Aquele que leva a preciosa semente\nAndando e chorando,\nVoltará, sim, com alegria\n\\\nTrazendo consigo os seus molhos (bis)",
+      "(bis)\nEu irei, sim, irei\nLevar a Palavra de Deus",
+      "Aquele que leva a preciosa semente\nAndando e chorando,\nVoltará, sim, com alegria\n\\\nTrazendo consigo os seus molhos (3x)"
     ],
     "pasta": "adicional",
     "formato": "txt"
