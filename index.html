@@ -127,13 +127,15 @@
             <div class="bg-slate-900/60 border border-slate-800 rounded-xl flex-1 flex flex-col min-h-0 overflow-hidden relative">
                 <div class="flex justify-between items-center bg-slate-800/40 border-b border-slate-800 p-1.5 shrink-0">
                     <div class="flex gap-2">
-                        <button id="tab-setlist-btn" onclick="switchSideTab('setlist')" tabindex="-1" class="text-[10px] font-black uppercase text-indigo-400 px-2 py-0.5 rounded bg-slate-900"><i class="fa-regular fa-list-alt mr-1"></i> Fila de Projeção</button>
+                        <button id="tab-setlist-btn" onclick="switchSideTab('setlist')" tabindex="-1" class="text-[10px] font-black uppercase text-indigo-400 px-2 py-0.5 rounded bg-slate-900"><i class="fa-regular fa-list-alt mr-1"></i> Fila</button>
                         <button id="tab-history-btn" onclick="switchSideTab('history')" tabindex="-1" class="text-[10px] font-black uppercase text-slate-500 px-2 py-0.5 rounded hover:bg-slate-800 transition"><i class="fa-solid fa-clock-rotate-left mr-1"></i> Histórico</button>
+                        <button id="tab-added-btn" onclick="switchSideTab('added')" tabindex="-1" class="text-[10px] font-black uppercase text-slate-500 px-2 py-0.5 rounded hover:bg-slate-800 transition"><i class="fa-solid fa-folder-plus mr-1"></i> Adicionados</button>
                     </div>
                     <button onclick="clearSetlistOnly()" tabindex="-1" class="text-[9px] font-bold text-slate-500 hover:text-red-400 transition bg-slate-950 px-2 py-0.5 rounded border border-slate-800"><i class="fa-solid fa-trash-can mr-1"></i>Limpar Fila</button>
                 </div>
                 <div id="setlist-container" class="flex-1 overflow-y-auto p-1.5 space-y-1"></div>
                 <div id="history-container" class="hidden flex-1 overflow-y-auto p-1.5 space-y-1"></div>
+                <div id="added-container" class="hidden flex-1 overflow-y-auto p-1.5 space-y-1"></div>
             </div>
 
             <div class="flex gap-1 items-center bg-slate-900/80 border border-slate-800 rounded-lg p-1 shrink-0">
@@ -171,7 +173,7 @@
     </main>
 </div>
 
-<div id="temp-hymn-modal" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center">
+<div id="temp-hymn-modal" role="dialog" aria-modal="true" aria-labelledby="temp-modal-title" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-lg rounded-2xl p-4 max-h-[95vh] overflow-auto">
         <div class="flex justify-between items-center mb-4">
             <h3 class="text-white font-black text-sm"><i class="fa-solid fa-clock mr-2 text-emerald-400"></i> <span id="temp-modal-title">Novo Louvor Temporário</span></h3>
@@ -189,9 +191,9 @@
     </div>
 </div>
 
-<div id="countdown-modal" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center p-4">
+<div id="countdown-modal" role="dialog" aria-modal="true" aria-labelledby="countdown-modal-title" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-xs rounded-2xl p-6 text-center shadow-2xl">
-        <h3 class="text-white font-black text-base mb-2"><i class="fa-solid fa-hourglass-half text-amber-400 mr-2"></i> Cronômetro do Culto</h3>
+        <h3 id="countdown-modal-title" class="text-white font-black text-base mb-2"><i class="fa-solid fa-hourglass-half text-amber-400 mr-2"></i> Cronômetro do Culto</h3>
         <p class="text-slate-400 text-[10px] mb-4">Digite a hora que o culto vai iniciar (Formato 24h).</p>
         <input type="time" id="countdown-input" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-center text-lg text-white mb-4" value="19:30">
         <div class="flex gap-2">
@@ -201,10 +203,10 @@
     </div>
 </div>
 
-<div id="online-media-modal" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center p-4">
+<div id="online-media-modal" role="dialog" aria-modal="true" aria-labelledby="online-media-title" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-2xl rounded-2xl p-5 shadow-2xl flex flex-col gap-4">
         <div class="flex justify-between items-center pb-3 border-b border-slate-800 shrink-0">
-            <h3 class="text-white font-black text-sm flex items-center gap-2">
+            <h3 id="online-media-title" class="text-white font-black text-sm flex items-center gap-2">
                 <i class="fa-solid fa-link text-indigo-400"></i>
                 <span>Adicionar Mídia por Link (Imagem, Vídeo ou YouTube)</span>
             </h3>
@@ -252,10 +254,10 @@
     </div>
 </div>
 
-<div id="help-modal" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center">
+<div id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-modal-title" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl p-5 shadow-2xl">
         <div class="flex justify-between items-center mb-4">
-            <h3 class="text-white font-black text-sm uppercase"><i class="fa-solid fa-keyboard text-indigo-400 mr-2"></i> Guia Rápido de Atalhos</h3>
+            <h3 id="help-modal-title" class="text-white font-black text-sm uppercase"><i class="fa-solid fa-keyboard text-indigo-400 mr-2"></i> Guia Rápido de Atalhos</h3>
             <button onclick="closeHelpModal()" class="text-slate-500 hover:text-white transition"><i class="fa-solid fa-times text-lg"></i></button>
         </div>
         <div class="space-y-2">
