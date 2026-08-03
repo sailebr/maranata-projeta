@@ -416,5 +416,19 @@ const bancoAdd = [
     ],
     "pasta": "adicional",
     "formato": "txt"
+  },
+  {
+    "id": "030",
+    "titulo": "O Clamor pelo Sangue de Jesus",
+    "qtd_slides": 4,
+    "isTextual": true,
+    "slidesText": [
+      "#O Clamor pelo Sangue de Jesus#\n\nÓ meu Senhor, meu Deus prostrado\nEstou em tua presença,\nClamando o poder do sangue de Jesus\nSobre mim.",
+      "Suplico ó Deus de todo o coração\nO sangue que Jesus na cruz verteu\nPara salvar e libertar aquele que clama.",
+      "CLAMO (Varões)\n\\CLAMO AGORA POR ESSE SANGUE\nVem limpar as minhas\nVestes vem libertar.",
+      "AGORA (Varões)\n\\Ó MEU SENHOR EM\nCOMUNHÃO ESTOU\nPRONTO PARA TE\nEXALTAR E TE ADORAR SENHOR."
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
   }
 ];
