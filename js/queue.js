@@ -1,16 +1,27 @@
 let countdownInterval = null;
 
 function switchSideTab(t) {
-    let sb = document.getElementById('tab-setlist-btn'), hb = document.getElementById('tab-history-btn');
-    let sc = document.getElementById('setlist-container'), hc = document.getElementById('history-container');
+    let sb = document.getElementById('tab-setlist-btn'), hb = document.getElementById('tab-history-btn'), ab = document.getElementById('tab-added-btn');
+    let sc = document.getElementById('setlist-container'), hc = document.getElementById('history-container'), ac = document.getElementById('added-container');
+    
+    sb.className = "text-[10px] font-black uppercase text-slate-500 px-2 py-0.5 rounded hover:bg-slate-800 transition";
+    hb.className = "text-[10px] font-black uppercase text-slate-500 px-2 py-0.5 rounded hover:bg-slate-800 transition";
+    ab.className = "text-[10px] font-black uppercase text-slate-500 px-2 py-0.5 rounded hover:bg-slate-800 transition";
+    sc.classList.add('hidden');
+    hc.classList.add('hidden');
+    ac.classList.add('hidden');
+
     if (t === 'setlist') {
         sb.className = "text-[10px] font-black uppercase text-indigo-400 px-2 py-0.5 rounded bg-slate-900";
-        hb.className = "text-[10px] font-black uppercase text-slate-500 px-2 py-0.5 rounded hover:bg-slate-800 transition";
-        sc.classList.remove('hidden'); hc.classList.add('hidden');
-    } else {
+        sc.classList.remove('hidden');
+    } else if (t === 'history') {
         hb.className = "text-[10px] font-black uppercase text-indigo-400 px-2 py-0.5 rounded bg-slate-900";
-        sb.className = "text-[10px] font-black uppercase text-slate-500 px-2 py-0.5 rounded hover:bg-slate-800 transition";
-        hc.classList.remove('hidden'); sc.classList.add('hidden'); renderHistory();
+        hc.classList.remove('hidden');
+        renderHistory();
+    } else if (t === 'added') {
+        ab.className = "text-[10px] font-black uppercase text-indigo-400 px-2 py-0.5 rounded bg-slate-900";
+        ac.classList.remove('hidden');
+        renderAddedHymns();
     }
 }
 
@@ -53,6 +64,35 @@ function renderHistory() {
     });
 }
 
+function renderAddedHymns() {
+    let c = document.getElementById('added-container');
+    let added = AppState.activeHymns.filter(h => h.library === 'adicionado');
+    if (!added.length) { c.innerHTML = '<div class="text-center text-slate-600 text-[9px] py-2">Nenhum louvor adicionado.</div>'; return; }
+    
+    c.innerHTML = '';
+    added.forEach(h => {
+        let d = document.createElement('div');
+        d.className = "history-item bg-slate-800/30 hover:bg-slate-700/60 rounded flex justify-between items-center px-1.5 py-1 cursor-pointer border border-transparent mb-0.5";
+        
+        if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.db_key === h.db_key) {
+            d.classList.add('bg-indigo-900/40', 'border-indigo-500/50');
+        }
+        
+        d.onclick = () => {
+            addToSetlist(h.db_key);
+        };
+        
+        d.ondblclick = () => {
+            if (AppState.isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; }
+            selectHymnFromSetlist(h.db_key);
+        };
+        
+        let ic = '<i class="fa-solid fa-music text-slate-500 mr-2 text-[10px]"></i>';
+        d.innerHTML = `<div class="flex-1 flex items-center overflow-hidden text-slate-400 pointer-events-none">${ic}<span class="text-[9px] font-bold uppercase truncate">${escapeHtml(h.title)}</span></div>`;
+        c.appendChild(d);
+    });
+}
+
 function clearSetlistOnly() { AppState.setlist = []; saveSetlist(); renderSetlist(); AppState.selectedQueueItem = null; showToast("Fila limpa"); }
 
 function clearProjectionScreen() {
@@ -65,7 +105,7 @@ function clearProjectionScreen() {
     if (b && !b.classList.contains('hidden')) {
         document.getElementById('bible-fast-search').value = ''; document.getElementById('bible-book').value = ''; document.getElementById('bible-chapter').innerHTML = '<option value="">Capítulo</option>'; document.getElementById('bible-chapter').value = ''; document.getElementById('bible-verse-select').innerHTML = '<option value="">Ir Para</option>'; document.getElementById('label-chapter').innerText = 'Capítulo'; document.getElementById('label-verse').innerText = 'Versículo'; renderBibleBookList(); document.getElementById('bible-fast-search').focus();
     }
-    AppState.isBlank = false; updateButtonsUI(); showDefaultMessage(); projectSlide(); renderHistory(); showToast("Tela limpa");
+    AppState.isBlank = false; updateButtonsUI(); showDefaultMessage(); projectSlide(); renderHistory(); renderAddedHymns(); showToast("Tela limpa");
 }
 
 const saveSetlist = () => localStorage.setItem('maranata_img_setlist', JSON.stringify(AppState.setlist));
