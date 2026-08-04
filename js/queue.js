@@ -39,7 +39,7 @@ function renderHistory() {
     let c = document.getElementById('history-container');
     if (!AppState.recentHistory.length) { c.innerHTML = '<div class="text-center text-slate-600 text-[9px] py-2">Histórico vazio</div>'; return; }
     c.innerHTML = '';
-    AppState.recentHistory.forEach(i => {
+    AppState.recentHistory.forEach((i, idx) => {
         let d = document.createElement('div');
         d.className = "history-item bg-slate-800/30 hover:bg-slate-700/60 rounded flex justify-between items-center px-1.5 py-1 cursor-pointer border border-transparent mb-0.5";
         if (AppState.selectedQueueItem && ((i.type === 'bible' && i.reference === AppState.selectedQueueItem.reference) || (i.type !== 'bible' && i.db_key === AppState.selectedQueueItem.db_key))) d.classList.add('queue-selected');
@@ -59,7 +59,7 @@ function renderHistory() {
         d.ondblclick = (e) => { if (e.target.closest('button')) return; clearTimeout(t); handleItemProjection(i); };
         
         let ic = i.type === 'bible' ? '<i class="fa-solid fa-book-bible text-slate-500 mr-2 text-[10px]"></i>' : (i.type === 'gallery' ? '<i class="fa-regular fa-image text-slate-500 mr-2 text-[10px]"></i>' : '<i class="fa-solid fa-music text-slate-500 mr-2 text-[10px]"></i>');
-        d.innerHTML = `<div class="flex-1 flex items-center overflow-hidden text-slate-400 pointer-events-none">${ic}<span class="text-[9px] font-bold uppercase truncate">${escapeHtml(i.title)}</span></div>`;
+        d.innerHTML = `<div class="flex-1 flex items-center overflow-hidden text-slate-400 pointer-events-none">${ic}<span class="text-[9px] font-bold uppercase truncate">${escapeHtml(i.title)}</span></div><span class="text-[9px] text-slate-500 ml-2">${idx + 1}</span>`;
         c.appendChild(d);
     });
 }
@@ -67,10 +67,17 @@ function renderHistory() {
 function renderAddedHymns() {
     let c = document.getElementById('added-container');
     let added = AppState.activeHymns.filter(h => h.library === 'adicionado');
+    
+    added.sort((a, b) => {
+        let valA = parseInt(String(a.id).replace(/\D/g, '')) || 0;
+        let valB = parseInt(String(b.id).replace(/\D/g, '')) || 0;
+        return valB - valA; 
+    });
+
     if (!added.length) { c.innerHTML = '<div class="text-center text-slate-600 text-[9px] py-2">Nenhum louvor adicionado.</div>'; return; }
     
     c.innerHTML = '';
-    added.forEach(h => {
+    added.forEach((h, idx) => {
         let d = document.createElement('div');
         d.className = "history-item bg-slate-800/30 hover:bg-slate-700/60 rounded flex justify-between items-center px-1.5 py-1 cursor-pointer border border-transparent mb-0.5";
         
@@ -79,16 +86,15 @@ function renderAddedHymns() {
         }
         
         d.onclick = () => {
-            addToSetlist(h.db_key);
+            previewHymn(h.db_key);
         };
         
         d.ondblclick = () => {
-            if (AppState.isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; }
-            selectHymnFromSetlist(h.db_key);
+            addToSetlist(h.db_key);
         };
         
         let ic = '<i class="fa-solid fa-music text-slate-500 mr-2 text-[10px]"></i>';
-        d.innerHTML = `<div class="flex-1 flex items-center overflow-hidden text-slate-400 pointer-events-none">${ic}<span class="text-[9px] font-bold uppercase truncate">${escapeHtml(h.title)}</span></div>`;
+        d.innerHTML = `<div class="flex-1 flex items-center overflow-hidden text-slate-400 pointer-events-none">${ic}<span class="text-[9px] font-bold uppercase truncate">${escapeHtml(h.title)}</span></div><span class="text-[9px] text-slate-500 ml-2">${idx + 1}</span>`;
         c.appendChild(d);
     });
 }
