@@ -1,4 +1,7 @@
 let countdownInterval = null;
+let addedRenderQueue = [];
+let addedRenderIndex = 0;
+const ADDED_PER_PAGE = 30;
 
 function switchSideTab(t) {
     let sb = document.getElementById('tab-setlist-btn'), hb = document.getElementById('tab-history-btn'), ab = document.getElementById('tab-added-btn');
@@ -66,18 +69,39 @@ function renderHistory() {
 
 function renderAddedHymns() {
     let c = document.getElementById('added-container');
-    let added = AppState.activeHymns.filter(h => h.library === 'adicionado');
+    addedRenderQueue = AppState.activeHymns.filter(h => h.library === 'adicionado');
     
-    added.sort((a, b) => {
+    addedRenderQueue.sort((a, b) => {
         let valA = parseInt(String(a.id).replace(/\D/g, '')) || 0;
         let valB = parseInt(String(b.id).replace(/\D/g, '')) || 0;
         return valB - valA; 
     });
 
-    if (!added.length) { c.innerHTML = '<div class="text-center text-slate-600 text-[9px] py-2">Nenhum louvor adicionado.</div>'; return; }
+    if (!addedRenderQueue.length) { 
+        c.innerHTML = '<div class="text-center text-slate-600 text-[9px] py-2">Nenhum louvor adicionado.</div>'; 
+        return; 
+    }
     
     c.innerHTML = '';
-    added.forEach((h, idx) => {
+    c.removeEventListener('scroll', handleAddedScroll);
+    c.addEventListener('scroll', handleAddedScroll);
+    addedRenderIndex = 0;
+    renderNextAddedBatch();
+}
+
+function handleAddedScroll(e) {
+    let c = e.target;
+    if (c.scrollTop + c.clientHeight >= c.scrollHeight - 50) renderNextAddedBatch();
+}
+
+function renderNextAddedBatch() {
+    if (addedRenderIndex >= addedRenderQueue.length) return; 
+    let c = document.getElementById('added-container');
+    let f = document.createDocumentFragment();
+    let e = Math.min(addedRenderIndex + ADDED_PER_PAGE, addedRenderQueue.length);
+    
+    for (let i = addedRenderIndex; i < e; i++) {
+        let h = addedRenderQueue[i];
         let d = document.createElement('div');
         d.className = "history-item bg-slate-800/30 hover:bg-slate-700/60 rounded flex justify-between items-center px-1.5 py-1 cursor-pointer border border-transparent mb-0.5";
         
@@ -94,9 +118,11 @@ function renderAddedHymns() {
         };
         
         let ic = '<i class="fa-solid fa-music text-slate-500 mr-2 text-[10px]"></i>';
-        d.innerHTML = `<div class="flex-1 flex items-center overflow-hidden text-slate-400 pointer-events-none">${ic}<span class="text-[9px] font-bold uppercase truncate">${escapeHtml(h.title)}</span></div><span class="text-[9px] text-slate-500 ml-2">${idx + 1}</span>`;
-        c.appendChild(d);
-    });
+        d.innerHTML = `<div class="flex-1 flex items-center overflow-hidden text-slate-400 pointer-events-none">${ic}<span class="text-[9px] font-bold uppercase truncate">${escapeHtml(h.title)}</span></div><span class="text-[9px] text-slate-500 ml-2">${i + 1}</span>`;
+        f.appendChild(d);
+    }
+    c.appendChild(f);
+    addedRenderIndex = e;
 }
 
 function clearSetlistOnly() { AppState.setlist = []; saveSetlist(); renderSetlist(); AppState.selectedQueueItem = null; showToast("Fila limpa"); }
