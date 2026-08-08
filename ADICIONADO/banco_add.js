@@ -430,5 +430,19 @@ const bancoAdd = [
     ],
     "pasta": "adicional",
     "formato": "txt"
+  },
+  {
+    "id": "031",
+    "titulo": "A Deus Louvai",
+    "qtd_slides": 4,
+    "isTextual": true,
+    "slidesText": [
+      "#A Deus Louvai#\n\n(CANTAR 2X)\nA DEUS LOUVAI COM GRATIDÃO!\nLOUVAI POR SUA SALVAÇÃO!\nLOUVAI PORQUE ELE NOS DEU O SEU FILHO JESUS!",
+      "(CANTAR 2X)\nE DIGA AO FRACO: \"FORTE SOU!\"\nDIGA AO POBRE: \"RICO ESTOU!\"\nPOR TUDO O QUE, POR MIM JESUS FEZ NA CRUZ.",
+      "(CANTAR 2X)\nA DEUS LOUVAI COM GRATIDÃO!\nLOUVAI POR SUA SALVAÇÃO!\nLOUVAI PORQUE ELE NOS DEU O SEU FILHO JESUS!",
+      "(CANTAR 2X)\nE DIGA AO FRACO: \"FORTE SOU!\"\nDIGA AO POBRE: \"RICO ESTOU!\"\nPOR TUDO O QUE, POR MIM JESUS FEZ NA CRUZ.\n\\\n(FINAL)\nLOUVAI!"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
   }
 ];
