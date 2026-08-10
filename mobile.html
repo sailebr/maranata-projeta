@@ -9,6 +9,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
     <style>
         * { -webkit-tap-highlight-color: transparent; }
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
         body {
             font-family: 'Inter', sans-serif;
             background: #050811;
@@ -16,8 +21,9 @@
             user-select: none;
             -webkit-user-select: none;
             overflow: hidden;
-            height: 100vh;
             width: 100vw;
+            display: flex;
+            flex-direction: column;
         }
         .lyric-text { font-weight: 700; line-height: 1.6; }
         ::-webkit-scrollbar { width: 3px; height: 3px; }
@@ -67,19 +73,26 @@
         /* Botão Flutuante (FAB) */
         .fab-float {
             position: fixed;
-            bottom: 75px;
+            bottom: 75px; /* Fica acima da nav bar */
             right: 15px;
             z-index: 40;
             transition: all 0.3s;
             transform: scale(0);
         }
         .fab-float.show { transform: scale(1); }
+        
+        /* Main container ajustado para não esconder a nav bar */
+        main.module-view {
+            flex: 1 1 0%;
+            min-height: 0;
+            overflow: hidden;
+        }
     </style>
 </head>
-<body class="flex flex-col h-full">
+<body>
 
     <!-- MÓDULO 1: BUSCA -->
-    <div id="view-search" class="flex flex-col flex-1 h-full overflow-hidden">
+    <div id="view-search" class="module-view flex flex-col overflow-hidden">
         <header class="bg-slate-950 border-b border-slate-900 p-3 shrink-0">
             <div class="flex items-center gap-2 mb-2">
                 <div class="bg-indigo-700 p-1.5 rounded-lg text-white text-xs"><i class="fa-solid fa-book-open"></i></div>
@@ -100,16 +113,16 @@
                 <i class="fa-solid fa-magnifying-glass absolute left-3 top-3.5 text-slate-500 text-xs"></i>
             </div>
         </header>
-        <main id="hymns-list" class="flex-1 overflow-y-auto p-2 space-y-1.5">
+        <div id="hymns-list" class="flex-1 overflow-y-auto p-2 space-y-1.5">
             <div class="flex flex-col items-center justify-center h-full">
                 <div class="loading-spinner"></div>
                 <p class="text-slate-500 text-xs mt-4">Carregando louvores...</p>
             </div>
-        </main>
+        </div>
     </div>
 
     <!-- MÓDULO 2: GESTÃO DA LISTA -->
-    <div id="view-culto" class="hidden flex-col flex-1 h-full overflow-hidden">
+    <div id="view-culto" class="module-view hidden flex-col overflow-hidden">
         <header class="bg-slate-950 border-b border-slate-900 p-3 shrink-0">
             <div class="flex justify-between items-center mb-2">
                 <h1 class="text-sm font-black tracking-widest text-white leading-none">ESCALA DE LOUVORES</h1>
@@ -135,7 +148,7 @@
         </div>
     </div>
 
-    <!-- MÓDULO LETRA -->
+    <!-- MÓDULO LETRA (Overlay) -->
     <div id="view-lyric" class="hidden fixed inset-0 bg-slate-950 z-50 flex flex-col h-full overflow-hidden">
         <header class="bg-slate-900 border-b border-slate-800 p-3 flex items-center justify-between shrink-0">
             <button onclick="closeLyricView()" class="text-indigo-400 font-bold text-xs flex items-center gap-1 bg-slate-950 px-3 py-2 rounded-lg border border-slate-800 active:bg-slate-800">
@@ -161,7 +174,7 @@
         </div>
     </div>
 
-    <!-- MÓDULO PREVIEW -->
+    <!-- MÓDULO PREVIEW (Overlay) -->
     <div id="view-preview" class="hidden fixed inset-0 bg-[#050811] z-[60] flex flex-col items-center justify-center p-4 overflow-y-auto">
         <div class="preview-canvas-wrap w-full max-w-2xl p-4 bg-slate-900/40 backdrop-blur-sm">
             <canvas id="preview-canvas" class="w-full h-auto rounded-xl shadow-2xl border border-slate-700/50"></canvas>
@@ -187,8 +200,8 @@
         </button>
     </div>
 
-    <!-- NAVEGAÇÃO INFERIOR -->
-    <nav class="bg-slate-950 border-t border-slate-800 flex justify-around items-center shrink-0 h-14">
+    <!-- NAVEGAÇÃO INFERIOR (Sempre Visível) -->
+    <nav class="bg-slate-950 border-t border-slate-800 flex justify-around items-center shrink-0 h-14 z-30">
         <button onclick="showView('search')" id="nav-search" class="nav-btn active flex flex-col items-center justify-center h-full w-1/2 text-[10px] uppercase font-bold">
             <i class="fa-solid fa-magnifying-glass text-base mb-0.5"></i> Buscar
         </button>
@@ -459,7 +472,6 @@
                 }
             }
 
-            // CORREÇÃO PRINCIPAL AQUI: Adiciona e atualiza o botão na hora
             function addToCultoList(dbKey, btnElement) {
                 let h = activeHymns.find(h => h.db_key === dbKey);
                 if (!h) return;
@@ -467,17 +479,14 @@
                 
                 cultoList.push(h);
                 
-                // Atualiza o visual do botão clicado imediatamente
                 if (btnElement) {
                     btnElement.classList.remove('bg-slate-800');
                     btnElement.classList.add('badge-added');
                     btnElement.innerHTML = `<i class="fa-solid fa-check text-xs text-emerald-400"></i>`;
                 }
                 
-                // Feedback vibratório (se suportado)
                 if (navigator.vibrate) navigator.vibrate(50);
                 
-                // Atualiza contagem e mostra botão flutuante
                 updateCultoCount();
                 let fab = document.getElementById('fab-gestao');
                 fab.classList.add('show');
@@ -504,7 +513,7 @@
             function removeFromCultoList(dbKey) {
                 cultoList = cultoList.filter(item => item.db_key !== dbKey);
                 renderCultoList();
-                renderHymnsList(currentHymnsRenderQueue); // Atualiza a lista de busca para remover o check
+                renderHymnsList(currentHymnsRenderQueue); 
                 updateCultoCount();
             }
 
