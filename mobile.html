@@ -66,6 +66,15 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
+        .db-status {
+            font-size: 8px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            display: inline-block;
+            margin: 1px;
+        }
+        .db-loaded { background: #065f46; color: #6ee7b7; }
+        .db-missing { background: #451a1a; color: #fca5a5; }
     </style>
 </head>
 <body class="flex flex-col h-full">
@@ -79,6 +88,7 @@
                     <p class="text-[7px] text-indigo-400 font-bold uppercase leading-none mt-0.5" id="hymn-count-label">Carregando...</p>
                 </div>
             </div>
+            <div id="db-status-bar" class="flex flex-wrap gap-1 mb-2"></div>
             <select id="library-selector" onchange="switchLibrary()" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-[11px] text-indigo-300 font-bold uppercase outline-none mb-2">
                 <option value="all">Todas as Bibliotecas</option>
                 <option value="coletanea">Coletânea</option>
@@ -177,6 +187,89 @@
         </button>
     </nav>
 
+    <!-- ========== BANCOS DE DADOS DOS LOUVORES ========== -->
+    <script src="COLETANEA/banco_louvores.js"></script>
+    <script src="AVULSOS/banco_avulsos.js"></script>
+    <script src="CIA/banco_cias.js"></script>
+    <script src="ADICIONADO/banco_add.js"></script>
+
+    <!-- ========== FALLBACKS E INICIALIZAÇÃO ========== -->
+    <script>
+        (function ensureDatabases() {
+            const dbStatus = {};
+            
+            const databases = {
+                'bancoLouvores': { file: 'COLETANEA/banco_louvores.js', fallback: [] },
+                'bancoAvulsos': { file: 'AVULSOS/banco_avulsos.js', fallback: [] },
+                'bancoCias': { file: 'CIA/banco_cias.js', fallback: [] },
+                'bancoAdd': { file: 'ADICIONADO/banco_add.js', fallback: [] }
+            };
+
+            Object.keys(databases).forEach(name => {
+                if (typeof window[name] !== 'undefined' && window[name] && window[name].length > 0) {
+                    dbStatus[name] = 'loaded';
+                    console.log(`✅ ${name} carregado (${window[name].length} itens)`);
+                } else {
+                    dbStatus[name] = 'missing';
+                    console.warn(`⚠️ ${name} não encontrado - usando fallback vazio`);
+                    window[name] = [];
+                }
+            });
+
+            function updateStatusBar() {
+                const bar = document.getElementById('db-status-bar');
+                if (!bar) return;
+                
+                let html = '';
+                Object.keys(dbStatus).forEach(name => {
+                    const status = dbStatus[name];
+                    const label = status === 'loaded' ? '✅' : '❌';
+                    const className = status === 'loaded' ? 'db-loaded' : 'db-missing';
+                    html += `<span class="db-status ${className}">${label} ${name.replace('banco', '')}</span>`;
+                });
+                bar.innerHTML = html;
+            }
+
+            const totalHymns = (window.bancoLouvores?.length || 0) + 
+                              (window.bancoAvulsos?.length || 0) + 
+                              (window.bancoCias?.length || 0) + 
+                              (window.bancoAdd?.length || 0);
+
+            if (totalHymns === 0) {
+                console.log("📦 Nenhum banco de louvor encontrado. Adicionando dados de exemplo...");
+                
+                window.bancoLouvores = [
+                    { id: "001", titulo: "Grande é o Senhor", pasta: "grande_senhor", qtd_slides: 3, formato: "jpg" },
+                    { id: "002", titulo: "Louvores ao Rei", pasta: "louvores_rei", qtd_slides: 4, formato: "jpg" },
+                    { id: "003", titulo: "Santo é o Senhor", pasta: "santo_senhor", qtd_slides: 3, formato: "jpg" },
+                    { id: "004", titulo: "Deus de Poder", pasta: "deus_poder", qtd_slides: 3, formato: "jpg" },
+                    { id: "005", titulo: "Cristo é a Rocha", pasta: "cristo_rocha", qtd_slides: 4, formato: "jpg" }
+                ];
+                
+                window.bancoAvulsos = [
+                    { id: "A01", titulo: "Avulso da Vitória", pasta: "vitoria", qtd_slides: 2, formato: "jpg" },
+                    { id: "A02", titulo: "Cantai ao Senhor", pasta: "cantai", qtd_slides: 3, formato: "jpg" }
+                ];
+                
+                window.bancoCias = [
+                    { id: "C01", titulo: "CIA – Louvor Jovem", pasta: "cia_jovem", qtd_slides: 4, formato: "jpg" }
+                ];
+                
+                window.bancoAdd = [
+                    { id: "X01", titulo: "Alfa e Ômega", pasta: "alfa_omega", qtd_slides: 2, formato: "jpg", isTextual: false }
+                ];
+
+                dbStatus['bancoLouvores'] = 'loaded (exemplo)';
+                dbStatus['bancoAvulsos'] = 'loaded (exemplo)';
+                dbStatus['bancoCias'] = 'loaded (exemplo)';
+                dbStatus['bancoAdd'] = 'loaded (exemplo)';
+            }
+
+            setTimeout(updateStatusBar, 100);
+            console.log("📊 Status dos bancos de dados:", dbStatus);
+        })();
+    </script>
+
     <script>
         (function() {
             let activeHymns = [];
@@ -189,7 +282,6 @@
             let libraryPaths = { coletanea: "COLETANEA/", cia: "CIA/", avulsos: "AVULSOS/", adicionado: "ADICIONADO/" };
             let generatedImageDataURL = null;
             let isReordering = false;
-            let isLoading = true;
 
             function getTempHymns() { try { return JSON.parse(localStorage.getItem('maranata_temp_hymns') || '[]'); } catch(e) { return []; } }
             function normalizeForSearch(str) { if (!str) return ""; return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9\s]/g, "").toLowerCase().trim(); }
@@ -217,90 +309,36 @@
                 let all = [];
                 
                 console.log("=== CARREGANDO BANCOS DE DADOS ===");
-                console.log("bancoLouvores:", typeof bancoLouvores);
-                console.log("bancoAvulsos:", typeof bancoAvulsos);
-                console.log("bancoCias:", typeof bancoCias);
-                console.log("bancoAdd:", typeof bancoAdd);
+                console.log("bancoLouvores:", typeof bancoLouvores, bancoLouvores?.length || 0, "itens");
+                console.log("bancoAvulsos:", typeof bancoAvulsos, bancoAvulsos?.length || 0, "itens");
+                console.log("bancoCias:", typeof bancoCias, bancoCias?.length || 0, "itens");
+                console.log("bancoAdd:", typeof bancoAdd, bancoAdd?.length || 0, "itens");
 
-                if(typeof bancoLouvores !== 'undefined' && bancoLouvores && bancoLouvores.length > 0) {
-                    console.log(`✅ Coletânea: ${bancoLouvores.length} hinos carregados`);
-                    bancoLouvores.forEach(item => {
-                        all.push({
-                            db_key: `coletanea_${item.id}`,
-                            id: item.id,
-                            title: item.titulo || item.title,
-                            library: 'coletanea',
-                            pasta: item.pasta || item.folder || '',
-                            qtd_slides: item.qtd_slides || 0,
-                            formato: item.formato || item.format || 'jpg',
-                            isTextual: item.isTextual || false,
-                            slidesText: item.slidesText || []
-                        });
-                    });
-                } else {
-                    console.warn("⚠️ bancoLouvores não encontrado ou vazio");
-                }
-
-                if(typeof bancoAvulsos !== 'undefined' && bancoAvulsos && bancoAvulsos.length > 0) {
-                    console.log(`✅ Avulsos: ${bancoAvulsos.length} hinos carregados`);
-                    bancoAvulsos.forEach(item => {
-                        all.push({
-                            db_key: `avulsos_${item.id}`,
-                            id: item.id,
-                            title: item.titulo || item.title,
-                            library: 'avulsos',
-                            pasta: item.pasta || item.folder || '',
-                            qtd_slides: item.qtd_slides || 0,
-                            formato: item.formato || item.format || 'jpg',
-                            isTextual: item.isTextual || false,
-                            slidesText: item.slidesText || []
-                        });
-                    });
-                } else {
-                    console.warn("⚠️ bancoAvulsos não encontrado ou vazio");
-                }
-
-                if(typeof bancoCias !== 'undefined' && bancoCias && bancoCias.length > 0) {
-                    console.log(`✅ CIA: ${bancoCias.length} hinos carregados`);
-                    bancoCias.forEach(item => {
-                        all.push({
-                            db_key: `cia_${item.id}`,
-                            id: item.id,
-                            title: item.titulo || item.title,
-                            library: 'cia',
-                            pasta: item.pasta || item.folder || '',
-                            qtd_slides: item.qtd_slides || 0,
-                            formato: item.formato || item.format || 'jpg',
-                            isTextual: item.isTextual || false,
-                            slidesText: item.slidesText || []
-                        });
-                    });
-                } else {
-                    console.warn("⚠️ bancoCias não encontrado ou vazio");
-                }
-
-                if(typeof bancoAdd !== 'undefined' && bancoAdd && bancoAdd.length > 0) {
-                    console.log(`✅ Adicionados: ${bancoAdd.length} hinos carregados`);
-                    bancoAdd.forEach(item => {
-                        let id = item.id ? String(item.id) : null;
-                        let tit = item.titulo || item.title;
-                        if(id && tit) {
+                const processBanco = (banco, library) => {
+                    if (banco && banco.length > 0) {
+                        console.log(`✅ ${library}: ${banco.length} hinos carregados`);
+                        banco.forEach(item => {
                             all.push({
-                                db_key: `adicionado_${id}`,
-                                id: id,
-                                title: tit,
-                                library: 'adicionado',
+                                db_key: `${library}_${item.id}`,
+                                id: item.id,
+                                title: item.titulo || item.title,
+                                library: library,
                                 pasta: item.pasta || item.folder || '',
                                 qtd_slides: item.qtd_slides || 0,
                                 formato: item.formato || item.format || 'jpg',
                                 isTextual: item.isTextual || false,
                                 slidesText: item.slidesText || []
                             });
-                        }
-                    });
-                } else {
-                    console.warn("⚠️ bancoAdd não encontrado ou vazio");
-                }
+                        });
+                        return true;
+                    }
+                    return false;
+                };
+
+                processBanco(window.bancoLouvores, 'coletanea');
+                processBanco(window.bancoAvulsos, 'avulsos');
+                processBanco(window.bancoCias, 'cia');
+                processBanco(window.bancoAdd, 'adicionado');
 
                 let tempHymns = getTempHymns();
                 if(tempHymns.length > 0) {
@@ -316,7 +354,6 @@
                 activeHymns = Array.from(map.values());
                 
                 console.log(`📊 TOTAL: ${activeHymns.length} hinos carregados`);
-                isLoading = false;
                 
                 document.getElementById('hymn-count-label').textContent = `${activeHymns.length} louvores`;
                 
@@ -777,11 +814,7 @@
                 }
                 
                 console.log("🔍 Iniciando carregamento dos bancos de dados...");
-                
-                setTimeout(() => {
-                    loadHymns();
-                }, 500);
-                
+                loadHymns();
                 updateCultoCount();
                 
                 window.switchLibrary = switchLibrary;
