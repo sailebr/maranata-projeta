@@ -211,22 +211,64 @@
             // Os bancos podem ser declarados com `const/let` em scripts externos
             // ou anexados diretamente ao window. O index trabalha com ambos os
             // cenários; o mobile precisa fazer a mesma resolução.
-            function getBank(name) {
+            // ============================================================
+            // CARREGAMENTO ROBUSTO DOS BANCOS
+            // ============================================================
+            // Alguns bancos são declarados como const/let e outros como
+            // window.bancoX. Por isso não dependemos apenas de window.
+            // Se o navegador não expuser a variável, fazemos fetch do próprio
+            // arquivo e avaliamos somente a expressão do array.
+            const BANK_CONFIG = [
+                { name: 'bancoLouvores', library: 'coletanea', path: 'COLETANEA/banco_louvores.js' },
+                { name: 'bancoAvulsos',  library: 'avulsos',   path: 'AVULSOS/banco_avulsos.js' },
+                { name: 'bancoCias',     library: 'cia',       path: 'CIA/banco_cias.js' },
+                { name: 'bancoAdd',      library: 'adicionado',path: 'ADICIONADO/banco_add.js' }
+            ];
+
+            function getGlobalBank(name) {
                 try {
-                    if (name === 'bancoLouvores' && typeof bancoLouvores !== 'undefined') return bancoLouvores;
-                    if (name === 'bancoAvulsos' && typeof bancoAvulsos !== 'undefined') return bancoAvulsos;
-                    if (name === 'bancoCias' && typeof bancoCias !== 'undefined') return bancoCias;
-                    if (name === 'bancoAdd' && typeof bancoAdd !== 'undefined') return bancoAdd;
-                } catch (e) {
-                    console.warn('Não foi possível acessar', name, e);
-                }
-                return window[name] || [];
+                    if (name === 'bancoLouvores' && typeof bancoLouvores !== 'undefined' && Array.isArray(bancoLouvores)) return bancoLouvores;
+                    if (name === 'bancoAvulsos'  && typeof bancoAvulsos  !== 'undefined' && Array.isArray(bancoAvulsos))  return bancoAvulsos;
+                    if (name === 'bancoCias'     && typeof bancoCias     !== 'undefined' && Array.isArray(bancoCias))     return bancoCias;
+                    if (name === 'bancoAdd'      && typeof bancoAdd      !== 'undefined' && Array.isArray(bancoAdd))      return bancoAdd;
+                } catch (e) {}
+                return Array.isArray(window[name]) ? window[name] : [];
             }
 
-            console.log('bancoLouvores:', getBank('bancoLouvores').length || 0);
-            console.log('bancoAvulsos:', getBank('bancoAvulsos').length || 0);
-            console.log('bancoCias:', getBank('bancoCias').length || 0);
-            console.log('bancoAdd:', getBank('bancoAdd').length || 0);
+            async function fetchBankFile(config) {
+                try {
+                    const url = new URL(config.path, document.baseURI).href;
+                    const response = await fetch(url, { cache: 'no-store' });
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    let source = await response.text();
+                    source = source.replace(/^\uFEFF/, '').trim();
+
+                    // Aceita: const bancoX = [...], let bancoX = [...],
+                    // var bancoX = [...], window.bancoX = [...] ou simplesmente [...].
+                    const marker = new RegExp(`^(?:const|let|var)\\s+${config.name}\\s*=\\s*`, 'm');
+                    source = source.replace(marker, '').trim();
+                    const windowMarker = new RegExp(`^window\\.${config.name}\\s*=\\s*`, 'm');
+                    source = source.replace(windowMarker, '').trim();
+                    source = source.replace(/;\s*$/, '').trim();
+
+                    const parsed = new Function(`"use strict"; return (${source});`)();
+                    if (!Array.isArray(parsed)) throw new Error('O arquivo não contém um array de louvores.');
+                    console.log(`✅ ${config.library}: ${parsed.length} hinos carregados por arquivo`);
+                    return parsed;
+                } catch (error) {
+                    console.error(`❌ Falha ao carregar ${config.path}:`, error);
+                    return [];
+                }
+            }
+
+            async function getBankAsync(config) {
+                const globalBank = getGlobalBank(config.name);
+                if (globalBank.length) {
+                    console.log(`✅ ${config.library}: ${globalBank.length} hinos carregados do script`);
+                    return globalBank;
+                }
+                return await fetchBankFile(config);
+            }
 
             function getTempHymns() { try { return JSON.parse(localStorage.getItem('maranata_temp_hymns') || '[]'); } catch(e) { return []; } }
             function normalizeForSearch(str) { if (str === null || str === undefined) return ""; return String(str).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9\s]/g, "").toLowerCase().trim(); }
@@ -250,73 +292,78 @@
                 return toAbsoluteURL(`${libraryPaths[hymn.library] || ''}${folder}/${file}`.replace(/\/\/+/g,'/')); 
             }
 
-            function loadHymns() {
+            async function loadHymns() {
                 let all = [];
-                
-                const processBanco = (banco, library) => {
-                    if (Array.isArray(banco) && banco.length > 0) {
-                        console.log(`✅ ${library}: ${banco.length} hinos carregados`);
-                        banco.forEach(item => {
-                            if (!item || typeof item !== 'object') return;
-                            all.push({
-                                db_key: `${library}_${item.id}`,
-                                id: item.id,
-                                title: String(item.titulo || item.title || '').trim(),
-                                library: library,
-                                pasta: item.pasta || item.folder || '',
-                                qtd_slides: item.qtd_slides || 0,
-                                formato: item.formato || item.format || 'jpg',
-                                isTextual: item.isTextual || false,
-                                slidesText: item.slidesText || []
-                            });
+
+                // Carrega os quatro bancos em paralelo. Isso também funciona
+                // quando o navegador não disponibiliza as const/let no escopo
+                // global do documento.
+                const banks = await Promise.all(BANK_CONFIG.map(getBankAsync));
+
+                banks.forEach((banco, index) => {
+                    const config = BANK_CONFIG[index];
+                    if (!Array.isArray(banco)) return;
+                    banco.forEach(item => {
+                        if (!item || typeof item !== 'object') return;
+                        const id = item.id ?? '';
+                        const title = String(item.titulo ?? item.title ?? '').trim();
+                        if (!title && !id) return;
+                        all.push({
+                            db_key: `${config.library}_${id}`,
+                            id: id,
+                            title: title || `Louvor ${id}`,
+                            library: config.library,
+                            pasta: item.pasta ?? item.folder ?? '',
+                            folder: item.folder ?? item.pasta ?? '',
+                            qtd_slides: Number(item.qtd_slides ?? item.qtdSlides ?? 0) || 0,
+                            formato: item.formato ?? item.format ?? 'jpg',
+                            format: item.format ?? item.formato ?? 'jpg',
+                            isTextual: Boolean(item.isTextual),
+                            slidesText: Array.isArray(item.slidesText) ? item.slidesText : []
                         });
-                        return true;
-                    }
-                    return false;
-                };
+                    });
+                });
 
-                processBanco(getBank('bancoLouvores'), 'coletanea');
-                processBanco(getBank('bancoAvulsos'), 'avulsos');
-                processBanco(getBank('bancoCias'), 'cia');
-                processBanco(getBank('bancoAdd'), 'adicionado');
-
+                // Mantém os louvores adicionados localmente, se existirem.
                 let tempHymns = getTempHymns();
-                if(tempHymns.length > 0) {
-                    console.log(`✅ Temporários: ${tempHymns.length} hinos carregados`);
-                    all.push(...tempHymns);
+                if (tempHymns.length) all.push(...tempHymns);
+
+                // Fallback adicional: o index.html já salva uma cópia normalizada.
+                if (!all.length) {
+                    try {
+                        const saved = JSON.parse(localStorage.getItem('maranata_hymns') || '[]');
+                        if (Array.isArray(saved)) {
+                            all.push(...saved);
+                            console.warn(`⚠️ Bancos locais: ${saved.length} registros recuperados do localStorage.`);
+                        }
+                    } catch (e) {
+                        console.warn('Não foi possível recuperar maranata_hymns:', e);
+                    }
                 }
 
-                let map = new Map(); 
-                for(let h of all) { 
-                    if(!h.db_key) h.db_key = `${h.library}_${h.id}`;
-                    if(!map.has(h.db_key)) map.set(h.db_key, h); 
+                const map = new Map();
+                for (const h of all) {
+                    if (!h || typeof h !== 'object') continue;
+                    if (!h.db_key) h.db_key = `${h.library || 'adicionado'}_${h.id ?? ''}`;
+                    if (!map.has(h.db_key)) map.set(h.db_key, h);
                 }
                 activeHymns = Array.from(map.values());
-                
-                console.log(`📊 TOTAL: ${activeHymns.length} hinos carregados`);
-                
-                document.getElementById('hymn-count-label').textContent = `${activeHymns.length} louvores`;
-                
-                if(activeHymns.length === 0) {
-                    console.warn('⚠️ Nenhum banco de louvores foi encontrado. Verifique os caminhos dos quatro arquivos JS.');
-                    document.getElementById('hymns-list').innerHTML = `
-                        <div class="flex flex-col items-center justify-center h-full text-center p-8">
-                            <i class="fa-solid fa-database text-4xl text-slate-700 mb-4"></i>
-                            <p class="text-slate-400 text-sm font-bold">Nenhum louvor encontrado</p>
-                            <p class="text-slate-600 text-xs mt-2">Verifique se os arquivos de banco de dados estão no lugar correto</p>
-                            <div class="mt-4 bg-slate-900/50 p-4 rounded-lg border border-slate-800 max-w-xs">
-                                <p class="text-[10px] text-slate-500">Arquivos esperados:</p>
-                                <ul class="text-[9px] text-slate-600 mt-1 space-y-1">
-                                    <li>📁 COLETANEA/banco_louvores.js</li>
-                                    <li>📁 AVULSOS/banco_avulsos.js</li>
-                                    <li>📁 CIA/banco_cias.js</li>
-                                    <li>📁 ADICIONADO/banco_add.js</li>
-                                </ul>
-                            </div>
-                        </div>
-                    `;
-                } else {
+
+                console.log(`📊 TOTAL MOBILE: ${activeHymns.length} hinos carregados`);
+                const count = document.getElementById('hymn-count-label');
+                if (count) count.textContent = `${activeHymns.length} louvores`;
+
+                if (activeHymns.length) {
                     switchLibrary();
+                } else {
+                    const list = document.getElementById('hymns-list');
+                    if (list) list.innerHTML = `
+                        <div class="flex flex-col items-center justify-center h-full text-center p-8">
+                            <i class="fa-solid fa-triangle-exclamation text-4xl text-amber-500 mb-4"></i>
+                            <p class="text-slate-300 text-sm font-bold">Nenhum louvor foi carregado</p>
+                            <p class="text-slate-500 text-xs mt-2">Os arquivos foram localizados, mas não foi possível interpretar os bancos.</p>
+                            <p class="text-slate-600 text-[10px] mt-3">Abra o console (F12) para ver qual banco apresentou erro.</p>
+                        </div>`;
                 }
             }
 
@@ -755,8 +802,13 @@
                 }
                 
                 console.log("🔍 Iniciando carregamento dos bancos de dados...");
-                loadHymns();
-                updateCultoCount();
+                loadHymns()
+                    .catch(err => {
+                        console.error('❌ Erro fatal ao inicializar os louvores:', err);
+                        const list = document.getElementById('hymns-list');
+                        if (list) list.innerHTML = '<div class="text-center text-red-400 text-xs p-6">Erro ao carregar os louvores. Veja o console (F12).</div>';
+                    })
+                    .finally(() => updateCultoCount());
                 
                 window.switchLibrary = switchLibrary;
                 window.filterHymns = filterHymns;
