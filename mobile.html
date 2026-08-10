@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Maranata · Gestão de Listas</title>
+    <title>Maranata · Lista de Louvores</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -22,41 +22,29 @@
         .lyric-text { font-weight: 700; line-height: 1.6; }
         ::-webkit-scrollbar { width: 3px; height: 3px; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 6px; }
-        
-        /* Transição de Módulos */
-        .module {
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            transition: transform 0.3s ease-in-out;
-            display: flex;
-            flex-direction: column;
-        }
-        .module-hidden-right { transform: translateX(100%); }
-        .module-hidden-left { transform: translateX(-100%); }
-
         .nav-btn {
             color: #64748b;
             border-top: 2px solid transparent;
             transition: all 0.15s ease;
         }
         .nav-btn.active { color: #818cf8; border-top: 2px solid #818cf8; }
-        
         .btn-icon { transition: 0.15s; }
         .btn-icon:active { transform: scale(0.92); }
-        .hymn-card { transition: 0.1s; cursor: pointer; }
+        .hymn-card { transition: 0.1s; cursor: default; }
         .hymn-card:active { background: #1e293b; }
-        
         .preview-canvas-wrap {
             background: #0b1120;
-            border-radius: 16px;
+            border-radius: 20px;
             border: 1px solid #1e293b;
-            box-shadow: 0 10px 30px -12px rgba(0,0,0,0.8);
+            box-shadow: 0 20px 40px -12px rgba(0,0,0,0.8);
         }
-        #preview-canvas {
+        #view-preview canvas {
             display: block;
             width: 100%;
             height: auto;
-            border-radius: 12px;
+            max-height: 70vh;
+            object-fit: contain;
+            border-radius: 16px;
         }
         .badge-added {
             background: rgba(16, 185, 129, 0.2);
@@ -74,35 +62,34 @@
             height: 40px;
             animation: spin 1s linear infinite;
         }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
-        /* Botão Flutuante (FAB) */
-        .fab-float {
-            position: fixed;
-            bottom: 80px;
-            right: 20px;
-            z-index: 40;
-            transition: all 0.3s;
-            transform: scale(0);
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
-        .fab-float.show { transform: scale(1); }
+        .db-status {
+            font-size: 8px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            display: inline-block;
+            margin: 1px;
+        }
+        .db-loaded { background: #065f46; color: #6ee7b7; }
+        .db-missing { background: #451a1a; color: #fca5a5; }
     </style>
 </head>
-<body class="flex flex-col h-full relative overflow-hidden">
+<body class="flex flex-col h-full">
 
-    <!-- ============ MÓDULO 1: BUSCA E ADIÇÃO ============ -->
-    <div id="module-busca" class="module flex flex-col h-full">
+    <!-- MÓDULO 1: BUSCA E ADIÇÃO -->
+    <div id="view-search" class="flex flex-col flex-1 h-full overflow-hidden">
         <header class="bg-slate-950 border-b border-slate-900 p-3 shrink-0">
-            <div class="flex items-center gap-2 mb-3">
+            <div class="flex items-center gap-2 mb-2">
                 <div class="bg-indigo-700 p-1.5 rounded-lg text-white text-xs"><i class="fa-solid fa-book-open"></i></div>
-                <div class="flex-1">
-                    <h1 class="text-xs font-black tracking-widest text-white leading-none">CATÁLOGO</h1>
+                <div>
+                    <h1 class="text-xs font-black tracking-widest text-white leading-none">MARANATA CONSULTA</h1>
                     <p class="text-[7px] text-indigo-400 font-bold uppercase leading-none mt-0.5" id="hymn-count-label">Carregando...</p>
                 </div>
-                <button onclick="showModule('gestao')" class="bg-slate-800 text-indigo-400 px-3 py-1.5 rounded-lg text-[10px] font-bold flex items-center gap-1">
-                    <i class="fa-solid fa-list-ol"></i> Ver Lista
-                </button>
             </div>
+            <div id="db-status-bar" class="flex flex-wrap gap-1 mb-2"></div>
             <select id="library-selector" onchange="switchLibrary()" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-[11px] text-indigo-300 font-bold uppercase outline-none mb-2">
                 <option value="all">Todas as Bibliotecas</option>
                 <option value="coletanea">Coletânea</option>
@@ -123,79 +110,48 @@
         </main>
     </div>
 
-    <!-- ============ MÓDULO 2: GESTÃO E COMPARTILHAMENTO ============ -->
-    <div id="module-gestao" class="module module-hidden-right flex flex-col h-full bg-slate-950">
+    <!-- MÓDULO 2: GESTÃO E DIVULGAÇÃO -->
+    <div id="view-culto" class="hidden flex-col flex-1 h-full overflow-hidden">
         <header class="bg-slate-950 border-b border-slate-900 p-3 shrink-0">
-            <div class="flex justify-between items-center mb-3">
-                <button onclick="showModule('busca')" class="text-indigo-400 font-bold text-xs flex items-center gap-1 bg-slate-900 px-3 py-2 rounded-lg border border-slate-800">
-                    <i class="fa-solid fa-arrow-left"></i> Buscar
-                </button>
-                <div class="text-center">
-                    <h1 class="text-xs font-black tracking-widest text-white leading-none">GESTÃO DA LISTA</h1>
-                    <span id="culto-count" class="text-[9px] text-slate-500 font-bold">0 hinos</span>
-                </div>
-                <button onclick="clearCultoList()" class="text-red-400 bg-slate-900 px-3 py-2 rounded-lg border border-slate-800 text-xs">
-                    <i class="fa-solid fa-trash"></i>
+            <div class="flex justify-between items-center mb-2">
+                <h1 class="text-sm font-black tracking-widest text-white leading-none">ESCALA DE LOUVORES</h1>
+                <span id="culto-count" class="text-[10px] text-slate-500 font-bold bg-slate-900 px-3 py-1 rounded-full border border-slate-700">0 hinos</span>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="clearCultoList()" class="flex-1 text-[9px] font-bold text-red-400 bg-slate-900 px-2 py-1 rounded border border-slate-700">LIMPAR TUDO</button>
+                <button onclick="reorderCultoList()" class="flex-1 text-[9px] font-bold text-indigo-400 bg-slate-900 px-2 py-1 rounded border border-slate-700">
+                    <i class="fa-solid fa-arrows-up-down"></i> REORDENAR
                 </button>
             </div>
-            <button onclick="reorderCultoList()" id="btn-reorder" class="w-full text-[10px] font-bold text-indigo-400 bg-slate-900 px-2 py-2 rounded border border-slate-700">
-                <i class="fa-solid fa-arrows-up-down mr-1"></i> REORDENAR LISTA
-            </button>
         </header>
-        
-        <!-- Área da Lista e Preview (Rolável) -->
-        <div class="flex-1 overflow-y-auto p-3 space-y-4">
-            <!-- Lista do Culto -->
-            <div id="culto-list" class="space-y-2"></div>
-
-            <!-- Divisor -->
-            <div class="border-t border-slate-800 pt-4">
-                <h2 class="text-xs font-black tracking-widest text-amber-400 mb-3 text-center">PRÉ-VISUALIZAÇÃO</h2>
-                <div class="preview-canvas-wrap w-full p-3">
-                    <canvas id="preview-canvas"></canvas>
-                </div>
-            </div>
-
-            <!-- Botões de Ação -->
-            <div class="space-y-2 pb-4">
-                <button onclick="generatePreview(true)" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 rounded-lg text-sm uppercase shadow-lg flex items-center justify-center gap-2 btn-icon">
-                    <i class="fa-solid fa-rotate"></i> Atualizar Imagem
-                </button>
-                <div class="grid grid-cols-3 gap-2">
-                    <button onclick="sharePreviewWhatsApp()" class="bg-green-600 hover:bg-green-500 text-white font-bold py-3 rounded-lg text-xs shadow-lg flex items-center justify-center gap-1 btn-icon">
-                        <i class="fa-brands fa-whatsapp text-lg"></i>
-                    </button>
-                    <button onclick="sharePreviewEmail()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-lg text-xs shadow-lg flex items-center justify-center gap-1 btn-icon">
-                        <i class="fa-regular fa-envelope text-lg"></i>
-                    </button>
-                    <button onclick="downloadPreview()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 rounded-lg text-xs shadow-lg flex items-center justify-center gap-1 btn-icon">
-                        <i class="fa-solid fa-download text-lg"></i>
-                    </button>
-                </div>
-                <button onclick="copyListToClipboard()" class="w-full bg-transparent text-slate-400 font-bold py-2 rounded-lg text-xs uppercase border border-slate-800 flex items-center justify-center gap-2 btn-icon">
-                    <i class="fa-solid fa-copy"></i> Copiar Lista (Texto)
-                </button>
-            </div>
+        <div class="flex-1 overflow-y-auto p-3">
+            <div id="culto-list" class="space-y-2 mb-4"></div>
+        </div>
+        <div class="p-3 bg-slate-950 border-t border-slate-800 shrink-0 space-y-2">
+            <button onclick="generatePreview()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-lg text-sm uppercase shadow-lg flex items-center justify-center gap-2 btn-icon">
+                <i class="fa-solid fa-image"></i> Gerar Imagem e Compartilhar
+            </button>
+            <button onclick="copyListToClipboard()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2 rounded-lg text-xs uppercase border border-slate-700 flex items-center justify-center gap-2 btn-icon">
+                <i class="fa-solid fa-copy"></i> Copiar Lista (Texto)
+            </button>
         </div>
     </div>
 
-    <!-- Botão Flutuante para ir para a Gestão -->
-    <div id="fab-gestao" class="fab-float">
-        <button onclick="showModule('gestao')" class="bg-emerald-600 text-white font-bold py-3 px-5 rounded-full shadow-2xl flex items-center gap-2 text-xs uppercase">
-            <i class="fa-solid fa-arrow-right"></i> Ver Lista
-        </button>
-    </div>
-
-    <!-- ============ MÓDULO OVERLAY: LETRA ============ -->
-    <div id="view-lyric" class="module module-hidden-right fixed inset-0 bg-slate-950 z-50 flex flex-col h-full overflow-hidden">
+    <!-- MÓDULO LETRA -->
+    <div id="view-lyric" class="hidden fixed inset-0 bg-slate-950 z-50 flex flex-col h-full overflow-hidden">
         <header class="bg-slate-900 border-b border-slate-800 p-3 flex items-center justify-between shrink-0">
             <button onclick="closeLyricView()" class="text-indigo-400 font-bold text-xs flex items-center gap-1 bg-slate-950 px-3 py-2 rounded-lg border border-slate-800 active:bg-slate-800">
                 <i class="fa-solid fa-arrow-left"></i> Voltar
             </button>
             <div class="flex items-center gap-2">
                 <button id="btn-add-culto" onclick="addCurrentToCulto()" class="text-emerald-400 bg-slate-950 border border-slate-800 px-3 py-2 rounded-lg text-xs font-bold active:bg-slate-800 flex items-center gap-1.5">
-                    <i class="fa-solid fa-plus"></i> Adicionar
+                    <i class="fa-solid fa-plus"></i> Lista
                 </button>
+                <div class="flex items-center gap-1 bg-slate-950 border border-slate-800 rounded-lg p-1">
+                    <button onclick="adjustFont(-2)" class="text-slate-400 hover:text-white px-2 py-1 text-xs font-bold"><i class="fa-solid fa-minus"></i></button>
+                    <div class="w-[1px] h-4 bg-slate-800"></div>
+                    <button onclick="adjustFont(2)" class="text-slate-400 hover:text-white px-2 py-1 text-xs font-bold"><i class="fa-solid fa-plus"></i></button>
+                </div>
             </div>
         </header>
         <div class="p-4 bg-slate-900/60 border-b border-slate-900 shrink-0 flex flex-col items-center justify-center">
@@ -206,6 +162,35 @@
             <div id="lyric-content" class="lyric-text text-center text-white space-y-6 max-w-md mx-auto text-base"></div>
         </div>
     </div>
+
+    <!-- MÓDULO PREVIEW DE COMPARTILHAMENTO -->
+    <div id="view-preview" class="hidden fixed inset-0 bg-[#050811] z-[60] flex flex-col items-center justify-center p-4 overflow-y-auto">
+        <div class="preview-canvas-wrap w-full max-w-2xl p-4 bg-slate-900/40 backdrop-blur-sm">
+            <canvas id="preview-canvas" class="w-full h-auto rounded-xl shadow-2xl border border-slate-700/50"></canvas>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-4 mt-6 w-full max-w-md">
+            <button onclick="sharePreviewWhatsApp()" class="flex-1 bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-6 rounded-xl text-sm shadow-lg flex items-center justify-center gap-2 btn-icon">
+                <i class="fa-brands fa-whatsapp text-lg"></i> WHATSAPP
+            </button>
+            <button onclick="sharePreviewEmail()" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-6 rounded-xl text-sm shadow-lg flex items-center justify-center gap-2 btn-icon">
+                <i class="fa-regular fa-envelope text-lg"></i> EMAIL
+            </button>
+            <button onclick="downloadPreview()" class="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-6 rounded-xl text-sm shadow-lg flex items-center justify-center gap-2 btn-icon">
+                <i class="fa-solid fa-download"></i> BAIXAR
+            </button>
+        </div>
+        <button onclick="closePreview()" class="mt-4 text-slate-400 text-xs font-bold uppercase tracking-widest hover:text-white transition">← Voltar ao início</button>
+    </div>
+
+    <!-- NAVEGAÇÃO INFERIOR (MÓDULOS) -->
+    <nav class="bg-slate-950 border-t border-slate-800 flex justify-around items-center shrink-0 h-14">
+        <button onclick="showView('search')" id="nav-search" class="nav-btn active flex flex-col items-center justify-center h-full w-1/2 text-[10px] uppercase font-bold">
+            <i class="fa-solid fa-magnifying-glass text-base mb-0.5"></i> Buscar
+        </button>
+        <button onclick="showView('culto')" id="nav-culto" class="nav-btn flex flex-col items-center justify-center h-full w-1/2 text-[10px] uppercase font-bold">
+            <i class="fa-solid fa-list-ol text-base mb-0.5"></i> Criar Lista
+        </button>
+    </nav>
 
     <!-- ========== SEUS SCRIPTS ORIGINAIS ========== -->
     <script src="COLETANEA/banco_louvores.js"></script>
@@ -218,6 +203,7 @@
             let activeHymns = [];
             let currentHymnsRenderQueue = [];
             let hymnsRenderIndex = 0;
+            let currentFontSize = 16;
             let currentHymnSelected = null;
             let cultoList = [];
             const HYMNS_PER_PAGE = 30;
@@ -225,7 +211,7 @@
             let generatedImageDataURL = null;
             let isReordering = false;
 
-            console.log("=== SISTEMA MODULAR CARREGADO ===");
+            console.log("=== SISTEMA RESTAURADO ===");
 
             const BANK_CONFIG = [
                 { name: 'bancoLouvores', library: 'coletanea', path: 'COLETANEA/banco_louvores.js' },
@@ -258,6 +244,7 @@
                     source = source.replace(/;\s*$/, '').trim();
                     const parsed = new Function(`"use strict"; return (${source});`)();
                     if (!Array.isArray(parsed)) throw new Error('O arquivo não contém um array de louvores.');
+                    console.log(`✅ ${config.library}: ${parsed.length} hinos carregados por arquivo`);
                     return parsed;
                 } catch (error) {
                     console.error(`❌ Falha ao carregar ${config.path}:`, error);
@@ -305,26 +292,55 @@
                         const title = String(item.titulo ?? item.title ?? '').trim();
                         if (!title && !id) return;
                         all.push({
-                            db_key: `${config.library}_${id}`, id: id, title: title || `Louvor ${id}`,
-                            library: config.library, pasta: item.pasta ?? item.folder ?? '',
+                            db_key: `${config.library}_${id}`,
+                            id: id,
+                            title: title || `Louvor ${id}`,
+                            library: config.library,
+                            pasta: item.pasta ?? item.folder ?? '',
+                            folder: item.folder ?? item.pasta ?? '',
                             qtd_slides: Number(item.qtd_slides ?? item.qtdSlides ?? 0) || 0,
                             formato: item.formato ?? item.format ?? 'jpg',
+                            format: item.format ?? item.formato ?? 'jpg',
                             isTextual: Boolean(item.isTextual),
                             slidesText: Array.isArray(item.slidesText) ? item.slidesText : []
                         });
                     });
                 });
+
                 let tempHymns = getTempHymns();
                 if (tempHymns.length) all.push(...tempHymns);
 
+                // FALLBACK ESSENCIAL DO LOCALSTORAGE
+                if (!all.length) {
+                    try {
+                        const saved = JSON.parse(localStorage.getItem('maranata_hymns') || '[]');
+                        if (Array.isArray(saved)) {
+                            all.push(...saved);
+                            console.warn(`⚠️ Bancos locais: ${saved.length} registros recuperados do localStorage.`);
+                        }
+                    } catch (e) {
+                        console.warn('Não foi possível recuperar maranata_hymns:', e);
+                    }
+                }
+
                 const map = new Map();
                 for (const h of all) {
+                    if (!h || typeof h !== 'object') continue;
                     if (!h.db_key) h.db_key = `${h.library || 'adicionado'}_${h.id ?? ''}`;
                     if (!map.has(h.db_key)) map.set(h.db_key, h);
                 }
                 activeHymns = Array.from(map.values());
-                document.getElementById('hymn-count-label').textContent = `${activeHymns.length} louvores`;
-                if (activeHymns.length) switchLibrary();
+
+                console.log(`📊 TOTAL: ${activeHymns.length} hinos carregados`);
+                const count = document.getElementById('hymn-count-label');
+                if (count) count.textContent = `${activeHymns.length} louvores`;
+
+                if (activeHymns.length) {
+                    switchLibrary();
+                } else {
+                    const list = document.getElementById('hymns-list');
+                    if (list) list.innerHTML = `<div class="text-center text-red-400 text-xs p-6">Erro ao carregar.</div>`;
+                }
             }
 
             function sortHymns(hymns) {
@@ -363,7 +379,7 @@
                     let label = h.library === 'coletanea' ? 'Coletânea' : (h.library === 'cia' ? 'CIA' : (h.library === 'avulsos' ? 'Avulso' : 'Adicionado'));
                     let isAdded = cultoList.some(item => item.db_key === h.db_key);
                     div.innerHTML = `
-                        <div class="min-w-0 flex-1" onclick="viewLyric('${h.db_key}')">
+                        <div class="min-w-0 flex-1 cursor-pointer" onclick="viewLyric('${h.db_key}')">
                             <div class="text-xs font-bold text-slate-200 uppercase truncate leading-tight">${h.title}</div>
                             <div class="text-[9px] text-slate-500 font-semibold uppercase mt-1">${label} #${h.id || ''}</div>
                         </div>
@@ -416,29 +432,29 @@
                 } else {
                     contentDiv.innerHTML = `<div class="text-slate-500 text-xs italic py-8">Letra indisponível.</div>`;
                 }
-                document.getElementById('view-lyric').classList.remove('module-hidden-right');
+                document.getElementById('view-lyric').classList.remove('hidden');
+                document.getElementById('view-lyric').classList.add('flex');
             }
 
             function closeLyricView() {
-                document.getElementById('view-lyric').classList.add('module-hidden-right');
+                document.getElementById('view-lyric').classList.add('hidden');
+                document.getElementById('view-lyric').classList.remove('flex');
                 currentHymnSelected = null;
             }
 
-            // ============ LÓGICA DOS MÓDULOS ============
-            function showModule(moduleName) {
-                if (moduleName === 'gestao') {
-                    document.getElementById('module-busca').classList.add('module-hidden-left');
-                    document.getElementById('module-gestao').classList.remove('module-hidden-right');
-                    renderCultoList();
-                    generatePreview(); // Atualiza a imagem sempre que entra na gestão
-                    document.getElementById('fab-gestao').classList.remove('show');
-                } else {
-                    document.getElementById('module-busca').classList.remove('module-hidden-left');
-                    document.getElementById('module-gestao').classList.add('module-hidden-right');
-                    if (cultoList.length > 0) {
-                        document.getElementById('fab-gestao').classList.add('show');
-                    }
-                }
+            function adjustFont(amount) {
+                currentFontSize = Math.max(12, Math.min(28, currentFontSize + amount));
+                document.getElementById('lyric-content').style.fontSize = currentFontSize + 'px';
+            }
+
+            function showView(viewName) {
+                document.getElementById('view-search').classList.add('hidden');
+                document.getElementById('view-culto').classList.add('hidden');
+                document.getElementById('view-' + viewName).classList.remove('hidden');
+                document.getElementById('view-' + viewName).classList.add('flex');
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                document.getElementById('nav-' + viewName).classList.add('active');
+                if(viewName === 'culto') renderCultoList();
             }
 
             function addToCultoList(dbKey) {
@@ -447,8 +463,8 @@
                 if(cultoList.some(item => item.db_key === h.db_key)) return;
                 cultoList.push(h);
                 renderNextBatch(); 
+                renderCultoList();
                 updateCultoCount();
-                if (cultoList.length === 1) document.getElementById('fab-gestao').classList.add('show');
             }
 
             function addCurrentToCulto() {
@@ -456,7 +472,7 @@
                 addToCultoList(currentHymnSelected.db_key);
                 let btn = document.getElementById('btn-add-culto');
                 btn.innerHTML = `<i class="fa-solid fa-check"></i> Adicionado`;
-                setTimeout(() => { btn.innerHTML = `<i class="fa-solid fa-plus"></i> Adicionar`; }, 1500);
+                setTimeout(() => { btn.innerHTML = `<i class="fa-solid fa-plus"></i> Lista`; }, 1500);
             }
 
             function removeFromCultoList(dbKey) {
@@ -464,7 +480,6 @@
                 renderCultoList();
                 renderNextBatch();
                 updateCultoCount();
-                if (cultoList.length === 0) document.getElementById('fab-gestao').classList.remove('show');
             }
 
             function moveCultoItem(fromIndex, toIndex) {
@@ -472,34 +487,37 @@
                 const item = cultoList.splice(fromIndex, 1)[0];
                 cultoList.splice(toIndex, 0, item);
                 renderCultoList();
+                updateCultoCount();
             }
 
             function reorderCultoList() {
-                if (cultoList.length < 2) return alert("Adicione pelo menos 2 hinos para reordenar.");
+                if (cultoList.length < 2) {
+                    alert("Adicione pelo menos 2 hinos para reordenar.");
+                    return;
+                }
                 isReordering = !isReordering;
                 renderCultoList();
-                let btn = document.getElementById('btn-reorder');
+                let btn = document.querySelector('button[onclick="reorderCultoList()"]');
                 if (isReordering) {
-                    btn.innerHTML = '<i class="fa-solid fa-check mr-1"></i> CONCLUIR REORDENAÇÃO';
-                    btn.className = 'w-full text-[10px] font-bold text-white bg-emerald-600 px-2 py-2 rounded';
+                    btn.innerHTML = '<i class="fa-solid fa-check"></i> CONFIRMAR ORDEM';
+                    btn.className = 'flex-1 text-[9px] font-bold text-emerald-400 bg-slate-900 px-2 py-1 rounded border border-emerald-700';
                 } else {
-                    btn.innerHTML = '<i class="fa-solid fa-arrows-up-down mr-1"></i> REORDENAR LISTA';
-                    btn.className = 'w-full text-[10px] font-bold text-indigo-400 bg-slate-900 px-2 py-2 rounded border border-slate-700';
-                    generatePreview(); // Atualiza a imagem após reordenar
+                    btn.innerHTML = '<i class="fa-solid fa-arrows-up-down"></i> REORDENAR';
+                    btn.className = 'flex-1 text-[9px] font-bold text-indigo-400 bg-slate-900 px-2 py-1 rounded border border-slate-700';
                 }
             }
 
             function renderCultoList() {
                 let listDiv = document.getElementById('culto-list');
                 if (!cultoList.length) {
-                    listDiv.innerHTML = '<div class="text-center text-slate-600 text-xs py-8">Lista vazia. Volte e adicione louvores.</div>';
+                    listDiv.innerHTML = '<div class="text-center text-slate-600 text-xs py-8">Lista vazia. Vá em "Buscar" e adicione louvores.</div>';
                     return;
                 }
                 listDiv.innerHTML = '';
                 cultoList.forEach((h, idx) => {
                     let label = h.library === 'coletanea' ? 'Coletânea' : (h.library === 'cia' ? 'CIA' : (h.library === 'avulsos' ? 'Avulso' : 'Adicionado'));
                     let div = document.createElement('div');
-                    div.className = `flex items-center justify-between bg-slate-900/80 rounded-lg p-3 border border-slate-800/60 ${isReordering ? 'cursor-grab' : ''}`;
+                    div.className = `flex items-center justify-between bg-slate-900/80 rounded-lg p-2 border border-slate-800/60 ${isReordering ? 'cursor-grab' : ''}`;
                     div.draggable = isReordering;
                     div.dataset.index = idx;
                     
@@ -511,15 +529,17 @@
                     }
                     
                     div.innerHTML = `
-                        <div class="flex-1 min-w-0 flex items-center gap-3">
-                            ${isReordering ? `<i class="fa-solid fa-grip-vertical text-slate-500 drag-handle"></i>` : ''}
-                            <div class="min-w-0">
-                                <span class="text-xs font-black text-indigo-400 mr-2">${idx + 1}.</span>
-                                <span class="text-xs font-bold text-slate-200 uppercase truncate">${h.title}</span>
-                                <span class="text-[9px] text-slate-500 uppercase block mt-1 ml-6">${label} #${h.id || ''}</span>
+                        <div class="flex-1 min-w-0 flex items-center gap-2">
+                            ${isReordering ? `<i class="fa-solid fa-grip-lines text-slate-600 text-xs drag-handle"></i>` : ''}
+                            <div>
+                                <span class="text-[10px] text-slate-500 font-bold">${idx + 1}.</span>
+                                <span class="text-xs font-bold text-slate-200 uppercase truncate ml-1">${h.title}</span>
+                                <span class="text-[9px] text-slate-500 uppercase block mt-1">${label} #${h.id || ''}</span>
                             </div>
                         </div>
-                        ${!isReordering ? `<button onclick="removeFromCultoList('${h.db_key}')" class="text-red-500 hover:text-red-400 ml-2 p-2 btn-icon"><i class="fa-solid fa-times"></i></button>` : ''}
+                        <button onclick="removeFromCultoList('${h.db_key}')" class="text-red-500 hover:text-red-400 ml-2 p-2 btn-icon">
+                            <i class="fa-solid fa-times"></i>
+                        </button>
                     `;
                     listDiv.appendChild(div);
                 });
@@ -547,14 +567,17 @@
 
             function clearCultoList() {
                 if (cultoList.length === 0) return;
-                if (confirm("Limpar toda a lista?")) {
+                if (confirm("Tem certeza que deseja limpar toda a lista?")) {
                     cultoList = [];
-                    if (isReordering) reorderCultoList();
+                    if (isReordering) {
+                        isReordering = false;
+                        let btn = document.querySelector('button[onclick="reorderCultoList()"]');
+                        btn.innerHTML = '<i class="fa-solid fa-arrows-up-down"></i> REORDENAR';
+                        btn.className = 'flex-1 text-[9px] font-bold text-indigo-400 bg-slate-900 px-2 py-1 rounded border border-slate-700';
+                    }
                     renderCultoList();
                     renderNextBatch();
                     updateCultoCount();
-                    document.getElementById('fab-gestao').classList.remove('show');
-                    generatePreview();
                 }
             }
 
@@ -569,22 +592,15 @@
                 navigator.clipboard.writeText(text).then(() => alert("📋 Lista copiada!")).catch(() => alert("Erro ao copiar."));
             }
 
-            function generatePreview(showAlert = false) {
-                const rowHeight = 50;
-                const tableWidth = 1000;
-                const tableX = 40;
-                const tableY = 350;
-                const headerHeight = 50;
-                const footerHeight = 120;
+            function generatePreview() {
+                if (cultoList.length === 0) { alert("Adicione louvores à lista primeiro."); return; }
+                const rowHeight = 50, tableWidth = 1000, tableX = 40, tableY = 350, headerHeight = 50, footerHeight = 120;
                 const canvasHeight = tableY + headerHeight + (cultoList.length * rowHeight) + footerHeight;
-                
                 const canvas = document.getElementById('preview-canvas');
-                canvas.width = 1080;
-                canvas.height = cultoList.length === 0 ? 600 : canvasHeight;
+                canvas.width = 1080; canvas.height = canvasHeight;
                 const ctx = canvas.getContext('2d');
 
-                ctx.fillStyle = '#050811';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#050811'; ctx.fillRect(0, 0, canvas.width, canvas.height);
 
                 let logoX = canvas.width / 2, logoY = 60, boxW = 460, boxH = 100;
                 ctx.fillStyle = '#1e293b'; 
@@ -599,19 +615,13 @@
                 ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 28px Inter, sans-serif';
                 let today = new Date();
                 let days = ['DOMINGO','SEGUNDA-FEIRA','TERÇA-FEIRA','QUARTA-FEIRA','QUINTA-FEIRA','SEXTA-FEIRA','SÁBADO'];
-                let dayName = days[today.getDay()];
-                let day = String(today.getDate()).padStart(2, '0');
-                let month = String(today.getMonth() + 1).padStart(2, '0');
-                let year = today.getFullYear();
-                ctx.fillText(`${dayName} - ${day}/${month}/${year}`, canvas.width / 2, 280);
+                let dateStr = `${days[today.getDay()]} - ${String(today.getDate()).padStart(2,'0')}/${String(today.getMonth()+1).padStart(2,'0')}/${today.getFullYear()}`;
+                ctx.fillText(dateStr, canvas.width / 2, 280);
 
                 ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 24px Inter, sans-serif';
                 ctx.fillText(`Total: ${cultoList.length} louvores`, canvas.width / 2, 325);
 
-                let yOffset = tableY;
-                let colNumW = 100;
-                let colTitleW = tableWidth - colNumW;
-
+                let yOffset = tableY, colNumW = 100, colTitleW = tableWidth - colNumW;
                 ctx.fillStyle = '#1e293b'; ctx.fillRect(tableX, yOffset, tableWidth, headerHeight);
                 ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 26px Inter, sans-serif';
                 ctx.fillText('N°', tableX + colNumW / 2, yOffset + headerHeight / 2);
@@ -619,34 +629,29 @@
                 yOffset += headerHeight;
 
                 ctx.font = 'bold 24px Inter, sans-serif';
-                if(cultoList.length === 0) {
-                    ctx.fillStyle = '#475569';
-                    ctx.fillText('Adicione louvores para gerar a escala...', canvas.width / 2, yOffset + 40);
-                } else {
-                    cultoList.forEach((h, idx) => {
-                        ctx.fillStyle = idx % 2 === 0 ? '#0f172a' : '#1e293b';
-                        ctx.fillRect(tableX, yOffset, tableWidth, rowHeight);
-                        ctx.fillStyle = '#f1f5f9';
-                        ctx.textAlign = 'center';
-                        ctx.fillText(idx + 1, tableX + colNumW / 2, yOffset + rowHeight / 2);
-                        ctx.textAlign = 'left';
-                        let title = h.title.length > 35 ? h.title.substring(0, 32) + '...' : h.title;
-                        ctx.fillText(title, tableX + colNumW + 20, yOffset + rowHeight / 2);
-                        ctx.textAlign = 'center';
-                        yOffset += rowHeight;
-                    });
-                }
+                cultoList.forEach((h, idx) => {
+                    ctx.fillStyle = idx % 2 === 0 ? '#0f172a' : '#1e293b';
+                    ctx.fillRect(tableX, yOffset, tableWidth, rowHeight);
+                    ctx.fillStyle = '#f1f5f9';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(idx + 1, tableX + colNumW / 2, yOffset + rowHeight / 2);
+                    ctx.textAlign = 'left';
+                    let title = h.title.length > 35 ? h.title.substring(0, 32) + '...' : h.title;
+                    ctx.fillText(title, tableX + colNumW + 20, yOffset + rowHeight / 2);
+                    yOffset += rowHeight;
+                });
 
-                let footerY = yOffset + 40;
                 ctx.fillStyle = '#64748b'; ctx.font = '22px Inter, sans-serif';
-                ctx.fillText('Maranata Projeta - Lista gerada em ' + today.toLocaleDateString('pt-BR'), canvas.width / 2, footerY);
+                ctx.textAlign = 'center';
+                ctx.fillText('Maranata Projeta - Lista gerada em ' + today.toLocaleDateString('pt-BR'), canvas.width / 2, yOffset + 40);
 
                 generatedImageDataURL = canvas.toDataURL('image/png');
-                if (showAlert) alert("Imagem atualizada!");
+                document.getElementById('view-preview').classList.remove('hidden');
+                document.getElementById('view-preview').classList.add('flex');
             }
 
             function downloadPreview() {
-                if (!generatedImageDataURL || cultoList.length === 0) return alert("Adicione louvores à lista primeiro.");
+                if (!generatedImageDataURL) return;
                 const a = document.createElement('a');
                 a.href = generatedImageDataURL;
                 a.download = `lista_louvores_${new Date().toISOString().slice(0,10)}.png`;
@@ -654,7 +659,7 @@
             }
 
             function sharePreviewWhatsApp() {
-                if (!generatedImageDataURL || cultoList.length === 0) return alert("Adicione louvores à lista primeiro.");
+                if (!generatedImageDataURL) return;
                 if (navigator.share) {
                     fetch(generatedImageDataURL).then(res => res.blob()).then(blob => {
                         const file = new File([blob], `lista_louvores.png`, { type: "image/png" });
@@ -664,11 +669,18 @@
             }
 
             function sharePreviewEmail() {
-                if (!generatedImageDataURL || cultoList.length === 0) return alert("Adicione louvores à lista primeiro.");
+                if (!generatedImageDataURL) return;
                 const subject = encodeURIComponent('Lista de Louvores - ICM');
                 const body = encodeURIComponent(`Lista de louvores para o culto (${cultoList.length} hinos)\n\nGerado em: ${new Date().toLocaleDateString('pt-BR')}`);
                 window.location.href = `mailto:?subject=${subject}&body=${body}`;
                 setTimeout(() => { downloadPreview(); }, 1000);
+            }
+
+            function closePreview() {
+                document.getElementById('view-preview').classList.add('hidden');
+                document.getElementById('view-preview').classList.remove('flex');
+                generatedImageDataURL = null;
+                showView('search');
             }
 
             window.addEventListener('DOMContentLoaded', () => {
@@ -682,32 +694,34 @@
                         this.quadraticCurveTo(x, y, x + r, y); return this;
                     };
                 }
+                loadHymns().finally(() => updateCultoCount());
                 
-                loadHymns().finally(() => { updateCultoCount(); generatePreview(); });
-                
-                // Exposição global
-                window.showModule = showModule;
                 window.switchLibrary = switchLibrary;
                 window.filterHymns = filterHymns;
                 window.viewLyric = viewLyric;
                 window.closeLyricView = closeLyricView;
+                window.adjustFont = adjustFont;
+                window.showView = showView;
                 window.addToCultoList = addToCultoList;
                 window.addCurrentToCulto = addCurrentToCulto;
                 window.removeFromCultoList = removeFromCultoList;
-                window.reorderCultoList = reorderCultoList;
+                window.renderCultoList = renderCultoList;
                 window.clearCultoList = clearCultoList;
+                window.reorderCultoList = reorderCultoList;
                 window.generatePreview = generatePreview;
                 window.downloadPreview = downloadPreview;
                 window.sharePreviewWhatsApp = sharePreviewWhatsApp;
                 window.sharePreviewEmail = sharePreviewEmail;
-                window.copyListToClipboard = copyListToClipboard;
+                window.closePreview = closePreview;
                 window.renderNextBatch = renderNextBatch;
                 window.handleHymnsScroll = handleHymnsScroll;
+                window.copyListToClipboard = copyListToClipboard;
                 window.moveCultoItem = moveCultoItem;
                 window.handleDragStart = handleDragStart;
                 window.handleDragOver = handleDragOver;
                 window.handleDrop = handleDrop;
                 window.handleDragEnd = handleDragEnd;
+                window.loadHymns = loadHymns;
             });
         })();
     </script>
