@@ -1,4 +1,17 @@
 <!DOCTYPE html>
+<script>
+(function () {
+    // Redireciona celulares e tablets para a versão mobile.
+    // A página mobile não redireciona de volta, evitando loop.
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+        || (window.matchMedia && window.matchMedia("(max-width: 900px)").matches);
+
+    if (isMobile && !window.location.pathname.toLowerCase().endsWith('/mobile.html')) {
+        const mobileUrl = new URL('mobile.html', window.location.href);
+        window.location.replace(mobileUrl.href);
+    }
+})();
+</script>
 <html lang="pt-BR">
 <head>
     <script>
