@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Maranata · Lista de Louvores</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maranata · Sistema de Listas</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -13,47 +13,47 @@
             font-family: 'Inter', sans-serif;
             background: #050811;
             color: #f1f5f9;
-            user-select: none;
-            -webkit-user-select: none;
             overflow: hidden;
             height: 100vh;
             width: 100vw;
         }
         .lyric-text { font-weight: 700; line-height: 1.6; }
-        ::-webkit-scrollbar { width: 3px; height: 3px; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 6px; }
-        .nav-btn {
-            color: #64748b;
-            border-top: 2px solid transparent;
-            transition: all 0.15s ease;
-        }
-        .nav-btn.active { color: #818cf8; border-top: 2px solid #818cf8; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+        
         .btn-icon { transition: 0.15s; }
         .btn-icon:active { transform: scale(0.92); }
-        .hymn-card { transition: 0.1s; cursor: default; }
-        .hymn-card:active { background: #1e293b; }
+        
+        .hymn-card { transition: 0.15s; cursor: pointer; }
+        .hymn-card:hover { background: #1e293b; transform: translateX(4px); }
+        .hymn-card.active { background: #1e293b; border-color: #4f46e5; }
+        
+        .list-item { transition: 0.15s; }
+        .list-item-dragging { opacity: 0.4; transform: scale(0.98); }
+        .drag-handle { cursor: grab; }
+        .drag-handle:active { cursor: grabbing; }
+
         .preview-canvas-wrap {
             background: #0b1120;
-            border-radius: 20px;
+            border-radius: 16px;
             border: 1px solid #1e293b;
-            box-shadow: 0 20px 40px -12px rgba(0,0,0,0.8);
+            box-shadow: 0 10px 30px -12px rgba(0,0,0,0.8);
         }
-        #view-preview canvas {
+        #view-preview canvas, #preview-canvas {
             display: block;
             width: 100%;
             height: auto;
-            max-height: 70vh;
+            max-height: 100%;
             object-fit: contain;
-            border-radius: 16px;
+            border-radius: 12px;
         }
         .badge-added {
             background: rgba(16, 185, 129, 0.2);
             color: #34d399;
             border: 1px solid rgba(16, 185, 129, 0.3);
         }
-        .drag-handle { cursor: grab; }
-        .drag-handle:active { cursor: grabbing; }
-        .list-item-dragging { opacity: 0.5; transform: scale(0.95); }
         .loading-spinner {
             border: 3px solid #1e293b;
             border-top: 3px solid #818cf8;
@@ -62,80 +62,104 @@
             height: 40px;
             animation: spin 1s linear infinite;
         }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        .db-status {
-            font-size: 8px;
-            padding: 2px 8px;
-            border-radius: 10px;
-            display: inline-block;
-            margin: 1px;
-        }
-        .db-loaded { background: #065f46; color: #6ee7b7; }
-        .db-missing { background: #451a1a; color: #fca5a5; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
     </style>
 </head>
-<body class="flex flex-col h-full">
+<body class="flex flex-col h-screen">
 
-    <div id="view-search" class="flex flex-col flex-1 h-full overflow-hidden">
-        <header class="bg-slate-950 border-b border-slate-900 p-3 shrink-0">
-            <div class="flex items-center gap-2 mb-2">
-                <div class="bg-indigo-700 p-1.5 rounded-lg text-white text-xs"><i class="fa-solid fa-book-open"></i></div>
-                <div>
-                    <h1 class="text-xs font-black tracking-widest text-white leading-none">MARANATA CONSULTA</h1>
-                    <p class="text-[7px] text-indigo-400 font-bold uppercase leading-none mt-0.5" id="hymn-count-label">Carregando...</p>
+    <!-- Header Principal -->
+    <header class="bg-slate-950 border-b border-slate-800 p-4 flex justify-between items-center shrink-0 z-10">
+        <div class="flex items-center gap-3">
+            <div class="bg-indigo-700 p-2 rounded-lg text-white"><i class="fa-solid fa-book-open"></i></div>
+            <div>
+                <h1 class="text-sm font-black tracking-widest text-white leading-none">MARANATA PROJETA</h1>
+                <p class="text-[10px] text-indigo-400 font-bold uppercase leading-none mt-1" id="hymn-count-label">Carregando...</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <button onclick="copyListToClipboard()" class="text-xs font-bold text-slate-300 bg-slate-800 px-4 py-2 rounded-lg border border-slate-700 hover:bg-slate-700 btn-icon">
+                <i class="fa-solid fa-copy mr-1"></i> Copiar Texto
+            </button>
+            <button onclick="generatePreview()" class="text-xs font-bold text-white bg-emerald-600 px-4 py-2 rounded-lg hover:bg-emerald-500 btn-icon">
+                <i class="fa-solid fa-image mr-1"></i> Gerar Imagem
+            </button>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal em Painel -->
+    <main class="flex-1 flex overflow-hidden p-4 gap-4">
+        
+        <!-- Coluna Esquerda: Catálogo -->
+        <section class="w-1/3 flex flex-col bg-slate-900/50 rounded-xl border border-slate-800 overflow-hidden">
+            <div class="p-4 border-b border-slate-800 shrink-0">
+                <h2 class="text-xs font-black tracking-widest text-amber-400 mb-3">CATÁLOGO DE LOUVORES</h2>
+                <select id="library-selector" onchange="switchLibrary()" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-[11px] text-indigo-300 font-bold uppercase outline-none mb-3">
+                    <option value="all">Todas as Bibliotecas</option>
+                    <option value="coletanea">Coletânea</option>
+                    <option value="cia">CIA</option>
+                    <option value="avulsos">Avulsos</option>
+                    <option value="adicionado">Adicionados</option>
+                </select>
+                <div class="relative">
+                    <input type="text" id="search-input" oninput="filterHymns()" placeholder="Buscar por título ou número..." class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 pl-8 text-xs text-white outline-none focus:border-indigo-500">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-3.5 text-slate-500 text-xs"></i>
                 </div>
             </div>
-            <div id="db-status-bar" class="flex flex-wrap gap-1 mb-2"></div>
-            <select id="library-selector" onchange="switchLibrary()" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-[11px] text-indigo-300 font-bold uppercase outline-none mb-2">
-                <option value="all">Todas as Bibliotecas</option>
-                <option value="coletanea">Coletânea</option>
-                <option value="cia">CIA</option>
-                <option value="avulsos">Avulsos</option>
-                <option value="adicionado">Adicionados</option>
-            </select>
-            <div class="relative">
-                <input type="text" id="search-input" oninput="filterHymns()" placeholder="Buscar por título ou número..." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 pl-8 text-xs text-white outline-none focus:border-indigo-500">
-                <i class="fa-solid fa-magnifying-glass absolute left-3 top-3.5 text-slate-500 text-xs"></i>
+            <div id="hymns-list" class="flex-1 overflow-y-auto p-2 space-y-1.5">
+                <div class="flex flex-col items-center justify-center h-full">
+                    <div class="loading-spinner"></div>
+                    <p class="text-slate-500 text-xs mt-4">Carregando louvores...</p>
+                </div>
             </div>
-        </header>
-        <main id="hymns-list" class="flex-1 overflow-y-auto p-2 space-y-1.5">
-            <div class="flex flex-col items-center justify-center h-full">
-                <div class="loading-spinner"></div>
-                <p class="text-slate-500 text-xs mt-4">Carregando louvores...</p>
-            </div>
-        </main>
-    </div>
+        </section>
 
-    <div id="view-culto" class="hidden flex-col flex-1 h-full overflow-hidden">
-        <header class="bg-slate-950 border-b border-slate-900 p-3 shrink-0">
-            <div class="flex justify-between items-center mb-2">
-                <h1 class="text-sm font-black tracking-widest text-white leading-none">ESCALA DE LOUVORES</h1>
-                <span id="culto-count" class="text-[10px] text-slate-500 font-bold bg-slate-900 px-3 py-1 rounded-full border border-slate-700">0 hinos</span>
+        <!-- Coluna Direita: Lista do Dia + Preview -->
+        <section class="flex-1 flex flex-col gap-4 overflow-hidden">
+            
+            <!-- Lista do Dia -->
+            <div class="h-2/5 flex flex-col bg-slate-900/50 rounded-xl border border-slate-800 overflow-hidden">
+                <div class="p-4 border-b border-slate-800 flex justify-between items-center shrink-0">
+                    <div class="flex items-center gap-2">
+                        <h2 class="text-xs font-black tracking-widest text-amber-400">LISTA DO DIA</h2>
+                        <span id="culto-count" class="text-[10px] text-slate-500 font-bold bg-slate-800 px-2 py-1 rounded-full border border-slate-700">0 hinos</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="clearCultoList()" class="text-[10px] font-bold text-red-400 bg-slate-800 px-3 py-1 rounded hover:bg-red-900/50 btn-icon">LIMPAR</button>
+                        <button onclick="reorderCultoList()" id="btn-reorder" class="text-[10px] font-bold text-indigo-400 bg-slate-800 px-3 py-1 rounded hover:bg-slate-700 btn-icon">
+                            <i class="fa-solid fa-arrows-up-down mr-1"></i> REORDENAR
+                        </button>
+                    </div>
+                </div>
+                <div id="culto-list" class="flex-1 overflow-y-auto p-3 space-y-2"></div>
             </div>
-            <div class="flex gap-2">
-                <button onclick="clearCultoList()" class="flex-1 text-[9px] font-bold text-red-400 bg-slate-900 px-2 py-1 rounded border border-slate-700">LIMPAR TUDO</button>
-                <button onclick="reorderCultoList()" class="flex-1 text-[9px] font-bold text-indigo-400 bg-slate-900 px-2 py-1 rounded border border-slate-700">
-                    <i class="fa-solid fa-arrows-up-down"></i> REORDENAR
-                </button>
-            </div>
-        </header>
-        <div class="flex-1 overflow-y-auto p-3">
-            <div id="culto-list" class="space-y-2 mb-4"></div>
-        </div>
-        <div class="p-3 bg-slate-950 border-t border-slate-800 shrink-0 space-y-2">
-            <button onclick="generatePreview()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-lg text-sm uppercase shadow-lg flex items-center justify-center gap-2 btn-icon">
-                <i class="fa-solid fa-image"></i> Gerar Imagem e Compartilhar
-            </button>
-            <button onclick="copyListToClipboard()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2 rounded-lg text-xs uppercase border border-slate-700 flex items-center justify-center gap-2 btn-icon">
-                <i class="fa-solid fa-copy"></i> Copiar Lista (Texto)
-            </button>
-        </div>
-    </div>
 
-    <div id="view-lyric" class="hidden fixed inset-0 bg-slate-950 z-50 flex flex-col h-full overflow-hidden">
+            <!-- Pré-visualização -->
+            <div class="flex-1 flex flex-col bg-slate-900/50 rounded-xl border border-slate-800 overflow-hidden">
+                <div class="p-4 border-b border-slate-800 shrink-0">
+                    <h2 class="text-xs font-black tracking-widest text-amber-400">PRÉ-VISUALIZAÇÃO DA DIVULGAÇÃO</h2>
+                </div>
+                <div class="flex-1 overflow-y-auto p-4 flex flex-col items-center justify-center">
+                    <div class="preview-canvas-wrap w-full max-w-md p-4">
+                        <canvas id="preview-canvas"></canvas>
+                    </div>
+                    <div class="flex gap-3 mt-4">
+                        <button onclick="sharePreviewWhatsApp()" class="bg-green-600 hover:bg-green-500 text-white font-bold py-2 px-4 rounded-lg text-xs shadow-lg btn-icon">
+                            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                        </button>
+                        <button onclick="sharePreviewEmail()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-4 rounded-lg text-xs shadow-lg btn-icon">
+                            <i class="fa-regular fa-envelope"></i> Email
+                        </button>
+                        <button onclick="downloadPreview()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 px-4 rounded-lg text-xs shadow-lg btn-icon">
+                            <i class="fa-solid fa-download"></i> Baixar PNG
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de Letra -->
+    <div id="view-lyric" class="hidden fixed inset-0 bg-slate-950/95 z-50 flex flex-col h-full overflow-hidden">
         <header class="bg-slate-900 border-b border-slate-800 p-3 flex items-center justify-between shrink-0">
             <button onclick="closeLyricView()" class="text-indigo-400 font-bold text-xs flex items-center gap-1 bg-slate-950 px-3 py-2 rounded-lg border border-slate-800 active:bg-slate-800">
                 <i class="fa-solid fa-arrow-left"></i> Voltar
@@ -160,34 +184,7 @@
         </div>
     </div>
 
-    <div id="view-preview" class="hidden fixed inset-0 bg-[#050811] z-[60] flex flex-col items-center justify-center p-4 overflow-y-auto">
-        <div class="preview-canvas-wrap w-full max-w-2xl p-4 bg-slate-900/40 backdrop-blur-sm">
-            <canvas id="preview-canvas" class="w-full h-auto rounded-xl shadow-2xl border border-slate-700/50"></canvas>
-        </div>
-        <div class="flex flex-wrap items-center justify-center gap-4 mt-6 w-full max-w-md">
-            <button onclick="sharePreviewWhatsApp()" class="flex-1 bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-6 rounded-xl text-sm shadow-lg flex items-center justify-center gap-2 btn-icon">
-                <i class="fa-brands fa-whatsapp text-lg"></i> WHATSAPP
-            </button>
-            <button onclick="sharePreviewEmail()" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-6 rounded-xl text-sm shadow-lg flex items-center justify-center gap-2 btn-icon">
-                <i class="fa-regular fa-envelope text-lg"></i> EMAIL
-            </button>
-            <button onclick="downloadPreview()" class="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-6 rounded-xl text-sm shadow-lg flex items-center justify-center gap-2 btn-icon">
-                <i class="fa-solid fa-download"></i> BAIXAR
-            </button>
-        </div>
-        <button onclick="closePreview()" class="mt-4 text-slate-400 text-xs font-bold uppercase tracking-widest hover:text-white transition">← Voltar ao início</button>
-    </div>
-
-    <nav class="bg-slate-950 border-t border-slate-800 flex justify-around items-center shrink-0 h-14">
-        <button onclick="showView('search')" id="nav-search" class="nav-btn active flex flex-col items-center justify-center h-full w-1/2 text-[10px] uppercase font-bold">
-            <i class="fa-solid fa-magnifying-glass text-base mb-0.5"></i> Buscar
-        </button>
-        <button onclick="showView('culto')" id="nav-culto" class="nav-btn flex flex-col items-center justify-center h-full w-1/2 text-[10px] uppercase font-bold">
-            <i class="fa-solid fa-list-ol text-base mb-0.5"></i> Criar Lista
-        </button>
-    </nav>
-
-    <!-- ========== MESMOS SCRIPTS DO SEU INDEX.HTML ========== -->
+    <!-- ========== SEUS SCRIPTS ORIGINAIS ========== -->
     <script src="COLETANEA/banco_louvores.js"></script>
     <script src="AVULSOS/banco_avulsos.js"></script>
     <script src="CIA/banco_cias.js"></script>
@@ -206,18 +203,8 @@
             let generatedImageDataURL = null;
             let isReordering = false;
 
-            console.log("=== MOBILE.HTML CARREGADO ===");
+            console.log("=== SISTEMA DE LISTAS CARREGADO ===");
 
-            // Os bancos podem ser declarados com `const/let` em scripts externos
-            // ou anexados diretamente ao window. O index trabalha com ambos os
-            // cenários; o mobile precisa fazer a mesma resolução.
-            // ============================================================
-            // CARREGAMENTO ROBUSTO DOS BANCOS
-            // ============================================================
-            // Alguns bancos são declarados como const/let e outros como
-            // window.bancoX. Por isso não dependemos apenas de window.
-            // Se o navegador não expuser a variável, fazemos fetch do próprio
-            // arquivo e avaliamos somente a expressão do array.
             const BANK_CONFIG = [
                 { name: 'bancoLouvores', library: 'coletanea', path: 'COLETANEA/banco_louvores.js' },
                 { name: 'bancoAvulsos',  library: 'avulsos',   path: 'AVULSOS/banco_avulsos.js' },
@@ -242,15 +229,11 @@
                     if (!response.ok) throw new Error(`HTTP ${response.status}`);
                     let source = await response.text();
                     source = source.replace(/^\uFEFF/, '').trim();
-
-                    // Aceita: const bancoX = [...], let bancoX = [...],
-                    // var bancoX = [...], window.bancoX = [...] ou simplesmente [...].
                     const marker = new RegExp(`^(?:const|let|var)\\s+${config.name}\\s*=\\s*`, 'm');
                     source = source.replace(marker, '').trim();
                     const windowMarker = new RegExp(`^window\\.${config.name}\\s*=\\s*`, 'm');
                     source = source.replace(windowMarker, '').trim();
                     source = source.replace(/;\s*$/, '').trim();
-
                     const parsed = new Function(`"use strict"; return (${source});`)();
                     if (!Array.isArray(parsed)) throw new Error('O arquivo não contém um array de louvores.');
                     console.log(`✅ ${config.library}: ${parsed.length} hinos carregados por arquivo`);
@@ -263,10 +246,7 @@
 
             async function getBankAsync(config) {
                 const globalBank = getGlobalBank(config.name);
-                if (globalBank.length) {
-                    console.log(`✅ ${config.library}: ${globalBank.length} hinos carregados do script`);
-                    return globalBank;
-                }
+                if (globalBank.length) return globalBank;
                 return await fetchBankFile(config);
             }
 
@@ -294,10 +274,6 @@
 
             async function loadHymns() {
                 let all = [];
-
-                // Carrega os quatro bancos em paralelo. Isso também funciona
-                // quando o navegador não disponibiliza as const/let no escopo
-                // global do documento.
                 const banks = await Promise.all(BANK_CONFIG.map(getBankAsync));
 
                 banks.forEach((banco, index) => {
@@ -324,32 +300,17 @@
                     });
                 });
 
-                // Mantém os louvores adicionados localmente, se existirem.
                 let tempHymns = getTempHymns();
                 if (tempHymns.length) all.push(...tempHymns);
 
-                // Fallback adicional: o index.html já salva uma cópia normalizada.
-                if (!all.length) {
-                    try {
-                        const saved = JSON.parse(localStorage.getItem('maranata_hymns') || '[]');
-                        if (Array.isArray(saved)) {
-                            all.push(...saved);
-                            console.warn(`⚠️ Bancos locais: ${saved.length} registros recuperados do localStorage.`);
-                        }
-                    } catch (e) {
-                        console.warn('Não foi possível recuperar maranata_hymns:', e);
-                    }
-                }
-
                 const map = new Map();
                 for (const h of all) {
-                    if (!h || typeof h !== 'object') continue;
                     if (!h.db_key) h.db_key = `${h.library || 'adicionado'}_${h.id ?? ''}`;
                     if (!map.has(h.db_key)) map.set(h.db_key, h);
                 }
                 activeHymns = Array.from(map.values());
 
-                console.log(`📊 TOTAL MOBILE: ${activeHymns.length} hinos carregados`);
+                console.log(`📊 TOTAL: ${activeHymns.length} hinos carregados`);
                 const count = document.getElementById('hymn-count-label');
                 if (count) count.textContent = `${activeHymns.length} louvores`;
 
@@ -357,13 +318,7 @@
                     switchLibrary();
                 } else {
                     const list = document.getElementById('hymns-list');
-                    if (list) list.innerHTML = `
-                        <div class="flex flex-col items-center justify-center h-full text-center p-8">
-                            <i class="fa-solid fa-triangle-exclamation text-4xl text-amber-500 mb-4"></i>
-                            <p class="text-slate-300 text-sm font-bold">Nenhum louvor foi carregado</p>
-                            <p class="text-slate-500 text-xs mt-2">Os arquivos foram localizados, mas não foi possível interpretar os bancos.</p>
-                            <p class="text-slate-600 text-[10px] mt-3">Abra o console (F12) para ver qual banco apresentou erro.</p>
-                        </div>`;
+                    if (list) list.innerHTML = `<div class="text-center text-red-400 text-xs p-6">Erro ao carregar.</div>`;
                 }
             }
 
@@ -403,7 +358,7 @@
                     let label = h.library === 'coletanea' ? 'Coletânea' : (h.library === 'cia' ? 'CIA' : (h.library === 'avulsos' ? 'Avulso' : 'Adicionado'));
                     let isAdded = cultoList.some(item => item.db_key === h.db_key);
                     div.innerHTML = `
-                        <div class="min-w-0 flex-1 cursor-pointer" onclick="viewLyric('${h.db_key}')">
+                        <div class="min-w-0 flex-1" onclick="viewLyric('${h.db_key}')">
                             <div class="text-xs font-bold text-slate-200 uppercase truncate leading-tight">${h.title}</div>
                             <div class="text-[9px] text-slate-500 font-semibold uppercase mt-1">${label} #${h.id || ''}</div>
                         </div>
@@ -471,16 +426,6 @@
                 document.getElementById('lyric-content').style.fontSize = currentFontSize + 'px';
             }
 
-            function showView(viewName) {
-                document.getElementById('view-search').classList.add('hidden');
-                document.getElementById('view-culto').classList.add('hidden');
-                document.getElementById('view-' + viewName).classList.remove('hidden');
-                document.getElementById('view-' + viewName).classList.add('flex');
-                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-                document.getElementById('nav-' + viewName).classList.add('active');
-                if(viewName === 'culto') renderCultoList();
-            }
-
             function addToCultoList(dbKey) {
                 let h = activeHymns.find(h => h.db_key === dbKey);
                 if (!h) return;
@@ -521,27 +466,27 @@
                 }
                 isReordering = !isReordering;
                 renderCultoList();
-                let btn = document.querySelector('button[onclick="reorderCultoList()"]');
+                let btn = document.getElementById('btn-reorder');
                 if (isReordering) {
-                    btn.innerHTML = '<i class="fa-solid fa-check"></i> CONFIRMAR ORDEM';
-                    btn.className = 'flex-1 text-[9px] font-bold text-emerald-400 bg-slate-900 px-2 py-1 rounded border border-emerald-700';
+                    btn.innerHTML = '<i class="fa-solid fa-check mr-1"></i> CONFIRMAR';
+                    btn.className = 'text-[10px] font-bold text-white bg-emerald-600 px-3 py-1 rounded hover:bg-emerald-500 btn-icon';
                 } else {
-                    btn.innerHTML = '<i class="fa-solid fa-arrows-up-down"></i> REORDENAR';
-                    btn.className = 'flex-1 text-[9px] font-bold text-indigo-400 bg-slate-900 px-2 py-1 rounded border border-slate-700';
+                    btn.innerHTML = '<i class="fa-solid fa-arrows-up-down mr-1"></i> REORDENAR';
+                    btn.className = 'text-[10px] font-bold text-indigo-400 bg-slate-800 px-3 py-1 rounded hover:bg-slate-700 btn-icon';
                 }
             }
 
             function renderCultoList() {
                 let listDiv = document.getElementById('culto-list');
                 if (!cultoList.length) {
-                    listDiv.innerHTML = '<div class="text-center text-slate-600 text-xs py-8">Lista vazia. Vá em "Buscar" e adicione louvores.</div>';
+                    listDiv.innerHTML = '<div class="text-center text-slate-600 text-xs py-8">Lista vazia. Clique no (+) ao lado de um louvor para adicioná-lo.</div>';
                     return;
                 }
                 listDiv.innerHTML = '';
                 cultoList.forEach((h, idx) => {
                     let label = h.library === 'coletanea' ? 'Coletânea' : (h.library === 'cia' ? 'CIA' : (h.library === 'avulsos' ? 'Avulso' : 'Adicionado'));
                     let div = document.createElement('div');
-                    div.className = `flex items-center justify-between bg-slate-900/80 rounded-lg p-2 border border-slate-800/60 ${isReordering ? 'cursor-grab' : ''}`;
+                    div.className = `list-item flex items-center justify-between bg-slate-900/80 rounded-lg p-3 border border-slate-800/60 ${isReordering ? 'cursor-grab' : ''}`;
                     div.draggable = isReordering;
                     div.dataset.index = idx;
                     
@@ -553,47 +498,35 @@
                     }
                     
                     div.innerHTML = `
-                        <div class="flex-1 min-w-0 flex items-center gap-2">
-                            ${isReordering ? `<i class="fa-solid fa-grip-lines text-slate-600 text-xs drag-handle"></i>` : ''}
-                            <div>
-                                <span class="text-[10px] text-slate-500 font-bold">${idx + 1}.</span>
-                                <span class="text-xs font-bold text-slate-200 uppercase truncate ml-1">${h.title}</span>
-                                <span class="text-[9px] text-slate-500 uppercase block mt-1">${label} #${h.id || ''}</span>
+                        <div class="flex-1 min-w-0 flex items-center gap-3">
+                            ${isReordering ? `<i class="fa-solid fa-grip-vertical text-slate-500 drag-handle"></i>` : ''}
+                            <div class="min-w-0">
+                                <span class="text-xs font-black text-indigo-400 mr-2">${idx + 1}.</span>
+                                <span class="text-xs font-bold text-slate-200 uppercase truncate">${h.title}</span>
+                                <span class="text-[9px] text-slate-500 uppercase block mt-1 ml-6">${label} #${h.id || ''}</span>
                             </div>
                         </div>
-                        <button onclick="removeFromCultoList('${h.db_key}')" class="text-red-500 hover:text-red-400 ml-2 p-2 btn-icon">
-                            <i class="fa-solid fa-times"></i>
-                        </button>
+                        ${!isReordering ? `<button onclick="removeFromCultoList('${h.db_key}')" class="text-red-500 hover:text-red-400 ml-2 p-2 btn-icon"><i class="fa-solid fa-times"></i></button>` : ''}
                     `;
                     listDiv.appendChild(div);
                 });
             }
 
             let dragStartIndex = null;
-
             function handleDragStart(e) {
                 dragStartIndex = parseInt(e.target.closest('[data-index]').dataset.index);
                 e.target.closest('[data-index]').classList.add('list-item-dragging');
             }
-
-            function handleDragOver(e) {
-                e.preventDefault();
-            }
-
+            function handleDragOver(e) { e.preventDefault(); }
             function handleDrop(e) {
                 e.preventDefault();
                 const targetElement = e.target.closest('[data-index]');
                 if (!targetElement) return;
                 const dragEndIndex = parseInt(targetElement.dataset.index);
-                if (dragStartIndex !== dragEndIndex) {
-                    moveCultoItem(dragStartIndex, dragEndIndex);
-                }
+                if (dragStartIndex !== dragEndIndex) moveCultoItem(dragStartIndex, dragEndIndex);
                 document.querySelectorAll('.list-item-dragging').forEach(el => el.classList.remove('list-item-dragging'));
             }
-
-            function handleDragEnd(e) {
-                e.target.closest('[data-index]').classList.remove('list-item-dragging');
-            }
+            function handleDragEnd(e) { e.target.closest('[data-index]').classList.remove('list-item-dragging'); }
 
             function updateCultoCount() {
                 document.getElementById('culto-count').textContent = `${cultoList.length} hinos`;
@@ -603,65 +536,25 @@
                 if (cultoList.length === 0) return;
                 if (confirm("Tem certeza que deseja limpar toda a lista?")) {
                     cultoList = [];
+                    if (isReordering) reorderCultoList();
                     renderCultoList();
                     renderNextBatch();
                     updateCultoCount();
-                    if (isReordering) {
-                        isReordering = false;
-                        let btn = document.querySelector('button[onclick="reorderCultoList()"]');
-                        btn.innerHTML = '<i class="fa-solid fa-arrows-up-down"></i> REORDENAR';
-                        btn.className = 'flex-1 text-[9px] font-bold text-indigo-400 bg-slate-900 px-2 py-1 rounded border border-slate-700';
-                    }
                 }
             }
 
             function copyListToClipboard() {
-                if (cultoList.length === 0) {
-                    alert("A lista está vazia!");
-                    return;
-                }
-                let text = "📋 LISTA DE LOUVORES - ICM\n";
-                text += "=".repeat(40) + "\n\n";
+                if (cultoList.length === 0) return alert("A lista está vazia!");
+                let text = "📋 LISTA DE LOUVORES - ICM\n" + "=".repeat(40) + "\n\n";
                 cultoList.forEach((h, idx) => {
                     let label = h.library === 'coletanea' ? 'Coletânea' : (h.library === 'cia' ? 'CIA' : (h.library === 'avulsos' ? 'Avulso' : 'Adicionado'));
-                    text += `${idx + 1}. ${h.title.toUpperCase()}\n`;
-                    text += `   ${label} #${h.id || ''}\n\n`;
+                    text += `${idx + 1}. ${h.title.toUpperCase()}\n   ${label} #${h.id || ''}\n\n`;
                 });
-                text += "=".repeat(40) + "\n";
-                text += `Total: ${cultoList.length} louvores\n`;
-                text += `Data: ${new Date().toLocaleDateString('pt-BR')}\n`;
-                text += "Maranata Projeta Mobile";
-
-                if (navigator.clipboard) {
-                    navigator.clipboard.writeText(text).then(() => {
-                        alert("📋 Lista copiada para a área de transferência!");
-                    }).catch(() => {
-                        fallbackCopy(text);
-                    });
-                } else {
-                    fallbackCopy(text);
-                }
-            }
-
-            function fallbackCopy(text) {
-                let textarea = document.createElement('textarea');
-                textarea.value = text;
-                textarea.style.position = 'fixed';
-                textarea.style.opacity = '0';
-                document.body.appendChild(textarea);
-                textarea.select();
-                try {
-                    document.execCommand('copy');
-                    alert("📋 Lista copiada para a área de transferência!");
-                } catch (err) {
-                    alert("Erro ao copiar. Tente novamente.");
-                }
-                document.body.removeChild(textarea);
+                text += "=".repeat(40) + `\nTotal: ${cultoList.length} louvores\nData: ${new Date().toLocaleDateString('pt-BR')}`;
+                navigator.clipboard.writeText(text).then(() => alert("📋 Lista copiada!")).catch(() => alert("Erro ao copiar."));
             }
 
             function generatePreview() {
-                if (cultoList.length === 0) { alert("Adicione louvores à lista primeiro."); return; }
-
                 const rowHeight = 50;
                 const tableWidth = 1000;
                 const tableX = 40;
@@ -672,7 +565,7 @@
                 
                 const canvas = document.getElementById('preview-canvas');
                 canvas.width = 1080;
-                canvas.height = canvasHeight;
+                canvas.height = cultoList.length === 0 ? 600 : canvasHeight; // Min size if empty
                 const ctx = canvas.getContext('2d');
 
                 ctx.fillStyle = '#050811';
@@ -680,9 +573,7 @@
 
                 let logoX = canvas.width / 2, logoY = 60, boxW = 460, boxH = 100;
                 ctx.fillStyle = '#1e293b'; 
-                ctx.shadowColor = '#00000040'; ctx.shadowBlur = 20;
                 ctx.beginPath(); ctx.roundRect(logoX - boxW/2, logoY, boxW, boxH, 20); ctx.fill();
-                ctx.shadowBlur = 0;
                 ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 34px Inter, sans-serif';
                 ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
                 ctx.fillText('IGREJA CRISTÃ MARANATA', logoX, logoY + boxH/2);
@@ -707,7 +598,6 @@
                 let colNumW = 100;
                 let colTitleW = tableWidth - colNumW;
 
-                ctx.shadowBlur = 0;
                 ctx.fillStyle = '#1e293b'; ctx.fillRect(tableX, yOffset, tableWidth, headerHeight);
                 ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 26px Inter, sans-serif';
                 ctx.fillText('N°', tableX + colNumW / 2, yOffset + headerHeight / 2);
@@ -715,29 +605,33 @@
                 yOffset += headerHeight;
 
                 ctx.font = 'bold 24px Inter, sans-serif';
-                cultoList.forEach((h, idx) => {
-                    ctx.fillStyle = idx % 2 === 0 ? '#0f172a' : '#1e293b';
-                    ctx.fillRect(tableX, yOffset, tableWidth, rowHeight);
-                    ctx.fillStyle = '#f1f5f9';
-                    ctx.textAlign = 'center';
-                    ctx.fillText(idx + 1, tableX + colNumW / 2, yOffset + rowHeight / 2);
-                    ctx.textAlign = 'left';
-                    ctx.fillText(h.title, tableX + colNumW + 20, yOffset + rowHeight / 2);
-                    ctx.textAlign = 'center';
-                    yOffset += rowHeight;
-                });
+                if(cultoList.length === 0) {
+                    ctx.fillStyle = '#475569';
+                    ctx.fillText('Adicione louvores para gerar a escala...', canvas.width / 2, yOffset + 40);
+                } else {
+                    cultoList.forEach((h, idx) => {
+                        ctx.fillStyle = idx % 2 === 0 ? '#0f172a' : '#1e293b';
+                        ctx.fillRect(tableX, yOffset, tableWidth, rowHeight);
+                        ctx.fillStyle = '#f1f5f9';
+                        ctx.textAlign = 'center';
+                        ctx.fillText(idx + 1, tableX + colNumW / 2, yOffset + rowHeight / 2);
+                        ctx.textAlign = 'left';
+                        let title = h.title.length > 35 ? h.title.substring(0, 32) + '...' : h.title;
+                        ctx.fillText(title, tableX + colNumW + 20, yOffset + rowHeight / 2);
+                        ctx.textAlign = 'center';
+                        yOffset += rowHeight;
+                    });
+                }
 
                 let footerY = yOffset + 40;
                 ctx.fillStyle = '#64748b'; ctx.font = '22px Inter, sans-serif';
-                ctx.fillText('Maranata Projeta Mobile - Lista gerada em ' + today.toLocaleDateString('pt-BR'), canvas.width / 2, footerY);
+                ctx.fillText('Maranata Projeta - Lista gerada em ' + today.toLocaleDateString('pt-BR'), canvas.width / 2, footerY);
 
                 generatedImageDataURL = canvas.toDataURL('image/png');
-                document.getElementById('view-preview').classList.remove('hidden');
-                document.getElementById('view-preview').classList.add('flex');
             }
 
             function downloadPreview() {
-                if (!generatedImageDataURL) return;
+                if (!generatedImageDataURL || cultoList.length === 0) return alert("Adicione louvores à lista primeiro.");
                 const a = document.createElement('a');
                 a.href = generatedImageDataURL;
                 a.download = `lista_louvores_${new Date().toISOString().slice(0,10)}.png`;
@@ -747,57 +641,37 @@
             }
 
             function sharePreviewWhatsApp() {
-                if (!generatedImageDataURL) return;
+                if (!generatedImageDataURL || cultoList.length === 0) return alert("Adicione louvores à lista primeiro.");
                 if (navigator.share) {
                     fetch(generatedImageDataURL)
                         .then(res => res.blob())
                         .then(blob => {
                             const file = new File([blob], `lista_louvores_${new Date().toISOString().slice(0,10)}.png`, { type: "image/png" });
-                            navigator.share({
-                                files: [file],
-                                title: 'Lista de Louvores - ICM',
-                                text: `📋 Lista de louvores para o culto (${cultoList.length} hinos)`
-                            }).catch(err => console.log('Compartilhamento cancelado ou erro:', err));
+                            navigator.share({ files: [file], title: 'Lista de Louvores - ICM', text: `📋 Lista de louvores para o culto (${cultoList.length} hinos)` }).catch(err => console.log('Cancelado:', err));
                         });
                 } else {
                     downloadPreview();
-                    alert('Baixe a imagem e compartilhe no WhatsApp manualmente.');
+                    alert('Seu navegador não suporta compartilhamento direto. A imagem foi baixada.');
                 }
             }
 
             function sharePreviewEmail() {
-                if (!generatedImageDataURL) return;
+                if (!generatedImageDataURL || cultoList.length === 0) return alert("Adicione louvores à lista primeiro.");
                 const subject = encodeURIComponent('Lista de Louvores - ICM');
-                const body = encodeURIComponent(`Lista de louvores para o culto (${cultoList.length} hinos)\n\nGerado em: ${new Date().toLocaleDateString('pt-BR')}\n\nMaranata Projeta Mobile`);
+                const body = encodeURIComponent(`Lista de louvores para o culto (${cultoList.length} hinos)\n\nGerado em: ${new Date().toLocaleDateString('pt-BR')}`);
                 window.location.href = `mailto:?subject=${subject}&body=${body}`;
-                
-                setTimeout(() => {
-                    downloadPreview();
-                }, 1000);
-            }
-
-            function closePreview() {
-                document.getElementById('view-preview').classList.add('hidden');
-                document.getElementById('view-preview').classList.remove('flex');
-                generatedImageDataURL = null;
-                showView('search');
+                setTimeout(() => { downloadPreview(); }, 1000);
             }
 
             window.addEventListener('DOMContentLoaded', () => {
                 if (!CanvasRenderingContext2D.prototype.roundRect) {
                     CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
-                        if (r > w/2) r = w/2;
-                        if (r > h/2) r = h/2;
-                        this.moveTo(x + r, y);
-                        this.lineTo(x + w - r, y);
-                        this.quadraticCurveTo(x + w, y, x + w, y + r);
-                        this.lineTo(x + w, y + h - r);
-                        this.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-                        this.lineTo(x + r, y + h);
-                        this.quadraticCurveTo(x, y + h, x, y + h - r);
-                        this.lineTo(x, y + r);
-                        this.quadraticCurveTo(x, y, x + r, y);
-                        return this;
+                        if (r > w/2) r = w/2; if (r > h/2) r = h/2;
+                        this.moveTo(x + r, y); this.lineTo(x + w - r, y);
+                        this.quadraticCurveTo(x + w, y, x + w, y + r); this.lineTo(x + w, y + h - r);
+                        this.quadraticCurveTo(x + w, y + h, x + w - r, y + h); this.lineTo(x + r, y + h);
+                        this.quadraticCurveTo(x, y + h, x, y + h - r); this.lineTo(x, y + r);
+                        this.quadraticCurveTo(x, y, x + r, y); return this;
                     };
                 }
                 
@@ -808,14 +682,17 @@
                         const list = document.getElementById('hymns-list');
                         if (list) list.innerHTML = '<div class="text-center text-red-400 text-xs p-6">Erro ao carregar os louvores. Veja o console (F12).</div>';
                     })
-                    .finally(() => updateCultoCount());
+                    .finally(() => {
+                        updateCultoCount();
+                        generatePreview(); // Gera tela inicial vazia
+                    });
                 
+                // Exposição de funções para HTML
                 window.switchLibrary = switchLibrary;
                 window.filterHymns = filterHymns;
                 window.viewLyric = viewLyric;
                 window.closeLyricView = closeLyricView;
                 window.adjustFont = adjustFont;
-                window.showView = showView;
                 window.addToCultoList = addToCultoList;
                 window.addCurrentToCulto = addCurrentToCulto;
                 window.removeFromCultoList = removeFromCultoList;
@@ -826,16 +703,14 @@
                 window.downloadPreview = downloadPreview;
                 window.sharePreviewWhatsApp = sharePreviewWhatsApp;
                 window.sharePreviewEmail = sharePreviewEmail;
-                window.closePreview = closePreview;
-                window.renderNextBatch = renderNextBatch;
-                window.handleHymnsScroll = handleHymnsScroll;
                 window.copyListToClipboard = copyListToClipboard;
+                window.handleHymnsScroll = handleHymnsScroll;
+                window.renderNextBatch = renderNextBatch;
                 window.moveCultoItem = moveCultoItem;
                 window.handleDragStart = handleDragStart;
                 window.handleDragOver = handleDragOver;
                 window.handleDrop = handleDrop;
                 window.handleDragEnd = handleDragEnd;
-                window.loadHymns = loadHymns;
             });
         })();
     </script>
