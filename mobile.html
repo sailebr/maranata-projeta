@@ -20,7 +20,7 @@
             flex-direction: column;
         }
         .lyric-text { font-weight: 700; line-height: 1.6; }
-        ::-webkit-scrollbar { width: 0px; background: transparent; } /* Esconde barra de rolagem no mobile */
+        ::-webkit-scrollbar { width: 0px; background: transparent; } 
         
         .nav-btn { color: #64748b; transition: all 0.15s ease; }
         .nav-btn.active { color: #818cf8; }
@@ -55,7 +55,6 @@
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-        /* Container principal que garante que o menu nunca suma */
         .app-container {
             flex: 1;
             display: flex;
@@ -70,7 +69,6 @@
             min-height: 0;
         }
 
-        /* Botão Flutuante (FAB) */
         .fab-float {
             position: absolute;
             bottom: 75px;
@@ -87,7 +85,7 @@
 
     <div class="app-container">
         
-        <!-- ================= MÓDULO 1: BUSCA ================= -->
+        <!-- MÓDULO 1: BUSCA -->
         <div id="view-search" class="view">
             <header class="bg-slate-950 border-b border-slate-900 p-3 shrink-0">
                 <div class="flex items-center gap-2 mb-3">
@@ -117,7 +115,7 @@
             </div>
         </div>
 
-        <!-- ================= MÓDULO 2: GESTÃO DA LISTA ================= -->
+        <!-- MÓDULO 2: GESTÃO DA LISTA -->
         <div id="view-culto" class="view hidden">
             <header class="bg-slate-950 border-b border-slate-900 p-3 shrink-0">
                 <div class="flex justify-between items-center mb-3">
@@ -144,14 +142,13 @@
             </div>
         </div>
 
-        <!-- ================= OVERLAY: LETRA ================= -->
+        <!-- OVERLAY: LETRA -->
         <div id="view-lyric" class="hidden fixed inset-0 bg-slate-950 z-50 flex flex-col overflow-hidden">
             <header class="bg-slate-900 border-b border-slate-800 p-3 flex items-center justify-between shrink-0">
                 <button onclick="closeLyricView()" class="text-indigo-400 font-bold text-xs flex items-center gap-1 bg-slate-950 px-3 py-2.5 rounded-lg border border-slate-800 active:bg-slate-800 btn-icon">
                     <i class="fa-solid fa-arrow-left"></i> Voltar
                 </button>
                 <div class="flex items-center gap-2">
-                    <!-- NOVO BOTÃO: COMPARTILHAR LETRA NO WHATSAPP -->
                     <button onclick="shareLyricWhatsApp()" class="text-green-400 bg-slate-950 border border-slate-800 px-3 py-2.5 rounded-lg text-xs font-bold active:bg-slate-800 flex items-center gap-1.5 btn-icon">
                         <i class="fa-brands fa-whatsapp text-base"></i>
                     </button>
@@ -169,7 +166,7 @@
             </div>
         </div>
 
-        <!-- ================= OVERLAY: PRÉ-VISUALIZAÇÃO ================= -->
+        <!-- OVERLAY: PRÉ-VISUALIZAÇÃO -->
         <div id="view-preview" class="hidden fixed inset-0 bg-[#050811] z-[60] flex flex-col items-center justify-center p-4 overflow-y-auto">
             <div class="w-full max-w-md mb-4">
                 <div class="preview-canvas-wrap p-3">
@@ -190,14 +187,14 @@
             <button onclick="closePreview()" class="mt-6 text-slate-400 text-xs font-bold uppercase tracking-widest hover:text-white transition btn-icon">← Voltar para a Lista</button>
         </div>
 
-        <!-- ================= BOTÃO FLUTUANTE (FAB) ================= -->
+        <!-- BOTÃO FLUTUANTE (FAB) -->
         <div id="fab-gestao" class="fab-float">
             <button onclick="showView('culto')" class="bg-emerald-600 text-white font-bold py-3.5 px-6 rounded-full shadow-2xl flex items-center gap-2 text-xs uppercase btn-icon">
                 <i class="fa-solid fa-list-ol"></i> Ver Lista (<span id="fab-count">0</span>)
             </button>
         </div>
 
-        <!-- ================= MENU INFERIOR FIXO ================= -->
+        <!-- MENU INFERIOR FIXO -->
         <nav class="bg-slate-950 border-t border-slate-800 flex justify-around items-center shrink-0 h-16 z-30">
             <button onclick="showView('search')" id="nav-search" class="nav-btn active flex flex-col items-center justify-center h-full w-1/2 text-[11px] uppercase font-bold btn-icon">
                 <i class="fa-solid fa-magnifying-glass text-xl mb-1"></i> Buscar
@@ -208,7 +205,7 @@
         </nav>
     </div>
 
-    <!-- ========== SCRIPTS DOS BANCOS ========== -->
+    <!-- SCRIPTS DOS BANCOS -->
     <script src="COLETANEA/banco_louvores.js"></script>
     <script src="AVULSOS/banco_avulsos.js"></script>
     <script src="CIA/banco_cias.js"></script>
@@ -328,7 +325,16 @@
                 }
                 activeHymns = Array.from(map.values());
                 document.getElementById('hymn-count-label').textContent = `${activeHymns.length} louvores`;
-                if (activeHymns.length) switchLibrary();
+                if (activeHymns.length) {
+                    switchLibrary();
+                    
+                    // LÓGICA DE LINK DIRETO: Se abrir o site com ?louvor=xxx, abre o louvor na tela
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const louvorKey = urlParams.get('louvor');
+                    if (louvorKey) {
+                        setTimeout(() => viewLyric(louvorKey), 300); // Pequeno delay para garantir que a tela carregou
+                    }
+                }
             }
 
             function sortHymns(hymns) {
@@ -429,28 +435,26 @@
                 document.getElementById('view-lyric').classList.add('hidden');
                 document.getElementById('view-lyric').classList.remove('flex');
                 currentHymnSelected = null;
+                
+                // Limpa o parâmetro da URL ao fechar, para não ficar preso nela
+                if (window.location.search.includes('?louvor=')) {
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }
             }
 
-            // NOVA FUNÇÃO: COMPARTILHAR LETRA NO WHATSAPP
+            // NOVA FUNÇÃO: Compartilhar apenas o Link do Louvor no WhatsApp
             function shareLyricWhatsApp() {
                 if (!currentHymnSelected) return;
                 let h = currentHymnSelected;
                 let label = h.library === 'coletanea' ? 'Coletânea' : (h.library === 'cia' ? 'CIA' : (h.library === 'avulsos' ? 'Avulso' : 'Adicionado'));
                 
+                // Cria um link limpo: seusite.com/?louvor=coletanea_10
+                let baseUrl = window.location.origin + window.location.pathname;
+                let louvorLink = `${baseUrl}?louvor=${h.db_key}`;
+                
                 let text = `🎵 *${h.title.toUpperCase()}* 🎵\n`;
                 text += `*${label} #${h.id || ''}*\n\n`;
-                
-                if (h.isTextual && h.slidesText && h.slidesText.length) {
-                    // Pega o texto puro, removendo marcadores de slide se houver
-                    let plainText = h.slidesText.map(slide => String(slide || '').replace(/^#.*#\n\n/, '')).join('\n\n');
-                    text += `${plainText}\n\n`;
-                } else {
-                    text += `(Letra não disponível em formato de texto)\n\n`;
-                }
-                
-                // Link para voltar ao site
-                let siteLink = window.location.origin + window.location.pathname;
-                text += `📱 Acesse nosso sistema de louvores: ${siteLink}`;
+                text += `Acesse o louvor: ${louvorLink}`;
                 
                 let whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
                 window.open(whatsappUrl, '_blank');
@@ -718,7 +722,7 @@
                 window.filterHymns = filterHymns;
                 window.viewLyric = viewLyric;
                 window.closeLyricView = closeLyricView;
-                window.shareLyricWhatsApp = shareLyricWhatsApp; // Exposição da nova função
+                window.shareLyricWhatsApp = shareLyricWhatsApp;
                 window.showView = showView;
                 window.addToCultoList = addToCultoList;
                 window.addCurrentToCulto = addCurrentToCulto;
