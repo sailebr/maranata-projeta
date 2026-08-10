@@ -206,14 +206,30 @@
             let generatedImageDataURL = null;
             let isReordering = false;
 
-            console.log("=== MOBILE.HML CARREGADO ===");
-            console.log("bancoLouvores:", typeof bancoLouvores);
-            console.log("bancoAvulsos:", typeof bancoAvulsos);
-            console.log("bancoCias:", typeof bancoCias);
-            console.log("bancoAdd:", typeof bancoAdd);
+            console.log("=== MOBILE.HTML CARREGADO ===");
+
+            // Os bancos podem ser declarados com `const/let` em scripts externos
+            // ou anexados diretamente ao window. O index trabalha com ambos os
+            // cenários; o mobile precisa fazer a mesma resolução.
+            function getBank(name) {
+                try {
+                    if (name === 'bancoLouvores' && typeof bancoLouvores !== 'undefined') return bancoLouvores;
+                    if (name === 'bancoAvulsos' && typeof bancoAvulsos !== 'undefined') return bancoAvulsos;
+                    if (name === 'bancoCias' && typeof bancoCias !== 'undefined') return bancoCias;
+                    if (name === 'bancoAdd' && typeof bancoAdd !== 'undefined') return bancoAdd;
+                } catch (e) {
+                    console.warn('Não foi possível acessar', name, e);
+                }
+                return window[name] || [];
+            }
+
+            console.log('bancoLouvores:', getBank('bancoLouvores').length || 0);
+            console.log('bancoAvulsos:', getBank('bancoAvulsos').length || 0);
+            console.log('bancoCias:', getBank('bancoCias').length || 0);
+            console.log('bancoAdd:', getBank('bancoAdd').length || 0);
 
             function getTempHymns() { try { return JSON.parse(localStorage.getItem('maranata_temp_hymns') || '[]'); } catch(e) { return []; } }
-            function normalizeForSearch(str) { if (!str) return ""; return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9\s]/g, "").toLowerCase().trim(); }
+            function normalizeForSearch(str) { if (str === null || str === undefined) return ""; return String(str).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9\s]/g, "").toLowerCase().trim(); }
             function escapeHtml(str) { return str.replace(/[&<>]/g, m => m === '&' ? '&amp;' : (m === '<' ? '&lt;' : '&gt;')); }
             function formatHymnText(text) { 
                 if (!text) return ''; 
@@ -238,13 +254,14 @@
                 let all = [];
                 
                 const processBanco = (banco, library) => {
-                    if (banco && banco.length > 0) {
+                    if (Array.isArray(banco) && banco.length > 0) {
                         console.log(`✅ ${library}: ${banco.length} hinos carregados`);
                         banco.forEach(item => {
+                            if (!item || typeof item !== 'object') return;
                             all.push({
                                 db_key: `${library}_${item.id}`,
                                 id: item.id,
-                                title: item.titulo || item.title,
+                                title: String(item.titulo || item.title || '').trim(),
                                 library: library,
                                 pasta: item.pasta || item.folder || '',
                                 qtd_slides: item.qtd_slides || 0,
@@ -258,10 +275,10 @@
                     return false;
                 };
 
-                processBanco(window.bancoLouvores, 'coletanea');
-                processBanco(window.bancoAvulsos, 'avulsos');
-                processBanco(window.bancoCias, 'cia');
-                processBanco(window.bancoAdd, 'adicionado');
+                processBanco(getBank('bancoLouvores'), 'coletanea');
+                processBanco(getBank('bancoAvulsos'), 'avulsos');
+                processBanco(getBank('bancoCias'), 'cia');
+                processBanco(getBank('bancoAdd'), 'adicionado');
 
                 let tempHymns = getTempHymns();
                 if(tempHymns.length > 0) {
@@ -281,6 +298,7 @@
                 document.getElementById('hymn-count-label').textContent = `${activeHymns.length} louvores`;
                 
                 if(activeHymns.length === 0) {
+                    console.warn('⚠️ Nenhum banco de louvores foi encontrado. Verifique os caminhos dos quatro arquivos JS.');
                     document.getElementById('hymns-list').innerHTML = `
                         <div class="flex flex-col items-center justify-center h-full text-center p-8">
                             <i class="fa-solid fa-database text-4xl text-slate-700 mb-4"></i>
@@ -376,7 +394,7 @@
                 let contentDiv = document.getElementById('lyric-content');
                 contentDiv.innerHTML = '';
                 if (h.isTextual && h.slidesText && h.slidesText.length) {
-                    let fullText = h.slidesText.map(slide => slide.replace(/^#.*#\n\n/, '')).join('\n\n');
+                    let fullText = h.slidesText.map(slide => String(slide || '').replace(/^#.*#\n\n/, '')).join('\n\n');
                     contentDiv.innerHTML = formatHymnText(fullText);
                 } else if (h.qtd_slides > 0) {
                     let imgFragment = document.createDocumentFragment();
