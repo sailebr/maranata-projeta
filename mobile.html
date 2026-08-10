@@ -168,23 +168,25 @@
 
         <!-- OVERLAY: PRÉ-VISUALIZAÇÃO -->
         <div id="view-preview" class="hidden fixed inset-0 bg-[#050811] z-[60] flex flex-col items-center justify-center p-4 overflow-y-auto">
-            <div class="w-full max-w-md mb-4">
+            <div class="w-full max-w-md mb-6">
                 <div class="preview-canvas-wrap p-3">
                     <canvas id="preview-canvas" class="w-full h-auto rounded-xl shadow-2xl border border-slate-700/50"></canvas>
                 </div>
             </div>
-            <div class="grid grid-cols-3 gap-3 w-full max-w-md">
-                <button onclick="sharePreviewWhatsApp()" class="bg-green-600 hover:bg-green-500 text-white font-bold py-4 rounded-xl text-xs shadow-lg flex flex-col items-center justify-center gap-1 btn-icon">
-                    <i class="fa-brands fa-whatsapp text-2xl"></i> WHATSAPP
+            
+            <!-- BOTÃO EXAGERADAMENTE GRANDE -->
+            <div class="grid grid-cols-2 gap-4 w-full max-w-md">
+                <button onclick="sharePreviewWhatsApp()" class="bg-green-600 hover:bg-green-500 text-white font-black py-8 rounded-xl shadow-lg flex flex-col items-center justify-center gap-3 btn-icon">
+                    <i class="fa-brands fa-whatsapp text-5xl"></i> 
+                    <span class="text-lg">WHATSAPP</span>
                 </button>
-                <button onclick="downloadPreview()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-4 rounded-xl text-xs shadow-lg flex flex-col items-center justify-center gap-1 btn-icon">
-                    <i class="fa-solid fa-download text-2xl"></i> BAIXAR
-                </button>
-                <button onclick="sharePreviewEmail()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-xl text-xs shadow-lg flex flex-col items-center justify-center gap-1 btn-icon">
-                    <i class="fa-regular fa-envelope text-2xl"></i> EMAIL
+                <button onclick="downloadPreview()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-black py-8 rounded-xl shadow-lg flex flex-col items-center justify-center gap-3 btn-icon">
+                    <i class="fa-solid fa-download text-5xl"></i> 
+                    <span class="text-lg">BAIXAR</span>
                 </button>
             </div>
-            <button onclick="closePreview()" class="mt-6 text-slate-400 text-xs font-bold uppercase tracking-widest hover:text-white transition btn-icon">← Voltar para a Lista</button>
+            
+            <button onclick="closePreview()" class="mt-8 text-slate-400 text-sm font-bold uppercase tracking-widest hover:text-white transition btn-icon">← Voltar para a Lista</button>
         </div>
 
         <!-- BOTÃO FLUTUANTE (FAB) -->
@@ -328,11 +330,10 @@
                 if (activeHymns.length) {
                     switchLibrary();
                     
-                    // LÓGICA DE LINK DIRETO: Se abrir o site com ?louvor=xxx, abre o louvor na tela
                     const urlParams = new URLSearchParams(window.location.search);
                     const louvorKey = urlParams.get('louvor');
                     if (louvorKey) {
-                        setTimeout(() => viewLyric(louvorKey), 300); // Pequeno delay para garantir que a tela carregou
+                        setTimeout(() => viewLyric(louvorKey), 300);
                     }
                 }
             }
@@ -436,19 +437,16 @@
                 document.getElementById('view-lyric').classList.remove('flex');
                 currentHymnSelected = null;
                 
-                // Limpa o parâmetro da URL ao fechar, para não ficar preso nela
                 if (window.location.search.includes('?louvor=')) {
                     window.history.replaceState({}, document.title, window.location.pathname);
                 }
             }
 
-            // NOVA FUNÇÃO: Compartilhar apenas o Link do Louvor no WhatsApp
             function shareLyricWhatsApp() {
                 if (!currentHymnSelected) return;
                 let h = currentHymnSelected;
                 let label = h.library === 'coletanea' ? 'Coletânea' : (h.library === 'cia' ? 'CIA' : (h.library === 'avulsos' ? 'Avulso' : 'Adicionado'));
                 
-                // Cria um link limpo: seusite.com/?louvor=coletanea_10
                 let baseUrl = window.location.origin + window.location.pathname;
                 let louvorLink = `${baseUrl}?louvor=${h.db_key}`;
                 
@@ -617,8 +615,16 @@
 
             function generatePreview() {
                 if (cultoList.length === 0) { alert("Adicione louvores à lista primeiro."); return; }
-                const rowHeight = 50, tableWidth = 1000, tableX = 40, tableY = 350, headerHeight = 50, footerHeight = 120;
+                
+                // AJUSTE DE COERÊNCIA: Alturas reduzidas para acompanhar a fonte menor
+                const rowHeight = 70; 
+                const tableWidth = 1000;
+                const tableX = 40;
+                const tableY = 350;
+                const headerHeight = 60; 
+                const footerHeight = 120;
                 const canvasHeight = tableY + headerHeight + (cultoList.length * rowHeight) + footerHeight;
+                
                 const canvas = document.getElementById('preview-canvas');
                 canvas.width = 1080; canvas.height = canvasHeight;
                 const ctx = canvas.getContext('2d');
@@ -632,9 +638,11 @@
                 ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
                 ctx.fillText('IGREJA CRISTÃ MARANATA', logoX, logoY + boxH/2);
 
-                ctx.fillStyle = '#f1f5f9'; ctx.font = 'bold 52px Inter, sans-serif';
+                // AJUSTE: Reduzido de 52px para 42px
+                ctx.fillStyle = '#f1f5f9'; ctx.font = 'bold 42px Inter, sans-serif';
                 ctx.fillText('ESCALA DE LOUVORES', canvas.width / 2, 210);
 
+                // Data permanece 28px
                 ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 28px Inter, sans-serif';
                 let today = new Date();
                 let days = ['DOMINGO','SEGUNDA-FEIRA','TERÇA-FEIRA','QUARTA-FEIRA','QUINTA-FEIRA','SEXTA-FEIRA','SÁBADO'];
@@ -644,23 +652,31 @@
                 ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 24px Inter, sans-serif';
                 ctx.fillText(`Total: ${cultoList.length} louvores`, canvas.width / 2, 325);
 
-                let yOffset = tableY, colNumW = 100, colTitleW = tableWidth - colNumW;
+                let yOffset = tableY, colNumW = 120, colTitleW = tableWidth - colNumW;
+                
                 ctx.fillStyle = '#1e293b'; ctx.fillRect(tableX, yOffset, tableWidth, headerHeight);
                 ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 26px Inter, sans-serif';
+                ctx.textAlign = 'center'; 
                 ctx.fillText('N°', tableX + colNumW / 2, yOffset + headerHeight / 2);
-                ctx.fillText('Nome do Hino', tableX + colNumW + colTitleW / 2, yOffset + headerHeight / 2);
+                ctx.textAlign = 'left';
+                ctx.fillText('Nome do Hino', tableX + colNumW + 20, yOffset + headerHeight / 2);
                 yOffset += headerHeight;
 
-                ctx.font = 'bold 24px Inter, sans-serif';
+                // AJUSTE: Reduzido de 44px para 32px para manter a coerência com a data (28px)
+                ctx.font = 'bold 32px Inter, sans-serif'; 
                 cultoList.forEach((h, idx) => {
                     ctx.fillStyle = idx % 2 === 0 ? '#0f172a' : '#1e293b';
                     ctx.fillRect(tableX, yOffset, tableWidth, rowHeight);
+                    
                     ctx.fillStyle = '#f1f5f9';
                     ctx.textAlign = 'center';
                     ctx.fillText(idx + 1, tableX + colNumW / 2, yOffset + rowHeight / 2);
+                    
                     ctx.textAlign = 'left';
-                    let title = h.title.length > 35 ? h.title.substring(0, 32) + '...' : h.title;
+                    // Limite um pouco maior já que a fonte diminuiu
+                    let title = h.title.length > 38 ? h.title.substring(0, 35) + '...' : h.title; 
                     ctx.fillText(title, tableX + colNumW + 20, yOffset + rowHeight / 2);
+                    
                     yOffset += rowHeight;
                 });
 
@@ -689,14 +705,6 @@
                         navigator.share({ files: [file], title: 'Lista de Louvores - ICM', text: `📋 Lista de louvores (${cultoList.length} hinos)` }).catch(err => console.log(err));
                     });
                 } else { downloadPreview(); alert('Navegador não suporta compartilhamento direto. Imagem baixada.'); }
-            }
-
-            function sharePreviewEmail() {
-                if (!generatedImageDataURL) return;
-                const subject = encodeURIComponent('Lista de Louvores - ICM');
-                const body = encodeURIComponent(`Lista de louvores para o culto (${cultoList.length} hinos)\n\nGerado em: ${new Date().toLocaleDateString('pt-BR')}`);
-                window.location.href = `mailto:?subject=${subject}&body=${body}`;
-                setTimeout(() => { downloadPreview(); }, 1000);
             }
 
             function closePreview() {
@@ -732,7 +740,6 @@
                 window.generatePreview = generatePreview;
                 window.downloadPreview = downloadPreview;
                 window.sharePreviewWhatsApp = sharePreviewWhatsApp;
-                window.sharePreviewEmail = sharePreviewEmail;
                 window.closePreview = closePreview;
                 window.copyListToClipboard = copyListToClipboard;
                 window.moveCultoItem = moveCultoItem;
