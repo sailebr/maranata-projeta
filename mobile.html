@@ -23,7 +23,7 @@
         .lyric-text { font-weight: 700; line-height: 1.6; }
         ::-webkit-scrollbar { width: 0; background: transparent; }
         .nav-btn { color: #64748b; transition: all 0.15s; }
-        .nav-btn.active { color: #818cf8; }
+        .nav-btn.active { color: #ef4444; }
         .bottom-nav {
             position: fixed; left: 0; right: 0; bottom: 0;
             height: calc(68px + env(safe-area-inset-bottom));
@@ -41,7 +41,7 @@
         .badge-added { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
         .loading-spinner {
             border: 3px solid #1e293b;
-            border-top: 3px solid #818cf8;
+            border-top: 3px solid #ef4444;
             border-radius: 50%;
             width: 40px; height: 40px;
             animation: spin 1s linear infinite;
@@ -68,14 +68,14 @@
         <div id="view-search" class="view">
             <header class="bg-slate-950 border-b border-slate-900 p-3 shrink-0">
                 <div class="flex items-center gap-2 mb-3">
-                    <div class="bg-indigo-700 p-1.5 rounded-lg text-white text-xs"><i class="fa-solid fa-book-open"></i></div>
+                    <div class="bg-red-800 p-1.5 rounded-lg text-white text-xs"><i class="fa-solid fa-book-open"></i></div>
                     <div>
                         <h1 class="text-xs font-black text-white">MARANATA PROJETA</h1>
-                        <p class="text-[7px] text-indigo-400 font-bold uppercase" id="hymn-count">Carregando...</p>
+                        <p class="text-[7px] text-red-400 font-bold uppercase" id="hymn-count">Carregando...</p>
                     </div>
                 </div>
                 <div class="relative">
-                    <input type="text" id="search" oninput="debouncedSearch()" placeholder="Buscar por título ou número..." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 pl-9 text-xs text-white outline-none focus:border-indigo-500">
+                    <input type="text" id="search" oninput="debouncedSearch()" placeholder="Buscar por título ou número..." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 pl-9 text-xs text-white outline-none focus:border-red-500">
                     <i class="fa-solid fa-magnifying-glass absolute left-3 top-3.5 text-slate-500 text-xs"></i>
                 </div>
             </header>
@@ -95,7 +95,7 @@
                 </div>
                 <div class="flex gap-2">
                     <button onclick="clearCulto()" class="flex-1 text-[10px] font-bold text-red-400 bg-slate-900 px-2 py-2 rounded-lg border border-slate-700 btn-icon">LIMPAR</button>
-                    <button onclick="reorderCulto()" id="btn-reorder" class="flex-1 text-[10px] font-bold text-indigo-400 bg-slate-900 px-2 py-2 rounded-lg border border-slate-700 btn-icon">
+                    <button onclick="reorderCulto()" id="btn-reorder" class="flex-1 text-[10px] font-bold text-red-400 bg-slate-900 px-2 py-2 rounded-lg border border-slate-700 btn-icon">
                         <i class="fa-solid fa-arrows-up-down mr-1"></i>ORDENAR
                     </button>
                 </div>
@@ -113,7 +113,7 @@
 
         <div id="view-lyric" class="hidden fixed inset-0 bg-slate-950 z-50 flex flex-col">
             <header class="bg-slate-900 border-b border-slate-800 p-3 flex justify-between shrink-0">
-                <button onclick="closeLyric()" class="text-indigo-400 font-bold text-xs bg-slate-950 px-3 py-2.5 rounded-lg border border-slate-800 btn-icon">
+                <button onclick="closeLyric()" class="text-red-400 font-bold text-xs bg-slate-950 px-3 py-2.5 rounded-lg border border-slate-800 btn-icon">
                     <i class="fa-solid fa-arrow-left mr-1"></i>Voltar
                 </button>
                 <div class="flex gap-2">
@@ -133,7 +133,7 @@
                 <span id="lyric-sub" class="text-[9px] text-slate-500 font-bold uppercase">#000</span>
             </div>
             <div class="flex-1 overflow-y-auto p-4 bg-gradient-to-b from-slate-950 to-slate-900">
-                <div id="lyric-content" class="lyric-text text-center text-white space-y-6 max-w-md mx-auto text-base"></div>
+                <div id="lyric-content" class="lyric-text text-center text-white space-y-6 max-w-md mx-auto text-base uppercase"></div>
             </div>
         </div>
 
@@ -147,7 +147,7 @@
                 <button onclick="shareWhatsApp()" class="bg-green-600 text-white font-bold py-3 rounded-lg text-xs uppercase btn-icon">
                     <i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp
                 </button>
-                <button onclick="downloadPreview()" class="bg-indigo-600 text-white font-bold py-3 rounded-lg text-xs uppercase btn-icon">
+                <button onclick="downloadPreview()" class="bg-red-700 text-white font-bold py-3 rounded-lg text-xs uppercase btn-icon">
                     <i class="fa-solid fa-download mr-1"></i>Baixar
                 </button>
             </div>
@@ -595,7 +595,7 @@
                 btn.className = 'flex-1 text-[10px] font-bold text-white bg-emerald-600 px-2 py-2 rounded-lg btn-icon';
             } else {
                 btn.innerHTML = '<i class="fa-solid fa-arrows-up-down mr-1"></i>ORDENAR';
-                btn.className = 'flex-1 text-[10px] font-bold text-indigo-400 bg-slate-900 px-2 py-2 rounded-lg border border-slate-700 btn-icon';
+                btn.className = 'flex-1 text-[10px] font-bold text-red-400 bg-slate-900 px-2 py-2 rounded-lg border border-slate-700 btn-icon';
             }
         };
 
