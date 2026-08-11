@@ -149,11 +149,11 @@
                     <i class="fa-solid fa-arrow-left"></i> Voltar
                 </button>
                 <div class="flex items-center gap-2">
-                    <button onclick="shareLyricWhatsApp()" class="text-green-400 bg-slate-950 border border-slate-800 px-3 py-2.5 rounded-lg text-xs font-bold active:bg-slate-800 flex items-center gap-1.5 btn-icon">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
+                    <button onclick="shareLyricWhatsApp()" class="text-green-400 bg-slate-950 border border-slate-800 px-3 py-2.5 rounded-lg text-xs font-bold active:bg-slate-800 btn-icon">
+                        Compartilhar
                     </button>
-                    <button id="btn-add-culto" onclick="addCurrentToCulto()" class="text-emerald-400 bg-slate-950 border border-slate-800 px-3 py-2.5 rounded-lg text-xs font-bold active:bg-slate-800 flex items-center gap-1.5 btn-icon">
-                        <i class="fa-solid fa-plus"></i> Adicionar
+                    <button id="btn-add-culto" onclick="addCurrentToCulto()" class="text-emerald-400 bg-slate-950 border border-slate-800 px-3 py-2.5 rounded-lg text-xs font-bold active:bg-slate-800 btn-icon">
+                        + Adicionar
                     </button>
                 </div>
             </header>
@@ -174,15 +174,14 @@
                 </div>
             </div>
             
-            <!-- BOTÃO EXAGERADAMENTE GRANDE -->
-            <div class="grid grid-cols-2 gap-4 w-full max-w-md">
-                <button onclick="sharePreviewWhatsApp()" class="bg-green-600 hover:bg-green-500 text-white font-black py-8 rounded-xl shadow-lg flex flex-col items-center justify-center gap-3 btn-icon">
-                    <i class="fa-brands fa-whatsapp text-5xl"></i> 
-                    <span class="text-lg">WHATSAPP</span>
+            <div class="grid grid-cols-2 gap-3 w-full max-w-md">
+                <button onclick="sharePreviewWhatsApp()" class="bg-green-600 hover:bg-green-500 text-white font-black py-4 px-3 rounded-xl shadow-lg flex items-center justify-center gap-2 btn-icon">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span class="text-xs">WHATSAPP</span>
                 </button>
-                <button onclick="downloadPreview()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-black py-8 rounded-xl shadow-lg flex flex-col items-center justify-center gap-3 btn-icon">
-                    <i class="fa-solid fa-download text-5xl"></i> 
-                    <span class="text-lg">BAIXAR</span>
+                <button onclick="downloadPreview()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-black py-4 px-3 rounded-xl shadow-lg flex items-center justify-center gap-2 btn-icon">
+                    <i class="fa-solid fa-download text-2xl"></i>
+                    <span class="text-sm">BAIXAR</span>
                 </button>
             </div>
             
@@ -192,7 +191,7 @@
         <!-- BOTÃO FLUTUANTE (FAB) -->
         <div id="fab-gestao" class="fab-float">
             <button onclick="showView('culto')" class="bg-emerald-600 text-white font-bold py-3.5 px-6 rounded-full shadow-2xl flex items-center gap-2 text-xs uppercase btn-icon">
-                <i class="fa-solid fa-list-ol"></i> Ver Lista (<span id="fab-count">0</span>)
+                <i class="fa-solid fa-list-ol"></i> Lista do Dia (<span id="fab-count">0</span>)
             </button>
         </div>
 
@@ -328,6 +327,8 @@
                 activeHymns = Array.from(map.values());
                 document.getElementById('hymn-count-label').textContent = `${activeHymns.length} louvores`;
                 if (activeHymns.length) {
+                    restoreCultoList();
+                    updateCultoCount();
                     switchLibrary();
                     
                     const urlParams = new URLSearchParams(window.location.search);
@@ -474,12 +475,37 @@
                 }
             }
 
+            function getTodayKey() {
+                const d = new Date();
+                return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+            }
+
+            function saveCultoList() {
+                try {
+                    localStorage.setItem('maranata_lista_do_dia', JSON.stringify({
+                        date: getTodayKey(),
+                        items: cultoList.map(h => h.db_key)
+                    }));
+                } catch (e) { console.warn('Não foi possível salvar a lista do dia.', e); }
+            }
+
+            function restoreCultoList() {
+                try {
+                    const saved = JSON.parse(localStorage.getItem('maranata_lista_do_dia') || 'null');
+                    if (!saved || saved.date !== getTodayKey() || !Array.isArray(saved.items)) return;
+                    cultoList = saved.items.map(key => activeHymns.find(h => h.db_key === key)).filter(Boolean);
+                } catch (e) {
+                    cultoList = [];
+                }
+            }
+
             function addToCultoList(dbKey, btnElement) {
                 let h = activeHymns.find(h => h.db_key === dbKey);
                 if (!h) return;
                 if(cultoList.some(item => item.db_key === h.db_key)) return;
                 
                 cultoList.push(h);
+                saveCultoList();
                 
                 if (btnElement) {
                     btnElement.classList.remove('bg-slate-800');
@@ -496,6 +522,7 @@
                 if (!currentHymnSelected) return;
                 if(cultoList.some(item => item.db_key === currentHymnSelected.db_key)) return;
                 cultoList.push(currentHymnSelected);
+                saveCultoList();
                 
                 let btn = document.getElementById('btn-add-culto');
                 btn.innerHTML = `<i class="fa-solid fa-check"></i> Adicionado`;
@@ -508,6 +535,7 @@
 
             function removeFromCultoList(dbKey) {
                 cultoList = cultoList.filter(item => item.db_key !== dbKey);
+                saveCultoList();
                 renderCultoList();
                 updateCultoCount();
             }
@@ -516,6 +544,7 @@
                 if (fromIndex === toIndex) return;
                 const item = cultoList.splice(fromIndex, 1)[0];
                 cultoList.splice(toIndex, 0, item);
+                saveCultoList();
                 renderCultoList();
             }
 
@@ -594,6 +623,7 @@
                 if (cultoList.length === 0) return;
                 if (confirm("Limpar toda a lista?")) {
                     cultoList = [];
+                    saveCultoList();
                     if (isReordering) reorderCultoList();
                     renderCultoList();
                     updateCultoCount();
@@ -615,74 +645,97 @@
 
             function generatePreview() {
                 if (cultoList.length === 0) { alert("Adicione louvores à lista primeiro."); return; }
-                
-                // AJUSTE DE COERÊNCIA: Alturas reduzidas para acompanhar a fonte menor
-                const rowHeight = 70; 
-                const tableWidth = 1000;
-                const tableX = 40;
-                const tableY = 350;
-                const headerHeight = 60; 
-                const footerHeight = 120;
-                const canvasHeight = tableY + headerHeight + (cultoList.length * rowHeight) + footerHeight;
-                
+
+                // Arte de divulgação: formato vertical, claro e semelhante à conferência impressa.
                 const canvas = document.getElementById('preview-canvas');
-                canvas.width = 1080; canvas.height = canvasHeight;
+                const width = 1080;
+                const rowHeight = 92;
+                const headerHeight = 82;
+                const topHeight = 250;
+                const footerHeight = 120;
+                const minRows = 8;
+                const rows = Math.max(minRows, cultoList.length);
+                const height = topHeight + headerHeight + rows * rowHeight + footerHeight;
+                canvas.width = width;
+                canvas.height = height;
                 const ctx = canvas.getContext('2d');
 
-                ctx.fillStyle = '#050811'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+                // Fundo branco e área principal
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, width, height);
 
-                let logoX = canvas.width / 2, logoY = 60, boxW = 460, boxH = 100;
-                ctx.fillStyle = '#1e293b'; 
-                ctx.beginPath(); ctx.roundRect(logoX - boxW/2, logoY, boxW, boxH, 20); ctx.fill();
-                ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 34px Inter, sans-serif';
-                ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                ctx.fillText('IGREJA CRISTÃ MARANATA', logoX, logoY + boxH/2);
-
-                // AJUSTE: Reduzido de 52px para 42px
-                ctx.fillStyle = '#f1f5f9'; ctx.font = 'bold 42px Inter, sans-serif';
-                ctx.fillText('ESCALA DE LOUVORES', canvas.width / 2, 210);
-
-                // Data permanece 28px
-                ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 28px Inter, sans-serif';
-                let today = new Date();
-                let days = ['DOMINGO','SEGUNDA-FEIRA','TERÇA-FEIRA','QUARTA-FEIRA','QUINTA-FEIRA','SEXTA-FEIRA','SÁBADO'];
-                let dateStr = `${days[today.getDay()]} - ${String(today.getDate()).padStart(2,'0')}/${String(today.getMonth()+1).padStart(2,'0')}/${today.getFullYear()}`;
-                ctx.fillText(dateStr, canvas.width / 2, 280);
-
-                ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 24px Inter, sans-serif';
-                ctx.fillText(`Total: ${cultoList.length} louvores`, canvas.width / 2, 325);
-
-                let yOffset = tableY, colNumW = 120, colTitleW = tableWidth - colNumW;
-                
-                ctx.fillStyle = '#1e293b'; ctx.fillRect(tableX, yOffset, tableWidth, headerHeight);
-                ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 26px Inter, sans-serif';
-                ctx.textAlign = 'center'; 
-                ctx.fillText('N°', tableX + colNumW / 2, yOffset + headerHeight / 2);
+                // Cabeçalho institucional
+                ctx.fillStyle = '#c62828';
+                ctx.font = '700 42px Inter, Arial, sans-serif';
                 ctx.textAlign = 'left';
-                ctx.fillText('Nome do Hino', tableX + colNumW + 20, yOffset + headerHeight / 2);
-                yOffset += headerHeight;
+                ctx.fillText('IGREJA CRISTÃ MARANATA', 70, 72);
 
-                // AJUSTE: Reduzido de 44px para 32px para manter a coerência com a data (28px)
-                ctx.font = 'bold 32px Inter, sans-serif'; 
-                cultoList.forEach((h, idx) => {
-                    ctx.fillStyle = idx % 2 === 0 ? '#0f172a' : '#1e293b';
-                    ctx.fillRect(tableX, yOffset, tableWidth, rowHeight);
-                    
-                    ctx.fillStyle = '#f1f5f9';
-                    ctx.textAlign = 'center';
-                    ctx.fillText(idx + 1, tableX + colNumW / 2, yOffset + rowHeight / 2);
-                    
-                    ctx.textAlign = 'left';
-                    // Limite um pouco maior já que a fonte diminuiu
-                    let title = h.title.length > 38 ? h.title.substring(0, 35) + '...' : h.title; 
-                    ctx.fillText(title, tableX + colNumW + 20, yOffset + rowHeight / 2);
-                    
-                    yOffset += rowHeight;
-                });
+                ctx.fillStyle = '#222222';
+                ctx.font = '900 54px Inter, Arial, sans-serif';
+                ctx.fillText('LOUVORES', 70, 148);
 
-                ctx.fillStyle = '#64748b'; ctx.font = '22px Inter, sans-serif';
+                const today = new Date();
+                const days = ['DOMINGO','SEGUNDA-FEIRA','TERÇA-FEIRA','QUARTA-FEIRA','QUINTA-FEIRA','SEXTA-FEIRA','SÁBADO'];
+                const dateStr = `${days[today.getDay()]} - ${String(today.getDate()).padStart(2,'0')}/${String(today.getMonth()+1).padStart(2,'0')}/${today.getFullYear()}`;
+                ctx.textAlign = 'right';
+                ctx.font = '900 34px Inter, Arial, sans-serif';
+                ctx.fillText(dateStr, width - 70, 148);
+
+                // Linha divisória
+                ctx.strokeStyle = '#222222';
+                ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.moveTo(70, 180); ctx.lineTo(width - 70, 180); ctx.stroke();
+
+                // Tabela
+                const x = 70;
+                const tableW = width - 140;
+                const numW = 180;
+                let y = topHeight;
+
+                ctx.fillStyle = '#a9a9a9';
+                ctx.fillRect(x, y, tableW, headerHeight);
+                ctx.strokeStyle = '#202020';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(x, y, tableW, headerHeight);
+
+                ctx.fillStyle = '#111111';
+                ctx.font = '900 34px Inter, Arial, sans-serif';
                 ctx.textAlign = 'center';
-                ctx.fillText('Maranata Projeta - Lista gerada em ' + today.toLocaleDateString('pt-BR'), canvas.width / 2, yOffset + 40);
+                ctx.fillText('Nº', x + numW / 2, y + 53);
+                ctx.textAlign = 'left';
+                ctx.fillText('Nome do Hino', x + numW + 24, y + 53);
+                y += headerHeight;
+
+                ctx.font = '600 31px Inter, Arial, sans-serif';
+                for (let idx = 0; idx < rows; idx++) {
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(x, y, tableW, rowHeight);
+                    ctx.strokeStyle = '#202020';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(x, y, tableW, rowHeight);
+                    ctx.beginPath(); ctx.moveTo(x + numW, y); ctx.lineTo(x + numW, y + rowHeight); ctx.stroke();
+
+                    if (idx < cultoList.length) {
+                        const h = cultoList[idx];
+                        ctx.fillStyle = '#111111';
+                        ctx.textAlign = 'center';
+                        ctx.fillText(String(h.id ?? ''), x + numW / 2, y + 58);
+                        ctx.textAlign = 'left';
+                        let title = String(h.title || '').toUpperCase();
+                        const maxWidth = tableW - numW - 48;
+                        if (ctx.measureText(title).width > maxWidth) {
+                            while (title.length > 4 && ctx.measureText(title + '…').width > maxWidth) title = title.slice(0, -1);
+                            title += '…';
+                        }
+                        ctx.fillText(title, x + numW + 24, y + 58);
+                    }
+                    y += rowHeight;
+                }
+
+                ctx.fillStyle = '#555555';
+                ctx.font = '600 24px Inter, Arial, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(`Lista do dia • ${cultoList.length} louvor${cultoList.length === 1 ? '' : 'es'}`, width / 2, y + 55);
 
                 generatedImageDataURL = canvas.toDataURL('image/png');
                 document.getElementById('view-preview').classList.remove('hidden');
@@ -697,14 +750,25 @@
                 document.body.appendChild(a); a.click(); document.body.removeChild(a);
             }
 
-            function sharePreviewWhatsApp() {
+            async function sharePreviewWhatsApp() {
                 if (!generatedImageDataURL) return;
-                if (navigator.share) {
-                    fetch(generatedImageDataURL).then(res => res.blob()).then(blob => {
-                        const file = new File([blob], `lista_louvores.png`, { type: "image/png" });
-                        navigator.share({ files: [file], title: 'Lista de Louvores - ICM', text: `📋 Lista de louvores (${cultoList.length} hinos)` }).catch(err => console.log(err));
-                    });
-                } else { downloadPreview(); alert('Navegador não suporta compartilhamento direto. Imagem baixada.'); }
+                try {
+                    const response = await fetch(generatedImageDataURL);
+                    const blob = await response.blob();
+                    const file = new File([blob], `lista_louvores_${getTodayKey()}.png`, { type: 'image/png' });
+                    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                        await navigator.share({ files: [file], title: 'Lista de Louvores', text: `Lista de louvores • ${cultoList.length} itens` });
+                        return;
+                    }
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                    console.warn('Compartilhamento de arquivo não disponível:', err);
+                }
+
+                // Fallback: salva a imagem e abre o WhatsApp com a mensagem.
+                downloadPreview();
+                const text = `🎵 *LISTA DE LOUVORES* 🎵\n${cultoList.map((h, i) => `${i + 1}. ${h.title.toUpperCase()} (${h.id ?? ''})`).join('\\n')}`;
+                window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
             }
 
             function closePreview() {
