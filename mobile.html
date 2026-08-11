@@ -26,12 +26,18 @@
         
         .nav-btn { color: #64748b; transition: all 0.15s ease; }
         .nav-btn.active { color: #818cf8; }
+        
         .bottom-nav {
-            flex-shrink: 0;
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
             height: calc(68px + env(safe-area-inset-bottom));
             padding-bottom: env(safe-area-inset-bottom);
             box-shadow: 0 -8px 24px rgba(0,0,0,.35);
             z-index: 100;
+            background-color: #020617;
+            border-top: 1px solid #1e293b;
         }
         .bottom-nav .nav-btn {
             position: relative;
@@ -43,6 +49,7 @@
         }
         .bottom-nav .nav-btn.active { color: #818cf8; }
         .bottom-nav .nav-btn i { display: block; }
+        
         .btn-icon { transition: 0.1s; }
         .btn-icon:active { transform: scale(0.90); }
         
@@ -86,6 +93,7 @@
             flex-direction: column;
             min-height: 0;
             position: relative;
+            padding-bottom: calc(68px + env(safe-area-inset-bottom));
         }
         .view {
             flex: 1;
@@ -224,7 +232,7 @@
             </button>
         </div>
 
-        <nav id="bottom-nav" class="bottom-nav bg-slate-950 border-t border-slate-800 flex justify-around items-stretch" aria-label="Navegação principal">
+        <nav id="bottom-nav" class="bottom-nav flex justify-around items-stretch" aria-label="Navegação principal">
             <button type="button" onclick="showView('search')" id="nav-search" class="nav-btn active flex flex-col items-center justify-center text-[11px] uppercase font-bold btn-icon" aria-label="Buscar louvores">
                 <i class="fa-solid fa-magnifying-glass text-xl mb-1"></i>
                 <span>Buscar</span>
