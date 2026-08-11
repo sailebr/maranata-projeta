@@ -60,7 +60,7 @@
             color: #34d399;
             border: 1px solid rgba(16, 185, 129, 0.3);
         }
-        .drag-handle { cursor: grab; }
+        .drag-handle { cursor: grab; touch-action: none; }
         .drag-handle:active { cursor: grabbing; }
         .list-item-dragging { opacity: 0.5; transform: scale(0.95); }
         
@@ -600,10 +600,18 @@
                     div.dataset.index = idx;
                     
                     if (isReordering) {
+                        // Desktop: HTML5 drag-and-drop
                         div.addEventListener('dragstart', handleDragStart);
                         div.addEventListener('dragover', handleDragOver);
                         div.addEventListener('drop', handleDrop);
                         div.addEventListener('dragend', handleDragEnd);
+
+                        // Celular: HTML5 drag-and-drop não funciona de forma confiável
+                        // em touch. Usamos Pointer Events para arrastar com o dedo.
+                        div.addEventListener('pointerdown', handlePointerDown);
+                        div.addEventListener('pointermove', handlePointerMove);
+                        div.addEventListener('pointerup', handlePointerUp);
+                        div.addEventListener('pointercancel', handlePointerUp);
                     }
                     
                     div.innerHTML = `
@@ -622,6 +630,10 @@
             }
 
             let dragStartIndex = null;
+            let pointerDragIndex = null;
+            let pointerDragging = false;
+            let pointerStartY = 0;
+
             function handleDragStart(e) {
                 dragStartIndex = parseInt(e.target.closest('[data-index]').dataset.index);
                 e.target.closest('[data-index]').classList.add('list-item-dragging');
@@ -635,7 +647,52 @@
                 if (dragStartIndex !== dragEndIndex) moveCultoItem(dragStartIndex, dragEndIndex);
                 document.querySelectorAll('.list-item-dragging').forEach(el => el.classList.remove('list-item-dragging'));
             }
-            function handleDragEnd(e) { e.target.closest('[data-index]').classList.remove('list-item-dragging'); }
+            function handleDragEnd(e) {
+                const el = e.target.closest('[data-index]');
+                if (el) el.classList.remove('list-item-dragging');
+            }
+
+            // Reordenação por toque no celular.
+            function handlePointerDown(e) {
+                if (e.pointerType === 'mouse') return;
+                const item = e.currentTarget;
+                pointerDragIndex = parseInt(item.dataset.index);
+                pointerStartY = e.clientY;
+                pointerDragging = false;
+                try { item.setPointerCapture(e.pointerId); } catch (_) {}
+            }
+
+            function handlePointerMove(e) {
+                if (pointerDragIndex === null || e.pointerType === 'mouse') return;
+                const item = e.currentTarget;
+                const delta = e.clientY - pointerStartY;
+                if (Math.abs(delta) < 8 && !pointerDragging) return;
+
+                pointerDragging = true;
+                item.classList.add('list-item-dragging');
+                e.preventDefault();
+
+                const target = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-index]');
+                if (!target || target === item) return;
+
+                const targetIndex = parseInt(target.dataset.index);
+                const currentIndex = parseInt(item.dataset.index);
+                if (targetIndex === currentIndex) return;
+
+                // Move imediatamente na direção do dedo e redesenha a lista.
+                moveCultoItem(currentIndex, targetIndex);
+                pointerDragIndex = targetIndex;
+                pointerStartY = e.clientY;
+            }
+
+            function handlePointerUp(e) {
+                if (pointerDragIndex === null) return;
+                const item = e.currentTarget;
+                item.classList.remove('list-item-dragging');
+                pointerDragIndex = null;
+                pointerDragging = false;
+                try { item.releasePointerCapture(e.pointerId); } catch (_) {}
+            }
 
             function updateCultoCount() {
                 document.getElementById('culto-count').textContent = `${cultoList.length} hinos`;
