@@ -57,7 +57,6 @@
 </head>
 <body>
 
-    <!-- VIEW: FORMULÁRIO -->
     <div id="view-form" class="flex-1 flex flex-col overflow-y-auto">
         <header class="bg-slate-950 border-b border-slate-900 p-3 shrink-0 sticky top-0 z-10">
             <div class="flex items-center gap-2 mb-3">
@@ -70,7 +69,6 @@
         </header>
 
         <div class="p-4 space-y-4">
-            <!-- Abas de Tipo -->
             <div class="grid grid-cols-4 gap-2">
                 <button onclick="selectTab('SONHO', this)" class="tab-btn active py-2 rounded-lg text-[10px] font-bold uppercase">Sonho</button>
                 <button onclick="selectTab('VISÃO', this)" class="tab-btn py-2 rounded-lg text-[10px] font-bold uppercase">Visão</button>
@@ -78,19 +76,16 @@
                 <button onclick="selectTab('OUTROS', this)" class="tab-btn py-2 rounded-lg text-[10px] font-bold uppercase">Outros</button>
             </div>
 
-            <!-- Campo Outros (Condicional) -->
             <div id="custom-title-wrap" class="hidden">
                 <label class="text-[10px] text-slate-400 font-bold uppercase block mb-1">Título Personalizado</label>
                 <input type="text" id="custom-title" placeholder="EX: PALAVRA, ESCALA, ANOTAÇÕES..." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white outline-none focus:border-indigo-500 uppercase">
             </div>
 
-            <!-- Nome da Igreja -->
             <div>
                 <label class="text-[10px] text-slate-400 font-bold uppercase block mb-1">Nome da Igreja (opcional)</label>
-                <input type="text" id="church-name" placeholder="Ex: Planalto Linhares" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white outline-none focus:border-indigo-500">
+                <input type="text" id="church-name" value="ICM" placeholder="Ex: ICM Planalto Linhares" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white outline-none focus:border-indigo-500">
             </div>
 
-            <!-- Opções -->
             <div class="bg-slate-900/50 rounded-xl border border-slate-800 p-3 space-y-3">
                 <label class="flex items-center gap-2 cursor-pointer">
                     <input type="checkbox" id="include-date" checked onchange="toggleDateInput()">
@@ -104,12 +99,11 @@
                         <span class="text-xs text-slate-300 font-bold">Texto justificado</span>
                     </label>
                     <label class="flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" id="vertical-img">
+                        <input type="checkbox" id="vertical-img" checked>
                         <span class="text-xs text-slate-300 font-bold">Imagem vertical</span>
                     </label>
                 </div>
 
-                <!-- Tamanho da Fonte -->
                 <div class="flex items-center justify-between border-t border-slate-800 pt-3">
                     <span class="text-xs text-slate-300 font-bold">Tamanho da fonte:</span>
                     <div class="flex items-center gap-3">
@@ -120,13 +114,11 @@
                 </div>
             </div>
 
-            <!-- Texto do Dom -->
             <div>
                 <label class="text-[10px] text-slate-400 font-bold uppercase block mb-1">Conteúdo</label>
                 <textarea id="dom-text" rows="8" placeholder="Escreva aqui..." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-sm text-white outline-none focus:border-indigo-500 leading-relaxed"></textarea>
             </div>
 
-            <!-- Botões Formulário -->
             <div class="pt-2 pb-8 space-y-2">
                 <button onclick="generateImage()" class="w-full bg-emerald-600 text-white font-bold py-3.5 rounded-lg text-sm uppercase btn-icon">
                     <i class="fa-solid fa-image mr-2"></i>Gerar Imagem
@@ -138,7 +130,6 @@
         </div>
     </div>
 
-    <!-- VIEW: PRÉ-VISUALIZAÇÃO -->
     <div id="view-preview" class="hidden fixed inset-0 bg-[#050811] z-[60] flex flex-col items-center justify-center p-4 overflow-y-auto">
         <div class="w-full max-w-md mb-6 fade-in">
             <div class="preview-canvas-wrap p-3">
@@ -195,7 +186,6 @@
             return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
         }
 
-        // Define data inicial
         document.getElementById('date-input').value = new Date().toISOString().split('T')[0];
 
         function generateImage() {
@@ -214,16 +204,13 @@
             let title = currentTab === 'OUTROS' ? (customTitle || 'ANOTAÇÃO') : currentTab;
             let dateStr = includeDate ? document.getElementById('date-input').value.split('-').reverse().join('/') : '';
 
-            // Configurações de dimensão e margens
             const padX = 80;
             const padY = 60;
-            const maxWidth = isVertical ? 800 : 1000; // Largura útil de texto
+            const maxWidth = isVertical ? 800 : 1000;
             
-            // Largura do Canvas
             const canvasW = isVertical ? 1080 : 1200;
             ctx.font = `700 ${fontSize}px Inter, Arial, sans-serif`;
             
-            // Quebra de linha para calcular altura
             const paragraphs = text.split('\n');
             let lines = [];
             
@@ -249,39 +236,34 @@
             const lineHeight = fontSize * 1.5;
             const textBlockHeight = lines.length * lineHeight;
             
-            // Cálculo da Altura Total do Canvas
-            let canvasH = padY * 2; // Margens topo/baixo
-            canvasH += 100; // Logo/Título principal
+            let canvasH = padY * 2;
+            canvasH += 100;
             canvasH += churchName ? 40 : 0;
             canvasH += dateStr ? 30 : 0;
-            canvasH += 30; // Espaço após cabeçalho
+            canvasH += 30;
             canvasH += textBlockHeight;
-            if (isVertical) canvasH = Math.max(canvasH, 1350); // Mínimo para vertical
+            if (isVertical) canvasH = Math.max(canvasH, 1350);
 
             canvas.width = canvasW;
             canvas.height = canvasH;
 
-            // Fundo
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
             let currentY = padY;
             const centerX = canvas.width / 2;
 
-            // Cabeçalho ICM
             ctx.fillStyle = '#c62828';
             ctx.font = '700 32px Inter, Arial, sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText('IGREJA CRISTÃ MARANATA', centerX, currentY);
             currentY += 50;
 
-            // Título do Dom
             ctx.fillStyle = '#111111';
             ctx.font = '900 48px Inter, Arial, sans-serif';
             ctx.fillText(title, centerX, currentY);
             currentY += 60;
 
-            // Igreja
             if (churchName) {
                 ctx.fillStyle = '#444444';
                 ctx.font = '600 28px Inter, Arial, sans-serif';
@@ -289,7 +271,6 @@
                 currentY += 35;
             }
 
-            // Data
             if (dateStr) {
                 ctx.fillStyle = '#666666';
                 ctx.font = '600 24px Inter, Arial, sans-serif';
@@ -297,7 +278,6 @@
                 currentY += 20;
             }
 
-            // Linha divisória
             currentY += 20;
             ctx.strokeStyle = '#e5e5e5';
             ctx.lineWidth = 2;
@@ -307,7 +287,6 @@
             ctx.stroke();
             currentY += 30;
 
-            // Texto Principal
             ctx.font = `700 ${fontSize}px Inter, Arial, sans-serif`;
             ctx.fillStyle = '#111111';
             ctx.textAlign = 'left';
@@ -339,7 +318,6 @@
                         ctx.fillText(line, textStartX, currentY);
                     }
                 } else {
-                    // Se não for justificado, alinha ao centro se vertical, ou esquerda
                     if (isVertical) {
                         ctx.textAlign = 'center';
                         ctx.fillText(line, centerX, currentY);
@@ -351,7 +329,6 @@
                 currentY += lineHeight;
             });
 
-            // Rodapé
             ctx.fillStyle = '#999999';
             ctx.font = '600 20px Inter, Arial, sans-serif';
             ctx.textAlign = 'center';
