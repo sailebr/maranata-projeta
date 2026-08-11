@@ -24,6 +24,25 @@
         
         .nav-btn { color: #64748b; transition: all 0.15s ease; }
         .nav-btn.active { color: #818cf8; }
+        .bottom-nav {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: calc(68px + env(safe-area-inset-bottom));
+            padding-bottom: env(safe-area-inset-bottom);
+            box-shadow: 0 -8px 24px rgba(0,0,0,.35);
+        }
+        .bottom-nav .nav-btn {
+            position: relative;
+            flex: 1 1 50%;
+            min-width: 0;
+            color: #94a3b8;
+            font-size: 11px;
+            gap: 2px;
+        }
+        .bottom-nav .nav-btn.active { color: #818cf8; }
+        .bottom-nav .nav-btn i { display: block; }
         .btn-icon { transition: 0.1s; }
         .btn-icon:active { transform: scale(0.90); }
         
@@ -61,6 +80,7 @@
             flex-direction: column;
             min-height: 0;
             position: relative;
+            padding-bottom: calc(68px + env(safe-area-inset-bottom));
         }
         .view {
             flex: 1;
@@ -70,8 +90,8 @@
         }
 
         .fab-float {
-            position: absolute;
-            bottom: 75px;
+            position: fixed;
+            bottom: calc(76px + env(safe-area-inset-bottom));
             right: 15px;
             z-index: 40;
             transition: all 0.3s;
@@ -196,12 +216,15 @@
         </div>
 
         <!-- MENU INFERIOR FIXO -->
-        <nav class="bg-slate-950 border-t border-slate-800 flex justify-around items-center shrink-0 h-16 z-30">
-            <button onclick="showView('search')" id="nav-search" class="nav-btn active flex flex-col items-center justify-center h-full w-1/2 text-[11px] uppercase font-bold btn-icon">
-                <i class="fa-solid fa-magnifying-glass text-xl mb-1"></i> Buscar
+        <nav id="bottom-nav" class="bottom-nav bg-slate-950 border-t border-slate-800 flex justify-around items-stretch z-[100]" aria-label="Navegação principal">
+            <button type="button" onclick="showView('search')" id="nav-search" class="nav-btn active flex flex-col items-center justify-center text-[11px] uppercase font-bold btn-icon" aria-label="Buscar louvores">
+                <i class="fa-solid fa-magnifying-glass text-xl mb-1"></i>
+                <span>Buscar</span>
             </button>
-            <button onclick="showView('culto')" id="nav-culto" class="nav-btn flex flex-col items-center justify-center h-full w-1/2 text-[11px] uppercase font-bold btn-icon">
-                <i class="fa-solid fa-list-ol text-xl mb-1"></i> Criar Lista
+            <button type="button" onclick="showView('culto')" id="nav-culto" class="nav-btn flex flex-col items-center justify-center text-[11px] uppercase font-bold btn-icon" aria-label="Criar lista do dia">
+                <i class="fa-solid fa-list-ol text-xl mb-1"></i>
+                <span>Criar Lista</span>
+                <span id="nav-culto-count" class="absolute -mt-8 ml-8 hidden min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[9px] leading-[18px] font-black text-center"></span>
             </button>
         </nav>
     </div>
