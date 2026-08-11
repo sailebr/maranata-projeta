@@ -56,9 +56,7 @@
             font-weight: 800;
             letter-spacing: 0.03em;
         }
-        .preview-action-btn i {
-            line-height: 1;
-        }
+        .preview-action-btn i { line-height: 1; }
 
         .preview-canvas-wrap {
             background: #0b1120;
@@ -70,21 +68,6 @@
             background: rgba(16, 185, 129, 0.2);
             color: #34d399;
             border: 1px solid rgba(16, 185, 129, 0.3);
-        }
-        
-        .drag-handle { cursor: grab; touch-action: none; }
-        .drag-handle:active { cursor: grabbing; }
-        
-        /* CORREÇÃO IPHONE: pointer-events none para o elementFromPoint ler o item de baixo */
-        .list-item-dragging { 
-            opacity: 0.5; 
-            transform: scale(0.95); 
-            pointer-events: none;
-        }
-        
-        /* CORREÇÃO IPHONE: touch-action none impede o Safari de rolar a tela ao arrastar */
-        .is-reordering-item {
-            touch-action: none;
         }
         
         .loading-spinner {
@@ -122,13 +105,21 @@
             opacity: 0;
         }
         .fab-float.show { transform: scale(1); opacity: 1; }
+        
+        .reorder-btn {
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: #1e293b;
+            color: #cbd5e1;
+        }
+        .reorder-btn:active { background: #334155; }
+        .reorder-btn.disabled { opacity: 0.2; pointer-events: none; }
     </style>
 </head>
 <body>
 
     <div class="app-container">
         
-        <!-- MÓDULO 1: BUSCA -->
         <div id="view-search" class="view">
             <header class="bg-slate-950 border-b border-slate-900 p-3 shrink-0">
                 <div class="flex items-center gap-2 mb-3">
@@ -158,7 +149,6 @@
             </div>
         </div>
 
-        <!-- MÓDULO 2: GESTÃO DA LISTA -->
         <div id="view-culto" class="view hidden">
             <header class="bg-slate-950 border-b border-slate-900 p-3 shrink-0">
                 <div class="flex justify-between items-center mb-3">
@@ -185,7 +175,6 @@
             </div>
         </div>
 
-        <!-- OVERLAY: LETRA -->
         <div id="view-lyric" class="hidden fixed inset-0 bg-slate-950 z-50 flex flex-col overflow-hidden">
             <header class="bg-slate-900 border-b border-slate-800 p-3 flex items-center justify-between shrink-0">
                 <button onclick="closeLyricView()" class="text-indigo-400 font-bold text-xs flex items-center gap-1 bg-slate-950 px-3 py-2.5 rounded-lg border border-slate-800 active:bg-slate-800 btn-icon">
@@ -209,7 +198,6 @@
             </div>
         </div>
 
-        <!-- OVERLAY: PRÉ-VISUALIZAÇÃO -->
         <div id="view-preview" class="hidden fixed inset-0 bg-[#050811] z-[60] flex flex-col items-center justify-center p-4 overflow-y-auto">
             <div class="w-full max-w-md mb-6">
                 <div class="preview-canvas-wrap p-3">
@@ -231,14 +219,12 @@
             <button onclick="closePreview()" class="mt-8 text-slate-400 text-sm font-bold uppercase tracking-widest hover:text-white transition btn-icon">← Voltar para a Lista</button>
         </div>
 
-        <!-- BOTÃO FLUTUANTE (FAB) -->
         <div id="fab-gestao" class="fab-float">
             <button onclick="showView('culto')" class="bg-emerald-600 text-white font-bold py-3.5 px-6 rounded-full shadow-2xl flex items-center gap-2 text-xs uppercase btn-icon">
                 <i class="fa-solid fa-list-ol"></i> Lista do Dia (<span id="fab-count">0</span>)
             </button>
         </div>
 
-        <!-- MENU INFERIOR FIXO -->
         <nav id="bottom-nav" class="bottom-nav bg-slate-950 border-t border-slate-800 flex justify-around items-stretch z-[100]" aria-label="Navegação principal">
             <button type="button" onclick="showView('search')" id="nav-search" class="nav-btn active flex flex-col items-center justify-center text-[11px] uppercase font-bold btn-icon" aria-label="Buscar louvores">
                 <i class="fa-solid fa-magnifying-glass text-xl mb-1"></i>
@@ -252,7 +238,6 @@
         </nav>
     </div>
 
-    <!-- SCRIPTS DOS BANCOS -->
     <script src="COLETANEA/banco_louvores.js"></script>
     <script src="AVULSOS/banco_avulsos.js"></script>
     <script src="CIA/banco_cias.js"></script>
@@ -587,7 +572,7 @@
             }
 
             function moveCultoItem(fromIndex, toIndex) {
-                if (fromIndex === toIndex) return;
+                if (toIndex < 0 || toIndex >= cultoList.length) return;
                 const item = cultoList.splice(fromIndex, 1)[0];
                 cultoList.splice(toIndex, 0, item);
                 saveCultoList();
@@ -618,104 +603,36 @@
                 cultoList.forEach((h, idx) => {
                     let label = h.library === 'coletanea' ? 'Coletânea' : (h.library === 'cia' ? 'CIA' : (h.library === 'avulsos' ? 'Avulso' : 'Adicionado'));
                     let div = document.createElement('div');
-                    // ADICIONADO: is-reordering-item para resolver o arrasto no iPhone
-                    div.className = `flex items-center justify-between bg-slate-900/80 rounded-lg p-3 border border-slate-800/60 ${isReordering ? 'cursor-grab is-reordering-item' : ''}`;
-                    div.draggable = isReordering;
-                    div.dataset.index = idx;
+                    div.className = `flex items-center justify-between bg-slate-900/80 rounded-lg p-3 border border-slate-800/60`;
                     
+                    let actionButtons = '';
                     if (isReordering) {
-                        // Desktop: HTML5 drag-and-drop
-                        div.addEventListener('dragstart', handleDragStart);
-                        div.addEventListener('dragover', handleDragOver);
-                        div.addEventListener('drop', handleDrop);
-                        div.addEventListener('dragend', handleDragEnd);
-
-                        // Celular: HTML5 drag-and-drop não funciona de forma confiável
-                        // em touch. Usamos Pointer Events para arrastar com o dedo.
-                        div.addEventListener('pointerdown', handlePointerDown);
-                        div.addEventListener('pointermove', handlePointerMove);
-                        div.addEventListener('pointerup', handlePointerUp);
-                        div.addEventListener('pointercancel', handlePointerUp);
+                        actionButtons = `
+                            <div class="flex gap-2">
+                                <button onclick="moveCultoItem(${idx}, ${idx - 1})" class="reorder-btn ${idx === 0 ? 'disabled' : ''}">
+                                    <i class="fa-solid fa-arrow-up"></i>
+                                </button>
+                                <button onclick="moveCultoItem(${idx}, ${idx + 1})" class="reorder-btn ${idx === cultoList.length - 1 ? 'disabled' : ''}">
+                                    <i class="fa-solid fa-arrow-down"></i>
+                                </button>
+                            </div>
+                        `;
+                    } else {
+                        actionButtons = `<button onclick="removeFromCultoList('${h.db_key}')" class="text-red-500 hover:text-red-400 ml-2 p-2 btn-icon"><i class="fa-solid fa-times text-lg"></i></button>`;
                     }
                     
                     div.innerHTML = `
                         <div class="flex-1 min-w-0 flex items-center gap-2">
-                            ${isReordering ? `<i class="fa-solid fa-grip-vertical text-slate-600 text-sm drag-handle"></i>` : ''}
                             <div class="min-w-0">
                                 <span class="text-[10px] text-slate-500 font-bold mr-1">${idx + 1}.</span>
                                 <span class="text-xs font-bold text-slate-200 uppercase truncate">${h.title}</span>
                                 <span class="text-[9px] text-slate-500 uppercase block mt-1 ml-4">${label} #${h.id || ''}</span>
                             </div>
                         </div>
-                        ${!isReordering ? `<button onclick="removeFromCultoList('${h.db_key}')" class="text-red-500 hover:text-red-400 ml-2 p-2 btn-icon"><i class="fa-solid fa-times text-lg"></i></button>` : ''}
+                        ${actionButtons}
                     `;
                     listDiv.appendChild(div);
                 });
-            }
-
-            let dragStartIndex = null;
-            let pointerDragIndex = null;
-            let pointerDragging = false;
-            let pointerStartY = 0;
-
-            function handleDragStart(e) {
-                dragStartIndex = parseInt(e.target.closest('[data-index]').dataset.index);
-                e.target.closest('[data-index]').classList.add('list-item-dragging');
-            }
-            function handleDragOver(e) { e.preventDefault(); }
-            function handleDrop(e) {
-                e.preventDefault();
-                const targetElement = e.target.closest('[data-index]');
-                if (!targetElement) return;
-                const dragEndIndex = parseInt(targetElement.dataset.index);
-                if (dragStartIndex !== dragEndIndex) moveCultoItem(dragStartIndex, dragEndIndex);
-                document.querySelectorAll('.list-item-dragging').forEach(el => el.classList.remove('list-item-dragging'));
-            }
-            function handleDragEnd(e) {
-                const el = e.target.closest('[data-index]');
-                if (el) el.classList.remove('list-item-dragging');
-            }
-
-            // Reordenação por toque no celular.
-            function handlePointerDown(e) {
-                if (e.pointerType === 'mouse') return;
-                const item = e.currentTarget;
-                pointerDragIndex = parseInt(item.dataset.index);
-                pointerStartY = e.clientY;
-                pointerDragging = false;
-                try { item.setPointerCapture(e.pointerId); } catch (_) {}
-            }
-
-            function handlePointerMove(e) {
-                if (pointerDragIndex === null || e.pointerType === 'mouse') return;
-                const item = e.currentTarget;
-                const delta = e.clientY - pointerStartY;
-                if (Math.abs(delta) < 8 && !pointerDragging) return;
-
-                pointerDragging = true;
-                item.classList.add('list-item-dragging');
-                e.preventDefault();
-
-                const target = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-index]');
-                if (!target || target === item) return;
-
-                const targetIndex = parseInt(target.dataset.index);
-                const currentIndex = parseInt(item.dataset.index);
-                if (targetIndex === currentIndex) return;
-
-                // Move imediatamente na direção do dedo e redesenha a lista.
-                moveCultoItem(currentIndex, targetIndex);
-                pointerDragIndex = targetIndex;
-                pointerStartY = e.clientY;
-            }
-
-            function handlePointerUp(e) {
-                if (pointerDragIndex === null) return;
-                const item = e.currentTarget;
-                item.classList.remove('list-item-dragging');
-                pointerDragIndex = null;
-                pointerDragging = false;
-                try { item.releasePointerCapture(e.pointerId); } catch (_) {}
             }
 
             function updateCultoCount() {
@@ -750,7 +667,6 @@
             function generatePreview() {
                 if (cultoList.length === 0) { alert("Adicione louvores à lista primeiro."); return; }
 
-                // Arte de divulgação: formato vertical, claro e semelhante à conferência impressa.
                 const canvas = document.getElementById('preview-canvas');
                 const width = 1080;
                 const rowHeight = 92;
@@ -764,11 +680,9 @@
                 canvas.height = height;
                 const ctx = canvas.getContext('2d');
 
-                // Fundo branco e área principal
                 ctx.fillStyle = '#ffffff';
                 ctx.fillRect(0, 0, width, height);
 
-                // Cabeçalho institucional
                 ctx.fillStyle = '#c62828';
                 ctx.font = '700 42px Inter, Arial, sans-serif';
                 ctx.textAlign = 'left';
@@ -785,12 +699,10 @@
                 ctx.font = '900 34px Inter, Arial, sans-serif';
                 ctx.fillText(dateStr, width - 70, 148);
 
-                // Linha divisória
                 ctx.strokeStyle = '#222222';
                 ctx.lineWidth = 3;
                 ctx.beginPath(); ctx.moveTo(70, 180); ctx.lineTo(width - 70, 180); ctx.stroke();
 
-                // Tabela
                 const x = 70;
                 const tableW = width - 140;
                 const numW = 180;
@@ -869,7 +781,6 @@
                     console.warn('Compartilhamento de arquivo não disponível:', err);
                 }
 
-                // Fallback: salva a imagem e abre o WhatsApp com a mensagem.
                 downloadPreview();
                 const text = `🎵 *LISTA DE LOUVORES* 🎵\n${cultoList.map((h, i) => `${i + 1}. ${h.title.toUpperCase()} (${h.id ?? ''})`).join('\\n')}`;
                 window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
@@ -911,10 +822,6 @@
                 window.closePreview = closePreview;
                 window.copyListToClipboard = copyListToClipboard;
                 window.moveCultoItem = moveCultoItem;
-                window.handleDragStart = handleDragStart;
-                window.handleDragOver = handleDragOver;
-                window.handleDrop = handleDrop;
-                window.handleDragEnd = handleDragEnd;
             });
         })();
     </script>
