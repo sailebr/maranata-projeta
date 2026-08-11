@@ -148,14 +148,9 @@
                 <button onclick="closeLyricView()" class="text-indigo-400 font-bold text-xs flex items-center gap-1 bg-slate-950 px-3 py-2.5 rounded-lg border border-slate-800 active:bg-slate-800 btn-icon">
                     <i class="fa-solid fa-arrow-left"></i> Voltar
                 </button>
-                <div class="flex items-center gap-2">
-                    <button onclick="shareLyricWhatsApp()" class="text-green-400 bg-slate-950 border border-slate-800 px-3 py-2.5 rounded-lg text-xs font-bold active:bg-slate-800 flex items-center gap-1.5 btn-icon">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                    </button>
-                    <button id="btn-add-culto" onclick="addCurrentToCulto()" class="text-emerald-400 bg-slate-950 border border-slate-800 px-3 py-2.5 rounded-lg text-xs font-bold active:bg-slate-800 flex items-center gap-1.5 btn-icon">
-                        <i class="fa-solid fa-plus"></i> Adicionar
-                    </button>
-                </div>
+                <button id="btn-add-culto" onclick="addCurrentToCulto()" class="text-emerald-400 bg-slate-950 border border-slate-800 px-4 py-2.5 rounded-lg text-xs font-bold active:bg-slate-800 flex items-center gap-1.5 btn-icon">
+                    <i class="fa-solid fa-plus"></i> Adicionar
+                </button>
             </header>
             <div class="p-4 bg-slate-900/60 border-b border-slate-900 shrink-0 flex flex-col items-center justify-center">
                 <h2 id="lyric-title" class="text-base font-black text-amber-400 uppercase tracking-wide text-center leading-tight">TÍTULO</h2>
@@ -174,15 +169,14 @@
                 </div>
             </div>
             
-            <!-- BOTÃO EXAGERADAMENTE GRANDE -->
-            <div class="grid grid-cols-2 gap-4 w-full max-w-md">
-                <button onclick="sharePreviewWhatsApp()" class="bg-green-600 hover:bg-green-500 text-white font-black py-8 rounded-xl shadow-lg flex flex-col items-center justify-center gap-3 btn-icon">
-                    <i class="fa-brands fa-whatsapp text-5xl"></i> 
-                    <span class="text-lg">WHATSAPP</span>
+            <div class="grid grid-cols-2 gap-3 w-full max-w-md">
+                <button onclick="sharePreviewWhatsApp()" class="bg-green-600 hover:bg-green-500 text-white font-black py-4 px-3 rounded-xl shadow-lg flex items-center justify-center gap-2 btn-icon">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    <span class="text-sm">WHATSAPP</span>
                 </button>
-                <button onclick="downloadPreview()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-black py-8 rounded-xl shadow-lg flex flex-col items-center justify-center gap-3 btn-icon">
-                    <i class="fa-solid fa-download text-5xl"></i> 
-                    <span class="text-lg">BAIXAR</span>
+                <button onclick="downloadPreview()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-black py-4 px-3 rounded-xl shadow-lg flex items-center justify-center gap-2 btn-icon">
+                    <i class="fa-solid fa-download text-2xl"></i>
+                    <span class="text-sm">BAIXAR</span>
                 </button>
             </div>
             
