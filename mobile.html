@@ -49,6 +49,17 @@
         .hymn-card { transition: 0.1s; }
         .hymn-card:active { background: #1e293b; }
         
+        .preview-action-btn {
+            min-height: 40px;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+        }
+        .preview-action-btn i {
+            line-height: 1;
+        }
+
         .preview-canvas-wrap {
             background: #0b1120;
             border-radius: 16px;
@@ -194,14 +205,14 @@
                 </div>
             </div>
             
-            <div class="grid grid-cols-2 gap-3 w-full max-w-md">
-                <button onclick="sharePreviewWhatsApp()" class="bg-green-600 hover:bg-green-500 text-white font-black py-4 px-3 rounded-xl shadow-lg flex items-center justify-center gap-2 btn-icon">
-                    <i class="fa-brands fa-whatsapp text-base"></i>
-                    <span class="text-xs">WHATSAPP</span>
+            <div class="grid grid-cols-2 gap-2 w-full max-w-md">
+                <button onclick="sharePreviewWhatsApp()" class="preview-action-btn bg-green-600 hover:bg-green-500 text-white rounded-lg shadow-md flex items-center justify-center gap-1.5 btn-icon">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span>WHATSAPP</span>
                 </button>
-                <button onclick="downloadPreview()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-black py-4 px-3 rounded-xl shadow-lg flex items-center justify-center gap-2 btn-icon">
-                    <i class="fa-solid fa-download text-2xl"></i>
-                    <span class="text-sm">BAIXAR</span>
+                <button onclick="downloadPreview()" class="preview-action-btn bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg shadow-md flex items-center justify-center gap-1.5 btn-icon">
+                    <i class="fa-solid fa-download text-sm"></i>
+                    <span>BAIXAR</span>
                 </button>
             </div>
             
