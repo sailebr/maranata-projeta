@@ -18,6 +18,8 @@
             -webkit-user-select: none;
             display: flex;
             flex-direction: column;
+            height: 100vh;
+            height: 100dvh;
         }
         .lyric-text { font-weight: 700; line-height: 1.6; }
         ::-webkit-scrollbar { width: 0px; background: transparent; } 
@@ -25,13 +27,11 @@
         .nav-btn { color: #64748b; transition: all 0.15s ease; }
         .nav-btn.active { color: #818cf8; }
         .bottom-nav {
-            position: fixed;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            flex-shrink: 0;
             height: calc(68px + env(safe-area-inset-bottom));
             padding-bottom: env(safe-area-inset-bottom);
             box-shadow: 0 -8px 24px rgba(0,0,0,.35);
+            z-index: 100;
         }
         .bottom-nav .nav-btn {
             position: relative;
@@ -86,7 +86,6 @@
             flex-direction: column;
             min-height: 0;
             position: relative;
-            padding-bottom: calc(68px + env(safe-area-inset-bottom));
         }
         .view {
             flex: 1;
@@ -97,7 +96,7 @@
 
         .fab-float {
             position: fixed;
-            bottom: calc(76px + env(safe-area-inset-bottom));
+            bottom: calc(80px + env(safe-area-inset-bottom));
             right: 15px;
             z-index: 40;
             transition: all 0.3s;
@@ -225,7 +224,7 @@
             </button>
         </div>
 
-        <nav id="bottom-nav" class="bottom-nav bg-slate-950 border-t border-slate-800 flex justify-around items-stretch z-[100]" aria-label="Navegação principal">
+        <nav id="bottom-nav" class="bottom-nav bg-slate-950 border-t border-slate-800 flex justify-around items-stretch" aria-label="Navegação principal">
             <button type="button" onclick="showView('search')" id="nav-search" class="nav-btn active flex flex-col items-center justify-center text-[11px] uppercase font-bold btn-icon" aria-label="Buscar louvores">
                 <i class="fa-solid fa-magnifying-glass text-xl mb-1"></i>
                 <span>Buscar</span>
