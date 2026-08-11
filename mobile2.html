@@ -84,13 +84,6 @@
                         <p class="text-[7px] text-indigo-400 font-bold uppercase" id="hymn-count">Carregando...</p>
                     </div>
                 </div>
-                <select id="library" onchange="switchLibrary()" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-[11px] text-indigo-300 font-bold uppercase outline-none mb-2">
-                    <option value="all">Todas</option>
-                    <option value="coletanea">Coletânea</option>
-                    <option value="cia">CIA</option>
-                    <option value="avulsos">Avulsos</option>
-                    <option value="adicionado">Adicionados</option>
-                </select>
                 <div class="relative">
                     <input type="text" id="search" oninput="debouncedSearch()" placeholder="Buscar por título ou número..." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 pl-9 text-xs text-white outline-none focus:border-indigo-500">
                     <i class="fa-solid fa-magnifying-glass absolute left-3 top-3.5 text-slate-500 text-xs"></i>
@@ -140,10 +133,10 @@
                         <i class="fa-regular fa-star"></i>
                     </button>
                     <button onclick="shareLyric()" class="text-green-400 bg-slate-950 border border-slate-800 px-3 py-2.5 rounded-lg text-xs font-bold btn-icon">
-                        <i class="fa-solid fa-share-nodes"></i>
+                        Compartilhar
                     </button>
                     <button id="btn-add-culto" onclick="addCurrentToCulto()" class="text-emerald-400 bg-slate-950 border border-slate-800 px-3 py-2.5 rounded-lg text-xs font-bold btn-icon">
-                        + Add
+                        + Adicionar
                     </button>
                 </div>
             </header>
@@ -183,7 +176,7 @@
 
         <!-- NAVEGAÇÃO -->
         <nav class="bottom-nav flex">
-            <button onclick="showView('search')" id="nav-search" class="nav-btn active flex flex-col items-center justify-center uppercase font-bold btn-icon">
+            <button onclick="goToSearch()" id="nav-search" class="nav-btn active flex flex-col items-center justify-center uppercase font-bold btn-icon">
                 <i class="fa-solid fa-magnifying-glass text-xl mb-1"></i><span class="text-[11px]">Buscar</span>
             </button>
             <button onclick="showView('culto')" id="nav-culto" class="nav-btn flex flex-col items-center justify-center uppercase font-bold btn-icon">
@@ -346,7 +339,7 @@
             document.getElementById('hymn-count').textContent = `${hymns.length} louvores`;
             restoreData();
             updateCount();
-            switchLibrary();
+            renderList(sortHymns(hymns));
 
             let param = new URLSearchParams(location.search).get('louvor');
             if (param) setTimeout(() => viewLyric(param), 300);
@@ -427,16 +420,52 @@
             renderIdx = end;
         }
 
+        // ✅ FUNÇÃO CORRIGIDA: Sempre volta para a busca
+        window.goToSearch = function() {
+            // Fecha todas as views
+            document.getElementById('view-lyric').classList.add('hidden');
+            document.getElementById('view-culto').classList.add('hidden');
+            document.getElementById('view-preview').classList.add('hidden');
+            
+            // Mostra a view de busca
+            document.getElementById('view-search').classList.remove('hidden');
+            
+            // Atualiza navegação
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('nav-search').classList.add('active');
+            
+            // Foca no campo de busca
+            setTimeout(() => {
+                let searchInput = document.getElementById('search');
+                searchInput.focus();
+                // Coloca o cursor no final do texto
+                if (searchInput.value) {
+                    searchInput.setSelectionRange(searchInput.value.length, searchInput.value.length);
+                }
+            }, 100);
+            
+            // Mostra FAB se tiver itens na lista
+            let fab = document.getElementById('fab');
+            if (culto.length > 0) {
+                fab.classList.add('show');
+            }
+            
+            // Recarrega a lista completa
+            renderList(sortHymns(hymns));
+            
+            // Fecha o teclado virtual se estiver aberto (mobile)
+            if (document.activeElement instanceof HTMLElement) {
+                document.activeElement.blur();
+            }
+        };
+
         window.switchLibrary = function() {
-            let lib = document.getElementById('library').value;
-            let filtered = lib === 'all' ? hymns : hymns.filter(h => h.lib === lib);
-            renderList(sortHymns(filtered));
+            renderList(sortHymns(hymns));
         };
 
         window.debouncedSearch = debounce(function() {
             let term = norm(document.getElementById('search').value);
-            let lib = document.getElementById('library').value;
-            let base = lib === 'all' ? hymns : hymns.filter(h => h.lib === lib);
+            let base = hymns;
             
             if (term) {
                 base = base.filter(h => {
@@ -539,6 +568,7 @@
             window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
         };
 
+        // ✅ FUNÇÃO CORRIGIDA: Mantém compatibilidade com goToSearch
         window.showView = function(view) {
             document.getElementById('view-search').classList.add('hidden');
             document.getElementById('view-culto').classList.add('hidden');
@@ -578,8 +608,8 @@
             if (!selected) return;
             if (culto.some(x => x.key === selected.key)) {
                 let btn = document.getElementById('btn-add-culto');
-                btn.innerHTML = '<i class="fa-solid fa-check"></i> Já add';
-                setTimeout(() => { btn.innerHTML = '+ Add'; }, 1500);
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Já adicionado';
+                setTimeout(() => { btn.innerHTML = '+ Adicionar'; }, 1500);
                 return;
             }
 
@@ -587,8 +617,8 @@
             saveCulto();
 
             let btn = document.getElementById('btn-add-culto');
-            btn.innerHTML = '<i class="fa-solid fa-check"></i> Add';
-            setTimeout(() => { btn.innerHTML = '+ Add'; }, 1500);
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> Adicionado';
+            setTimeout(() => { btn.innerHTML = '+ Adicionar'; }, 1500);
 
             if (navigator.vibrate) navigator.vibrate(30);
             updateCount();
