@@ -444,19 +444,5 @@ const bancoAdd = [
     ],
     "pasta": "adicional",
     "formato": "txt"
-  },
-  {
-    "id": "032",
-    "titulo": "VEM! MARANATA! JESUS VEM!",
-    "qtd_slides": 4,
-    "isTextual": true,
-    "slidesText": [
-      "#VEM! MARANATA! JESUS VEM!#\n\nVem! Maranata! Jesus vem!\nEste dia chegará, sua igreja subirá.\nVamos morar na cidade eternal,\nNa nova Jerusalém, onde as ruas são de ouro.",
-      "Lá vamos cantar, vamos louvar a Jesus Cristo.\nLá vamos cantar, vamos louvar só ele é digno\nJuntos com os anjos no céu.",
-      "Vem! Maranata! Jesus vem!\nEste dia chegará, sua igreja subirá.\nVamos morar na cidade eternal,\nNa nova Jerusalém, onde as ruas são de ouro.",
-      "Lá vamos cantar, vamos louvar a Jesus Cristo.\nLá vamos cantar, vamos louvar só ele é digno\nJuntos com os anjos no céu.\n\\\n(FINAL)\nTodos louvando a Jesus,\nNo céu, no céu."
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
   }
 ];
