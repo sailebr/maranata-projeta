@@ -420,46 +420,28 @@
             renderIdx = end;
         }
 
-        // ✅ FUNÇÃO CORRIGIDA: Sempre volta para a busca
+        window.switchLibrary = function() {
+            renderList(sortHymns(hymns));
+        };
+
         window.goToSearch = function() {
-            // Fecha todas as views
             document.getElementById('view-lyric').classList.add('hidden');
             document.getElementById('view-culto').classList.add('hidden');
             document.getElementById('view-preview').classList.add('hidden');
-            
-            // Mostra a view de busca
             document.getElementById('view-search').classList.remove('hidden');
             
-            // Atualiza navegação
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
             document.getElementById('nav-search').classList.add('active');
             
-            // Foca no campo de busca
             setTimeout(() => {
-                let searchInput = document.getElementById('search');
-                searchInput.focus();
-                // Coloca o cursor no final do texto
-                if (searchInput.value) {
-                    searchInput.setSelectionRange(searchInput.value.length, searchInput.value.length);
-                }
+                document.getElementById('search').focus();
             }, 100);
             
-            // Mostra FAB se tiver itens na lista
             let fab = document.getElementById('fab');
             if (culto.length > 0) {
                 fab.classList.add('show');
             }
             
-            // Recarrega a lista completa
-            renderList(sortHymns(hymns));
-            
-            // Fecha o teclado virtual se estiver aberto (mobile)
-            if (document.activeElement instanceof HTMLElement) {
-                document.activeElement.blur();
-            }
-        };
-
-        window.switchLibrary = function() {
             renderList(sortHymns(hymns));
         };
 
@@ -568,7 +550,6 @@
             window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
         };
 
-        // ✅ FUNÇÃO CORRIGIDA: Mantém compatibilidade com goToSearch
         window.showView = function(view) {
             document.getElementById('view-search').classList.add('hidden');
             document.getElementById('view-culto').classList.add('hidden');
