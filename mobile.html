@@ -71,9 +71,21 @@
             color: #34d399;
             border: 1px solid rgba(16, 185, 129, 0.3);
         }
+        
         .drag-handle { cursor: grab; touch-action: none; }
         .drag-handle:active { cursor: grabbing; }
-        .list-item-dragging { opacity: 0.5; transform: scale(0.95); }
+        
+        /* CORREÇÃO IPHONE: pointer-events none para o elementFromPoint ler o item de baixo */
+        .list-item-dragging { 
+            opacity: 0.5; 
+            transform: scale(0.95); 
+            pointer-events: none;
+        }
+        
+        /* CORREÇÃO IPHONE: touch-action none impede o Safari de rolar a tela ao arrastar */
+        .is-reordering-item {
+            touch-action: none;
+        }
         
         .loading-spinner {
             border: 3px solid #1e293b;
@@ -606,7 +618,8 @@
                 cultoList.forEach((h, idx) => {
                     let label = h.library === 'coletanea' ? 'Coletânea' : (h.library === 'cia' ? 'CIA' : (h.library === 'avulsos' ? 'Avulso' : 'Adicionado'));
                     let div = document.createElement('div');
-                    div.className = `flex items-center justify-between bg-slate-900/80 rounded-lg p-3 border border-slate-800/60 ${isReordering ? 'cursor-grab' : ''}`;
+                    // ADICIONADO: is-reordering-item para resolver o arrasto no iPhone
+                    div.className = `flex items-center justify-between bg-slate-900/80 rounded-lg p-3 border border-slate-800/60 ${isReordering ? 'cursor-grab is-reordering-item' : ''}`;
                     div.draggable = isReordering;
                     div.dataset.index = idx;
                     
