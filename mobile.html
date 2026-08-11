@@ -53,15 +53,6 @@
             padding-bottom: calc(68px + env(safe-area-inset-bottom));
         }
         .view { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-        .fab-float {
-            position: fixed;
-            bottom: calc(80px + env(safe-area-inset-bottom));
-            right: 15px;
-            z-index: 40;
-            transition: all 0.3s cubic-bezier(0.68,-0.55,0.265,1.55);
-            transform: scale(0); opacity: 0;
-        }
-        .fab-float.show { transform: scale(1); opacity: 1; }
         .fade-in { animation: fadeIn 0.3s ease-out; }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
@@ -74,7 +65,6 @@
 </head>
 <body>
     <div class="app-container">
-        <!-- VIEW BUSCA -->
         <div id="view-search" class="view">
             <header class="bg-slate-950 border-b border-slate-900 p-3 shrink-0">
                 <div class="flex items-center gap-2 mb-3">
@@ -97,7 +87,6 @@
             </div>
         </div>
 
-        <!-- VIEW CULTO -->
         <div id="view-culto" class="view hidden">
             <header class="bg-slate-950 border-b border-slate-900 p-3 shrink-0">
                 <div class="flex justify-between items-center mb-3">
@@ -122,7 +111,6 @@
             </div>
         </div>
 
-        <!-- VIEW LETRA -->
         <div id="view-lyric" class="hidden fixed inset-0 bg-slate-950 z-50 flex flex-col">
             <header class="bg-slate-900 border-b border-slate-800 p-3 flex justify-between shrink-0">
                 <button onclick="closeLyric()" class="text-indigo-400 font-bold text-xs bg-slate-950 px-3 py-2.5 rounded-lg border border-slate-800 btn-icon">
@@ -149,7 +137,6 @@
             </div>
         </div>
 
-        <!-- VIEW PREVIEW -->
         <div id="view-preview" class="hidden fixed inset-0 bg-[#050811] z-[60] flex flex-col items-center justify-center p-4">
             <div class="w-full max-w-md mb-6">
                 <div class="bg-[#0b1120] rounded-2xl border border-slate-700/50 p-3">
@@ -167,14 +154,6 @@
             <button onclick="closePreview()" class="mt-8 text-slate-400 text-sm font-bold uppercase btn-icon">← Voltar</button>
         </div>
 
-        <!-- FAB -->
-        <div id="fab" class="fab-float">
-            <button onclick="showView('culto')" class="bg-emerald-600 text-white font-bold py-3.5 px-6 rounded-full shadow-2xl text-xs uppercase btn-icon">
-                <i class="fa-solid fa-list-ol mr-2"></i>Lista (<span id="fab-count">0</span>)
-            </button>
-        </div>
-
-        <!-- NAVEGAÇÃO -->
         <nav class="bottom-nav flex">
             <button onclick="goToSearch()" id="nav-search" class="nav-btn active flex flex-col items-center justify-center uppercase font-bold btn-icon">
                 <i class="fa-solid fa-magnifying-glass text-xl mb-1"></i><span class="text-[11px]">Buscar</span>
@@ -186,7 +165,6 @@
         </nav>
     </div>
 
-    <!-- BIBLIOTECAS -->
     <script src="COLETANEA/banco_louvores.js"></script>
     <script src="AVULSOS/banco_avulsos.js"></script>
     <script src="CIA/banco_cias.js"></script>
@@ -420,10 +398,6 @@
             renderIdx = end;
         }
 
-        window.switchLibrary = function() {
-            renderList(sortHymns(hymns));
-        };
-
         window.goToSearch = function() {
             document.getElementById('view-lyric').classList.add('hidden');
             document.getElementById('view-culto').classList.add('hidden');
@@ -436,11 +410,6 @@
             setTimeout(() => {
                 document.getElementById('search').focus();
             }, 100);
-            
-            let fab = document.getElementById('fab');
-            if (culto.length > 0) {
-                fab.classList.add('show');
-            }
             
             renderList(sortHymns(hymns));
         };
@@ -457,10 +426,6 @@
             }
             renderList(sortHymns(base));
         }, 300);
-
-        window.filterHymns = function() {
-            window.debouncedSearch();
-        };
 
         window.viewLyric = function(key) {
             let h = hymns.find(h => h.key === key);
@@ -558,12 +523,8 @@
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
             document.getElementById('nav-' + view).classList.add('active');
 
-            let fab = document.getElementById('fab');
             if (view === 'culto') {
                 renderCultoList();
-                fab.classList.remove('show');
-            } else {
-                if (culto.length > 0) fab.classList.add('show');
             }
         };
 
@@ -582,7 +543,6 @@
 
             if (navigator.vibrate) navigator.vibrate(30);
             updateCount();
-            document.getElementById('fab').classList.add('show');
         };
 
         window.addCurrentToCulto = function() {
@@ -603,7 +563,6 @@
 
             if (navigator.vibrate) navigator.vibrate(30);
             updateCount();
-            document.getElementById('fab').classList.add('show');
         };
 
         window.removeCulto = function(key) {
@@ -611,7 +570,6 @@
             saveCulto();
             renderCultoList();
             updateCount();
-            if (!culto.length) document.getElementById('fab').classList.remove('show');
         };
 
         window.moveItem = function(from, to) {
@@ -677,7 +635,6 @@
 
         function updateCount() {
             document.getElementById('culto-count').textContent = `${culto.length} hinos`;
-            document.getElementById('fab-count').innerText = culto.length;
             
             let badge = document.getElementById('nav-badge');
             if (culto.length) {
@@ -696,8 +653,6 @@
             if (isReordering) window.reorderCulto();
             renderCultoList();
             updateCount();
-            document.getElementById('fab').classList.remove('show');
-            window.switchLibrary();
         };
 
         window.copyList = function() {
