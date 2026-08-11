@@ -852,7 +852,7 @@ const bancoLouvores = [
   {
     "db_key": "coletanea_86",
     "id": "86",
-    "title": "86 - EM TEU NOME estamos reunidos aqui",
+    "title": "86 - EM TEU NOME ESTAMOS REUNIDOS AQUI",
     "library": "coletanea",
     "folder": "86 - EM TEU NOME estamos reunidos aqui",
     "qtd_slides": 4,
@@ -1172,7 +1172,7 @@ const bancoLouvores = [
   {
     "db_key": "coletanea_118",
     "id": "118",
-    "title": "118 – ó SENHOR, DEUS DE ISRAEL (EDIFIQUEI UMA CASA)",
+    "title": "118 – Ó SENHOR, DEUS DE ISRAEL (EDIFIQUEI UMA CASA)",
     "library": "coletanea",
     "folder": "118 - ó SENHOR, DEUS DE ISRAEL (EDIFIQUEI UMA CASA)",
     "qtd_slides": 5,
@@ -1842,7 +1842,7 @@ const bancoLouvores = [
   {
     "db_key": "coletanea_185",
     "id": "185",
-    "title": "185 – jesus, senhor, me chego a ti (eu venho como estou)",
+    "title": "185 – JESUS, SENHOR, ME CHEGO A TI (EU VENHO COMO ESTOU)",
     "library": "coletanea",
     "folder": "185 - jesus, senhor, me chego a ti (eu venho como estou)",
     "qtd_slides": 5,
@@ -3792,7 +3792,7 @@ const bancoLouvores = [
   {
     "db_key": "coletanea_380",
     "id": "380",
-    "title": "380 – posso sentir o seu toque em mim (glorifica)",
+    "title": "380 – POSSO SENTIR O SEU TOQUE EM MIM (GLORIFICA)",
     "library": "coletanea",
     "folder": "380 - posso sentir o seu toque em mim (glorifica)",
     "qtd_slides": 4,
@@ -3842,7 +3842,7 @@ const bancoLouvores = [
   {
     "db_key": "coletanea_385",
     "id": "385",
-    "title": "385 – quão difícil é, senhor (faze-me um vencedor)",
+    "title": "385 – QUÃO DIFÍCIL É, SENHOR (FAZE-ME UM VENCEDOR)",
     "library": "coletanea",
     "folder": "385 - quão difícil é, senhor (faze-me um vencedor)",
     "qtd_slides": 4,
@@ -4242,7 +4242,7 @@ const bancoLouvores = [
   {
     "db_key": "coletanea_425",
     "id": "425",
-    "title": "425 – QUE VISTA AMÁVEL É (Salmo 132)",
+    "title": "425 – QUE VISTA AMÁVEL É (SALMO 132)",
     "library": "coletanea",
     "folder": "425 - QUE VISTA AMÁVEL É (Salmo 132)",
     "qtd_slides": 2,
