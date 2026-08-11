@@ -1,7 +1,7 @@
 const bancoAdd = [
   {
     "id": "001",
-    "titulo": "Tudo o que precisamos",
+    "titulo": "TUDO O QUE PRECISAMOS",
     "qtd_slides": 5,
     "isTextual": true,
     "slidesText": [
@@ -16,7 +16,7 @@ const bancoAdd = [
   },
   {
     "id": "002",
-    "titulo": "A luz que brilha mais que o sol",
+    "titulo": "A LUZ QUE BRILHA MAIS QUE O SOL",
     "qtd_slides": 6,
     "isTextual": true,
     "slidesText": [
@@ -32,7 +32,7 @@ const bancoAdd = [
   },
   {
     "id": "003",
-    "titulo": "Maranata é o Grito",
+    "titulo": "MARANATA É O GRITO",
     "qtd_slides": 6,
     "isTextual": true,
     "slidesText": [
@@ -48,7 +48,7 @@ const bancoAdd = [
   },
   {
     "id": "004",
-    "titulo": "Nossas Vidas São Mudadas",
+    "titulo": "NOSSAS VIDAS SÃO MUDADAS",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -62,7 +62,7 @@ const bancoAdd = [
   },
   {
     "id": "005",
-    "titulo": "Na Areia Não Quero Construir",
+    "titulo": "NA AREIA NÃO QUERO CONSTRUIR",
     "qtd_slides": 3,
     "isTextual": true,
     "slidesText": [
@@ -75,7 +75,7 @@ const bancoAdd = [
   },
   {
     "id": "006",
-    "titulo": "Nas Batalhas Sou Um Vencedor",
+    "titulo": "NAS BATALHAS SOU UM VENCEDOR",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -89,7 +89,7 @@ const bancoAdd = [
   },
   {
     "id": "007",
-    "titulo": "Nasceu um novo dia",
+    "titulo": "NASCEU UM NOVO DIA",
     "qtd_slides": 2,
     "isTextual": true,
     "slidesText": [
@@ -101,7 +101,7 @@ const bancoAdd = [
   },
   {
     "id": "008",
-    "titulo": "O dia do Senhor Virá (O Sol da Justiça)",
+    "titulo": "O DIA DO SENHOR VIRÁ (O SOL DA JUSTIÇA)",
     "qtd_slides": 3,
     "isTextual": true,
     "slidesText": [
@@ -114,7 +114,7 @@ const bancoAdd = [
   },
   {
     "id": "009",
-    "titulo": "O Senhor é o bom Pastor",
+    "titulo": "O SENHOR É O BOM PASTOR",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -128,7 +128,7 @@ const bancoAdd = [
   },
   {
     "id": "010",
-    "titulo": "Os Dias Estão Passando",
+    "titulo": "OS DIAS ESTÃO PASSANDO",
     "qtd_slides": 7,
     "isTextual": true,
     "slidesText": [
@@ -145,7 +145,7 @@ const bancoAdd = [
   },
   {
     "id": "011",
-    "titulo": "Pai, tua beleza me admira",
+    "titulo": "PAI, TUA BELEZA ME ADMIRA",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -159,7 +159,7 @@ const bancoAdd = [
   },
   {
     "id": "012",
-    "titulo": "Preparai-vos, Ó Igreja Amada",
+    "titulo": "PREPARAI-VOS, Ó IGREJA AMADA",
     "qtd_slides": 3,
     "isTextual": true,
     "slidesText": [
@@ -172,7 +172,7 @@ const bancoAdd = [
   },
   {
     "id": "013",
-    "titulo": "Quando falo com Deus",
+    "titulo": "QUANDO FALO COM DEUS",
     "qtd_slides": 2,
     "isTextual": true,
     "slidesText": [
@@ -184,7 +184,7 @@ const bancoAdd = [
   },
   {
     "id": "014",
-    "titulo": "Quem irá?",
+    "titulo": "QUEM IRÁ?",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -198,7 +198,7 @@ const bancoAdd = [
   },
   {
     "id": "015",
-    "titulo": "Quem Tem Ouvidos",
+    "titulo": "QUEM TEM OUVIDOS",
     "qtd_slides": 5,
     "isTextual": true,
     "slidesText": [
@@ -213,7 +213,7 @@ const bancoAdd = [
   },
   {
     "id": "016",
-    "titulo": "Quero ser fiel",
+    "titulo": "QUERO SER FIEL",
     "qtd_slides": 3,
     "isTextual": true,
     "slidesText": [
@@ -226,7 +226,7 @@ const bancoAdd = [
   },
   {
     "id": "017",
-    "titulo": "Sou o Santo",
+    "titulo": "SOU O SANTO",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -240,7 +240,7 @@ const bancoAdd = [
   },
   {
     "id": "018",
-    "titulo": "Todo-poderoso és",
+    "titulo": "TODO-PODEROSO ÉS",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -254,7 +254,7 @@ const bancoAdd = [
   },
   {
     "id": "019",
-    "titulo": "Jesus Cristo é o Amado",
+    "titulo": "JESUS CRISTO É O AMADO",
     "qtd_slides": 5,
     "isTextual": true,
     "slidesText": [
@@ -269,7 +269,7 @@ const bancoAdd = [
   },
   {
     "id": "020",
-    "titulo": "Dia de Chuva",
+    "titulo": "DIA DE CHUVA",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -283,7 +283,7 @@ const bancoAdd = [
   },
   {
     "id": "021",
-    "titulo": "Quero ouvir (Meu Querer)",
+    "titulo": "QUERO OUVIR (MEU QUERER)",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -297,7 +297,7 @@ const bancoAdd = [
   },
   {
     "id": "022",
-    "titulo": "Maranata (Jesus Breve Virá)",
+    "titulo": "MARANATA (JESUS BREVE VIRÁ)",
     "qtd_slides": 6,
     "isTextual": true,
     "slidesText": [
@@ -313,7 +313,7 @@ const bancoAdd = [
   },
   {
     "id": "023",
-    "titulo": "Vim para Adorar-Te",
+    "titulo": "VIM PARA ADORAR-TE",
     "qtd_slides": 6,
     "isTextual": true,
     "slidesText": [
@@ -329,7 +329,7 @@ const bancoAdd = [
   },
   {
     "id": "024",
-    "titulo": "Andai na minha presença",
+    "titulo": "ANDAI NA MINHA PRESENÇA",
     "qtd_slides": 5,
     "isTextual": true,
     "slidesText": [
@@ -344,7 +344,7 @@ const bancoAdd = [
   },
   {
     "id": "025",
-    "titulo": "Eu Encontrei Um Deus Poderoso",
+    "titulo": "EU ENCONTREI UM DEUS PODEROSO",
     "qtd_slides": 5,
     "isTextual": true,
     "slidesText": [
@@ -359,7 +359,7 @@ const bancoAdd = [
   },
   {
     "id": "026",
-    "titulo": "Alguém está Agora (À porta do teu Coração)",
+    "titulo": "ALGUÉM ESTÁ AGORA (À PORTA DO TEU CORAÇÃO)",
     "qtd_slides": 5,
     "isTextual": true,
     "slidesText": [
@@ -374,7 +374,7 @@ const bancoAdd = [
   },
   {
     "id": "027",
-    "titulo": "Deus Excelso",
+    "titulo": "DEUS EXCELSO",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -388,7 +388,7 @@ const bancoAdd = [
   },
   {
     "id": "028",
-    "titulo": "Aos Teus Pés Senhor",
+    "titulo": "AOS TEUS PÉS SENHOR",
     "qtd_slides": 3,
     "isTextual": true,
     "slidesText": [
@@ -401,7 +401,7 @@ const bancoAdd = [
   },
   {
     "id": "029",
-    "titulo": "Vivo Por Fé",
+    "titulo": "VIVO POR FÉ",
     "qtd_slides": 8,
     "isTextual": true,
     "slidesText": [
@@ -419,7 +419,7 @@ const bancoAdd = [
   },
   {
     "id": "030",
-    "titulo": "O Clamor pelo Sangue de Jesus",
+    "titulo": "O CLAMOR PELO SANGUE DE JESUS",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -433,7 +433,7 @@ const bancoAdd = [
   },
   {
     "id": "031",
-    "titulo": "A Deus Louvai",
+    "titulo": "A DEUS LOUVAI",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
