@@ -3,10 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#050811">
+    <meta name="description" content="Maranata - Lista de Louvores ICM">
     <title>Maranata · Lista de Louvores</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
     <style>
         * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
         html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
@@ -50,11 +53,21 @@
         .bottom-nav .nav-btn.active { color: #818cf8; }
         .bottom-nav .nav-btn i { display: block; }
         
-        .btn-icon { transition: 0.1s; }
-        .btn-icon:active { transform: scale(0.90); }
+        .btn-icon { transition: 0.15s ease; }
+        .btn-icon:active { transform: scale(0.92); }
         
-        .hymn-card { transition: 0.1s; }
-        .hymn-card:active { background: #1e293b; }
+        .hymn-card { 
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; 
+            cursor: pointer;
+        }
+        .hymn-card:active { 
+            background: #1e293b; 
+            transform: scale(0.98);
+        }
+        .hymn-card:hover {
+            background: #1a2235;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
         
         .preview-action-btn {
             min-height: 40px;
@@ -87,6 +100,14 @@
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
+        .skeleton {
+            background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 8px;
+        }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
         .app-container {
             flex: 1;
             display: flex;
@@ -107,30 +128,56 @@
             bottom: calc(80px + env(safe-area-inset-bottom));
             right: 15px;
             z-index: 40;
-            transition: all 0.3s;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
             transform: scale(0);
             opacity: 0;
         }
         .fab-float.show { transform: scale(1); opacity: 1; }
+        .fab-float:active { transform: scale(0.9) !important; }
         
         .reorder-btn {
             padding: 8px 12px;
             border-radius: 8px;
             background: #1e293b;
             color: #cbd5e1;
+            transition: background 0.2s;
         }
         .reorder-btn:active { background: #334155; }
         .reorder-btn.disabled { opacity: 0.2; pointer-events: none; }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (min-width: 768px) {
+            .bottom-nav {
+                max-width: 600px;
+                left: 50%;
+                transform: translateX(-50%);
+                border-radius: 20px 20px 0 0;
+            }
+            .hymn-card {
+                max-width: 600px;
+                margin: 0 auto;
+            }
+        }
     </style>
 </head>
 <body>
 
     <div class="app-container">
         
+        <!-- View de Busca -->
         <div id="view-search" class="view">
             <header class="bg-slate-950 border-b border-slate-900 p-3 shrink-0">
                 <div class="flex items-center gap-2 mb-3">
-                    <div class="bg-indigo-700 p-1.5 rounded-lg text-white text-xs"><i class="fa-solid fa-book-open"></i></div>
+                    <div class="bg-indigo-700 p-1.5 rounded-lg text-white text-xs">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
                     <div class="flex-1">
                         <h1 class="text-xs font-black tracking-widest text-white leading-none">MARANATA CONSULTA</h1>
                         <p class="text-[7px] text-indigo-400 font-bold uppercase leading-none mt-0.5" id="hymn-count-label">Carregando...</p>
@@ -144,7 +191,7 @@
                     <option value="adicionado">Adicionados</option>
                 </select>
                 <div class="relative">
-                    <input type="text" id="search-input" oninput="filterHymns()" placeholder="Buscar por título ou número..." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 pl-9 text-xs text-white outline-none focus:border-indigo-500">
+                    <input type="text" id="search-input" oninput="debouncedFilter()" placeholder="Buscar por título ou número..." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 pl-9 text-xs text-white outline-none focus:border-indigo-500 transition-colors">
                     <i class="fa-solid fa-magnifying-glass absolute left-3 top-3.5 text-slate-500 text-xs"></i>
                 </div>
             </header>
@@ -156,6 +203,7 @@
             </div>
         </div>
 
+        <!-- View da Lista do Dia -->
         <div id="view-culto" class="view hidden">
             <header class="bg-slate-950 border-b border-slate-900 p-3 shrink-0">
                 <div class="flex justify-between items-center mb-3">
@@ -173,22 +221,26 @@
                 <div id="culto-list" class="space-y-2 mb-4"></div>
             </div>
             <div class="p-3 bg-slate-950 border-t border-slate-800 shrink-0 space-y-2">
-                <button onclick="generatePreview()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-lg text-sm uppercase shadow-lg flex items-center justify-center gap-2 btn-icon">
+                <button onclick="generatePreview()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-lg text-sm uppercase shadow-lg flex items-center justify-center gap-2 btn-icon transition-colors">
                     <i class="fa-solid fa-image"></i> Gerar Imagem
                 </button>
-                <button onclick="copyListToClipboard()" class="w-full bg-slate-800 text-slate-300 font-bold py-2.5 rounded-lg text-xs uppercase border border-slate-700 flex items-center justify-center gap-2 btn-icon">
+                <button onclick="copyListToClipboard()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2.5 rounded-lg text-xs uppercase border border-slate-700 flex items-center justify-center gap-2 btn-icon transition-colors">
                     <i class="fa-solid fa-copy"></i> Copiar Texto
                 </button>
             </div>
         </div>
 
+        <!-- View da Letra -->
         <div id="view-lyric" class="hidden fixed inset-0 bg-slate-950 z-50 flex flex-col overflow-hidden">
             <header class="bg-slate-900 border-b border-slate-800 p-3 flex items-center justify-between shrink-0">
                 <button onclick="closeLyricView()" class="text-indigo-400 font-bold text-xs flex items-center gap-1 bg-slate-950 px-3 py-2.5 rounded-lg border border-slate-800 active:bg-slate-800 btn-icon">
                     <i class="fa-solid fa-arrow-left"></i> Voltar
                 </button>
                 <div class="flex items-center gap-2">
-                    <button onclick="shareLyricWhatsApp()" class="text-green-400 bg-slate-950 border border-slate-800 px-3 py-2.5 rounded-lg text-xs font-bold active:bg-slate-800 btn-icon">
+                    <button onclick="toggleFavorite()" id="btn-favorite" class="text-yellow-400 bg-slate-950 border border-slate-800 px-3 py-2.5 rounded-lg text-xs font-bold active:bg-slate-800 btn-icon">
+                        <i class="fa-regular fa-star"></i>
+                    </button>
+                    <button onclick="shareLyric()" class="text-green-400 bg-slate-950 border border-slate-800 px-3 py-2.5 rounded-lg text-xs font-bold active:bg-slate-800 btn-icon">
                         Compartilhar
                     </button>
                     <button id="btn-add-culto" onclick="addCurrentToCulto()" class="text-emerald-400 bg-slate-950 border border-slate-800 px-3 py-2.5 rounded-lg text-xs font-bold active:bg-slate-800 btn-icon">
@@ -205,6 +257,7 @@
             </div>
         </div>
 
+        <!-- View de Preview -->
         <div id="view-preview" class="hidden fixed inset-0 bg-[#050811] z-[60] flex flex-col items-center justify-center p-4 overflow-y-auto">
             <div class="w-full max-w-md mb-6">
                 <div class="preview-canvas-wrap p-3">
@@ -213,11 +266,11 @@
             </div>
             
             <div class="grid grid-cols-2 gap-2 w-full max-w-md">
-                <button onclick="sharePreviewWhatsApp()" class="preview-action-btn bg-green-600 hover:bg-green-500 text-white rounded-lg shadow-md flex items-center justify-center gap-1.5 btn-icon">
+                <button onclick="sharePreviewWhatsApp()" class="preview-action-btn bg-green-600 hover:bg-green-500 text-white rounded-lg shadow-md flex items-center justify-center gap-1.5 btn-icon transition-colors">
                     <i class="fa-brands fa-whatsapp text-sm"></i>
                     <span>WHATSAPP</span>
                 </button>
-                <button onclick="downloadPreview()" class="preview-action-btn bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg shadow-md flex items-center justify-center gap-1.5 btn-icon">
+                <button onclick="downloadPreview()" class="preview-action-btn bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg shadow-md flex items-center justify-center gap-1.5 btn-icon transition-colors">
                     <i class="fa-solid fa-download text-sm"></i>
                     <span>BAIXAR</span>
                 </button>
@@ -226,12 +279,14 @@
             <button onclick="closePreview()" class="mt-8 text-slate-400 text-sm font-bold uppercase tracking-widest hover:text-white transition btn-icon">← Voltar para a Lista</button>
         </div>
 
+        <!-- FAB -->
         <div id="fab-gestao" class="fab-float">
-            <button onclick="showView('culto')" class="bg-emerald-600 text-white font-bold py-3.5 px-6 rounded-full shadow-2xl flex items-center gap-2 text-xs uppercase btn-icon">
+            <button onclick="showView('culto')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-6 rounded-full shadow-2xl flex items-center gap-2 text-xs uppercase btn-icon transition-colors">
                 <i class="fa-solid fa-list-ol"></i> Lista do Dia (<span id="fab-count">0</span>)
             </button>
         </div>
 
+        <!-- Navegação Inferior -->
         <nav id="bottom-nav" class="bottom-nav flex justify-around items-stretch" aria-label="Navegação principal">
             <button type="button" onclick="showView('search')" id="nav-search" class="nav-btn active flex flex-col items-center justify-center text-[11px] uppercase font-bold btn-icon" aria-label="Buscar louvores">
                 <i class="fa-solid fa-magnifying-glass text-xl mb-1"></i>
@@ -245,30 +300,97 @@
         </nav>
     </div>
 
-    <script src="COLETANEA/banco_louvores.js"></script>
-    <script src="AVULSOS/banco_avulsos.js"></script>
-    <script src="CIA/banco_cias.js"></script>
-    <script src="ADICIONADO/banco_add.js"></script>
+    <!-- Scripts das Bibliotecas -->
+    <script src="/COLETANEA/banco_louvores.js"></script>
+    <script src="/AVULSOS/banco_avulsos.js"></script>
+    <script src="/CIA/banco_cias.js"></script>
+    <script src="/ADICIONADO/banco_add.js"></script>
 
     <script>
         (function() {
+            // ==================== CONFIGURAÇÃO ====================
+            const HYMNS_PER_PAGE = 40;
+            const CACHE_DURATION = 30 * 60 * 1000; // 30 minutos
+            
             let activeHymns = [];
             let currentHymnsRenderQueue = [];
             let hymnsRenderIndex = 0;
             let currentHymnSelected = null;
             let cultoList = [];
-            const HYMNS_PER_PAGE = 30;
-            let libraryPaths = { coletanea: "COLETANEA/", cia: "CIA/", avulsos: "AVULSOS/", adicionado: "ADICIONADO/" };
             let generatedImageDataURL = null;
             let isReordering = false;
+            let viewHistory = [];
+            let favorites = [];
+            let searchIndex = new Map();
+            
+            const libraryPaths = { 
+                coletanea: "/COLETANEA/", 
+                cia: "/CIA/", 
+                avulsos: "/AVULSOS/", 
+                adicionado: "/ADICIONADO/" 
+            };
 
             const BANK_CONFIG = [
-                { name: 'bancoLouvores', library: 'coletanea', path: 'COLETANEA/banco_louvores.js' },
-                { name: 'bancoAvulsos',  library: 'avulsos',   path: 'AVULSOS/banco_avulsos.js' },
-                { name: 'bancoCias',     library: 'cia',       path: 'CIA/banco_cias.js' },
-                { name: 'bancoAdd',      library: 'adicionado',path: 'ADICIONADO/banco_add.js' }
+                { name: 'bancoLouvores', library: 'coletanea', path: '/COLETANEA/banco_louvores.js' },
+                { name: 'bancoAvulsos',  library: 'avulsos',   path: '/AVULSOS/banco_avulsos.js' },
+                { name: 'bancoCias',     library: 'cia',       path: '/CIA/banco_cias.js' },
+                { name: 'bancoAdd',      library: 'adicionado',path: '/ADICIONADO/banco_add.js' }
             ];
 
+            // ==================== UTILITÁRIOS ====================
+            function debounce(func, wait) {
+                let timeout;
+                return function executedFunction(...args) {
+                    const later = () => {
+                        clearTimeout(timeout);
+                        func(...args);
+                    };
+                    clearTimeout(timeout);
+                    timeout = setTimeout(later, wait);
+                };
+            }
+
+            function normalizeForSearch(str) { 
+                if (str === null || str === undefined) return ""; 
+                return String(str).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9\s]/g, "").toLowerCase().trim(); 
+            }
+            
+            function escapeHtml(str) { 
+                return str.replace(/[&<>]/g, m => m === '&' ? '&amp;' : (m === '<' ? '&lt;' : '&gt;')); 
+            }
+            
+            function formatHymnText(text) { 
+                if (!text) return ''; 
+                let e = escapeHtml(text); 
+                e = e.replace(/\((.*?)\)/g, (m, inner) => { 
+                    let w = inner.trim().toUpperCase(); 
+                    if(['CORO','INSTRUMENTOS','INTRO','FINAL'].includes(w)) return `<span class="text-[#fbbf24] font-black block my-2">${w}</span>`; 
+                    return `<span class="text-[#fbbf24] font-black block my-2">(${w})</span>`; 
+                }); 
+                e = e.replace(/\s*\\\s*/g, '<br>'); 
+                return e.replace(/\n/g, '<br>'); 
+            }
+            
+            function toAbsoluteURL(rel) { 
+                if (!rel) return ''; 
+                if (rel.startsWith('data:') || rel.startsWith('http')) return rel; 
+                try { return new URL(rel, location.origin + location.pathname).href; } 
+                catch(e) { return rel; } 
+            }
+            
+            function getImageURL(hymn, idx) { 
+                let slide = idx + 1; 
+                let file = `slide_${String(slide).padStart(2,'0')}.${hymn.formato || 'jpg'}`; 
+                let folder = (hymn.pasta || '').replace(/–/g,'-').trim(); 
+                return toAbsoluteURL(`${libraryPaths[hymn.library] || ''}${folder}/${file}`.replace(/\/\/+/g,'/')); 
+            }
+
+            function getTodayKey() {
+                const d = new Date();
+                return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+            }
+
+            // ==================== GERENCIAMENTO DE DADOS ====================
             function getGlobalBank(name) {
                 try {
                     if (name === 'bancoLouvores' && typeof bancoLouvores !== 'undefined' && Array.isArray(bancoLouvores)) return bancoLouvores;
@@ -281,8 +403,11 @@
 
             async function fetchBankFile(config) {
                 try {
-                    const url = new URL(config.path, document.baseURI).href;
-                    const response = await fetch(url, { cache: 'no-store' });
+                    const url = new URL(config.path, location.origin + location.pathname).href;
+                    const response = await fetch(url, { 
+                        cache: 'no-store',
+                        headers: { 'Cache-Control': 'no-cache' }
+                    });
                     if (!response.ok) throw new Error(`HTTP ${response.status}`);
                     let source = await response.text();
                     source = source.replace(/^\uFEFF/, '').trim();
@@ -293,9 +418,30 @@
                     source = source.replace(/;\s*$/, '').trim();
                     const parsed = new Function(`"use strict"; return (${source});`)();
                     if (!Array.isArray(parsed)) throw new Error('O arquivo não contém um array de louvores.');
+                    
+                    // Cache no localStorage
+                    const cacheKey = `maranata_cache_${config.library}`;
+                    localStorage.setItem(cacheKey, JSON.stringify({
+                        data: parsed,
+                        timestamp: Date.now()
+                    }));
+                    
                     return parsed;
                 } catch (error) {
                     console.error(`❌ Falha ao carregar ${config.path}:`, error);
+                    
+                    // Tentar carregar do cache
+                    const cacheKey = `maranata_cache_${config.library}`;
+                    const cached = localStorage.getItem(cacheKey);
+                    if (cached) {
+                        try {
+                            const { data, timestamp } = JSON.parse(cached);
+                            if (Date.now() - timestamp < CACHE_DURATION) {
+                                console.warn(`⚠️ Usando cache para ${config.library}`);
+                                return data;
+                            }
+                        } catch (e) {}
+                    }
                     return [];
                 }
             }
@@ -303,34 +449,44 @@
             async function getBankAsync(config) {
                 const globalBank = getGlobalBank(config.name);
                 if (globalBank.length) return globalBank;
+                
+                // Verificar cache primeiro
+                const cacheKey = `maranata_cache_${config.library}`;
+                const cached = localStorage.getItem(cacheKey);
+                if (cached) {
+                    try {
+                        const { data, timestamp } = JSON.parse(cached);
+                        if (Date.now() - timestamp < CACHE_DURATION) {
+                            return data;
+                        }
+                    } catch (e) {}
+                }
+                
                 return await fetchBankFile(config);
             }
 
-            function getTempHymns() { try { return JSON.parse(localStorage.getItem('maranata_temp_hymns') || '[]'); } catch(e) { return []; } }
-            function normalizeForSearch(str) { if (str === null || str === undefined) return ""; return String(str).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9\s]/g, "").toLowerCase().trim(); }
-            function escapeHtml(str) { return str.replace(/[&<>]/g, m => m === '&' ? '&amp;' : (m === '<' ? '&lt;' : '&gt;')); }
-            function formatHymnText(text) { 
-                if (!text) return ''; 
-                let e = escapeHtml(text); 
-                e = e.replace(/\((.*?)\)/g, (m, inner) => { 
-                    let w = inner.trim().toUpperCase(); 
-                    if(['CORO','INSTRUMENTOS','INTRO','FINAL'].includes(w)) return `<span class="text-[#fbbf24] font-black block my-2">${w}</span>`; 
-                    return `<span class="text-[#fbbf24] font-black block my-2">(${w})</span>`; 
-                }); 
-                e = e.replace(/\s*\\\s*/g, '<br>'); 
-                return e.replace(/\n/g, '<br>'); 
+            function getTempHymns() { 
+                try { return JSON.parse(localStorage.getItem('maranata_temp_hymns') || '[]'); } 
+                catch(e) { return []; } 
             }
-            function toAbsoluteURL(rel) { if (!rel) return ''; if (rel.startsWith('data:') || rel.startsWith('http')) return rel; try { return new URL(rel, location.href).href; } catch(e) { return rel; } }
-            function getImageURL(hymn, idx) { 
-                let slide = idx + 1; 
-                let file = `slide_${String(slide).padStart(2,'0')}.${hymn.formato || 'jpg'}`; 
-                let folder = (hymn.pasta || '').replace(/–/g,'-').trim(); 
-                return toAbsoluteURL(`${libraryPaths[hymn.library] || ''}${folder}/${file}`.replace(/\/\/+/g,'/')); 
+
+            function buildSearchIndex() {
+                searchIndex.clear();
+                activeHymns.forEach(h => {
+                    const searchTerms = [
+                        h.title,
+                        String(h.id),
+                        h.library,
+                        ...(h.slidesText || [])
+                    ].filter(Boolean).join(' ').toLowerCase();
+                    searchIndex.set(h.db_key, searchTerms);
+                });
             }
 
             async function loadHymns() {
                 let all = [];
-                const banks = await Promise.all(BANK_CONFIG.map(getBankAsync));
+                const banks = await Promise.all(BANK_CONFIG.map(config => getBankAsync(config)));
+                
                 banks.forEach((banco, index) => {
                     const config = BANK_CONFIG[index];
                     if (!Array.isArray(banco)) return;
@@ -340,8 +496,11 @@
                         const title = String(item.titulo ?? item.title ?? '').trim();
                         if (!title && !id) return;
                         all.push({
-                            db_key: `${config.library}_${id}`, id: id, title: title || `Louvor ${id}`,
-                            library: config.library, pasta: item.pasta ?? item.folder ?? '',
+                            db_key: `${config.library}_${id}`, 
+                            id: id, 
+                            title: title || `Louvor ${id}`,
+                            library: config.library, 
+                            pasta: item.pasta ?? item.folder ?? '',
                             qtd_slides: Number(item.qtd_slides ?? item.qtdSlides ?? 0) || 0,
                             formato: item.formato ?? item.format ?? 'jpg',
                             isTextual: Boolean(item.isTextual),
@@ -349,23 +508,32 @@
                         });
                     });
                 });
+                
                 let tempHymns = getTempHymns();
                 if (tempHymns.length) all.push(...tempHymns);
+                
                 if (!all.length) {
                     try {
                         const saved = JSON.parse(localStorage.getItem('maranata_hymns') || '[]');
                         if (Array.isArray(saved)) all.push(...saved);
                     } catch (e) {}
                 }
+                
+                // Deduplicar
                 const map = new Map();
                 for (const h of all) {
                     if (!h.db_key) h.db_key = `${h.library || 'adicionado'}_${h.id ?? ''}`;
                     if (!map.has(h.db_key)) map.set(h.db_key, h);
                 }
+                
                 activeHymns = Array.from(map.values());
+                buildSearchIndex();
+                
                 document.getElementById('hymn-count-label').textContent = `${activeHymns.length} louvores`;
+                
                 if (activeHymns.length) {
-                    restoreCultoList();
+                    // Restaurar dados do usuário
+                    restoreUserData();
                     updateCultoCount();
                     switchLibrary();
                     
@@ -377,6 +545,34 @@
                 }
             }
 
+            function restoreUserData() {
+                try {
+                    const saved = JSON.parse(localStorage.getItem('maranata_lista_do_dia') || 'null');
+                    if (!saved || saved.date !== getTodayKey() || !Array.isArray(saved.items)) {
+                        cultoList = [];
+                    } else {
+                        cultoList = saved.items.map(key => activeHymns.find(h => h.db_key === key)).filter(Boolean);
+                    }
+                    
+                    viewHistory = JSON.parse(localStorage.getItem('maranata_view_history') || '[]');
+                    favorites = JSON.parse(localStorage.getItem('maranata_favorites') || '[]');
+                } catch (e) {
+                    cultoList = [];
+                    viewHistory = [];
+                    favorites = [];
+                }
+            }
+
+            function saveCultoList() {
+                try {
+                    localStorage.setItem('maranata_lista_do_dia', JSON.stringify({
+                        date: getTodayKey(),
+                        items: cultoList.map(h => h.db_key)
+                    }));
+                } catch (e) { console.warn('Não foi possível salvar a lista do dia.', e); }
+            }
+
+            // ==================== RENDERIZAÇÃO ====================
             function sortHymns(hymns) {
                 const order = { coletanea: 1, cia: 2, avulsos: 3, adicionado: 4 };
                 return hymns.sort((a, b) => {
@@ -389,68 +585,112 @@
                 let cont = document.getElementById('hymns-list'); 
                 currentHymnsRenderQueue = hymns; 
                 hymnsRenderIndex = 0; 
+                
                 if (!hymns.length) { 
                     cont.innerHTML = '<div class="text-center text-slate-600 text-xs py-6">Nenhum louvor encontrado</div>'; 
                     return; 
                 } 
+                
                 cont.innerHTML = ''; 
                 cont.removeEventListener('scroll', handleHymnsScroll);
                 cont.addEventListener('scroll', handleHymnsScroll);
                 renderNextBatch(); 
             }
 
-            function handleHymnsScroll(e) { if (e.target.scrollTop + e.target.clientHeight >= e.target.scrollHeight - 60) renderNextBatch(); }
+            function handleHymnsScroll(e) { 
+                if (e.target.scrollTop + e.target.clientHeight >= e.target.scrollHeight - 80) {
+                    renderNextBatch(); 
+                }
+            }
 
             function renderNextBatch() {
                 if (hymnsRenderIndex >= currentHymnsRenderQueue.length) return; 
                 let cont = document.getElementById('hymns-list'); 
                 let fragment = document.createDocumentFragment(); 
                 let end = Math.min(hymnsRenderIndex + HYMNS_PER_PAGE, currentHymnsRenderQueue.length);
+                
                 for (let i = hymnsRenderIndex; i < end; i++) {
                     let h = currentHymnsRenderQueue[i]; 
                     let div = document.createElement('div'); 
-                    div.className = "p-3 bg-slate-900/80 rounded-xl border border-slate-800/60 flex justify-between items-center hymn-card";
-                    let label = h.library === 'coletanea' ? 'Coletânea' : (h.library === 'cia' ? 'CIA' : (h.library === 'avulsos' ? 'Avulso' : 'Adicionado'));
+                    div.className = "p-3 bg-slate-900/80 rounded-xl border border-slate-800/60 flex justify-between items-center hymn-card fade-in";
+                    let label = h.library === 'coletanea' ? 'Coletânea' : 
+                               (h.library === 'cia' ? 'CIA' : 
+                               (h.library === 'avulsos' ? 'Avulso' : 'Adicionado'));
                     let isAdded = cultoList.some(item => item.db_key === h.db_key);
                     
                     div.innerHTML = `
-                        <div class="min-w-0 flex-1 cursor-pointer" onclick="viewLyric('${h.db_key}')">
-                            <div class="text-xs font-bold text-slate-200 uppercase truncate leading-tight">${h.title}</div>
+                        <div class="min-w-0 flex-1" onclick="viewLyric('${h.db_key}')">
+                            <div class="text-xs font-bold text-slate-200 uppercase truncate leading-tight">${escapeHtml(h.title)}</div>
                             <div class="text-[9px] text-slate-500 font-semibold uppercase mt-1">${label} #${h.id || ''}</div>
                         </div>
-                        <button onclick="event.stopPropagation(); addToCultoList('${h.db_key}', this)" class="${isAdded ? 'badge-added' : 'bg-slate-800'} p-2.5 rounded-full ml-2 shrink-0 btn-icon">
+                        <button onclick="event.stopPropagation(); addToCultoList('${h.db_key}', this)" 
+                                class="${isAdded ? 'badge-added' : 'bg-slate-800'} p-2.5 rounded-full ml-2 shrink-0 btn-icon transition-all">
                             <i class="fa-solid fa-${isAdded ? 'check' : 'plus'} text-sm ${isAdded ? 'text-emerald-400' : 'text-slate-400'}"></i>
                         </button>
                     `;
                     fragment.appendChild(div);
                 }
+                
                 cont.appendChild(fragment); 
                 hymnsRenderIndex = end;
             }
 
-            function switchLibrary(){ 
+            function switchLibrary() { 
                 let lib = document.getElementById('library-selector').value; 
                 let filtered = lib === 'all' ? activeHymns : activeHymns.filter(h => h.library === lib); 
                 renderHymnsList(sortHymns(filtered)); 
             }
 
-            function filterHymns(){ 
+            // ==================== BUSCA COM DEBOUNCE ====================
+            const debouncedFilter = debounce(function() {
                 let term = normalizeForSearch(document.getElementById('search-input').value); 
                 let lib = document.getElementById('library-selector').value; 
                 let base = lib === 'all' ? activeHymns : activeHymns.filter(h => h.library === lib); 
-                if(term) base = base.filter(h => normalizeForSearch(h.title).includes(term) || normalizeForSearch(h.id).includes(term) || (h.isTextual && h.slidesText.some(s => normalizeForSearch(s).includes(term))));
+                
+                if(term) {
+                    // Busca rápida usando índice
+                    base = base.filter(h => {
+                        const indexTerms = searchIndex.get(h.db_key);
+                        return indexTerms ? indexTerms.includes(term) : 
+                            normalizeForSearch(h.title).includes(term) || 
+                            normalizeForSearch(String(h.id)).includes(term);
+                    });
+                }
+                
                 renderHymnsList(sortHymns(base)); 
+            }, 300);
+
+            // Compatibilidade com o onclick antigo
+            function filterHymns() {
+                debouncedFilter();
             }
 
+            // ==================== VISUALIZAÇÃO DE LETRA ====================
             function viewLyric(dbKey) {
                 let h = activeHymns.find(h => h.db_key === dbKey);
                 if (!h) return;
+                
                 currentHymnSelected = h;
+                
+                // Histórico
+                viewHistory = viewHistory.filter(key => key !== dbKey);
+                viewHistory.unshift(dbKey);
+                if (viewHistory.length > 20) viewHistory.pop();
+                localStorage.setItem('maranata_view_history', JSON.stringify(viewHistory));
+                
+                // Atualizar UI
                 document.getElementById('lyric-title').innerText = h.title.toUpperCase();
-                let label = h.library === 'coletanea' ? 'Coletânea' : (h.library === 'cia' ? 'CIA' : (h.library === 'avulsos' ? 'Avulso' : 'Adicionado'));
+                let label = h.library === 'coletanea' ? 'Coletânea' : 
+                           (h.library === 'cia' ? 'CIA' : 
+                           (h.library === 'avulsos' ? 'Avulso' : 'Adicionado'));
                 document.getElementById('lyric-subtitle').innerText = `${label} #${h.id || ''}`;
+                
+                // Atualizar botão de favorito
+                updateFavoriteButton();
+                
                 let contentDiv = document.getElementById('lyric-content');
                 contentDiv.innerHTML = '';
+                
                 if (h.isTextual && h.slidesText && h.slidesText.length) {
                     let fullText = h.slidesText.map(slide => String(slide || '').replace(/^#.*#\n\n/, '')).join('\n\n');
                     contentDiv.innerHTML = formatHymnText(fullText);
@@ -459,7 +699,9 @@
                     for (let i = 0; i < h.qtd_slides; i++) {
                         let imgUrl = getImageURL(h, i);
                         let imgEl = document.createElement('img');
-                        imgEl.src = imgUrl; imgEl.className = "w-full rounded-lg shadow-md mb-3 border border-slate-800 object-contain max-h-[40vh]";
+                        imgEl.src = imgUrl; 
+                        imgEl.loading = 'lazy';
+                        imgEl.className = "w-full rounded-lg shadow-md mb-3 border border-slate-800 object-contain max-h-[40vh]";
                         imgEl.onerror = function() { this.style.display = 'none'; };
                         imgFragment.appendChild(imgEl);
                     }
@@ -467,8 +709,12 @@
                 } else {
                     contentDiv.innerHTML = `<div class="text-slate-500 text-xs italic py-8">Letra indisponível.</div>`;
                 }
+                
                 document.getElementById('view-lyric').classList.remove('hidden');
                 document.getElementById('view-lyric').classList.add('flex');
+                
+                // Vibrar ao abrir (se suportado)
+                if (navigator.vibrate) navigator.vibrate(15);
             }
 
             function closeLyricView() {
@@ -481,10 +727,67 @@
                 }
             }
 
+            // ==================== FAVORITOS ====================
+            function toggleFavorite() {
+                if (!currentHymnSelected) return;
+                const dbKey = currentHymnSelected.db_key;
+                const index = favorites.indexOf(dbKey);
+                
+                if (index > -1) {
+                    favorites.splice(index, 1);
+                } else {
+                    favorites.push(dbKey);
+                    if (navigator.vibrate) navigator.vibrate([30, 50, 30]);
+                }
+                
+                localStorage.setItem('maranata_favorites', JSON.stringify(favorites));
+                updateFavoriteButton();
+            }
+
+            function updateFavoriteButton() {
+                const btn = document.getElementById('btn-favorite');
+                if (!currentHymnSelected || !btn) return;
+                
+                const isFav = favorites.includes(currentHymnSelected.db_key);
+                btn.innerHTML = isFav ? 
+                    '<i class="fa-solid fa-star text-yellow-400"></i>' : 
+                    '<i class="fa-regular fa-star"></i>';
+            }
+
+            // ==================== COMPARTILHAMENTO ====================
+            async function shareLyric() {
+                if (!currentHymnSelected) return;
+                
+                const h = currentHymnSelected;
+                const label = h.library === 'coletanea' ? 'Coletânea' : 
+                             (h.library === 'cia' ? 'CIA' : 
+                             (h.library === 'avulsos' ? 'Avulso' : 'Adicionado'));
+                
+                const shareData = {
+                    title: h.title,
+                    text: `🎵 ${h.title.toUpperCase()} - ${label} #${h.id || ''}`,
+                    url: `${window.location.origin}${window.location.pathname}?louvor=${h.db_key}`
+                };
+                
+                try {
+                    if (navigator.share && navigator.canShare(shareData)) {
+                        await navigator.share(shareData);
+                        return;
+                    }
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+                
+                // Fallback para WhatsApp
+                shareLyricWhatsApp();
+            }
+
             function shareLyricWhatsApp() {
                 if (!currentHymnSelected) return;
                 let h = currentHymnSelected;
-                let label = h.library === 'coletanea' ? 'Coletânea' : (h.library === 'cia' ? 'CIA' : (h.library === 'avulsos' ? 'Avulso' : 'Adicionado'));
+                let label = h.library === 'coletanea' ? 'Coletânea' : 
+                           (h.library === 'cia' ? 'CIA' : 
+                           (h.library === 'avulsos' ? 'Avulso' : 'Adicionado'));
                 
                 let baseUrl = window.location.origin + window.location.pathname;
                 let louvorLink = `${baseUrl}?louvor=${h.db_key}`;
@@ -493,14 +796,15 @@
                 text += `*${label} #${h.id || ''}*\n\n`;
                 text += `Acesse o louvor: ${louvorLink}`;
                 
-                let whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
-                window.open(whatsappUrl, '_blank');
+                window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
             }
 
+            // ==================== NAVEGAÇÃO ====================
             function showView(viewName) {
                 document.getElementById('view-search').classList.add('hidden');
                 document.getElementById('view-culto').classList.add('hidden');
                 document.getElementById('view-' + viewName).classList.remove('hidden');
+                
                 document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
                 document.getElementById('nav-' + viewName).classList.add('active');
                 
@@ -513,30 +817,7 @@
                 }
             }
 
-            function getTodayKey() {
-                const d = new Date();
-                return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-            }
-
-            function saveCultoList() {
-                try {
-                    localStorage.setItem('maranata_lista_do_dia', JSON.stringify({
-                        date: getTodayKey(),
-                        items: cultoList.map(h => h.db_key)
-                    }));
-                } catch (e) { console.warn('Não foi possível salvar a lista do dia.', e); }
-            }
-
-            function restoreCultoList() {
-                try {
-                    const saved = JSON.parse(localStorage.getItem('maranata_lista_do_dia') || 'null');
-                    if (!saved || saved.date !== getTodayKey() || !Array.isArray(saved.items)) return;
-                    cultoList = saved.items.map(key => activeHymns.find(h => h.db_key === key)).filter(Boolean);
-                } catch (e) {
-                    cultoList = [];
-                }
-            }
-
+            // ==================== GERENCIAMENTO DA LISTA ====================
             function addToCultoList(dbKey, btnElement) {
                 let h = activeHymns.find(h => h.db_key === dbKey);
                 if (!h) return;
@@ -549,6 +830,14 @@
                     btnElement.classList.remove('bg-slate-800');
                     btnElement.classList.add('badge-added');
                     btnElement.innerHTML = `<i class="fa-solid fa-check text-sm text-emerald-400"></i>`;
+                    
+                    // Efeito visual temporário
+                    setTimeout(() => {
+                        btnElement.style.transform = 'scale(1.2)';
+                        setTimeout(() => {
+                            btnElement.style.transform = 'scale(1)';
+                        }, 150);
+                    }, 0);
                 }
                 
                 if (navigator.vibrate) navigator.vibrate(30);
@@ -558,7 +847,14 @@
 
             function addCurrentToCulto() {
                 if (!currentHymnSelected) return;
-                if(cultoList.some(item => item.db_key === currentHymnSelected.db_key)) return;
+                if(cultoList.some(item => item.db_key === currentHymnSelected.db_key)) {
+                    // Feedback visual de que já existe
+                    let btn = document.getElementById('btn-add-culto');
+                    btn.innerHTML = `<i class="fa-solid fa-check"></i> Já adicionado`;
+                    setTimeout(() => { btn.innerHTML = `<i class="fa-solid fa-plus"></i> Adicionar`; }, 1500);
+                    return;
+                }
+                
                 cultoList.push(currentHymnSelected);
                 saveCultoList();
                 
@@ -576,6 +872,10 @@
                 saveCultoList();
                 renderCultoList();
                 updateCultoCount();
+                
+                if (cultoList.length === 0) {
+                    document.getElementById('fab-gestao').classList.remove('show');
+                }
             }
 
             function moveCultoItem(fromIndex, toIndex) {
@@ -608,9 +908,11 @@
                 }
                 listDiv.innerHTML = '';
                 cultoList.forEach((h, idx) => {
-                    let label = h.library === 'coletanea' ? 'Coletânea' : (h.library === 'cia' ? 'CIA' : (h.library === 'avulsos' ? 'Avulso' : 'Adicionado'));
+                    let label = h.library === 'coletanea' ? 'Coletânea' : 
+                               (h.library === 'cia' ? 'CIA' : 
+                               (h.library === 'avulsos' ? 'Avulso' : 'Adicionado'));
                     let div = document.createElement('div');
-                    div.className = `flex items-center justify-between bg-slate-900/80 rounded-lg p-3 border border-slate-800/60`;
+                    div.className = `flex items-center justify-between bg-slate-900/80 rounded-lg p-3 border border-slate-800/60 fade-in`;
                     
                     let actionButtons = '';
                     if (isReordering) {
@@ -632,7 +934,7 @@
                         <div class="flex-1 min-w-0 flex items-center gap-2">
                             <div class="min-w-0">
                                 <span class="text-[10px] text-slate-500 font-bold mr-1">${idx + 1}.</span>
-                                <span class="text-xs font-bold text-slate-200 uppercase truncate">${h.title}</span>
+                                <span class="text-xs font-bold text-slate-200 uppercase truncate">${escapeHtml(h.title)}</span>
                                 <span class="text-[9px] text-slate-500 uppercase block mt-1 ml-4">${label} #${h.id || ''}</span>
                             </div>
                         </div>
@@ -645,6 +947,15 @@
             function updateCultoCount() {
                 document.getElementById('culto-count').textContent = `${cultoList.length} hinos`;
                 document.getElementById('fab-count').innerText = cultoList.length;
+                
+                // Atualizar badge na navegação
+                const badge = document.getElementById('nav-culto-count');
+                if (cultoList.length > 0) {
+                    badge.classList.remove('hidden');
+                    badge.textContent = cultoList.length;
+                } else {
+                    badge.classList.add('hidden');
+                }
             }
 
             function clearCultoList() {
@@ -660,15 +971,30 @@
                 }
             }
 
+            // ==================== EXPORTAÇÃO ====================
             function copyListToClipboard() {
                 if (cultoList.length === 0) return alert("A lista está vazia!");
-                let text = "📋 LISTA DE LOUVORES - ICM\n" + "=".repeat(40) + "\n\n";
+                let text = "📋 LISTA DE LOUVORES - ICM\n" + "═".repeat(40) + "\n\n";
                 cultoList.forEach((h, idx) => {
-                    let label = h.library === 'coletanea' ? 'Coletânea' : (h.library === 'cia' ? 'CIA' : (h.library === 'avulsos' ? 'Avulso' : 'Adicionado'));
+                    let label = h.library === 'coletanea' ? 'Coletânea' : 
+                               (h.library === 'cia' ? 'CIA' : 
+                               (h.library === 'avulsos' ? 'Avulso' : 'Adicionado'));
                     text += `${idx + 1}. ${h.title.toUpperCase()}\n   ${label} #${h.id || ''}\n\n`;
                 });
-                text += "=".repeat(40) + `\nTotal: ${cultoList.length} louvores\nData: ${new Date().toLocaleDateString('pt-BR')}`;
-                navigator.clipboard.writeText(text).then(() => alert("📋 Lista copiada!")).catch(() => alert("Erro ao copiar."));
+                text += "═".repeat(40) + `\nTotal: ${cultoList.length} louvores\nData: ${new Date().toLocaleDateString('pt-BR')}`;
+                
+                navigator.clipboard.writeText(text).then(() => {
+                    alert("📋 Lista copiada com sucesso!");
+                }).catch(() => {
+                    // Fallback para navegadores antigos
+                    const textarea = document.createElement('textarea');
+                    textarea.value = text;
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    alert("📋 Lista copiada!");
+                });
             }
 
             function generatePreview() {
@@ -687,9 +1013,11 @@
                 canvas.height = height;
                 const ctx = canvas.getContext('2d');
 
+                // Fundo
                 ctx.fillStyle = '#ffffff';
                 ctx.fillRect(0, 0, width, height);
 
+                // Título
                 ctx.fillStyle = '#c62828';
                 ctx.font = '700 42px Inter, Arial, sans-serif';
                 ctx.textAlign = 'left';
@@ -699,6 +1027,7 @@
                 ctx.font = '900 54px Inter, Arial, sans-serif';
                 ctx.fillText('LOUVORES', 70, 148);
 
+                // Data
                 const today = new Date();
                 const days = ['DOMINGO','SEGUNDA-FEIRA','TERÇA-FEIRA','QUARTA-FEIRA','QUINTA-FEIRA','SEXTA-FEIRA','SÁBADO'];
                 const dateStr = `${days[today.getDay()]} - ${String(today.getDate()).padStart(2,'0')}/${String(today.getMonth()+1).padStart(2,'0')}/${today.getFullYear()}`;
@@ -706,15 +1035,18 @@
                 ctx.font = '900 34px Inter, Arial, sans-serif';
                 ctx.fillText(dateStr, width - 70, 148);
 
+                // Linha separadora
                 ctx.strokeStyle = '#222222';
                 ctx.lineWidth = 3;
                 ctx.beginPath(); ctx.moveTo(70, 180); ctx.lineTo(width - 70, 180); ctx.stroke();
 
+                // Tabela
                 const x = 70;
                 const tableW = width - 140;
                 const numW = 180;
                 let y = topHeight;
 
+                // Cabeçalho
                 ctx.fillStyle = '#a9a9a9';
                 ctx.fillRect(x, y, tableW, headerHeight);
                 ctx.strokeStyle = '#202020';
@@ -729,6 +1061,7 @@
                 ctx.fillText('Nome do Hino', x + numW + 24, y + 53);
                 y += headerHeight;
 
+                // Linhas
                 ctx.font = '600 31px Inter, Arial, sans-serif';
                 for (let idx = 0; idx < rows; idx++) {
                     ctx.fillStyle = '#ffffff';
@@ -755,6 +1088,7 @@
                     y += rowHeight;
                 }
 
+                // Rodapé
                 ctx.fillStyle = '#555555';
                 ctx.font = '600 24px Inter, Arial, sans-serif';
                 ctx.textAlign = 'center';
@@ -769,8 +1103,12 @@
                 if (!generatedImageDataURL) return;
                 const a = document.createElement('a');
                 a.href = generatedImageDataURL;
-                a.download = `lista_louvores_${new Date().toISOString().slice(0,10)}.png`;
-                document.body.appendChild(a); a.click(); document.body.removeChild(a);
+                a.download = `lista_louvores_${getTodayKey()}.png`;
+                document.body.appendChild(a); 
+                a.click(); 
+                document.body.removeChild(a);
+                
+                if (navigator.vibrate) navigator.vibrate(20);
             }
 
             async function sharePreviewWhatsApp() {
@@ -779,8 +1117,13 @@
                     const response = await fetch(generatedImageDataURL);
                     const blob = await response.blob();
                     const file = new File([blob], `lista_louvores_${getTodayKey()}.png`, { type: 'image/png' });
+                    
                     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                        await navigator.share({ files: [file], title: 'Lista de Louvores', text: `Lista de louvores • ${cultoList.length} itens` });
+                        await navigator.share({ 
+                            files: [file], 
+                            title: 'Lista de Louvores', 
+                            text: `Lista de louvores • ${cultoList.length} itens` 
+                        });
                         return;
                     }
                 } catch (err) {
@@ -788,6 +1131,7 @@
                     console.warn('Compartilhamento de arquivo não disponível:', err);
                 }
 
+                // Fallback
                 downloadPreview();
                 const text = `🎵 *LISTA DE LOUVORES* 🎵\n${cultoList.map((h, i) => `${i + 1}. ${h.title.toUpperCase()} (${h.id ?? ''})`).join('\\n')}`;
                 window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
@@ -799,7 +1143,9 @@
                 generatedImageDataURL = null;
             }
 
+            // ==================== INICIALIZAÇÃO ====================
             window.addEventListener('DOMContentLoaded', () => {
+                // Polyfill para roundRect
                 if (!CanvasRenderingContext2D.prototype.roundRect) {
                     CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
                         if (r > w/2) r = w/2; if (r > h/2) r = h/2;
@@ -810,12 +1156,17 @@
                         this.quadraticCurveTo(x, y, x + r, y); return this;
                     };
                 }
+                
                 loadHymns().finally(() => updateCultoCount());
                 
+                // Expor funções globalmente
                 window.switchLibrary = switchLibrary;
                 window.filterHymns = filterHymns;
+                window.debouncedFilter = debouncedFilter;
                 window.viewLyric = viewLyric;
                 window.closeLyricView = closeLyricView;
+                window.toggleFavorite = toggleFavorite;
+                window.shareLyric = shareLyric;
                 window.shareLyricWhatsApp = shareLyricWhatsApp;
                 window.showView = showView;
                 window.addToCultoList = addToCultoList;
@@ -830,6 +1181,15 @@
                 window.copyListToClipboard = copyListToClipboard;
                 window.moveCultoItem = moveCultoItem;
             });
+
+            // Service Worker para PWA (opcional)
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('/sw.js').catch(err => {
+                        console.log('ServiceWorker registration failed:', err);
+                    });
+                });
+            }
         })();
     </script>
 </body>
