@@ -194,29 +194,27 @@
     </div>
 
     <!-- BIBLIOTECAS -->
-    <script src="/COLETANEA/banco_louvores.js"></script>
-    <script src="/AVULSOS/banco_avulsos.js"></script>
-    <script src="/CIA/banco_cias.js"></script>
-    <script src="/ADICIONADO/banco_add.js"></script>
+    <script src="COLETANEA/banco_louvores.js"></script>
+    <script src="AVULSOS/banco_avulsos.js"></script>
+    <script src="CIA/banco_cias.js"></script>
+    <script src="ADICIONADO/banco_add.js"></script>
 
     <script>
     (function() {
-        // Configuração
         const PER_PAGE = 40;
         const libs = {
-            coletanea: "/COLETANEA/",
-            cia: "/CIA/",
-            avulsos: "/AVULSOS/",
-            adicionado: "/ADICIONADO/"
+            coletanea: "COLETANEA/",
+            cia: "CIA/",
+            avulsos: "AVULSOS/",
+            adicionado: "ADICIONADO/"
         };
         const banks = [
-            { name: 'bancoLouvores', lib: 'coletanea', path: '/COLETANEA/banco_louvores.js' },
-            { name: 'bancoAvulsos', lib: 'avulsos', path: '/AVULSOS/banco_avulsos.js' },
-            { name: 'bancoCias', lib: 'cia', path: '/CIA/banco_cias.js' },
-            { name: 'bancoAdd', lib: 'adicionado', path: '/ADICIONADO/banco_add.js' }
+            { name: 'bancoLouvores', lib: 'coletanea', path: 'COLETANEA/banco_louvores.js' },
+            { name: 'bancoAvulsos', lib: 'avulsos', path: 'AVULSOS/banco_avulsos.js' },
+            { name: 'bancoCias', lib: 'cia', path: 'CIA/banco_cias.js' },
+            { name: 'bancoAdd', lib: 'adicionado', path: 'ADICIONADO/banco_add.js' }
         ];
 
-        // Estado
         let hymns = [];
         let renderQueue = [];
         let renderIdx = 0;
@@ -227,7 +225,6 @@
         let favs = [];
         let searchIdx = new Map();
 
-        // Utilitários
         const norm = s => (s ?? "").toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9\s]/g, "").toLowerCase().trim();
         const esc = s => s.replace(/[&<>]/g, m => m === '&' ? '&amp;' : m === '<' ? '&lt;' : '&gt;');
         const fmt = t => {
@@ -255,7 +252,6 @@
             };
         };
 
-        // Carregar bancos
         async function fetchBank(config) {
             try {
                 let url = new URL(config.path, location.origin + location.pathname).href;
@@ -305,7 +301,6 @@
             return await fetchBank(config);
         }
 
-        // Carregar todos os hinos
         async function loadHymns() {
             let all = [];
             let results = await Promise.all(banks.map(getBankAsync));
@@ -342,7 +337,6 @@
 
             hymns = Array.from(map.values());
             
-            // Construir índice de busca
             searchIdx.clear();
             hymns.forEach(h => {
                 let terms = [h.title, String(h.id), h.lib, ...(h.slides || [])].filter(Boolean).join(' ').toLowerCase();
@@ -358,7 +352,6 @@
             if (param) setTimeout(() => viewLyric(param), 300);
         }
 
-        // Restaurar dados do localStorage
         function restoreData() {
             try {
                 let saved = JSON.parse(localStorage.getItem('m_culto') || 'null');
@@ -381,7 +374,6 @@
             }));
         }
 
-        // Ordenação
         function sortHymns(list) {
             let order = { coletanea: 1, cia: 2, avulsos: 3, adicionado: 4 };
             return list.sort((a, b) => {
@@ -390,7 +382,6 @@
             });
         }
 
-        // Renderização da lista
         function renderList(list) {
             renderQueue = list;
             renderIdx = 0;
@@ -422,7 +413,7 @@
                 div.className = "p-3 bg-slate-900/80 rounded-xl border border-slate-800/60 flex justify-between hymn-card fade-in";
                 div.innerHTML = `
                     <div class="min-w-0 flex-1" onclick="viewLyric('${h.key}')">
-                        <div class="text-xs font-bold text-slate-200 uppercase truncate">${esc(h.title)}</div>
+                        <div class="text-xs font-bold text-slate-200 uppercase truncate">${esc(h.title).toUpperCase()}</div>
                         <div class="text-[9px] text-slate-500 font-semibold uppercase mt-1">${label} #${h.id || ''}</div>
                     </div>
                     <button onclick="event.stopPropagation(); addToCulto('${h.key}', this)" 
@@ -436,7 +427,6 @@
             renderIdx = end;
         }
 
-        // Biblioteca e busca
         window.switchLibrary = function() {
             let lib = document.getElementById('library').value;
             let filtered = lib === 'all' ? hymns : hymns.filter(h => h.lib === lib);
@@ -461,7 +451,6 @@
             window.debouncedSearch();
         };
 
-        // Visualizar letra
         window.viewLyric = function(key) {
             let h = hymns.find(h => h.key === key);
             if (!h) return;
@@ -504,7 +493,6 @@
             }
         };
 
-        // Favoritos
         window.toggleFav = function() {
             if (!selected) return;
             let key = selected.key;
@@ -527,14 +515,13 @@
             }
         }
 
-        // Compartilhar
         window.shareLyric = async function() {
             if (!selected) return;
             let h = selected;
             let label = h.lib === 'coletanea' ? 'Coletânea' : h.lib === 'cia' ? 'CIA' : h.lib === 'avulsos' ? 'Avulso' : 'Adicionado';
             
             let shareData = {
-                title: h.title,
+                title: h.title.toUpperCase(),
                 text: `🎵 ${h.title.toUpperCase()} - ${label} #${h.id || ''}`,
                 url: `${location.origin}${location.pathname}?louvor=${h.key}`
             };
@@ -552,7 +539,6 @@
             window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
         };
 
-        // Navegação entre views
         window.showView = function(view) {
             document.getElementById('view-search').classList.add('hidden');
             document.getElementById('view-culto').classList.add('hidden');
@@ -570,7 +556,6 @@
             }
         };
 
-        // Gerenciar lista do dia
         window.addToCulto = function(key, btn) {
             let h = hymns.find(h => h.key === key);
             if (!h || culto.some(x => x.key === h.key)) return;
@@ -671,7 +656,7 @@
                 div.innerHTML = `
                     <div class="flex-1 min-w-0">
                         <span class="text-[10px] text-slate-500 font-bold">${i + 1}.</span>
-                        <span class="text-xs font-bold text-slate-200 uppercase truncate ml-1">${esc(h.title)}</span>
+                        <span class="text-xs font-bold text-slate-200 uppercase truncate ml-1">${esc(h.title).toUpperCase()}</span>
                         <span class="text-[9px] text-slate-500 uppercase block mt-1 ml-4">${label} #${h.id || ''}</span>
                     </div>
                     ${actions}`;
@@ -704,7 +689,6 @@
             window.switchLibrary();
         };
 
-        // Copiar e exportar
         window.copyList = function() {
             if (!culto.length) return alert("Lista vazia!");
             
@@ -740,11 +724,9 @@
             canvas.height = h;
             let ctx = canvas.getContext('2d');
 
-            // Fundo
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, w, h);
 
-            // Cabeçalho
             ctx.fillStyle = '#c62828';
             ctx.font = '700 42px Inter, Arial, sans-serif';
             ctx.textAlign = 'left';
@@ -754,7 +736,6 @@
             ctx.font = '900 54px Inter, Arial, sans-serif';
             ctx.fillText('LOUVORES', 70, 148);
 
-            // Data
             let d = new Date();
             let days = ['DOMINGO', 'SEGUNDA-FEIRA', 'TERÇA-FEIRA', 'QUARTA-FEIRA', 'QUINTA-FEIRA', 'SEXTA-FEIRA', 'SÁBADO'];
             let dateStr = `${days[d.getDay()]} - ${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
@@ -762,7 +743,6 @@
             ctx.font = '900 34px Inter, Arial, sans-serif';
             ctx.fillText(dateStr, w - 70, 148);
 
-            // Linha
             ctx.strokeStyle = '#222222';
             ctx.lineWidth = 3;
             ctx.beginPath();
@@ -770,10 +750,8 @@
             ctx.lineTo(w - 70, 180);
             ctx.stroke();
 
-            // Tabela
             let x = 70, tw = w - 140, nw = 180, y = th;
             
-            // Cabeçalho da tabela
             ctx.fillStyle = '#a9a9a9';
             ctx.fillRect(x, y, tw, hh);
             ctx.strokeStyle = '#202020';
@@ -788,7 +766,6 @@
             ctx.fillText('Nome do Hino', x + nw + 24, y + 53);
             y += hh;
 
-            // Linhas
             ctx.font = '600 31px Inter, Arial, sans-serif';
             for (let i = 0; i < rows; i++) {
                 ctx.fillStyle = '#ffffff';
@@ -822,7 +799,6 @@
                 y += rh;
             }
 
-            // Rodapé
             ctx.fillStyle = '#555555';
             ctx.font = '600 24px Inter, Arial, sans-serif';
             ctx.textAlign = 'center';
@@ -872,12 +848,10 @@
             previewData = null;
         };
 
-        // Inicialização
         window.addEventListener('DOMContentLoaded', () => {
             loadHymns().finally(() => updateCount());
         });
 
-        // Service Worker
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('/sw.js').catch(() => {});
