@@ -519,6 +519,8 @@
         };
 
         window.showView = function(view) {
+            document.getElementById('view-lyric').classList.add('hidden');
+            document.getElementById('view-preview').classList.add('hidden');
             document.getElementById('view-search').classList.add('hidden');
             document.getElementById('view-culto').classList.add('hidden');
             document.getElementById('view-' + view).classList.remove('hidden');
