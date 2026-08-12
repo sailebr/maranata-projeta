@@ -444,5 +444,56 @@ const bancoAdd = [
     ],
     "pasta": "adicional",
     "formato": "txt"
+  },
+  {
+    "id": "032",
+    "titulo": "EU CLAMO, EU ORO",
+    "qtd_slides": 3,
+    "isTextual": true,
+    "slidesText": [
+      "#EU CLAMO, EU ORO#\n\nEu clamo, eu oro pelo sangue lá da cruz,\nEu clamo, eu oro pelo Espírito que reluz.",
+      "Quando eu olho para a cruz,\nSei que a vitória chegará,\nPois por mim morreu Jesus\nQue não me abandona nem me abandonará.",
+      "(bis)\nEu clamo, eu oro pelo sangue lá da cruz,\nEu clamo, eu oro pelo Espírito que reluz."
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "033",
+    "titulo": "O ESPÍRITO DO SENHOR VEM SOBRE MIM (ISAÍAS 11:2)",
+    "qtd_slides": 3,
+    "isTextual": true,
+    "slidesText": [
+      "#O ESPÍRITO DO SENHOR VEM SOBRE MIM (ISAÍAS 11:2)#\n\nO Espírito do Senhor vem sobre mim,\nO Espírito do Senhor vem sobre mim,\nO Espírito de Sabedoria\nE de Inteligência,\nO Espírito de Conselho\nE de Fortaleza,\nO Espírito de Conhecimento\nE de Temor do Senhor,\nO Espírito do Senhor vem sobre mim.",
+      "Nada temerei, pronto estarei,\nPois o Espírito do Senhor vem sobre mim.\nMaranata, Jesus vem!\nOra vem, Senhor Jesus!",
+      "Com o Espírito do Senhor eu subirei (eu subirei),\nCom o Espírito do Senhor eu subirei (eu subirei),\nCom o Espírito do Senhor eu subirei."
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "034",
+    "titulo": "A VITÓRIA DA IGREJA",
+    "qtd_slides": 2,
+    "isTextual": true,
+    "slidesText": [
+      "#A VITÓRIA DA IGREJA#\n\nNa batalha eu oro ao Senhor,\nNa batalha eu suplico seu favor\nE de joelhos eu sou mais que vencedor,\nGlorifico a Deus que atende ao meu clamor.",
+      "Batalha, oração, vitória, glória a Jesus,\nBatalha, oração, vitória, glória a Jesus,\nBatalha, oração, vitória, glória a Jesus,\nGlorifico a Deus que atende ao meu clamor."
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "035",
+    "titulo": "MUITO EM BREVE O REI VEM!",
+    "qtd_slides": 3,
+    "isTextual": true,
+    "slidesText": [
+      "#MUITO EM BREVE O REI VEM!#\n\n(bis)\nMuito em breve o Rei vem,\n(Sim, Jesus vem!)\nMuito em breve o Rei vem,\n(Sim, Jesus vem!)\nMuito em breve o Rei vem,\n(Sim, Jesus vem!)\nMeu Senhor Jesus vem.",
+      "Vem depressa, pois ele te chama\nTe convida a participar da festa,\nTudo já está preparado,\nMeu Senhor Jesus vem.",
+      "Vem buscar um povo preparado,\nO Espírito nos tem revelado,\nVigiai, o Rei vem, ele vem."
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
   }
 ];
