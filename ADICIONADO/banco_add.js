@@ -525,5 +525,40 @@ const bancoAdd = [
     ],
     "pasta": "adicional",
     "formato": "txt"
+  },
+  {
+    "id": "038",
+    "titulo": "ELE É O SENHOR",
+    "qtd_slides": 4,
+    "isTextual": true,
+    "slidesText": [
+      "#ELE É O SENHOR#\n\nEle é o meu Senhor,\nQue na cruz se entregou,\nQue verteu o seu sangue por mim, pecador;\nCom seu sangue fui comprado,\nCom seu sangue estou selado,\nNão pertenço a mim mesmo,\nMas pertenço ao Salvador,\nJesus, o grande Eu Sou!",
+      "(CORO)\nEle é o Senhor (ele é o Senhor),\nEle é o Senhor (e quem eu sou?);\nSou um servo dependente do Senhor.",
+      "Nada fiz para merecer,\nA sua graça me alcançou,\nNão com prata e nem com ouro,\nMas com o sangue remidor;\nEle me comprou, Ele me lavou,\nJesus, o grande Eu Sou!",
+      "(CORO)\nEle é o Senhor (ele é o Senhor),\nEle é o Senhor (e quem eu sou?);\nSou um servo dependente do Senhor."
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "039",
+    "titulo": "EM CAMINHOS DE DOR (QUANDO O REINO DE DEUS)",
+    "qtd_slides": 11,
+    "isTextual": true,
+    "slidesText": [
+      "#EM CAMINHOS DE DOR (QUANDO O REINO DE DEUS)#\n\nEm caminhos de dor eu andava\nEm desobediência ao Senhor\nEu me assentava e chorava\nMe lembrando como eu era feliz",
+      "Quem já foi escravo um dia\nSabe que não há alegria\nEm cantar louvores distante\nDistante da casa do Pai",
+      "Como eu poderia cantar ali?\nPois tu és minha maior alegria\nSe não for pra ti, pra ninguém mais será",
+      "Tua presença, ó Deus, quero todos os dias!\nMeu louvor é só pra ti, só pra ti!",
+      "Haverá o dia da vitória, a vitória final\nQuando o Reino de Deus com sua glória virá\nSerá visto o Senhor, aquele que aos homens trouxe tanto amor, tanto amor",
+      "Hoje eu canto ao Senhor, voltei, não me esquecerei\nQue é, Senhor, na tua presença\nO lugar de onde eu não mais sairei!",
+      "Como eu poderia cantar ali?\nPois tu és minha maior alegria\nSe não for pra ti, pra ninguém mais será",
+      "Tua presença, ó Deus, quero todos os dias!\nMeu louvor é só pra ti, só pra ti!",
+      "Haverá o dia da vitória, a vitória final\nQuando o Reino de Deus com sua glória virá\nSerá visto o Senhor, aquele que aos homens trouxe tanto amor, tanto amor",
+      "Hoje eu canto ao Senhor, voltei, não me esquecerei\nQue é, Senhor, na tua presença\nO lugar de onde eu não mais sairei!",
+      "Que é, Senhor, na tua presença\nO lugar de onde eu não mais sairei!"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
   }
 ];
