@@ -410,11 +410,13 @@
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
             document.getElementById('nav-search').classList.add('active');
             
-            setTimeout(() => {
-                document.getElementById('search').focus();
-            }, 100);
-            
+            let searchInput = document.getElementById('search');
+            searchInput.value = '';
             renderList(sortHymns(hymns));
+            
+            setTimeout(() => {
+                searchInput.focus();
+            }, 100);
         };
 
         window.debouncedSearch = debounce(function() {
@@ -698,7 +700,7 @@
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, w, h);
 
-            ctx.fillStyle = '#c62828';
+            ctx.fillStyle = '#9e1b32';
             ctx.font = '700 42px Inter, Arial, sans-serif';
             ctx.textAlign = 'left';
             ctx.fillText('IGREJA CRISTÃ MARANATA', 70, 72);
