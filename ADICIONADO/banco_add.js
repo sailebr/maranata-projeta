@@ -495,5 +495,35 @@ const bancoAdd = [
     ],
     "pasta": "adicional",
     "formato": "txt"
+  },
+  {
+    "id": "036",
+    "titulo": "A SALVAÇÃO",
+    "qtd_slides": 4,
+    "isTextual": true,
+    "slidesText": [
+      "#A SALVAÇÃO#\n\nEu vivia na escuridão,\nMas Jesus um dia me viu;\nEle me salvou e me perdoou,\nPara sempre em minha vida\nVou lhe adorar.",
+      "(bis)\nJesus me aconselhou\nA seguir o seu caminho,\nE no céu um dia estarei.\n\\E no livro da vida\nO meu nome encontrarei.",
+      "A alegria nunca acabará,\nPois com Jesus pra sempre eu viverei.\nEu me lembro quando Jesus me disse:\n“Filho meu, não me esquecerei de ti,\n(Não me esquecerei de ti)",
+      "(CANTAR 2X)\nMe escutaste e me seguiste\nE em tua vida milagres operarei;\nEu sou teu Deus e te digo:\nNão temas, tu és meu”."
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "037",
+    "titulo": "AQUELE QUE HÁ DE VIR, VIRÁ (VIVEREMOS PELA FÉ)",
+    "qtd_slides": 6,
+    "isTextual": true,
+    "slidesText": [
+      "#AQUELE QUE HÁ DE VIR, VIRÁ (VIVEREMOS PELA FÉ)#\n\nAquele que há de vir, virá\nE não tardará\nO justo viverá pela fé\nE não deve recuar",
+      "Em tudo somos atribulados\nPorém, não estamos angustiados\nO Deus que ontem de mim cuidou\nHoje e sempre comigo estará",
+      "Viveremos pela fé\nSabendo que o nosso Senhor vivo está\nE em breve (e em breve)\nMuito em breve (muito em breve, em breve)\nAo céu nos levará",
+      "Não temas os temores da noite\nO Senhor contigo está\nO Deus que ontem de ti cuidou\nHoje e sempre contigo estará",
+      "Viveremos pela fé\nSabendo que o nosso Senhor vivo está\nE em breve (e em breve)\nMuito em breve (muito em breve, em breve)\nAo céu nos levará",
+      "Viveremos pela fé\nSabendo que o nosso Senhor vivo está\nE em breve (e em breve)\nMuito em breve (muito em breve, em breve)\nAo céu nos levará"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
   }
 ];
