@@ -61,6 +61,29 @@
         @media (min-width: 768px) {
             .bottom-nav { max-width: 600px; left: 50%; transform: translateX(-50%); border-radius: 20px 20px 0 0; }
         }
+        
+        .toast {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #1e293b;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: bold;
+            border: 1px solid #334155;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            z-index: 200;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
     </style>
 </head>
 <body>
@@ -154,6 +177,18 @@
             <button onclick="closePreview()" class="mt-8 text-slate-400 text-sm font-bold uppercase btn-icon">← Voltar</button>
         </div>
 
+        <div id="toast" class="toast"></div>
+
+        <div id="modal-overlay" class="hidden fixed inset-0 bg-black/70 z-[200] flex items-center justify-center p-6">
+            <div class="bg-slate-900 border border-slate-700 rounded-xl p-6 max-w-xs w-full text-center shadow-2xl">
+                <p id="modal-text" class="text-white text-sm font-bold mb-5">Tem certeza?</p>
+                <div class="flex gap-3">
+                    <button id="modal-cancel" class="flex-1 bg-slate-700 text-white font-bold py-2.5 rounded-lg text-xs uppercase btn-icon">Cancelar</button>
+                    <button id="modal-confirm" class="flex-1 bg-red-600 text-white font-bold py-2.5 rounded-lg text-xs uppercase btn-icon">Confirmar</button>
+                </div>
+            </div>
+        </div>
+
         <nav class="bottom-nav flex">
             <button onclick="goToSearch()" id="nav-search" class="nav-btn active flex flex-col items-center justify-center uppercase font-bold btn-icon">
                 <i class="fa-solid fa-magnifying-glass text-xl mb-1"></i><span class="text-[11px]">Buscar</span>
@@ -225,6 +260,32 @@
                 timer = setTimeout(() => fn(...args), delay);
             };
         };
+
+        function showToast(msg) {
+            let toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        function showConfirm(msg, onConfirm) {
+            let overlay = document.getElementById('modal-overlay');
+            let text = document.getElementById('modal-text');
+            let btnConfirm = document.getElementById('modal-confirm');
+            let btnCancel = document.getElementById('modal-cancel');
+
+            text.textContent = msg;
+            overlay.classList.remove('hidden');
+
+            const close = () => {
+                overlay.classList.add('hidden');
+                btnConfirm.onclick = null;
+                btnCancel.onclick = null;
+            };
+
+            btnConfirm.onclick = () => { close(); if (onConfirm) onConfirm(); };
+            btnCancel.onclick = close;
+        }
 
         async function fetchBank(config) {
             try {
@@ -555,9 +616,7 @@
         window.addCurrentToCulto = function() {
             if (!selected) return;
             if (culto.some(x => x.key === selected.key)) {
-                let btn = document.getElementById('btn-add-culto');
-                btn.innerHTML = '<i class="fa-solid fa-check"></i> Já adicionado';
-                setTimeout(() => { btn.innerHTML = '+ Adicionar'; }, 1500);
+                showToast("Este louvor já está na lista");
                 return;
             }
 
@@ -588,7 +647,7 @@
         };
 
         window.reorderCulto = function() {
-            if (culto.length < 2) return alert("Adicione pelo menos 2 hinos.");
+            if (culto.length < 2) return showToast("Adicione pelo menos 2 hinos para ordenar.");
             isReordering = !isReordering;
             renderCultoList();
             let btn = document.getElementById('btn-reorder');
@@ -654,16 +713,17 @@
 
         window.clearCulto = function() {
             if (!culto.length) return;
-            if (!confirm("Limpar toda a lista?")) return;
-            culto = [];
-            saveCulto();
-            if (isReordering) window.reorderCulto();
-            renderCultoList();
-            updateCount();
+            showConfirm("Limpar toda a lista do dia?", () => {
+                culto = [];
+                saveCulto();
+                if (isReordering) window.reorderCulto();
+                renderCultoList();
+                updateCount();
+            });
         };
 
         window.copyList = function() {
-            if (!culto.length) return alert("Lista vazia!");
+            if (!culto.length) return showToast("A lista está vazia!");
             
             let text = "📋 LISTA DE LOUVORES - ICM\n" + "═".repeat(40) + "\n\n";
             culto.forEach((h, i) => {
@@ -673,7 +733,7 @@
             text += "═".repeat(40) + `\nTotal: ${culto.length} louvores\nData: ${new Date().toLocaleDateString('pt-BR')}`;
 
             navigator.clipboard.writeText(text).then(() => {
-                alert("📋 Lista copiada!");
+                showToast("Lista copiada com sucesso!");
             }).catch(() => {
                 let ta = document.createElement('textarea');
                 ta.value = text;
@@ -681,12 +741,12 @@
                 ta.select();
                 document.execCommand('copy');
                 document.body.removeChild(ta);
-                alert("📋 Lista copiada!");
+                showToast("Lista copiada com sucesso!");
             });
         };
 
         window.generatePreview = function() {
-            if (!culto.length) return alert("Adicione louvores primeiro.");
+            if (!culto.length) return showToast("Adicione louvores primeiro.");
 
             let canvas = document.getElementById('preview-canvas');
             let w = 1080, rh = 92, hh = 82, th = 250, fh = 120;
