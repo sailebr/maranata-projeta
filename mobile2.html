@@ -503,6 +503,13 @@
             document.getElementById('lyric-sub').innerText = `${label} #${h.id || ''}`;
             updateFavBtn();
 
+            let btnAddCulto = document.getElementById('btn-add-culto');
+            if (culto.some(x => x.key === h.key)) {
+                btnAddCulto.innerHTML = '<i class="fa-solid fa-check"></i> Já adicionado';
+            } else {
+                btnAddCulto.innerHTML = '<i class="fa-solid fa-plus"></i> Adicionar';
+            }
+
             let content = document.getElementById('lyric-content');
             content.innerHTML = '';
 
@@ -615,17 +622,18 @@
 
         window.addCurrentToCulto = function() {
             if (!selected) return;
+            let btn = document.getElementById('btn-add-culto');
+            
             if (culto.some(x => x.key === selected.key)) {
                 showToast("Este louvor já está na lista");
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Já adicionado';
                 return;
             }
 
             culto.push(selected);
             saveCulto();
 
-            let btn = document.getElementById('btn-add-culto');
-            btn.innerHTML = '<i class="fa-solid fa-check"></i> Adicionado';
-            setTimeout(() => { btn.innerHTML = '+ Adicionar'; }, 1500);
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> Já adicionado';
 
             if (navigator.vibrate) navigator.vibrate(30);
             updateCount();
