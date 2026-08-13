@@ -232,7 +232,6 @@
         let previewData = null;
         let isReordering = false;
         let favs = [];
-        let searchIdx = new Map();
 
         const norm = s => (s ?? "").toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9\s]/g, "").toLowerCase().trim();
         const esc = s => s.replace(/[&<>]/g, m => m === '&' ? '&amp;' : m === '<' ? '&lt;' : '&gt;');
@@ -371,12 +370,6 @@
             });
 
             hymns = Array.from(map.values());
-            
-            searchIdx.clear();
-            hymns.forEach(h => {
-                let terms = [h.title, String(h.id), h.lib, ...(h.slides || [])].filter(Boolean).join(' ').toLowerCase();
-                searchIdx.set(h.key, terms);
-            });
 
             document.getElementById('hymn-count').textContent = `${hymns.length} louvores`;
             restoreData();
@@ -484,14 +477,38 @@
             let term = norm(document.getElementById('search').value);
             let base = hymns;
             
-            if (term) {
-                base = base.filter(h => {
-                    let idx = searchIdx.get(h.key);
-                    return idx ? idx.includes(term) : norm(h.title).includes(term) || norm(String(h.id)).includes(term);
+            if (term.length > 0) {
+                let filtered = base.filter(h => {
+                    let titleMatch = norm(h.title).includes(term);
+                    let idMatch = norm(String(h.id)).includes(term);
+                    return titleMatch || idMatch;
                 });
+                
+                filtered.sort((a, b) => {
+                    let aTitle = norm(a.title);
+                    let bTitle = norm(b.title);
+                    let aId = norm(String(a.id));
+                    let bId = norm(String(b.id));
+                    
+                    let aStarts = aTitle.startsWith(term) || aId.startsWith(term);
+                    let bStarts = bTitle.startsWith(term) || bId.startsWith(term);
+                    
+                    if (aStarts && !bStarts) return -1;
+                    if (!aStarts && bStarts) return 1;
+                    
+                    let aWordStart = aTitle.split(' ').some(w => w.startsWith(term));
+                    let bWordStart = bTitle.split(' ').some(w => w.startsWith(term));
+                    if (aWordStart && !bWordStart) return -1;
+                    if (!aWordStart && bWordStart) return 1;
+
+                    return 0;
+                });
+                
+                renderList(filtered);
+            } else {
+                renderList(sortHymns(base));
             }
-            renderList(sortHymns(base));
-        }, 300);
+        }, 200);
 
         window.viewLyric = function(key) {
             let h = hymns.find(h => h.key === key);
