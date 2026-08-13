@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#050811">
+    <title>Maranata · Registro de Dons</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+        html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
+        body { font-family: 'Inter', sans-serif; background: #050811; color: #f1f5f9; user-select: none; display: flex; flex-direction: column; height: 100dvh; }
+        ::-webkit-scrollbar { width: 0; background: transparent; }
+        .btn-icon { transition: 0.15s; }
+        .btn-icon:active { transform: scale(0.92); }
+        .tab-btn { transition: all 0.15s; border: 1px solid #334155; }
+        .tab-btn.active { background: #b91c1c; border-color: #b91c1c; color: white; }
+        .preview-canvas-wrap { background: #0b1120; border-radius: 16px; border: 1px solid #1e293b; box-shadow: 0 10px 30px -12px rgba(0,0,0,0.8); }
+        input[type="checkbox"] { width: 20px; height: 20px; accent-color: #b91c1c; cursor: pointer; }
+        .fade-in { animation: fadeIn 0.3s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <div id="view-form" class="flex-1 flex flex-col overflow-y-auto">
+        <header class="bg-slate-950 border-b border-slate-900 p-3 shrink-0 sticky top-0 z-10">
+            <div class="flex items-center gap-2 mb-3">
+                <div class="bg-red-800 p-1.5 rounded-lg text-white text-xs"><i class="fa-solid fa-gift"></i></div>
+                <div>
+                    <h1 class="text-xs font-black text-white">MARANATA PROJETA</h1>
+                    <p class="text-[7px] text-red-400 font-bold uppercase">Registro de Dons</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="p-4 space-y-4">
+            <div class="grid grid-cols-4 gap-2">
+                <button onclick="selectTab('SONHO', this)" class="tab-btn active py-2 rounded-lg text-[10px] font-bold uppercase">Sonho</button>
+                <button onclick="selectTab('VISÃO', this)" class="tab-btn py-2 rounded-lg text-[10px] font-bold uppercase">Visão</button>
+                <button onclick="selectTab('REVELAÇÃO', this)" class="tab-btn py-2 rounded-lg text-[10px] font-bold uppercase">Revel.</button>
+                <button onclick="selectTab('OUTROS', this)" class="tab-btn py-2 rounded-lg text-[10px] font-bold uppercase">Outros</button>
+            </div>
+
+            <div id="custom-title-wrap" class="hidden">
+                <label class="text-[10px] text-slate-400 font-bold uppercase block mb-1">Título Personalizado</label>
+                <input type="text" id="custom-title" placeholder="EX: PALAVRA, ESCALA, ANOTAÇÕES..." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white outline-none focus:border-red-500 uppercase">
+            </div>
+
+            <div>
+                <label class="text-[10px] text-slate-400 font-bold uppercase block mb-1">Nome da Igreja (opcional)</label>
+                <input type="text" id="church-name" value="ICM" placeholder="Ex: ICM Planalto Linhares" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white outline-none focus:border-red-500">
+            </div>
+
+            <div class="bg-slate-900/50 rounded-xl border border-slate-800 p-3 space-y-3">
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" id="include-date" checked onchange="$('date-input').style.display = this.checked ? 'block' : 'none'">
+                    <span class="text-xs text-slate-300 font-bold">Incluir data na imagem</span>
+                </label>
+                <input type="date" id="date-input" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none focus:border-red-500">
+                
+                <div class="flex gap-4">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="justify-text">
+                        <span class="text-xs text-slate-300 font-bold">Texto justificado</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="vertical-img" checked>
+                        <span class="text-xs text-slate-300 font-bold">Imagem vertical</span>
+                    </label>
+                </div>
+
+                <div class="flex items-center justify-between border-t border-slate-800 pt-3">
+                    <span class="text-xs text-slate-300 font-bold">Tamanho da fonte:</span>
+                    <div class="flex items-center gap-3">
+                        <button onclick="adjFont(-2)" class="bg-slate-800 w-8 h-8 rounded-lg text-white font-bold btn-icon">-</button>
+                        <span id="font-size-val" class="text-xs text-red-400 font-bold w-10 text-center">24px</span>
+                        <button onclick="adjFont(2)" class="bg-slate-800 w-8 h-8 rounded-lg text-white font-bold btn-icon">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <label class="text-[10px] text-slate-400 font-bold uppercase block mb-1">Conteúdo</label>
+                <textarea id="dom-text" rows="8" placeholder="Escreva aqui..." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-sm text-white outline-none focus:border-red-500 leading-relaxed"></textarea>
+            </div>
+
+            <div class="pt-2 pb-8 space-y-2">
+                <button onclick="genImg()" class="w-full bg-emerald-600 text-white font-bold py-3.5 rounded-lg text-sm uppercase btn-icon">
+                    <i class="fa-solid fa-image mr-2"></i>Gerar Imagem
+                </button>
+                <a href="index.html" class="w-full bg-slate-800 text-slate-300 font-bold py-2.5 rounded-lg text-xs uppercase border border-slate-700 btn-icon flex items-center justify-center">
+                    <i class="fa-solid fa-arrow-left mr-2"></i>Voltar
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-preview" class="hidden fixed inset-0 bg-[#050811] z-[60] flex flex-col items-center justify-center p-4 overflow-y-auto">
+        <div class="w-full max-w-md mb-6 fade-in">
+            <div class="preview-canvas-wrap p-3">
+                <canvas id="preview-canvas" class="w-full h-auto rounded-xl shadow-2xl"></canvas>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-3 w-full max-w-md">
+            <button onclick="shareWpp()" class="bg-green-600 text-white font-black py-4 rounded-xl text-sm shadow-lg flex flex-col items-center justify-center gap-1 btn-icon">
+                <i class="fa-brands fa-whatsapp text-2xl"></i><span>WHATSAPP</span>
+            </button>
+            <button onclick="dlImg()" class="bg-red-700 text-white font-black py-4 rounded-xl text-sm shadow-lg flex flex-col items-center justify-center gap-1 btn-icon">
+                <i class="fa-solid fa-download text-2xl"></i><span>BAIXAR</span>
+            </button>
+        </div>
+        
+        <button onclick="$('view-preview').classList.add('hidden')" class="mt-6 text-slate-400 text-sm font-bold uppercase tracking-widest hover:text-white transition btn-icon">← Voltar para o Texto</button>
+    </div>
+
+    <script>
+        const $ = id => document.getElementById(id);
+        let currentTab = 'SONHO', fontSize = 24, imgData = null;
+
+        function selectTab(name, btn) {
+            currentTab = name;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            $('custom-title-wrap').classList.toggle('hidden', name !== 'OUTROS');
+            if (name === 'OUTROS') setTimeout(() => $('custom-title').focus(), 100);
+        }
+
+        const adjFont = a => { fontSize = Math.max(14, Math.min(40, fontSize + a)); $('font-size-val').textContent = fontSize + 'px'; };
+        const getToday = () => { let d = new Date(); return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`; };
+
+        $('date-input').value = new Date().toISOString().split('T')[0];
+
+        function genImg() {
+            let txt = $('dom-text').value.trim();
+            if(!txt) return alert("Escreva o conteúdo primeiro.");
+
+            let cvs = $('preview-canvas'), ctx = cvs.getContext('2d');
+            let isVert = $('vertical-img').checked, isJust = $('justify-text').checked, hasDate = $('include-date').checked;
+            let church = $('church-name').value.trim(), cTitle = $('custom-title').value.trim().toUpperCase();
+            let title = currentTab === 'OUTROS' ? (cTitle || 'ANOTAÇÃO') : currentTab;
+            let dateStr = hasDate ? $('date-input').value.split('-').reverse().join('/') : '';
+
+            let pX = 80, pY = 60, maxW = isVert ? 800 : 1000, w = isVert ? 1080 : 1200;
+            ctx.font = `700 ${fontSize}px Inter`;
+
+            let lines = [];
+            txt.split('\n').forEach(p => {
+                if(!p.trim()) return lines.push('');
+                let line = '';
+                p.split(' ').forEach(word => {
+                    if(ctx.measureText(line + word + ' ').width > maxW && line) { lines.push(line.trim()); line = ''; }
+                    line += word + ' ';
+                });
+                lines.push(line.trim());
+            });
+
+            let lh = fontSize * 1.5;
+            let h = pY*2 + 100 + (church?40:0) + (dateStr?30:0) + 30 + (lines.length * lh);
+            if(isVert) h = Math.max(h, 1350);
+
+            cvs.width = w; cvs.height = h;
+            const write = (t,x,y,f,c,a='left') => { ctx.font=f; ctx.fillStyle=c; ctx.textAlign=a; ctx.fillText(t,x,y); };
+
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+            let cy = pY, cX = w / 2;
+
+            write('IGREJA CRISTÃ MARANATA', cX, cy, '700 32px Inter', '#9e1b32', 'center'); cy += 50;
+            write(title, cX, cy, '900 48px Inter', '#111111', 'center'); cy += 60;
+            if(church) { write(church, cX, cy, '600 28px Inter', '#444444', 'center'); cy += 35; }
+            if(dateStr) { write(dateStr, cX, cy, '600 24px Inter', '#666666', 'center'); cy += 20; }
+
+            cy += 20; ctx.strokeStyle = '#e5e5e5'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(pX, cy); ctx.lineTo(w - pX, cy); ctx.stroke(); cy += 30;
+
+            ctx.font = `700 ${fontSize}px Inter`; ctx.fillStyle = '#111111'; ctx.textAlign = 'left';
+            let txX = (w - maxW) / 2;
+
+            lines.forEach((l, i) => {
+                if(!l) { cy += lh/2; return; }
+                if(isJust && i !== lines.length - 1) {
+                    let words = l.split(' ');
+                    if(words.length > 1) {
+                        let space = (maxW - ctx.measureText(l.replace(/\s/g,'')).width) / (words.length - 1);
+                        let cx = txX;
+                        words.forEach(wd => { ctx.fillText(wd, cx, cy); cx += ctx.measureText(wd).width + space; });
+                    } else write(l, txX, cy, ctx.font, '#111111');
+                } else {
+                    write(l, isVert ? cX : txX, cy, ctx.font, '#111111', isVert ? 'center' : 'left');
+                }
+                cy += lh;
+            });
+
+            write('Maranata Projeta - Registro gerado em ' + getToday(), cX, h - 30, '600 20px Inter', '#999999', 'center');
+
+            imgData = cvs.toDataURL('image/png');
+            $('view-preview').classList.remove('hidden');
+        }
+
+        const dlImg = () => { if(!imgData) return; let a = document.createElement('a'); a.href = imgData; a.download = `registro_${currentTab.toLowerCase()}_${new Date().toISOString().slice(0,10)}.png`; a.click(); };
+        const shareWpp = async () => {
+            if(!imgData) return;
+            try {
+                let f = new File([await(await fetch(imgData)).blob()], `registro_${currentTab}.png`, {type:'image/png'});
+                if(navigator.canShare && navigator.canShare({files:[f]})) return await navigator.share({files:[f], title:'Registro', text:`Registro: ${currentTab}`});
+            } catch {}
+            dlImg(); window.open(`https://wa.me/?text=${encodeURIComponent(`📜 *REGISTRO DE ${currentTab}* 📜\n\n${$('dom-text').value}`)}`);
+        };
+    </script>
+</body>
+</html>
