@@ -480,26 +480,16 @@
             }, 100);
         };
 
-        const stopWords = ['o', 'a', 'e', 'de', 'da', 'do', 'das', 'dos', 'em', 'para', 'com', 'os', 'as', 'no', 'na'];
-
         window.debouncedSearch = debounce(function() {
             let term = norm(document.getElementById('search').value);
-            let words = term.split(/\s+/).filter(w => w.length > 0);
+            let base = hymns;
             
-            if (words.length > 1) {
-                words = words.filter(w => !stopWords.includes(w));
+            if (term.length > 0) {
+                base = hymns.filter(h => {
+                    let idx = searchIdx.get(h.key) || '';
+                    return idx.includes(term);
+                });
             }
-            
-            if (words.length === 0 || (words.length === 1 && words[0].length < 2)) {
-                renderList(sortHymns(hymns));
-                return;
-            }
-            
-            let base = hymns.filter(h => {
-                let idx = searchIdx.get(h.key) || '';
-                return words.every(word => idx.includes(word));
-            });
-            
             renderList(sortHymns(base));
         }, 200);
 
