@@ -232,7 +232,6 @@
         let previewData = null;
         let isReordering = false;
         let favs = [];
-        let searchIdx = new Map();
 
         const norm = s => (s ?? "").toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9\s]/g, "").toLowerCase().trim();
         const esc = s => s.replace(/[&<>]/g, m => m === '&' ? '&amp;' : m === '<' ? '&lt;' : '&gt;');
@@ -371,12 +370,6 @@
             });
 
             hymns = Array.from(map.values());
-            
-            searchIdx.clear();
-            hymns.forEach(h => {
-                let terms = [h.title, String(h.id), h.lib, ...(h.slides || [])].filter(Boolean).join(' ');
-                searchIdx.set(h.key, norm(terms)); 
-            });
 
             document.getElementById('hymn-count').textContent = `${hymns.length} louvores`;
             restoreData();
@@ -485,9 +478,10 @@
             let base = hymns;
             
             if (term.length > 0) {
-                base = hymns.filter(h => {
-                    let idx = searchIdx.get(h.key) || '';
-                    return idx.includes(term);
+                base = base.filter(h => {
+                    let titleMatch = norm(h.title).includes(term);
+                    let lyricMatch = h.slides && h.slides.some(s => norm(s).includes(term));
+                    return titleMatch || lyricMatch;
                 });
             }
             renderList(sortHymns(base));
