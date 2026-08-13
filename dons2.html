@@ -11,19 +11,52 @@
     <style>
         * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
         html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
-        body { font-family: 'Inter', sans-serif; background: #050811; color: #f1f5f9; user-select: none; display: flex; flex-direction: column; height: 100dvh; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #050811;
+            color: #f1f5f9;
+            user-select: none;
+            display: flex;
+            flex-direction: column;
+            height: 100dvh;
+        }
         ::-webkit-scrollbar { width: 0; background: transparent; }
         .btn-icon { transition: 0.15s; }
         .btn-icon:active { transform: scale(0.92); }
-        .tab-btn { transition: all 0.15s; border: 1px solid #334155; }
-        .tab-btn.active { background: #b91c1c; border-color: #b91c1c; color: white; }
-        .preview-canvas-wrap { background: #0b1120; border-radius: 16px; border: 1px solid #1e293b; box-shadow: 0 10px 30px -12px rgba(0,0,0,0.8); }
-        input[type="checkbox"] { width: 20px; height: 20px; accent-color: #b91c1c; cursor: pointer; }
+        
+        .tab-btn {
+            transition: all 0.15s;
+            border: 1px solid #334155;
+        }
+        .tab-btn.active {
+            background: #b91c1c;
+            border-color: #b91c1c;
+            color: white;
+        }
+        
+        .preview-canvas-wrap {
+            background: #0b1120;
+            border-radius: 16px;
+            border: 1px solid #1e293b;
+            box-shadow: 0 10px 30px -12px rgba(0,0,0,0.8);
+        }
+        
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #b91c1c;
+            cursor: pointer;
+        }
+        
         .fade-in { animation: fadeIn 0.3s ease-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
 <body>
+
     <div id="view-form" class="flex-1 flex flex-col overflow-y-auto">
         <header class="bg-slate-950 border-b border-slate-900 p-3 shrink-0 sticky top-0 z-10">
             <div class="flex items-center gap-2 mb-3">
@@ -55,7 +88,7 @@
 
             <div class="bg-slate-900/50 rounded-xl border border-slate-800 p-3 space-y-3">
                 <label class="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" id="include-date" checked onchange="$('date-input').style.display = this.checked ? 'block' : 'none'">
+                    <input type="checkbox" id="include-date" checked onchange="toggleDateInput()">
                     <span class="text-xs text-slate-300 font-bold">Incluir data na imagem</span>
                 </label>
                 <input type="date" id="date-input" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none focus:border-red-500">
@@ -74,9 +107,9 @@
                 <div class="flex items-center justify-between border-t border-slate-800 pt-3">
                     <span class="text-xs text-slate-300 font-bold">Tamanho da fonte:</span>
                     <div class="flex items-center gap-3">
-                        <button onclick="adjFont(-2)" class="bg-slate-800 w-8 h-8 rounded-lg text-white font-bold btn-icon">-</button>
+                        <button onclick="adjustFont(-2)" class="bg-slate-800 w-8 h-8 rounded-lg text-white font-bold btn-icon">-</button>
                         <span id="font-size-val" class="text-xs text-red-400 font-bold w-10 text-center">24px</span>
-                        <button onclick="adjFont(2)" class="bg-slate-800 w-8 h-8 rounded-lg text-white font-bold btn-icon">+</button>
+                        <button onclick="adjustFont(2)" class="bg-slate-800 w-8 h-8 rounded-lg text-white font-bold btn-icon">+</button>
                     </div>
                 </div>
             </div>
@@ -87,7 +120,7 @@
             </div>
 
             <div class="pt-2 pb-8 space-y-2">
-                <button onclick="genImg()" class="w-full bg-emerald-600 text-white font-bold py-3.5 rounded-lg text-sm uppercase btn-icon">
+                <button onclick="generateImage()" class="w-full bg-emerald-600 text-white font-bold py-3.5 rounded-lg text-sm uppercase btn-icon">
                     <i class="fa-solid fa-image mr-2"></i>Gerar Imagem
                 </button>
                 <a href="index.html" class="w-full bg-slate-800 text-slate-300 font-bold py-2.5 rounded-lg text-xs uppercase border border-slate-700 btn-icon flex items-center justify-center">
@@ -105,108 +138,243 @@
         </div>
         
         <div class="grid grid-cols-2 gap-3 w-full max-w-md">
-            <button onclick="shareWpp()" class="bg-green-600 text-white font-black py-4 rounded-xl text-sm shadow-lg flex flex-col items-center justify-center gap-1 btn-icon">
-                <i class="fa-brands fa-whatsapp text-2xl"></i><span>WHATSAPP</span>
+            <button onclick="shareWhatsApp()" class="bg-green-600 text-white font-black py-4 rounded-xl text-sm shadow-lg flex flex-col items-center justify-center gap-1 btn-icon">
+                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                <span>WHATSAPP</span>
             </button>
-            <button onclick="dlImg()" class="bg-red-700 text-white font-black py-4 rounded-xl text-sm shadow-lg flex flex-col items-center justify-center gap-1 btn-icon">
-                <i class="fa-solid fa-download text-2xl"></i><span>BAIXAR</span>
+            <button onclick="downloadImage()" class="bg-red-700 text-white font-black py-4 rounded-xl text-sm shadow-lg flex flex-col items-center justify-center gap-1 btn-icon">
+                <i class="fa-solid fa-download text-2xl"></i>
+                <span>BAIXAR</span>
             </button>
         </div>
         
-        <button onclick="$('view-preview').classList.add('hidden')" class="mt-6 text-slate-400 text-sm font-bold uppercase tracking-widest hover:text-white transition btn-icon">← Voltar para o Texto</button>
+        <button onclick="closePreview()" class="mt-6 text-slate-400 text-sm font-bold uppercase tracking-widest hover:text-white transition btn-icon">← Voltar para o Texto</button>
     </div>
 
     <script>
-        const $ = id => document.getElementById(id);
-        let currentTab = 'SONHO', fontSize = 24, imgData = null;
+        let currentTab = 'SONHO';
+        let fontSize = 24;
+        let generatedImageDataURL = null;
 
-        function selectTab(name, btn) {
-            currentTab = name;
+        function selectTab(tabName, btn) {
+            currentTab = tabName;
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            $('custom-title-wrap').classList.toggle('hidden', name !== 'OUTROS');
-            if (name === 'OUTROS') setTimeout(() => $('custom-title').focus(), 100);
+            
+            const customWrap = document.getElementById('custom-title-wrap');
+            const customInput = document.getElementById('custom-title');
+            if (tabName === 'OUTROS') {
+                customWrap.classList.remove('hidden');
+                setTimeout(() => customInput.focus(), 100);
+            } else {
+                customWrap.classList.add('hidden');
+            }
         }
 
-        const adjFont = a => { fontSize = Math.max(14, Math.min(40, fontSize + a)); $('font-size-val').textContent = fontSize + 'px'; };
-        const getToday = () => { let d = new Date(); return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`; };
+        function toggleDateInput() {
+            const isChecked = document.getElementById('include-date').checked;
+            document.getElementById('date-input').style.display = isChecked ? 'block' : 'none';
+        }
 
-        $('date-input').value = new Date().toISOString().split('T')[0];
+        function adjustFont(amount) {
+            fontSize = Math.max(14, Math.min(40, fontSize + amount));
+            document.getElementById('font-size-val').textContent = `${fontSize}px`;
+        }
 
-        function genImg() {
-            let txt = $('dom-text').value.trim();
-            if(!txt) return alert("Escreva o conteúdo primeiro.");
+        function getToday() {
+            const d = new Date();
+            return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+        }
 
-            let cvs = $('preview-canvas'), ctx = cvs.getContext('2d');
-            let isVert = $('vertical-img').checked, isJust = $('justify-text').checked, hasDate = $('include-date').checked;
-            let church = $('church-name').value.trim(), cTitle = $('custom-title').value.trim().toUpperCase();
-            let title = currentTab === 'OUTROS' ? (cTitle || 'ANOTAÇÃO') : currentTab;
-            let dateStr = hasDate ? $('date-input').value.split('-').reverse().join('/') : '';
+        document.getElementById('date-input').value = new Date().toISOString().split('T')[0];
 
-            let pX = 80, pY = 60, maxW = isVert ? 800 : 1000, w = isVert ? 1080 : 1200;
-            ctx.font = `700 ${fontSize}px Inter`;
+        function generateImage() {
+            const text = document.getElementById('dom-text').value.trim();
+            if (!text) return alert("Escreva o conteúdo primeiro.");
 
+            const canvas = document.getElementById('preview-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            const isVertical = document.getElementById('vertical-img').checked;
+            const isJustified = document.getElementById('justify-text').checked;
+            const includeDate = document.getElementById('include-date').checked;
+            const churchName = document.getElementById('church-name').value.trim();
+            const customTitle = document.getElementById('custom-title').value.trim().toUpperCase();
+            
+            let title = currentTab === 'OUTROS' ? (customTitle || 'ANOTAÇÃO') : currentTab;
+            let dateStr = includeDate ? document.getElementById('date-input').value.split('-').reverse().join('/') : '';
+
+            const padX = 80;
+            const padY = 60;
+            const maxWidth = isVertical ? 800 : 1000;
+            
+            const canvasW = isVertical ? 1080 : 1200;
+            ctx.font = `700 ${fontSize}px Inter, Arial, sans-serif`;
+            
+            const paragraphs = text.split('\n');
             let lines = [];
-            txt.split('\n').forEach(p => {
-                if(!p.trim()) return lines.push('');
+            
+            paragraphs.forEach(p => {
+                if (p.trim() === '') {
+                    lines.push('');
+                    return;
+                }
+                let words = p.split(' ');
                 let line = '';
-                p.split(' ').forEach(word => {
-                    if(ctx.measureText(line + word + ' ').width > maxW && line) { lines.push(line.trim()); line = ''; }
-                    line += word + ' ';
-                });
+                for (let n = 0; n < words.length; n++) {
+                    let testLine = line + words[n] + ' ';
+                    if (ctx.measureText(testLine).width > maxWidth && line) {
+                        lines.push(line.trim());
+                        line = words[n] + ' ';
+                    } else {
+                        line = testLine;
+                    }
+                }
                 lines.push(line.trim());
             });
 
-            let lh = fontSize * 1.5;
-            let h = pY*2 + 100 + (church?40:0) + (dateStr?30:0) + 30 + (lines.length * lh);
-            if(isVert) h = Math.max(h, 1350);
+            const lineHeight = fontSize * 1.5;
+            const textBlockHeight = lines.length * lineHeight;
+            
+            let canvasH = padY * 2;
+            canvasH += 100;
+            canvasH += churchName ? 40 : 0;
+            canvasH += dateStr ? 30 : 0;
+            canvasH += 30;
+            canvasH += textBlockHeight;
+            if (isVertical) canvasH = Math.max(canvasH, 1350);
 
-            cvs.width = w; cvs.height = h;
-            const write = (t,x,y,f,c,a='left') => { ctx.font=f; ctx.fillStyle=c; ctx.textAlign=a; ctx.fillText(t,x,y); };
+            canvas.width = canvasW;
+            canvas.height = canvasH;
 
-            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
-            let cy = pY, cX = w / 2;
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            write('IGREJA CRISTÃ MARANATA', cX, cy, '700 32px Inter', '#9e1b32', 'center'); cy += 50;
-            write(title, cX, cy, '900 48px Inter', '#111111', 'center'); cy += 60;
-            if(church) { write(church, cX, cy, '600 28px Inter', '#444444', 'center'); cy += 35; }
-            if(dateStr) { write(dateStr, cX, cy, '600 24px Inter', '#666666', 'center'); cy += 20; }
+            let currentY = padY;
+            const centerX = canvas.width / 2;
 
-            cy += 20; ctx.strokeStyle = '#e5e5e5'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(pX, cy); ctx.lineTo(w - pX, cy); ctx.stroke(); cy += 30;
+            ctx.fillStyle = '#9e1b32';
+            ctx.font = '700 32px Inter, Arial, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('IGREJA CRISTÃ MARANATA', centerX, currentY);
+            currentY += 50;
 
-            ctx.font = `700 ${fontSize}px Inter`; ctx.fillStyle = '#111111'; ctx.textAlign = 'left';
-            let txX = (w - maxW) / 2;
+            ctx.fillStyle = '#111111';
+            ctx.font = '900 48px Inter, Arial, sans-serif';
+            ctx.fillText(title, centerX, currentY);
+            currentY += 60;
 
-            lines.forEach((l, i) => {
-                if(!l) { cy += lh/2; return; }
-                if(isJust && i !== lines.length - 1) {
-                    let words = l.split(' ');
-                    if(words.length > 1) {
-                        let space = (maxW - ctx.measureText(l.replace(/\s/g,'')).width) / (words.length - 1);
-                        let cx = txX;
-                        words.forEach(wd => { ctx.fillText(wd, cx, cy); cx += ctx.measureText(wd).width + space; });
-                    } else write(l, txX, cy, ctx.font, '#111111');
-                } else {
-                    write(l, isVert ? cX : txX, cy, ctx.font, '#111111', isVert ? 'center' : 'left');
+            if (churchName) {
+                ctx.fillStyle = '#444444';
+                ctx.font = '600 28px Inter, Arial, sans-serif';
+                ctx.fillText(churchName, centerX, currentY);
+                currentY += 35;
+            }
+
+            if (dateStr) {
+                ctx.fillStyle = '#666666';
+                ctx.font = '600 24px Inter, Arial, sans-serif';
+                ctx.fillText(dateStr, centerX, currentY);
+                currentY += 20;
+            }
+
+            currentY += 20;
+            ctx.strokeStyle = '#e5e5e5';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(padX, currentY);
+            ctx.lineTo(canvas.width - padX, currentY);
+            ctx.stroke();
+            currentY += 30;
+
+            ctx.font = `700 ${fontSize}px Inter, Arial, sans-serif`;
+            ctx.fillStyle = '#111111';
+            ctx.textAlign = 'left';
+            
+            const textStartX = (canvas.width - maxWidth) / 2;
+
+            lines.forEach((line, index) => {
+                if (line === '') {
+                    currentY += lineHeight / 2;
+                    return;
                 }
-                cy += lh;
+
+                if (isJustified && index !== lines.length - 1) {
+                    let wordsInLine = line.split(' ');
+                    if (wordsInLine.length > 1) {
+                        let lineWidth = ctx.measureText(line).width;
+                        let totalSpace = maxWidth - lineWidth;
+                        let spaceCount = wordsInLine.length - 1;
+                        let extraSpace = totalSpace / spaceCount;
+                        let currentX = textStartX;
+                        
+                        wordsInLine.forEach((word, w) => {
+                            ctx.fillText(word, currentX, currentY);
+                            let wordWidth = ctx.measureText(word).width;
+                            let normalSpace = ctx.measureText(' ').width;
+                            currentX += wordWidth + normalSpace + extraSpace;
+                        });
+                    } else {
+                        ctx.fillText(line, textStartX, currentY);
+                    }
+                } else {
+                    if (isVertical) {
+                        ctx.textAlign = 'center';
+                        ctx.fillText(line, centerX, currentY);
+                        ctx.textAlign = 'left';
+                    } else {
+                        ctx.fillText(line, textStartX, currentY);
+                    }
+                }
+                currentY += lineHeight;
             });
 
-            write('Maranata Projeta - Registro gerado em ' + getToday(), cX, h - 30, '600 20px Inter', '#999999', 'center');
+            ctx.fillStyle = '#999999';
+            ctx.font = '600 20px Inter, Arial, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Maranata Projeta - Registro gerado em ' + getToday(), centerX, canvas.height - 30);
 
-            imgData = cvs.toDataURL('image/png');
-            $('view-preview').classList.remove('hidden');
+            generatedImageDataURL = canvas.toDataURL('image/png');
+            document.getElementById('view-preview').classList.remove('hidden');
         }
 
-        const dlImg = () => { if(!imgData) return; let a = document.createElement('a'); a.href = imgData; a.download = `registro_${currentTab.toLowerCase()}_${new Date().toISOString().slice(0,10)}.png`; a.click(); };
-        const shareWpp = async () => {
-            if(!imgData) return;
+        function downloadImage() {
+            if (!generatedImageDataURL) return;
+            const a = document.createElement('a');
+            a.href = generatedImageDataURL;
+            a.download = `registro_${currentTab.toLowerCase()}_${new Date().toISOString().slice(0,10)}.png`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        async function shareWhatsApp() {
+            if (!generatedImageDataURL) return;
             try {
-                let f = new File([await(await fetch(imgData)).blob()], `registro_${currentTab}.png`, {type:'image/png'});
-                if(navigator.canShare && navigator.canShare({files:[f]})) return await navigator.share({files:[f], title:'Registro', text:`Registro: ${currentTab}`});
-            } catch {}
-            dlImg(); window.open(`https://wa.me/?text=${encodeURIComponent(`📜 *REGISTRO DE ${currentTab}* 📜\n\n${$('dom-text').value}`)}`);
-        };
+                const response = await fetch(generatedImageDataURL);
+                const blob = await response.blob();
+                const file = new File([blob], `registro_${currentTab.toLowerCase()}.png`, { type: 'image/png' });
+                
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        files: [file],
+                        title: 'Registro de Dons',
+                        text: `Registro: ${currentTab}`
+                    });
+                    return;
+                }
+            } catch (e) {
+                if (e?.name === 'AbortError') return;
+            }
+
+            downloadImage();
+            const text = `📜 *REGISTRO DE ${currentTab}* 📜\n\n${document.getElementById('dom-text').value}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function closePreview() {
+            document.getElementById('view-preview').classList.add('hidden');
+        }
     </script>
 </body>
 </html>
