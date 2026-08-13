@@ -11,83 +11,31 @@
     <style>
         * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
         html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
-        body {
-            font-family: 'Inter', sans-serif;
-            background: #050811;
-            color: #f1f5f9;
-            user-select: none;
-            display: flex;
-            flex-direction: column;
-            height: 100dvh;
-        }
+        body { font-family: 'Inter', sans-serif; background: #050811; color: #f1f5f9; user-select: none; display: flex; flex-direction: column; height: 100dvh; }
         .lyric-text { font-weight: 700; line-height: 1.6; }
         ::-webkit-scrollbar { width: 0; background: transparent; }
         .nav-btn { color: #64748b; transition: all 0.15s; }
         .nav-btn.active { color: #ef4444; }
-        .bottom-nav {
-            position: fixed; left: 0; right: 0; bottom: 0;
-            height: calc(68px + env(safe-area-inset-bottom));
-            padding-bottom: env(safe-area-inset-bottom);
-            box-shadow: 0 -8px 24px rgba(0,0,0,.35);
-            z-index: 100;
-            background: #020617;
-            border-top: 1px solid #1e293b;
-        }
-        .bottom-nav .nav-btn { flex: 1; color: #94a3b8; font-size: 11px; }
+        .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; height: calc(68px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -8px 24px rgba(0,0,0,.35); z-index: 100; background: #020617; border-top: 1px solid #1e293b; }
         .btn-icon { transition: 0.15s; }
         .btn-icon:active { transform: scale(0.92); }
         .hymn-card { transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; }
         .hymn-card:active { background: #1e293b; transform: scale(0.98); }
         .badge-added { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
-        .loading-spinner {
-            border: 3px solid #1e293b;
-            border-top: 3px solid #ef4444;
-            border-radius: 50%;
-            width: 40px; height: 40px;
-            animation: spin 1s linear infinite;
-        }
+        .loading-spinner { border: 3px solid #1e293b; border-top: 3px solid #ef4444; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
-        .app-container {
-            flex: 1; display: flex; flex-direction: column;
-            min-height: 0;
-            padding-bottom: calc(68px + env(safe-area-inset-bottom));
-        }
+        .app-container { flex: 1; display: flex; flex-direction: column; min-height: 0; padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
         .view { flex: 1; display: flex; flex-direction: column; min-height: 0; }
         .fade-in { animation: fadeIn 0.3s ease-out; }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @media (min-width: 768px) {
-            .bottom-nav { max-width: 600px; left: 50%; transform: translateX(-50%); border-radius: 20px 20px 0 0; }
-        }
-        
-        .toast {
-            position: fixed;
-            bottom: 90px;
-            left: 50%;
-            transform: translateX(-50%) translateY(20px);
-            background: #1e293b;
-            color: white;
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: bold;
-            border: 1px solid #334155;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-            z-index: 200;
-            opacity: 0;
-            transition: all 0.3s ease;
-            pointer-events: none;
-        }
-        .toast.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @media (min-width: 768px) { .bottom-nav { max-width: 600px; left: 50%; transform: translateX(-50%); border-radius: 20px 20px 0 0; } }
+        .toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px); background: #1e293b; color: white; padding: 12px 24px; border-radius: 8px; font-size: 12px; font-weight: bold; border: 1px solid #334155; box-shadow: 0 4px 12px rgba(0,0,0,0.5); z-index: 200; opacity: 0; transition: all 0.3s ease; pointer-events: none; }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     </style>
 </head>
 <body>
     <div class="app-container">
+        <!-- BUSCA -->
         <div id="view-search" class="view">
             <header class="bg-slate-950 border-b border-slate-900 p-3 shrink-0">
                 <div class="flex items-center gap-2 mb-3">
@@ -110,6 +58,7 @@
             </div>
         </div>
 
+        <!-- CULTO -->
         <div id="view-culto" class="view hidden">
             <header class="bg-slate-950 border-b border-slate-900 p-3 shrink-0">
                 <div class="flex justify-between items-center mb-3">
@@ -125,30 +74,19 @@
             </header>
             <div class="flex-1 overflow-y-auto p-3"><div id="culto-list" class="space-y-2 mb-4"></div></div>
             <div class="p-3 bg-slate-950 border-t border-slate-800 shrink-0 space-y-2">
-                <button onclick="generatePreview()" class="w-full bg-emerald-600 text-white font-bold py-3.5 rounded-lg text-sm uppercase btn-icon">
-                    <i class="fa-solid fa-image mr-2"></i>Gerar Imagem
-                </button>
-                <button onclick="copyList()" class="w-full bg-slate-800 text-slate-300 font-bold py-2.5 rounded-lg text-xs uppercase border border-slate-700 btn-icon">
-                    <i class="fa-solid fa-copy mr-2"></i>Copiar Texto
-                </button>
+                <button onclick="generatePreview()" class="w-full bg-emerald-600 text-white font-bold py-3.5 rounded-lg text-sm uppercase btn-icon"><i class="fa-solid fa-image mr-2"></i>Gerar Imagem</button>
+                <button onclick="copyList()" class="w-full bg-slate-800 text-slate-300 font-bold py-2.5 rounded-lg text-xs uppercase border border-slate-700 btn-icon"><i class="fa-solid fa-copy mr-2"></i>Copiar Texto</button>
             </div>
         </div>
 
+        <!-- LYRIC -->
         <div id="view-lyric" class="hidden fixed inset-0 bg-slate-950 z-50 flex flex-col">
             <header class="bg-slate-900 border-b border-slate-800 p-3 flex justify-between shrink-0">
-                <button onclick="closeLyric()" class="text-red-400 font-bold text-xs bg-slate-950 px-3 py-2.5 rounded-lg border border-slate-800 btn-icon">
-                    <i class="fa-solid fa-arrow-left mr-1"></i>Voltar
-                </button>
+                <button onclick="showView('search', true)" class="text-red-400 font-bold text-xs bg-slate-950 px-3 py-2.5 rounded-lg border border-slate-800 btn-icon"><i class="fa-solid fa-arrow-left mr-1"></i>Voltar</button>
                 <div class="flex gap-2">
-                    <button onclick="toggleFav()" id="btn-fav" class="text-yellow-400 bg-slate-950 border border-slate-800 px-3 py-2.5 rounded-lg text-xs font-bold btn-icon">
-                        <i class="fa-regular fa-star"></i>
-                    </button>
-                    <button onclick="shareLyric()" class="text-green-400 bg-slate-950 border border-slate-800 px-3 py-2.5 rounded-lg text-xs font-bold btn-icon">
-                        Compartilhar
-                    </button>
-                    <button id="btn-add-culto" onclick="addCurrentToCulto()" class="text-emerald-400 bg-slate-950 border border-slate-800 px-3 py-2.5 rounded-lg text-xs font-bold btn-icon">
-                        + Adicionar
-                    </button>
+                    <button onclick="toggleFav()" id="btn-fav" class="text-yellow-400 bg-slate-950 border border-slate-800 px-3 py-2.5 rounded-lg text-xs font-bold btn-icon"><i class="fa-regular fa-star"></i></button>
+                    <button onclick="shareLyric()" class="text-green-400 bg-slate-950 border border-slate-800 px-3 py-2.5 rounded-lg text-xs font-bold btn-icon">Compartilhar</button>
+                    <button id="btn-add-culto" onclick="addCurrentToCulto()" class="text-emerald-400 bg-slate-950 border border-slate-800 px-3 py-2.5 rounded-lg text-xs font-bold btn-icon">+ Adicionar</button>
                 </div>
             </header>
             <div class="p-4 bg-slate-900/60 border-b border-slate-900 shrink-0 text-center">
@@ -160,25 +98,20 @@
             </div>
         </div>
 
+        <!-- PREVIEW -->
         <div id="view-preview" class="hidden fixed inset-0 bg-[#050811] z-[60] flex flex-col items-center justify-center p-4">
-            <div class="w-full max-w-md mb-6">
-                <div class="bg-[#0b1120] rounded-2xl border border-slate-700/50 p-3">
-                    <canvas id="preview-canvas" class="w-full h-auto rounded-xl shadow-2xl"></canvas>
-                </div>
+            <div class="w-full max-w-md mb-6 bg-[#0b1120] rounded-2xl border border-slate-700/50 p-3">
+                <canvas id="preview-canvas" class="w-full h-auto rounded-xl shadow-2xl"></canvas>
             </div>
             <div class="grid grid-cols-2 gap-2 w-full max-w-md">
-                <button onclick="shareWhatsApp()" class="bg-green-600 text-white font-bold py-3 rounded-lg text-xs uppercase btn-icon">
-                    <i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp
-                </button>
-                <button onclick="downloadPreview()" class="bg-red-700 text-white font-bold py-3 rounded-lg text-xs uppercase btn-icon">
-                    <i class="fa-solid fa-download mr-1"></i>Baixar
-                </button>
+                <button onclick="shareWhatsApp()" class="bg-green-600 text-white font-bold py-3 rounded-lg text-xs uppercase btn-icon"><i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp</button>
+                <button onclick="downloadPreview()" class="bg-red-700 text-white font-bold py-3 rounded-lg text-xs uppercase btn-icon"><i class="fa-solid fa-download mr-1"></i>Baixar</button>
             </div>
-            <button onclick="closePreview()" class="mt-8 text-slate-400 text-sm font-bold uppercase btn-icon">← Voltar</button>
+            <button onclick="$('view-preview').classList.add('hidden')" class="mt-8 text-slate-400 text-sm font-bold uppercase btn-icon">← Voltar</button>
         </div>
 
+        <!-- MODALS & TOAST -->
         <div id="toast" class="toast"></div>
-
         <div id="modal-overlay" class="hidden fixed inset-0 bg-black/70 z-[200] flex items-center justify-center p-6">
             <div class="bg-slate-900 border border-slate-700 rounded-xl p-6 max-w-xs w-full text-center shadow-2xl">
                 <p id="modal-text" class="text-white text-sm font-bold mb-5">Tem certeza?</p>
@@ -189,17 +122,11 @@
             </div>
         </div>
 
+        <!-- NAV -->
         <nav class="bottom-nav flex">
-            <button onclick="goToSearch()" id="nav-search" class="nav-btn active flex flex-col items-center justify-center uppercase font-bold btn-icon">
-                <i class="fa-solid fa-magnifying-glass text-xl mb-1"></i><span class="text-[11px]">Buscar</span>
-            </button>
-            <button onclick="showView('culto')" id="nav-culto" class="nav-btn flex flex-col items-center justify-center uppercase font-bold btn-icon">
-                <i class="fa-solid fa-list-ol text-xl mb-1"></i><span class="text-[11px]">Lista</span>
-                <span id="nav-badge" class="hidden absolute -mt-8 ml-8 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[9px] leading-[18px] font-black text-center"></span>
-            </button>
-            <button onclick="window.location.href='dons.html'" id="nav-dons" class="nav-btn flex flex-col items-center justify-center uppercase font-bold btn-icon">
-                <i class="fa-solid fa-gift text-xl mb-1"></i><span class="text-[11px]">Dons</span>
-            </button>
+            <button onclick="goToSearch()" id="nav-search" class="nav-btn active flex flex-col items-center justify-center uppercase font-bold btn-icon"><i class="fa-solid fa-magnifying-glass text-xl mb-1"></i><span class="text-[11px]">Buscar</span></button>
+            <button onclick="showView('culto')" id="nav-culto" class="nav-btn flex flex-col items-center justify-center uppercase font-bold btn-icon"><i class="fa-solid fa-list-ol text-xl mb-1"></i><span class="text-[11px]">Lista</span><span id="nav-badge" class="hidden absolute -mt-8 ml-8 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[9px] leading-[18px] font-black text-center"></span></button>
+            <button onclick="window.location.href='dons.html'" class="nav-btn flex flex-col items-center justify-center uppercase font-bold btn-icon"><i class="fa-solid fa-gift text-xl mb-1"></i><span class="text-[11px]">Dons</span></button>
         </nav>
     </div>
 
@@ -210,13 +137,10 @@
 
     <script>
     (function() {
+        const $ = id => document.getElementById(id);
         const PER_PAGE = 40;
-        const libs = {
-            coletanea: "COLETANEA/",
-            cia: "CIA/",
-            avulsos: "AVULSOS/",
-            adicionado: "ADICIONADO/"
-        };
+        const libs = { coletanea: "COLETANEA/", cia: "CIA/", avulsos: "AVULSOS/", adicionado: "ADICIONADO/" };
+        const lbls = { coletanea: 'Coletânea', cia: 'CIA', avulsos: 'Avulso', adicionado: 'Adicionado' };
         const banks = [
             { name: 'bancoLouvores', lib: 'coletanea', path: 'COLETANEA/banco_louvores.js' },
             { name: 'bancoAvulsos', lib: 'avulsos', path: 'AVULSOS/banco_avulsos.js' },
@@ -224,691 +148,228 @@
             { name: 'bancoAdd', lib: 'adicionado', path: 'ADICIONADO/banco_add.js' }
         ];
 
-        let hymns = [];
-        let renderQueue = [];
-        let renderIdx = 0;
-        let selected = null;
-        let culto = [];
-        let previewData = null;
-        let isReordering = false;
-        let favs = [];
+        let hymns = [], renderQueue = [], renderIdx = 0, selected = null, culto = [], favs = [], previewData = null, isReordering = false;
 
-        const norm = s => (s ?? "").toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9\s]/g, "").toLowerCase().trim();
-        const esc = s => s.replace(/[&<>]/g, m => m === '&' ? '&amp;' : m === '<' ? '&lt;' : '&gt;');
-        const fmt = t => {
-            if (!t) return '';
-            let e = esc(t);
-            e = e.replace(/\((.*?)\)/g, (m, i) => {
-                let w = i.trim().toUpperCase();
-                if (['CORO', 'INSTRUMENTOS', 'INTRO', 'FINAL'].includes(w)) return `<span class="text-[#fbbf24] font-black block my-2">${w}</span>`;
-                return `<span class="text-[#fbbf24] font-black block my-2">(${w})</span>`;
-            });
-            e = e.replace(/\s*\\\s*/g, '<br>');
-            return e.replace(/\n/g, '<br>');
-        };
-        const abs = r => !r ? '' : r.startsWith('data:') || r.startsWith('http') ? r : new URL(r, location.origin + location.pathname).href;
-        const imgUrl = (h, i) => abs(`${libs[h.lib] || ''}${(h.pasta || '').replace(/–/g, '-')}/slide_${String(i + 1).padStart(2, '0')}.${h.fmt || 'jpg'}`.replace(/\/\/+/g, '/'));
-        const today = () => {
-            let d = new Date();
-            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        };
-        const debounce = (fn, delay) => {
-            let timer;
-            return (...args) => {
-                clearTimeout(timer);
-                timer = setTimeout(() => fn(...args), delay);
-            };
-        };
-
-        function showToast(msg) {
-            let toast = document.getElementById('toast');
-            toast.textContent = msg;
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 2000);
-        }
+        const norm = s => (s||"").toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9\s]/g, "").toLowerCase().trim();
+        const esc = s => s.replace(/[&<>]/g, m => m==='&'?'&amp;':m==='<'?'&lt;':'&gt;');
+        const fmt = t => esc(t||'').replace(/\((.*?)\)/g, (m,i) => `<span class="text-[#fbbf24] font-black block my-2">${['CORO','INSTRUMENTOS','INTRO','FINAL'].includes(i.trim().toUpperCase()) ? i.trim().toUpperCase() : `(${i.trim().toUpperCase()})`}</span>`).replace(/\\|\n/g, '<br>');
+        const imgUrl = (h, i) => new URL(`${libs[h.lib]||''}${(h.pasta||'').replace(/–/g,'-')}/slide_${String(i+1).padStart(2,'0')}.${h.fmt||'jpg'}`.replace(/\/\/+/g,'/'), location.origin + location.pathname).href;
+        const today = () => { let d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+        
+        const debounce = (fn, delay) => { let timer; return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), delay); }; };
+        const showToast = msg => { let t = $('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2000); };
 
         function showConfirm(msg, onConfirm) {
-            let overlay = document.getElementById('modal-overlay');
-            let text = document.getElementById('modal-text');
-            let btnConfirm = document.getElementById('modal-confirm');
-            let btnCancel = document.getElementById('modal-cancel');
-
-            text.textContent = msg;
-            overlay.classList.remove('hidden');
-
-            const close = () => {
-                overlay.classList.add('hidden');
-                btnConfirm.onclick = null;
-                btnCancel.onclick = null;
-            };
-
-            btnConfirm.onclick = () => { close(); if (onConfirm) onConfirm(); };
-            btnCancel.onclick = close;
+            $('modal-text').textContent = msg; $('modal-overlay').classList.remove('hidden');
+            const close = () => { $('modal-overlay').classList.add('hidden'); $('modal-confirm').onclick = $('modal-cancel').onclick = null; };
+            $('modal-confirm').onclick = () => { close(); if(onConfirm) onConfirm(); };
+            $('modal-cancel').onclick = close;
         }
 
-        async function fetchBank(config) {
+        async function loadBank(cfg) {
+            if (window[cfg.name]?.length) return window[cfg.name];
+            let cKey = `m_c_${cfg.lib}`, cache = JSON.parse(localStorage.getItem(cKey) || 'null');
+            if (cache && Date.now() - cache.ts < 1800000) return cache.data;
             try {
-                let url = new URL(config.path, location.origin + location.pathname).href;
-                let res = await fetch(url, { cache: 'no-store' });
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                let src = (await res.text()).replace(/^\uFEFF/, '').trim();
-                src = src.replace(new RegExp(`^(?:const|let|var)\\s+${config.name}\\s*=\\s*`, 'm'), '');
-                src = src.replace(new RegExp(`^window\\.${config.name}\\s*=\\s*`, 'm'), '');
-                src = src.replace(/;\s*$/, '').trim();
-                let data = new Function(`"use strict"; return (${src});`)();
-                if (!Array.isArray(data)) throw new Error('Array esperado');
-                localStorage.setItem(`m_cache_${config.lib}`, JSON.stringify({ data, ts: Date.now() }));
+                let res = await fetch(cfg.path, { cache: 'no-store' });
+                let src = (await res.text()).replace(/^(?:const|let|var|window\.).*?=\s*/m, '').replace(/;\s*$/, '').trim();
+                let data = new Function(`return (${src});`)();
+                localStorage.setItem(cKey, JSON.stringify({ data, ts: Date.now() }));
                 return data;
-            } catch (e) {
-                console.error('Falha ao carregar:', config.path, e);
-                let cache = localStorage.getItem(`m_cache_${config.lib}`);
-                if (cache) {
-                    try {
-                        let { data, ts } = JSON.parse(cache);
-                        if (Date.now() - ts < 1800000) return data;
-                    } catch (ex) {}
-                }
-                return [];
-            }
-        }
-
-        function getBank(config) {
-            try {
-                if (config.name === 'bancoLouvores' && typeof bancoLouvores !== 'undefined' && Array.isArray(bancoLouvores)) return bancoLouvores;
-                if (config.name === 'bancoAvulsos' && typeof bancoAvulsos !== 'undefined' && Array.isArray(bancoAvulsos)) return bancoAvulsos;
-                if (config.name === 'bancoCias' && typeof bancoCias !== 'undefined' && Array.isArray(bancoCias)) return bancoCias;
-                if (config.name === 'bancoAdd' && typeof bancoAdd !== 'undefined' && Array.isArray(bancoAdd)) return bancoAdd;
-            } catch (e) {}
-            return Array.isArray(window[config.name]) ? window[config.name] : [];
-        }
-
-        async function getBankAsync(config) {
-            let bank = getBank(config);
-            if (bank.length) return bank;
-            let cache = localStorage.getItem(`m_cache_${config.lib}`);
-            if (cache) {
-                try {
-                    let { data, ts } = JSON.parse(cache);
-                    if (Date.now() - ts < 1800000) return data;
-                } catch (e) {}
-            }
-            return await fetchBank(config);
+            } catch { return cache?.data || []; }
         }
 
         async function loadHymns() {
-            let all = [];
-            let results = await Promise.all(banks.map(getBankAsync));
-            results.forEach((bank, i) => {
-                let config = banks[i];
-                if (!Array.isArray(bank)) return;
-                bank.forEach(item => {
-                    if (!item || typeof item !== 'object') return;
-                    let id = item.id ?? '';
-                    let title = String(item.titulo ?? item.title ?? '').trim();
-                    if (!title && !id) return;
-                    all.push({
-                        key: `${config.lib}_${id}`,
-                        id: id,
-                        title: title || `Louvor ${id}`,
-                        lib: config.lib,
-                        pasta: item.pasta ?? item.folder ?? '',
-                        qtd: Number(item.qtd_slides ?? item.qtdSlides ?? 0) || 0,
-                        fmt: item.formato ?? item.format ?? 'jpg',
-                        txt: Boolean(item.isTextual),
-                        slides: Array.isArray(item.slidesText) ? item.slidesText : []
-                    });
+            let res = await Promise.all(banks.map(loadBank));
+            let map = new Map();
+            res.forEach((bData, i) => {
+                (bData||[]).forEach(item => {
+                    if(!item || typeof item !== 'object') return;
+                    let id = item.id ?? '', title = String(item.titulo ?? item.title ?? '').trim();
+                    if(!title && !id) return;
+                    let key = `${banks[i].lib}_${id}`;
+                    map.set(key, { key, id, title: title||`Louvor ${id}`, lib: banks[i].lib, pasta: item.pasta ?? item.folder ?? '', qtd: Number(item.qtd_slides ?? item.qtdSlides)||0, fmt: item.formato ?? item.format ?? 'jpg', txt: Boolean(item.isTextual), slides: Array.isArray(item.slidesText) ? item.slidesText : [] });
                 });
             });
-
-            let temp = JSON.parse(localStorage.getItem('m_temp') || '[]');
-            all.push(...temp);
-
-            let map = new Map();
-            all.forEach(h => {
-                if (!h.key) h.key = `${h.lib || 'adicionado'}_${h.id ?? ''}`;
-                if (!map.has(h.key)) map.set(h.key, h);
-            });
-
-            hymns = Array.from(map.values());
-
-            document.getElementById('hymn-count').textContent = `${hymns.length} louvores`;
-            restoreData();
-            updateCount();
-            renderList(sortHymns(hymns));
-
+            hymns = Array.from(map.values()).concat(JSON.parse(localStorage.getItem('m_temp')||'[]'));
+            $('hymn-count').textContent = `${hymns.length} louvores`;
+            
+            let sCulto = JSON.parse(localStorage.getItem('m_culto') || 'null');
+            culto = (sCulto?.date === today() && Array.isArray(sCulto.items)) ? sCulto.items.map(k => hymns.find(h => h.key === k)).filter(Boolean) : [];
+            favs = JSON.parse(localStorage.getItem('m_favs') || '[]');
+            
+            updateCount(); renderList(sortHymns([...hymns]));
             let param = new URLSearchParams(location.search).get('louvor');
-            if (param) setTimeout(() => viewLyric(param), 300);
+            if(param) setTimeout(() => viewLyric(param), 300);
         }
 
-        function restoreData() {
-            try {
-                let saved = JSON.parse(localStorage.getItem('m_culto') || 'null');
-                if (saved && saved.date === today() && Array.isArray(saved.items)) {
-                    culto = saved.items.map(k => hymns.find(h => h.key === k)).filter(Boolean);
-                } else {
-                    culto = [];
-                }
-                favs = JSON.parse(localStorage.getItem('m_favs') || '[]');
-            } catch (e) {
-                culto = [];
-                favs = [];
-            }
-        }
-
-        function saveCulto() {
-            localStorage.setItem('m_culto', JSON.stringify({
-                date: today(),
-                items: culto.map(h => h.key)
-            }));
-        }
-
-        function sortHymns(list) {
-            let order = { coletanea: 1, cia: 2, avulsos: 3, adicionado: 4 };
-            return list.sort((a, b) => {
-                if (a.lib !== b.lib) return (order[a.lib] || 999) - (order[b.lib] || 999);
-                return (parseInt(a.id) || 0) - (parseInt(b.id) || 0);
-            });
-        }
+        const saveCulto = () => localStorage.setItem('m_culto', JSON.stringify({ date: today(), items: culto.map(h => h.key) }));
+        const sortFn = (a, b) => (a.lib !== b.lib) ? ({coletanea:1, cia:2, avulsos:3, adicionado:4}[a.lib] - {coletanea:1, cia:2, avulsos:3, adicionado:4}[b.lib]) : ((parseInt(a.id)||0) - (parseInt(b.id)||0));
+        const sortHymns = list => list.sort(sortFn);
 
         function renderList(list) {
-            renderQueue = list;
-            renderIdx = 0;
-            let container = document.getElementById('hymns-list');
-            container.innerHTML = '';
-            if (!list.length) {
-                container.innerHTML = '<div class="text-center text-slate-600 text-xs py-6">Nenhum louvor encontrado</div>';
-                return;
-            }
-            container.onscroll = e => {
-                if (e.target.scrollTop + e.target.clientHeight >= e.target.scrollHeight - 80) {
-                    renderNext();
-                }
-            };
+            renderQueue = list; renderIdx = 0; $('hymns-list').innerHTML = list.length ? '' : '<div class="text-center text-slate-600 text-xs py-6">Nenhum louvor encontrado</div>';
+            $('hymns-list').onscroll = e => { if (e.target.scrollTop + e.target.clientHeight >= e.target.scrollHeight - 80) renderNext(); };
             renderNext();
         }
 
         function renderNext() {
             if (renderIdx >= renderQueue.length) return;
-            let container = document.getElementById('hymns-list');
-            let fragment = document.createDocumentFragment();
-            let end = Math.min(renderIdx + PER_PAGE, renderQueue.length);
-
+            let frag = document.createDocumentFragment(), end = Math.min(renderIdx + PER_PAGE, renderQueue.length);
             for (let i = renderIdx; i < end; i++) {
-                let h = renderQueue[i];
-                let label = h.lib === 'coletanea' ? 'Coletânea' : h.lib === 'cia' ? 'CIA' : h.lib === 'avulsos' ? 'Avulso' : 'Adicionado';
-                let added = culto.some(x => x.key === h.key);
+                let h = renderQueue[i], added = culto.some(x => x.key === h.key);
                 let div = document.createElement('div');
                 div.className = "p-3 bg-slate-900/80 rounded-xl border border-slate-800/60 flex justify-between hymn-card fade-in";
-                div.innerHTML = `
-                    <div class="min-w-0 flex-1" onclick="viewLyric('${h.key}')">
-                        <div class="text-xs font-bold text-slate-200 uppercase truncate">${esc(h.title).toUpperCase()}</div>
-                        <div class="text-[9px] text-slate-500 font-semibold uppercase mt-1">${label} #${h.id || ''}</div>
-                    </div>
-                    <button onclick="event.stopPropagation(); addToCulto('${h.key}', this)" 
-                            class="${added ? 'badge-added' : 'bg-slate-800'} p-2.5 rounded-full ml-2 btn-icon">
-                        <i class="fa-solid fa-${added ? 'check' : 'plus'} text-sm ${added ? 'text-emerald-400' : 'text-slate-400'}"></i>
-                    </button>
-                `;
-                fragment.appendChild(div);
+                div.innerHTML = `<div class="min-w-0 flex-1" onclick="viewLyric('${h.key}')"><div class="text-xs font-bold text-slate-200 uppercase truncate">${esc(h.title).toUpperCase()}</div><div class="text-[9px] text-slate-500 font-semibold uppercase mt-1">${lbls[h.lib]} #${h.id||''}</div></div>
+                <button onclick="event.stopPropagation(); addToCulto('${h.key}', this)" class="${added?'badge-added':'bg-slate-800'} p-2.5 rounded-full ml-2 btn-icon"><i class="fa-solid fa-${added?'check text-emerald-400':'plus text-slate-400'} text-sm"></i></button>`;
+                frag.appendChild(div);
             }
-            container.appendChild(fragment);
-            renderIdx = end;
+            $('hymns-list').appendChild(frag); renderIdx = end;
         }
 
-        window.goToSearch = function() {
-            document.getElementById('view-lyric').classList.add('hidden');
-            document.getElementById('view-culto').classList.add('hidden');
-            document.getElementById('view-preview').classList.add('hidden');
-            document.getElementById('view-search').classList.remove('hidden');
-            
-            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById('nav-search').classList.add('active');
-            
-            let searchInput = document.getElementById('search');
-            searchInput.value = '';
-            renderList(sortHymns(hymns));
-            
-            setTimeout(() => {
-                searchInput.focus();
-            }, 100);
+        window.showView = (v, skipNav) => {
+            ['search','culto','lyric'].forEach(id => $(`view-${id}`).classList.toggle('hidden', id !== v));
+            if(!skipNav) {
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                if($(`nav-${v}`)) $(`nav-${v}`).classList.add('active');
+            }
+            if(v === 'culto') renderCultoList();
+            if(v === 'search' && skipNav && location.search.includes('?louvor=')) history.replaceState({}, document.title, location.pathname);
         };
 
-        window.debouncedSearch = debounce(function() {
-            let term = norm(document.getElementById('search').value);
-            let base = hymns;
+        window.goToSearch = () => { showView('search'); let s = $('search'); s.value = ''; renderList(sortHymns([...hymns])); setTimeout(()=>s.focus(), 100); };
+
+        /* =========================================
+           SISTEMA DE BUSCA OTIMIZADO (SCORE SYSTEM)
+           ========================================= */
+        window.debouncedSearch = debounce(() => {
+            let term = norm($('search').value);
+            if (!term) return renderList(sortHymns([...hymns]));
             
-            if (term.length > 0) {
-                let filtered = base.filter(h => {
-                    let titleMatch = norm(h.title).includes(term);
-                    let idMatch = norm(String(h.id)).includes(term);
-                    return titleMatch || idMatch;
-                });
-                
-                filtered.sort((a, b) => {
-                    let aTitle = norm(a.title);
-                    let bTitle = norm(b.title);
-                    let aId = norm(String(a.id));
-                    let bId = norm(String(b.id));
-                    
-                    let aStarts = aTitle.startsWith(term) || aId.startsWith(term);
-                    let bStarts = bTitle.startsWith(term) || bId.startsWith(term);
-                    
-                    if (aStarts && !bStarts) return -1;
-                    if (!aStarts && bStarts) return 1;
-                    
-                    let aWordStart = aTitle.split(' ').some(w => w.startsWith(term));
-                    let bWordStart = bTitle.split(' ').some(w => w.startsWith(term));
-                    if (aWordStart && !bWordStart) return -1;
-                    if (!aWordStart && bWordStart) return 1;
-
-                    return 0;
-                });
-                
-                renderList(filtered);
-            } else {
-                renderList(sortHymns(base));
-            }
-        }, 200);
-
-        window.viewLyric = function(key) {
-            let h = hymns.find(h => h.key === key);
-            if (!h) return;
-            selected = h;
-
-            document.getElementById('lyric-title').innerText = h.title.toUpperCase();
-            let label = h.lib === 'coletanea' ? 'Coletânea' : h.lib === 'cia' ? 'CIA' : h.lib === 'avulsos' ? 'Avulso' : 'Adicionado';
-            document.getElementById('lyric-sub').innerText = `${label} #${h.id || ''}`;
-            updateFavBtn();
-
-            let btnAddCulto = document.getElementById('btn-add-culto');
-            if (culto.some(x => x.key === h.key)) {
-                btnAddCulto.innerHTML = '<i class="fa-solid fa-check"></i> Já adicionado';
-            } else {
-                btnAddCulto.innerHTML = '<i class="fa-solid fa-plus"></i> Adicionar';
-            }
-
-            let content = document.getElementById('lyric-content');
-            content.innerHTML = '';
-
-            if (h.txt && h.slides.length) {
-                let fullText = h.slides.map(s => String(s || '').replace(/^#.*#\n\n/, '')).join('\n\n');
-                content.innerHTML = fmt(fullText);
-            } else if (h.qtd > 0) {
-                let fragment = document.createDocumentFragment();
-                for (let i = 0; i < h.qtd; i++) {
-                    let img = document.createElement('img');
-                    img.src = imgUrl(h, i);
-                    img.loading = 'lazy';
-                    img.className = "w-full rounded-lg shadow-md mb-3 border border-slate-800 object-contain max-h-[40vh]";
-                    img.onerror = function() { this.style.display = 'none'; };
-                    fragment.appendChild(img);
-                }
-                content.appendChild(fragment);
-            } else {
-                content.innerHTML = '<div class="text-slate-500 text-xs italic py-8">Letra indisponível.</div>';
-            }
-
-            document.getElementById('view-lyric').classList.remove('hidden');
-        };
-
-        window.closeLyric = function() {
-            document.getElementById('view-lyric').classList.add('hidden');
-            selected = null;
-            if (location.search.includes('?louvor=')) {
-                history.replaceState({}, document.title, location.pathname);
-            }
-        };
-
-        window.toggleFav = function() {
-            if (!selected) return;
-            let key = selected.key;
-            let idx = favs.indexOf(key);
-            if (idx > -1) {
-                favs.splice(idx, 1);
-            } else {
-                favs.push(key);
-            }
-            localStorage.setItem('m_favs', JSON.stringify(favs));
-            updateFavBtn();
-        };
-
-        function updateFavBtn() {
-            let btn = document.getElementById('btn-fav');
-            if (btn && selected) {
-                btn.innerHTML = favs.includes(selected.key) ? 
-                    '<i class="fa-solid fa-star text-yellow-400"></i>' : 
-                    '<i class="fa-regular fa-star"></i>';
-            }
-        }
-
-        window.shareLyric = async function() {
-            if (!selected) return;
-            let h = selected;
-            let label = h.lib === 'coletanea' ? 'Coletânea' : h.lib === 'cia' ? 'CIA' : h.lib === 'avulsos' ? 'Avulso' : 'Adicionado';
-            
-            let shareData = {
-                title: h.title.toUpperCase(),
-                text: `🎵 ${h.title.toUpperCase()} - ${label} #${h.id || ''}`,
-                url: `${location.origin}${location.pathname}?louvor=${h.key}`
+            let score = h => {
+                let t = norm(h.title), id = norm(String(h.id));
+                if(t.startsWith(term) || id.startsWith(term)) return 3; // Prioridade máxima: Começa com termo
+                if(t.split(' ').some(w => w.startsWith(term))) return 2; // Prioridade media: Alguma palavra começa com termo
+                if(t.includes(term) || id.includes(term)) return 1; // Prioridade baixa: Contém termo
+                return 0; // Não contém
             };
 
-            try {
-                if (navigator.share && navigator.canShare(shareData)) {
-                    await navigator.share(shareData);
-                    return;
-                }
-            } catch (e) {
-                if (e?.name === 'AbortError') return;
-            }
+            let filtered = hymns.map(h => ({h, s: score(h)})).filter(x => x.s > 0).sort((a,b) => (b.s - a.s) || sortFn(a.h, b.h)).map(x => x.h);
+            renderList(filtered);
+        }, 200);
 
-            let text = `🎵 *${h.title.toUpperCase()}* 🎵\n*${label} #${h.id || ''}*\n\n${location.origin}${location.pathname}?louvor=${h.key}`;
-            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
-        };
-
-        window.showView = function(view) {
-            document.getElementById('view-lyric').classList.add('hidden');
-            document.getElementById('view-preview').classList.add('hidden');
-            document.getElementById('view-search').classList.add('hidden');
-            document.getElementById('view-culto').classList.add('hidden');
-            document.getElementById('view-' + view).classList.remove('hidden');
+        window.viewLyric = key => {
+            if(!(selected = hymns.find(h => h.key === key))) return;
+            $('lyric-title').innerText = selected.title.toUpperCase();
+            $('lyric-sub').innerText = `${lbls[selected.lib]} #${selected.id||''}`;
+            $('btn-fav').innerHTML = favs.includes(key) ? '<i class="fa-solid fa-star text-yellow-400"></i>' : '<i class="fa-regular fa-star"></i>';
+            $('btn-add-culto').innerHTML = culto.some(x => x.key === key) ? '<i class="fa-solid fa-check"></i> Já adicionado' : '<i class="fa-solid fa-plus"></i> Adicionar';
             
-            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById('nav-' + view).classList.add('active');
-
-            if (view === 'culto') {
-                renderCultoList();
-            }
+            let html = selected.txt && selected.slides.length ? fmt(selected.slides.map(s => String(s||'').replace(/^#.*#\n\n/,'')).join('\n\n')) : 
+                       selected.qtd > 0 ? Array.from({length: selected.qtd}, (_,i) => `<img src="${imgUrl(selected,i)}" loading="lazy" class="w-full rounded-lg shadow-md mb-3 border border-slate-800 object-contain max-h-[40vh]" onerror="this.style.display='none'">`).join('') : 
+                       '<div class="text-slate-500 text-xs italic py-8">Letra indisponível.</div>';
+            $('lyric-content').innerHTML = html; showView('lyric');
         };
 
-        window.addToCulto = function(key, btn) {
-            let h = hymns.find(h => h.key === key);
-            if (!h || culto.some(x => x.key === h.key)) return;
-            
-            culto.push(h);
-            saveCulto();
+        window.toggleFav = () => { if(!selected) return; let k = selected.key, i = favs.indexOf(k); i > -1 ? favs.splice(i,1) : favs.push(k); localStorage.setItem('m_favs', JSON.stringify(favs)); $('btn-fav').innerHTML = favs.includes(k) ? '<i class="fa-solid fa-star text-yellow-400"></i>' : '<i class="fa-regular fa-star"></i>'; };
 
-            if (btn) {
-                btn.classList.remove('bg-slate-800');
-                btn.classList.add('badge-added');
-                btn.innerHTML = '<i class="fa-solid fa-check text-sm text-emerald-400"></i>';
-            }
-
-            if (navigator.vibrate) navigator.vibrate(30);
-            updateCount();
+        window.shareLyric = async () => {
+            if(!selected) return;
+            let sd = { title: selected.title.toUpperCase(), text: `🎵 ${selected.title.toUpperCase()} - ${lbls[selected.lib]} #${selected.id||''}`, url: `${location.origin}${location.pathname}?louvor=${selected.key}` };
+            if (navigator.share && navigator.canShare(sd)) { try { await navigator.share(sd); return; } catch {} }
+            window.open(`https://wa.me/?text=${encodeURIComponent(`🎵 *${sd.title}*\n*${lbls[selected.lib]} #${selected.id||''}*\n\n${sd.url}`)}`, '_blank');
         };
 
-        window.addCurrentToCulto = function() {
-            if (!selected) return;
-            let btn = document.getElementById('btn-add-culto');
-            
-            if (culto.some(x => x.key === selected.key)) {
-                showToast("Este louvor já está na lista");
-                btn.innerHTML = '<i class="fa-solid fa-check"></i> Já adicionado';
-                return;
-            }
-
-            culto.push(selected);
-            saveCulto();
-
-            btn.innerHTML = '<i class="fa-solid fa-check"></i> Já adicionado';
-
-            if (navigator.vibrate) navigator.vibrate(30);
-            updateCount();
+        window.addToCulto = (key, btn) => {
+            let h = hymns.find(x => x.key === key);
+            if(!h || culto.some(x => x.key === key)) return;
+            culto.push(h); saveCulto(); updateCount();
+            if(btn){ btn.className = 'badge-added p-2.5 rounded-full ml-2 btn-icon'; btn.innerHTML = '<i class="fa-solid fa-check text-sm text-emerald-400"></i>'; }
+            if(navigator.vibrate) navigator.vibrate(30);
         };
 
-        window.removeCulto = function(key) {
-            culto = culto.filter(x => x.key !== key);
-            saveCulto();
-            renderCultoList();
-            updateCount();
+        window.addCurrentToCulto = () => {
+            if(!selected) return;
+            if (culto.some(x => x.key === selected.key)) { showToast("Este louvor já está na lista"); return; }
+            culto.push(selected); saveCulto(); updateCount();
+            $('btn-add-culto').innerHTML = '<i class="fa-solid fa-check"></i> Já adicionado';
+            if(navigator.vibrate) navigator.vibrate(30);
         };
 
-        window.moveItem = function(from, to) {
-            if (to < 0 || to >= culto.length) return;
-            let item = culto.splice(from, 1)[0];
-            culto.splice(to, 0, item);
-            saveCulto();
-            renderCultoList();
-        };
-
-        window.reorderCulto = function() {
-            if (culto.length < 2) return showToast("Adicione pelo menos 2 hinos para ordenar.");
-            isReordering = !isReordering;
-            renderCultoList();
-            let btn = document.getElementById('btn-reorder');
-            if (isReordering) {
-                btn.innerHTML = '<i class="fa-solid fa-check mr-1"></i>CONCLUIR';
-                btn.className = 'flex-1 text-[10px] font-bold text-white bg-emerald-600 px-2 py-2 rounded-lg btn-icon';
-            } else {
-                btn.innerHTML = '<i class="fa-solid fa-arrows-up-down mr-1"></i>ORDENAR';
-                btn.className = 'flex-1 text-[10px] font-bold text-red-400 bg-slate-900 px-2 py-2 rounded-lg border border-slate-700 btn-icon';
-            }
+        window.removeCulto = key => { culto = culto.filter(x => x.key !== key); saveCulto(); renderCultoList(); updateCount(); };
+        window.moveItem = (f, t) => { if(t<0 || t>=culto.length) return; culto.splice(t, 0, culto.splice(f,1)[0]); saveCulto(); renderCultoList(); };
+        
+        window.reorderCulto = () => {
+            if(culto.length < 2) return showToast("Adicione pelo menos 2 hinos para ordenar.");
+            isReordering = !isReordering; renderCultoList();
+            let b = $('btn-reorder');
+            b.innerHTML = isReordering ? '<i class="fa-solid fa-check mr-1"></i>CONCLUIR' : '<i class="fa-solid fa-arrows-up-down mr-1"></i>ORDENAR';
+            b.className = isReordering ? 'flex-1 text-[10px] font-bold text-white bg-emerald-600 px-2 py-2 rounded-lg btn-icon' : 'flex-1 text-[10px] font-bold text-red-400 bg-slate-900 px-2 py-2 rounded-lg border border-slate-700 btn-icon';
         };
 
         function renderCultoList() {
-            let container = document.getElementById('culto-list');
-            if (!culto.length) {
-                container.innerHTML = '<div class="text-center text-slate-600 text-xs py-12">Lista vazia. Adicione louvores em "Buscar".</div>';
-                return;
-            }
-
-            container.innerHTML = '';
-            culto.forEach((h, i) => {
-                let label = h.lib === 'coletanea' ? 'Coletânea' : h.lib === 'cia' ? 'CIA' : h.lib === 'avulsos' ? 'Avulso' : 'Adicionado';
-                let div = document.createElement('div');
-                div.className = "flex items-center justify-between bg-slate-900/80 rounded-lg p-3 border border-slate-800/60 fade-in";
-                
-                let actions = '';
-                if (isReordering) {
-                    actions = `
-                        <div class="flex gap-2">
-                            <button onclick="moveItem(${i}, ${i - 1})" class="p-2 rounded-lg bg-slate-800 ${i === 0 ? 'opacity-20 pointer-events-none' : ''}">
-                                <i class="fa-solid fa-arrow-up"></i>
-                            </button>
-                            <button onclick="moveItem(${i}, ${i + 1})" class="p-2 rounded-lg bg-slate-800 ${i === culto.length - 1 ? 'opacity-20 pointer-events-none' : ''}">
-                                <i class="fa-solid fa-arrow-down"></i>
-                            </button>
-                        </div>`;
-                } else {
-                    actions = `<button onclick="removeCulto('${h.key}')" class="text-red-500 ml-2 p-2 btn-icon"><i class="fa-solid fa-times text-lg"></i></button>`;
-                }
-
-                div.innerHTML = `
-                    <div class="flex-1 min-w-0">
-                        <span class="text-[10px] text-slate-500 font-bold">${i + 1}.</span>
-                        <span class="text-xs font-bold text-slate-200 uppercase truncate ml-1">${esc(h.title).toUpperCase()}</span>
-                        <span class="text-[9px] text-slate-500 uppercase block mt-1 ml-4">${label} #${h.id || ''}</span>
-                    </div>
-                    ${actions}`;
-                container.appendChild(div);
-            });
+            let c = $('culto-list');
+            if(!culto.length) return c.innerHTML = '<div class="text-center text-slate-600 text-xs py-12">Lista vazia. Adicione louvores em "Buscar".</div>';
+            c.innerHTML = culto.map((h, i) => `
+                <div class="flex items-center justify-between bg-slate-900/80 rounded-lg p-3 border border-slate-800/60 fade-in">
+                    <div class="flex-1 min-w-0"><span class="text-[10px] text-slate-500 font-bold">${i+1}.</span><span class="text-xs font-bold text-slate-200 uppercase truncate ml-1">${esc(h.title).toUpperCase()}</span><span class="text-[9px] text-slate-500 uppercase block mt-1 ml-4">${lbls[h.lib]} #${h.id||''}</span></div>
+                    ${isReordering ? `<div class="flex gap-2"><button onclick="moveItem(${i},${i-1})" class="p-2 rounded-lg bg-slate-800 ${i===0?'opacity-20 pointer-events-none':''}"><i class="fa-solid fa-arrow-up"></i></button><button onclick="moveItem(${i},${i+1})" class="p-2 rounded-lg bg-slate-800 ${i===culto.length-1?'opacity-20 pointer-events-none':''}"><i class="fa-solid fa-arrow-down"></i></button></div>` : `<button onclick="removeCulto('${h.key}')" class="text-red-500 ml-2 p-2 btn-icon"><i class="fa-solid fa-times text-lg"></i></button>`}
+                </div>`).join('');
         }
 
-        function updateCount() {
-            document.getElementById('culto-count').textContent = `${culto.length} hinos`;
-            
-            let badge = document.getElementById('nav-badge');
-            if (culto.length) {
-                badge.classList.remove('hidden');
-                badge.textContent = culto.length;
-            } else {
-                badge.classList.add('hidden');
-            }
-        }
+        const updateCount = () => { $('culto-count').textContent = `${culto.length} hinos`; let b = $('nav-badge'); if(culto.length){ b.classList.remove('hidden'); b.textContent = culto.length; } else b.classList.add('hidden'); };
+        window.clearCulto = () => { if(!culto.length) return; showConfirm("Limpar toda a lista do dia?", () => { culto = []; saveCulto(); if(isReordering) reorderCulto(); renderCultoList(); updateCount(); }); };
+        window.copyList = () => { if(!culto.length) return showToast("A lista está vazia!"); let t = `📋 LISTA DE LOUVORES - ICM\n${"═".repeat(40)}\n\n${culto.map((h,i)=>`${i+1}. ${h.title.toUpperCase()}\n   ${lbls[h.lib]} #${h.id||''}\n`).join('\n')}\n${"═".repeat(40)}\nTotal: ${culto.length} louvores\nData: ${new Date().toLocaleDateString('pt-BR')}`; navigator.clipboard.writeText(t).then(()=>showToast("Lista copiada!")).catch(()=>{ let ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();showToast("Lista copiada!"); }); };
 
-        window.clearCulto = function() {
-            if (!culto.length) return;
-            showConfirm("Limpar toda a lista do dia?", () => {
-                culto = [];
-                saveCulto();
-                if (isReordering) window.reorderCulto();
-                renderCultoList();
-                updateCount();
-            });
-        };
-
-        window.copyList = function() {
-            if (!culto.length) return showToast("A lista está vazia!");
-            
-            let text = "📋 LISTA DE LOUVORES - ICM\n" + "═".repeat(40) + "\n\n";
-            culto.forEach((h, i) => {
-                let label = h.lib === 'coletanea' ? 'Coletânea' : h.lib === 'cia' ? 'CIA' : h.lib === 'avulsos' ? 'Avulso' : 'Adicionado';
-                text += `${i + 1}. ${h.title.toUpperCase()}\n   ${label} #${h.id || ''}\n\n`;
-            });
-            text += "═".repeat(40) + `\nTotal: ${culto.length} louvores\nData: ${new Date().toLocaleDateString('pt-BR')}`;
-
-            navigator.clipboard.writeText(text).then(() => {
-                showToast("Lista copiada com sucesso!");
-            }).catch(() => {
-                let ta = document.createElement('textarea');
-                ta.value = text;
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand('copy');
-                document.body.removeChild(ta);
-                showToast("Lista copiada com sucesso!");
-            });
-        };
-
-        window.generatePreview = function() {
+        /* CANVAS PREVIEW SIMPLIFICADO */
+        window.generatePreview = () => {
             if (!culto.length) return showToast("Adicione louvores primeiro.");
+            let canvas = $('preview-canvas'), ctx = canvas.getContext('2d');
+            let w = 1080, rh = 92, hh = 82, th = 250, fh = 120, rows = Math.max(8, culto.length), h = th + hh + rows * rh + fh;
+            canvas.width = w; canvas.height = h;
 
-            let canvas = document.getElementById('preview-canvas');
-            let w = 1080, rh = 92, hh = 82, th = 250, fh = 120;
-            let rows = Math.max(8, culto.length);
-            let h = th + hh + rows * rh + fh;
+            const rect = (x,y,w,h,bg,border) => { ctx.fillStyle=bg; ctx.fillRect(x,y,w,h); if(border){ ctx.strokeStyle=border; ctx.lineWidth=2; ctx.strokeRect(x,y,w,h); } };
+            const text = (t,x,y,f,c,a='left') => { ctx.font=f; ctx.fillStyle=c; ctx.textAlign=a; ctx.fillText(t,x,y); };
+
+            rect(0, 0, w, h, '#ffffff'); // Fundo
+            text('IGREJA CRISTÃ MARANATA', 70, 72, '700 42px Inter', '#9e1b32');
+            text('LOUVORES', 70, 148, '900 54px Inter', '#222222');
             
-            canvas.width = w;
-            canvas.height = h;
-            let ctx = canvas.getContext('2d');
+            let d = new Date(), ds = `${['DOMINGO','SEGUNDA-FEIRA','TERÇA-FEIRA','QUARTA-FEIRA','QUINTA-FEIRA','SEXTA-FEIRA','SÁBADO'][d.getDay()]} - ${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+            text(ds, w-70, 148, '900 34px Inter', '#222222', 'right');
+            ctx.strokeStyle='#222'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(70,180); ctx.lineTo(w-70,180); ctx.stroke();
 
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, w, h);
+            let x = 70, tw = w - 140, nw = 180, cy = th;
+            rect(x, cy, tw, hh, '#a9a9a9', '#202020');
+            text('Nº', x + nw/2, cy + 53, '900 34px Inter', '#111111', 'center');
+            text('Nome do Hino', x + nw + 24, cy + 53, '900 34px Inter', '#111111', 'left');
+            cy += hh;
 
-            ctx.fillStyle = '#9e1b32';
-            ctx.font = '700 42px Inter, Arial, sans-serif';
-            ctx.textAlign = 'left';
-            ctx.fillText('IGREJA CRISTÃ MARANATA', 70, 72);
-
-            ctx.fillStyle = '#222222';
-            ctx.font = '900 54px Inter, Arial, sans-serif';
-            ctx.fillText('LOUVORES', 70, 148);
-
-            let d = new Date();
-            let days = ['DOMINGO', 'SEGUNDA-FEIRA', 'TERÇA-FEIRA', 'QUARTA-FEIRA', 'QUINTA-FEIRA', 'SEXTA-FEIRA', 'SÁBADO'];
-            let dateStr = `${days[d.getDay()]} - ${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
-            ctx.textAlign = 'right';
-            ctx.font = '900 34px Inter, Arial, sans-serif';
-            ctx.fillText(dateStr, w - 70, 148);
-
-            ctx.strokeStyle = '#222222';
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.moveTo(70, 180);
-            ctx.lineTo(w - 70, 180);
-            ctx.stroke();
-
-            let x = 70, tw = w - 140, nw = 180, y = th;
-            
-            ctx.fillStyle = '#a9a9a9';
-            ctx.fillRect(x, y, tw, hh);
-            ctx.strokeStyle = '#202020';
-            ctx.lineWidth = 3;
-            ctx.strokeRect(x, y, tw, hh);
-
-            ctx.fillStyle = '#111111';
-            ctx.font = '900 34px Inter, Arial, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('Nº', x + nw / 2, y + 53);
-            ctx.textAlign = 'left';
-            ctx.fillText('Nome do Hino', x + nw + 24, y + 53);
-            y += hh;
-
-            ctx.font = '600 31px Inter, Arial, sans-serif';
-            for (let i = 0; i < rows; i++) {
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(x, y, tw, rh);
-                ctx.strokeStyle = '#202020';
-                ctx.lineWidth = 2;
-                ctx.strokeRect(x, y, tw, rh);
-                
-                ctx.beginPath();
-                ctx.moveTo(x + nw, y);
-                ctx.lineTo(x + nw, y + rh);
-                ctx.stroke();
-
+            for (let i = 0; i < rows; i++, cy += rh) {
+                rect(x, cy, tw, rh, '#ffffff', '#202020');
+                ctx.beginPath(); ctx.moveTo(x+nw, cy); ctx.lineTo(x+nw, cy+rh); ctx.stroke();
                 if (i < culto.length) {
-                    let hymn = culto[i];
-                    ctx.fillStyle = '#111111';
-                    ctx.textAlign = 'center';
-                    ctx.fillText(String(hymn.id ?? ''), x + nw / 2, y + 58);
-                    
-                    ctx.textAlign = 'left';
-                    let title = String(hymn.title || '').toUpperCase();
-                    let maxW = tw - nw - 48;
-                    if (ctx.measureText(title).width > maxW) {
-                        while (title.length > 4 && ctx.measureText(title + '…').width > maxW) {
-                            title = title.slice(0, -1);
-                        }
-                        title += '…';
-                    }
-                    ctx.fillText(title, x + nw + 24, y + 58);
+                    text(String(culto[i].id??''), x + nw/2, cy + 58, '600 31px Inter', '#111111', 'center');
+                    let tit = String(culto[i].title||'').toUpperCase(), maxW = tw-nw-48;
+                    while(ctx.measureText(tit+'…').width > maxW && tit.length > 4) tit = tit.slice(0,-1);
+                    text(tit === String(culto[i].title||'').toUpperCase() ? tit : tit+'…', x+nw+24, cy+58, '600 31px Inter', '#111111', 'left');
                 }
-                y += rh;
             }
-
-            ctx.fillStyle = '#555555';
-            ctx.font = '600 24px Inter, Arial, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText(`Lista do dia • ${culto.length} louvor${culto.length === 1 ? '' : 'es'}`, w / 2, y + 55);
-
-            previewData = canvas.toDataURL('image/png');
-            document.getElementById('view-preview').classList.remove('hidden');
+            text(`Lista do dia • ${culto.length} louvor${culto.length===1?'':'es'}`, w/2, cy+55, '600 24px Inter', '#555555', 'center');
+            previewData = canvas.toDataURL('image/png'); $('view-preview').classList.remove('hidden');
         };
 
-        window.downloadPreview = function() {
-            if (!previewData) return;
-            let a = document.createElement('a');
-            a.href = previewData;
-            a.download = `lista_louvores_${today()}.png`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-        };
-
-        window.shareWhatsApp = async function() {
-            if (!previewData) return;
-
+        window.downloadPreview = () => { if(!previewData) return; let a = document.createElement('a'); a.href = previewData; a.download = `lista_louvores_${today()}.png`; a.click(); };
+        window.shareWhatsApp = async () => {
+            if(!previewData) return;
             try {
-                let res = await fetch(previewData);
-                let blob = await res.blob();
-                let file = new File([blob], `lista_${today()}.png`, { type: 'image/png' });
-                
-                if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                    await navigator.share({
-                        files: [file],
-                        title: 'Lista de Louvores',
-                        text: `Lista • ${culto.length} itens`
-                    });
-                    return;
-                }
-            } catch (e) {
-                if (e?.name === 'AbortError') return;
-            }
-
-            window.downloadPreview();
-            let text = `🎵 *LISTA DE LOUVORES* 🎵\n${culto.map((h, i) => `${i + 1}. ${h.title.toUpperCase()} (${h.id ?? ''})`).join('\\n')}`;
-            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+                let f = new File([await (await fetch(previewData)).blob()], `lista_${today()}.png`, { type: 'image/png' });
+                if (navigator.canShare && navigator.canShare({ files: [f] })) return await navigator.share({ files: [f], title: 'Lista de Louvores', text: `Lista • ${culto.length} itens` });
+            } catch {}
+            window.downloadPreview(); window.open(`https://wa.me/?text=${encodeURIComponent(`🎵 *LISTA DE LOUVORES*\n${culto.map((h,i)=>`${i+1}. ${h.title.toUpperCase()} (${h.id||''})`).join('\n')}`)}`, '_blank');
         };
 
-        window.closePreview = function() {
-            document.getElementById('view-preview').classList.add('hidden');
-            previewData = null;
-        };
-
-        window.addEventListener('DOMContentLoaded', () => {
-            loadHymns().finally(() => updateCount());
-        });
+        window.addEventListener('DOMContentLoaded', () => loadHymns().finally(() => updateCount()));
     })();
     </script>
 </body>
