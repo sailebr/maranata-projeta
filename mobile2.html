@@ -478,13 +478,36 @@
             let base = hymns;
             
             if (term.length > 0) {
-                base = base.filter(h => {
+                let filtered = base.filter(h => {
                     let titleMatch = norm(h.title).includes(term);
                     let idMatch = norm(String(h.id)).includes(term);
                     return titleMatch || idMatch;
                 });
+                
+                filtered.sort((a, b) => {
+                    let aTitle = norm(a.title);
+                    let bTitle = norm(b.title);
+                    let aId = norm(String(a.id));
+                    let bId = norm(String(b.id));
+                    
+                    let aStarts = aTitle.startsWith(term) || aId.startsWith(term);
+                    let bStarts = bTitle.startsWith(term) || bId.startsWith(term);
+                    
+                    if (aStarts && !bStarts) return -1;
+                    if (!aStarts && bStarts) return 1;
+                    
+                    let aWordStart = aTitle.split(' ').some(w => w.startsWith(term));
+                    let bWordStart = bTitle.split(' ').some(w => w.startsWith(term));
+                    if (aWordStart && !bWordStart) return -1;
+                    if (!aWordStart && bWordStart) return 1;
+
+                    return 0;
+                });
+                
+                renderList(filtered);
+            } else {
+                renderList(sortHymns(base));
             }
-            renderList(sortHymns(base));
         }, 200);
 
         window.viewLyric = function(key) {
