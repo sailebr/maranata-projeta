@@ -480,21 +480,28 @@
             }, 100);
         };
 
+        const stopWords = ['o', 'a', 'e', 'de', 'da', 'do', 'das', 'dos', 'em', 'para', 'com', 'os', 'as', 'no', 'na'];
+
         window.debouncedSearch = debounce(function() {
             let term = norm(document.getElementById('search').value);
-            let base = hymns;
+            let words = term.split(/\s+/).filter(w => w.length > 0);
             
-            if (term) {
-                let searchWords = term.split(/\s+/).filter(w => w.length > 0);
-                if (searchWords.length > 0) {
-                    base = base.filter(h => {
-                        let idx = searchIdx.get(h.key) || '';
-                        return searchWords.every(word => idx.includes(word));
-                    });
-                }
+            if (words.length > 1) {
+                words = words.filter(w => !stopWords.includes(w));
             }
+            
+            if (words.length === 0 || (words.length === 1 && words[0].length < 2)) {
+                renderList(sortHymns(hymns));
+                return;
+            }
+            
+            let base = hymns.filter(h => {
+                let idx = searchIdx.get(h.key) || '';
+                return words.every(word => idx.includes(word));
+            });
+            
             renderList(sortHymns(base));
-        }, 300);
+        }, 200);
 
         window.viewLyric = function(key) {
             let h = hymns.find(h => h.key === key);
