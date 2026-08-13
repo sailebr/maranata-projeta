@@ -374,8 +374,8 @@
             
             searchIdx.clear();
             hymns.forEach(h => {
-                let terms = [h.title, String(h.id), h.lib, ...(h.slides || [])].filter(Boolean).join(' ').toLowerCase();
-                searchIdx.set(h.key, terms);
+                let terms = [h.title, String(h.id), h.lib, ...(h.slides || [])].filter(Boolean).join(' ');
+                searchIdx.set(h.key, norm(terms)); 
             });
 
             document.getElementById('hymn-count').textContent = `${hymns.length} louvores`;
@@ -485,10 +485,13 @@
             let base = hymns;
             
             if (term) {
-                base = base.filter(h => {
-                    let idx = searchIdx.get(h.key);
-                    return idx ? idx.includes(term) : norm(h.title).includes(term) || norm(String(h.id)).includes(term);
-                });
+                let searchWords = term.split(/\s+/).filter(w => w.length > 0);
+                if (searchWords.length > 0) {
+                    base = base.filter(h => {
+                        let idx = searchIdx.get(h.key) || '';
+                        return searchWords.every(word => idx.includes(word));
+                    });
+                }
             }
             renderList(sortHymns(base));
         }, 300);
