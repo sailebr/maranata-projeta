@@ -480,8 +480,8 @@
             if (term.length > 0) {
                 base = base.filter(h => {
                     let titleMatch = norm(h.title).includes(term);
-                    let lyricMatch = h.slides && h.slides.some(s => norm(s).includes(term));
-                    return titleMatch || lyricMatch;
+                    let idMatch = norm(String(h.id)).includes(term);
+                    return titleMatch || idMatch;
                 });
             }
             renderList(sortHymns(base));
