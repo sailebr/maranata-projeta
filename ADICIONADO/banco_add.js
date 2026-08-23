@@ -560,5 +560,32 @@ const bancoAdd = [
     ],
     "pasta": "adicional",
     "formato": "txt"
+  },
+  {
+    "id": "040",
+    "titulo": "DEITADA NA RELVA",
+    "qtd_slides": 4,
+    "isTextual": true,
+    "slidesText": [
+      "#DEITADA NA RELVA#\n\nDeitada na relva uma feliz ovelha\nJunto ao pastor está a descansar,\nNas águas tranquilas sacia sua sede,\nDa relva bem verde pode se alimentar.",
+      "(CORO)\nOvelha, jamais deixe este aprisco,\nTens o Bom Pastor para de ti cuidar,\nNo mundo lá fora há tristeza e guerra,\nJesus é a alegria, verdade e paz.",
+      "E quando as trevas caem sobre o mundo,\nO tentador vem disposto a tragar,\nJesus em seus braços, ovelha, te acolhe\nPara que tu possas a vida herdar.",
+      "(CORO)\nOvelha, jamais deixe este aprisco,\nTens o Bom Pastor para de ti cuidar,\nNo mundo lá fora há tristeza e guerra,\nJesus é a alegria, verdade e paz."
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "041",
+    "titulo": "DO PÃO DO CÉU",
+    "qtd_slides": 3,
+    "isTextual": true,
+    "slidesText": [
+      "#DO PÃO DO CÉU#\n\nDO PÃO DO CÉU ME NUTRIREI,\nDA FONTE ETERNA BEBEREI;\n“E QUEM BEBER”,\nNOS DIZ JESUS,\n“JAMAIS DE SEDE SOFRERÁ.”",
+      "(BIS)\nNÃO MAIS SEDE?\nQUE DIZEIS?\nNÃO MAIS SEDE\nASSIM SERÁS!",
+      "“E QUEM BEBER,”\nNOS DIZ JESUS\n“JAMAIS DE SEDE SOFRERÁ.”\nSEDE NÃO TERÁ!"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
   }
 ];
