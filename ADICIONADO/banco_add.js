@@ -587,5 +587,32 @@ const bancoAdd = [
     ],
     "pasta": "adicional",
     "formato": "txt"
+  },
+  {
+    "id": "042",
+    "titulo": "DEUS ESCOLHEU TE AMAR",
+    "qtd_slides": 4,
+    "isTextual": true,
+    "slidesText": [
+      "#DEUS ESCOLHEU TE AMAR#\n\nDeus escolheu te amar\nE está bem perto de você\nMais perto que o próprio ar,\nEle tem algo a mover\nQuando os sonhos não se realizam,\nQuando a realidade é tristeza e vazio,\nSaiba que Ele tem o melhor,\nEle te ama.",
+      "(CORO)\nUma solução permanente Ele te dará.\nO Seu amor dura pra sempre.\nCreia N´Ele, é vitória certa pra você.\nEntão olhe pra Jesus,\nEle escolheu te amar.",
+      "Quando os sonhos não se realizam,\nQuando a realidade é tristeza e vazio,\nSaiba que Ele tem o melhor.\nEle te ama.",
+      "Quando os sonhos não se realizam,\nQuando a realidade é tristeza e vazio,\nSaiba que Ele tem o melhor.\nEle te ama.\n\\Ele te ama."
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "043",
+    "titulo": "JESUS CURA E SALVA",
+    "qtd_slides": 3,
+    "isTextual": true,
+    "slidesText": [
+      "#JESUS CURA E SALVA#\n\nJesus cura e salva\nJesus é o meu salvador\nJesus é meu amigo\nE ele é o meu Redentor",
+      "Quando estou doente, cura ele dá\nQuando estou triste, a paz vem reinar\nQuando estou doente, cura ele dá\nQuando estou triste, a paz vem reinar",
+      "Jesus é força e esperança\nJesus é o Príncipe da Paz\nJesus é força e esperança\nJesus é o Príncipe da Paz"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
   }
 ];
