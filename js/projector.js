@@ -50,13 +50,12 @@ function getCurrentDisplayHTML() {
 }
 
 async function updateLocalPreview() { 
-    if (AppState.isFrozen) return; 
     let pc = document.getElementById('preview-slide-content'); if(!pc) return; 
     let nh = applyDim(getCurrentDisplayHTML()); 
     if (nh !== AppState.lastConsoleHtml) { pc.innerHTML = nh; AppState.lastConsoleHtml = nh; } 
     void pc.offsetHeight; 
-    if (AppState.currentProjectedType === 'biblia' && !AppState.isBlank && !AppState.isFrozen) { const c = pc.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); } 
-    if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.isTextual && !AppState.isBlank && !AppState.isFrozen) { 
+    if (AppState.currentProjectedType === 'biblia' && !AppState.isBlank) { const c = pc.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); } 
+    if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.isTextual && !AppState.isBlank) { 
         const wrapper = pc.querySelector('.preview-textual'); 
         const content = pc.querySelector('.textual-content'); 
         const title = pc.querySelector('.textual-title'); 
@@ -68,12 +67,19 @@ async function updateLocalPreview() {
 }
 window.addEventListener('resize', updateLocalPreview);
 
-function updateStatusBadge() { let b = document.getElementById('status-badge'); if(!b) return; let a = []; if(AppState.isFrozen) a.push('❄️ CONGELADO'); if(AppState.isBlank) a.push('⬛ TELA PRETA'); if(AppState.dimActive) a.push(`🌙 ESCURECIDO ${Math.round(AppState.dimOpacity*100)}%`); if(AppState.currentProjectedType === 'gallery') a.push('🖼️ GALERIA'); if(AppState.showClock) a.push('⏰ RELÓGIO ATIVO'); if(AppState.countdownTarget) a.push('⏳ CONTAGEM'); b.style.display = a.length ? 'block' : 'none'; b.innerHTML = a.join(' | '); }
+function updateStatusBadge() { let b = document.getElementById('status-badge'); if(!b) return; let a = []; if(AppState.isFrozen) a.push('❄️ CONGELADO (Livre)'); if(AppState.isBlank) a.push('⬛ TELA PRETA'); if(AppState.dimActive) a.push(`🌙 ESCURECIDO ${Math.round(AppState.dimOpacity*100)}%`); if(AppState.currentProjectedType === 'gallery') a.push('🖼️ GALERIA'); if(AppState.showClock) a.push('⏰ RELÓGIO ATIVO'); if(AppState.countdownTarget) a.push('⏳ CONTAGEM'); b.style.display = a.length ? 'block' : 'none'; b.innerHTML = a.join(' | '); }
 
 async function sendStateToProjector(force) { 
-    if(!AppState.broadcastChannel || (AppState.isFrozen && !force)) return; 
+    if(!AppState.broadcastChannel) return; 
     
-    let nh = applyDim(getCurrentDisplayHTML()); 
+    let nh, mediaUrlToSend;
+    if (AppState.isFrozen && AppState.frozenState) {
+        nh = AppState.frozenState.html;
+        mediaUrlToSend = AppState.frozenState.mediaURL;
+    } else {
+        nh = applyDim(getCurrentDisplayHTML());
+        mediaUrlToSend = (!AppState.isBlank && AppState.currentProjectedType === 'gallery' && AppState.activeMediaURL) ? AppState.activeMediaURL : null;
+    }
     
     let countdownData = { active: false, text: '' };
     if (AppState.countdownTarget) {
@@ -84,8 +90,6 @@ async function sendStateToProjector(force) {
             countdownData.text = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
         }
     }
-
-    let mediaUrlToSend = (AppState.currentProjectedType === 'gallery' && AppState.activeMediaURL) ? AppState.activeMediaURL : null;
 
     if (nh !== AppState.lastSentHtml || mediaUrlToSend !== AppState.lastSentMedia || force || countdownData.active || AppState.showClock) { 
         AppState.lastSentHtml = nh; 
@@ -101,7 +105,7 @@ async function sendStateToProjector(force) {
     } 
 }
 
-async function projectSlide() { if (!AppState.isFrozen) { await updateLocalPreview(); await sendStateToProjector(); } }
+async function projectSlide() { await updateLocalPreview(); await sendStateToProjector(); }
 function showDefaultMessage() { if(!AppState.currentHymn && !AppState.isBlank && AppState.currentProjectedType !== 'biblia' && AppState.currentProjectedType !== 'gallery') updateLocalPreview(); }
 
 function initBroadcastChannel() { 
@@ -171,27 +175,78 @@ function initBroadcastChannel() {
     }; 
 }
 
-async function launchProjectorWindow() { if (AppState.projectorWindow && !AppState.projectorWindow.closed) { AppState.projectorWindow.focus(); return; } let u = location.href.split('#')[0].split('?')[0] + '#projetor', l = 0, t = 0, w = 1280, h = 720, si = ""; try { if ('getScreenDetails' in window) { const s = await window.getScreenDetails(); const sc = s.screens.find(s => !s.isPrimary); if (sc) { l = sc.availLeft; t = sc.availTop; w = sc.width; h = sc.height; si = `(Tela 2: ${w}x${h})`; showToast(`Projeção enviada para a segunda tela (${w}x${h})`); } else { const p = s.screens.find(s => s.isPrimary); if (p) { l = p.availLeft + p.availWidth; t = p.availWidth; w = p.availWidth; h = p.availHeight; } si = "(Apenas uma tela)"; showToast("Apenas uma tela detectada. Arraste a janela para o projetor."); } } else throw new Error("API não suportada"); } catch (e) { let pW = window.screen.availWidth, pH = window.screen.availHeight, pL = window.screen.availLeft || 0; l = pL < 0 ? pL - pW : pL + pW; t = window.screen.availTop || 0; w = pW; h = pH; si = "(Fallback manual)"; showToast("Detecção automática falhou. Janela enviada para posição presumida."); } let ah = Math.round(w * 9 / 16); if (ah > h) { w = Math.round(h * 16 / 9); ah = h; } else h = ah; AppState.projectorWindow = window.open(u, "MaranataProjetor", `left=${l},top=${t},width=${w},height=${h},menubar=no,toolbar=no,resizable=yes`); if (!AppState.projectorWindow) { alert("Pop-up bloqueado! Permita pop-ups e tente novamente."); return; } document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-green-500"; document.getElementById('projector-status-text').innerText = "Conectado " + si; if (window.projHeartbeat) clearInterval(window.projHeartbeat); window.projHeartbeat = setInterval(() => { if (AppState.projectorWindow && !AppState.projectorWindow.closed && AppState.broadcastChannel) sendStateToProjector(true); else if (AppState.projectorWindow && AppState.projectorWindow.closed) { clearInterval(window.projHeartbeat); document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-slate-600"; document.getElementById('projector-status-text').innerText = "Desconectado"; if (window.clockInterval) clearInterval(window.clockInterval); } }, 2000); AppState.projectorWindow.addEventListener('beforeunload', () => { if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({type:'projector-closed'}); }); AppState.projectorWindow.addEventListener('load', () => sendStateToProjector(true)); AppState.projectorWindow.addEventListener('focus', () => sendStateToProjector(true)); }
+async function launchProjectorWindow() { 
+    if (AppState.projectorWindow && !AppState.projectorWindow.closed) { AppState.projectorWindow.focus(); return; } 
+    let u = location.href.split('#')[0].split('?')[0] + '#projetor', l = 0, t = 0, w = 1280, h = 720, si = ""; 
+    try { 
+        if ('getScreenDetails' in window) { 
+            const s = await window.getScreenDetails(); 
+            const sc = s.screens.find(s => !s.isPrimary); 
+            if (sc) { l = sc.availLeft; t = sc.availTop; w = sc.width; h = sc.height; si = `(Tela 2: ${w}x${h})`; showToast(`Projeção enviada para a segunda tela (${w}x${h})`); } 
+            else { 
+                const p = s.screens.find(s => s.isPrimary); 
+                if (p) { l = p.availLeft + p.availWidth; t = p.availTop; w = p.availWidth; h = p.availHeight; } 
+                si = "(Apenas uma tela)"; 
+                showToast("Apenas uma tela detectada. Arraste a janela para o projetor."); 
+            } 
+        } else throw new Error("API não suportada"); 
+    } catch (e) { 
+        let pW = window.screen.availWidth, pH = window.screen.availHeight, pL = window.screen.availLeft || 0; 
+        l = pL < 0 ? pL - pW : pL + pW; 
+        t = window.screen.availTop || 0; 
+        w = pW; h = pH; 
+        si = "(Fallback manual)"; 
+        showToast("Detecção automática falhou. Janela enviada para posição presumida."); 
+    } 
+    let ah = Math.round(w * 9 / 16); 
+    if (ah > h) { w = Math.round(h * 16 / 9); ah = h; } else h = ah; 
+    AppState.projectorWindow = window.open(u, "MaranataProjetor", `left=${l},top=${t},width=${w},height=${h},menubar=no,toolbar=no,resizable=yes`); 
+    if (!AppState.projectorWindow) { alert("Pop-up bloqueado! Permita pop-ups e tente novamente."); return; } 
+    document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-green-500"; 
+    document.getElementById('projector-status-text').innerText = "Conectado " + si; 
+    if (window.projHeartbeat) clearInterval(window.projHeartbeat); 
+    window.projHeartbeat = setInterval(() => { 
+        if (AppState.projectorWindow && !AppState.projectorWindow.closed && AppState.broadcastChannel) {
+            sendStateToProjector(true); 
+        } else if (AppState.projectorWindow && AppState.projectorWindow.closed) { 
+            clearInterval(window.projHeartbeat); 
+            document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-slate-600"; 
+            document.getElementById('projector-status-text').innerText = "Desconectado"; 
+            if (window.clockInterval) clearInterval(window.clockInterval); 
+        } 
+    }, 2000); 
+    AppState.projectorWindow.addEventListener('beforeunload', () => { if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({type:'projector-closed'}); }); 
+    AppState.projectorWindow.addEventListener('load', () => sendStateToProjector(true)); 
+    AppState.projectorWindow.addEventListener('focus', () => sendStateToProjector(true)); 
+}
+
 function startProjectorMode() { initBroadcastChannel(); setTimeout(()=>{ AppState.broadcastChannel.postMessage({type:'requestState'}); },100); setTimeout(()=>{ if(AppState.broadcastChannel) AppState.broadcastChannel.postMessage({type:'projector-ready'}); },500); }
-function toggleBlank() { if(AppState.isFrozen){ showToast("Ação Bloqueada: a tela está congelada."); return; } AppState.isBlank=!AppState.isBlank; projectSlide(); updateButtonsUI(); }
+function toggleBlank() { AppState.isBlank=!AppState.isBlank; projectSlide(); updateButtonsUI(); }
+
 async function toggleFreeze() { 
     if (!AppState.isFrozen && !AppState.currentHymn && AppState.currentProjectedType !== 'biblia' && AppState.currentProjectedType !== 'gallery' && !AppState.isBlank) { showToast("Nada para congelar"); return; } 
     AppState.isFrozen = !AppState.isFrozen; 
     if(AppState.isFrozen){ 
-        AppState.frozenState = {html: getCurrentDisplayHTML()}; 
+        AppState.frozenState = { 
+            html: applyDim(getCurrentDisplayHTML()), 
+            mediaURL: (!AppState.isBlank && AppState.currentProjectedType === 'gallery' && AppState.activeMediaURL) ? AppState.activeMediaURL : null 
+        }; 
         await updateLocalPreview(); 
-        showToast("Tela congelada"); 
+        showToast("Tela congelada (Operador livre)"); 
         if (AppState.currentProjectedType === 'gallery') {
             sendMediaCommand('pause');
         }
+        sendStateToProjector(true);
     } else { 
         AppState.frozenState = null; 
         await updateLocalPreview(); 
         await sendStateToProjector(true); 
         showToast("Descongelado"); 
     } 
-    updateButtonsUI(); updateStatusBadge(); 
+    updateButtonsUI(); 
+    updateStatusBadge(); 
 }
-function toggleClock() { if(AppState.isFrozen){ showToast("Ação Bloqueada: a tela está congelada."); return; } AppState.showClock = !AppState.showClock; updateButtonsUI(); updateStatusBadge(); sendStateToProjector(true); }
+
+function toggleClock() { AppState.showClock = !AppState.showClock; updateButtonsUI(); updateStatusBadge(); sendStateToProjector(true); }
 function updateButtonsUI() { let b = document.getElementById('btn-blank'); b.innerHTML = `<i class="fa-regular fa-eye-slash mr-2"></i> ${AppState.isBlank ? "Restaurar" : "Tela Preta"}`; let c = document.getElementById('btn-clock'); if(AppState.showClock) { c.classList.add('bg-red-700','text-white'); c.classList.remove('bg-slate-800','text-emerald-400'); } else { c.classList.remove('bg-red-700','text-white'); c.classList.add('bg-slate-800','text-emerald-400'); } let f = document.getElementById('btn-freeze'); if(AppState.isFrozen) { f.classList.add('btn-freeze-active'); f.innerHTML = `<i class="fa-solid fa-lock mr-2"></i> DESCONGELAR`; } else { f.classList.remove('btn-freeze-active'); f.innerHTML = `<i class="fa-solid fa-snowflake mr-2"></i> Congelar`; } let d = document.getElementById('btn-dim'); if(AppState.dimActive) { d.classList.add('bg-amber-700','text-white'); d.classList.remove('bg-slate-700','text-slate-300'); d.innerText = 'Desativar'; } else { d.classList.remove('bg-amber-700','text-white'); d.classList.add('bg-slate-700','text-slate-300'); d.innerText = 'Ativar'; } }
-function projectLema() { if (AppState.isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; } document.activeElement?.blur(); AppState.currentProjectedType = 'gallery'; AppState.activeMediaURL = toAbsoluteURL('LEMA.PNG'); AppState.activeGalleryImageId = 'lema_static'; AppState.isBlank = false; document.getElementById('active-hymn-title').innerText = "LEMA"; addToHistory({type:'gallery', id:'lema', title:'LEMA'}); updateLocalPreview(); sendStateToProjector(); updateButtonsUI(); }
+function projectLema() { AppState.currentProjectedType = 'gallery'; AppState.activeMediaURL = toAbsoluteURL('LEMA.PNG'); AppState.activeGalleryImageId = 'lema_static'; AppState.isBlank = false; document.getElementById('active-hymn-title').innerText = "LEMA"; addToHistory({type:'gallery', id:'lema', title:'LEMA'}); updateLocalPreview(); sendStateToProjector(); updateButtonsUI(); }
