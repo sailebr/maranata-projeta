@@ -20,6 +20,7 @@ function renderBibleBookList(){
     let b = getSelectedBible();
     if (!b) { showToast("Versão da Bíblia não disponível"); return; }
     let v=document.getElementById('verses-list');
+    if(!v) return;
     v.innerHTML='';
     let g=document.createElement('div');
     g.className="grid grid-cols-3 gap-1 p-1";
@@ -37,23 +38,43 @@ function renderBibleBookList(){
             let fs=document.getElementById('bible-fast-search');
             fs.value=bk.name+' ';
             fs.focus();
-            fs.setSelectionRange(fs.value.length,fs.value.length)
+            fs.setSelectionRange(fs.value.length,fs.value.length);
         };
-        g.appendChild(btn)
+        g.appendChild(btn);
     });
-    v.appendChild(g)
+    v.appendChild(g);
 }
 
-function handleBookSelectChange(){loadChapters();let b=getSelectedBible();if(!b)return;let bi=document.getElementById('bible-book').value;if(bi!==''){let fs=document.getElementById('bible-fast-search');fs.value=b[bi].name+' ';fs.focus();fs.setSelectionRange(fs.value.length,fs.value.length)}}
+function handleBookSelectChange(){
+    loadChapters();
+    let b=getSelectedBible();
+    if(!b)return;
+    let bi=document.getElementById('bible-book').value;
+    if(bi!==''){
+        let fs=document.getElementById('bible-fast-search');
+        fs.value=b[bi].name+' ';
+        fs.focus();
+        fs.setSelectionRange(fs.value.length,fs.value.length);
+    }
+}
 
 function loadChapters(){
     let b = getSelectedBible();
     if (!b) { showToast("Versão da Bíblia não disponível"); return; }
-    let bi=document.getElementById('bible-book').value,cs=document.getElementById('bible-chapter');
-    cs.innerHTML='<option value="">Capítulo</option>';document.getElementById('bible-verse-select').innerHTML='<option value="">Ir Para</option>';document.getElementById('label-chapter').innerText='Capítulo';document.getElementById('label-verse').innerText='Versículo';
-    if(bi===''){renderBibleBookList();return}
-    let bk=b[bi];if(!bk||!bk.chapters)return;
-    for(let i=0;i<bk.chapters.length;i++){let o=document.createElement('option');o.value=i;o.innerText=`Capítulo ${i+1}`;cs.appendChild(o)}
+    let bi=document.getElementById('bible-book').value, cs=document.getElementById('bible-chapter');
+    cs.innerHTML='<option value="">Capítulo</option>';
+    document.getElementById('bible-verse-select').innerHTML='<option value="">Ir Para</option>';
+    document.getElementById('label-chapter').innerText='Capítulo';
+    document.getElementById('label-verse').innerText='Versículo';
+    if(bi===''){ renderBibleBookList(); return; }
+    let bk=b[bi];
+    if(!bk||!bk.chapters) return;
+    for(let i=0;i<bk.chapters.length;i++){
+        let o=document.createElement('option');
+        o.value=i;
+        o.innerText=`Capítulo ${i+1}`;
+        cs.appendChild(o);
+    }
     document.getElementById('label-chapter').innerText=`Capítulo (1-${bk.chapters.length})`;
     document.getElementById('verses-list').innerHTML='<div class="text-slate-600 text-center text-[9px] py-2">Selecione um capítulo</div>';
 }
@@ -61,38 +82,84 @@ function loadChapters(){
 function loadVerses(){
     let b = getSelectedBible();
     if (!b) { showToast("Versão da Bíblia não disponível"); return; }
-    let bi=document.getElementById('bible-book').value,ci=document.getElementById('bible-chapter').value;
-    if(bi===''||ci==='')return;
-    let bk=b[bi];if(!bk||!bk.chapters||!bk.chapters[ci]){showToast("Capítulo não encontrado");return}
-    let v=bk.chapters[ci],vd=document.getElementById('verses-list');vd.innerHTML='';
-    let vs=document.getElementById('bible-verse-select');vs.innerHTML='<option value="">Ir Para</option>';
+    let bi=document.getElementById('bible-book').value, ci=document.getElementById('bible-chapter').value;
+    if(bi===''||ci==='') return;
+    let bk=b[bi];
+    if(!bk||!bk.chapters||!bk.chapters[ci]){ showToast("Capítulo não encontrado"); return; }
+    let v=bk.chapters[ci], vd=document.getElementById('verses-list');
+    vd.innerHTML='';
+    let vs=document.getElementById('bible-verse-select');
+    vs.innerHTML='<option value="">Ir Para</option>';
     v.forEach((t,i)=>{
-        let o=document.createElement('option');o.value=i+1;o.innerText=`Versículo ${i+1}`;vs.appendChild(o);
-        let d=document.createElement('div');d.id=`verse-${i+1}`;d.className="verse-item hover:bg-indigo-900/20 cursor-pointer border border-transparent hover:border-indigo-500/30 transition-colors";
+        let o=document.createElement('option');
+        o.value=i+1;
+        o.innerText=`Versículo ${i+1}`;
+        vs.appendChild(o);
+        let d=document.createElement('div');
+        d.id=`verse-${i+1}`;
+        d.className="verse-item hover:bg-indigo-900/20 cursor-pointer border border-transparent hover:border-indigo-500/30 transition-colors";
         d.innerHTML=`<div class="verse-header"><span class="verse-number">${i+1}</span><button class="verse-add-btn hover:text-emerald-300" onclick="addBibleVerseToSetlist(${bi},${ci},${i});event.stopPropagation();" title="Adicionar à fila" tabindex="-1"><i class="fa-solid fa-plus text-sm"></i></button></div><div class="verse-text">${escapeHtml(t)}</div>`;
-        d.onclick=(e)=>{if(e.target.closest('button'))return;selectBibleVerse(parseInt(bi),parseInt(ci),i);AppState.currentBibleState={book:parseInt(bi),chapter:parseInt(ci),verse:i}};
-        d.ondblclick=(e)=>{if(e.target.closest('button'))return;AppState.isBlank=false;projectBibleVerse(parseInt(bi),parseInt(ci),i);addBibleVerseToSetlist(parseInt(bi),parseInt(ci),i)};
-        vd.appendChild(d)
+        d.onclick=(e)=>{
+            if(e.target.closest('button')) return;
+            selectBibleVerse(parseInt(bi),parseInt(ci),i);
+            AppState.currentBibleState={book:parseInt(bi),chapter:parseInt(ci),verse:i};
+        };
+        d.ondblclick=(e)=>{
+            if(e.target.closest('button')) return;
+            AppState.isBlank=false;
+            projectBibleVerse(parseInt(bi),parseInt(ci),i);
+            addBibleVerseToSetlist(parseInt(bi),parseInt(ci),i);
+        };
+        vd.appendChild(d);
     });
     document.getElementById('label-verse').innerText=`Versículo (1-${v.length})`;
 }
 
-function selectBibleVerse(bi,ci,vi){if(AppState.currentProjectedType!=='biblia')document.querySelectorAll('#verses-list > div').forEach(el=>{el.classList.remove('bg-indigo-900/60','border-indigo-500');el.classList.add('border-transparent')});let el=document.getElementById(`verse-${vi+1}`);if(el){document.querySelectorAll('#verses-list > div').forEach(el=>{el.classList.remove('bg-indigo-900/60','border-indigo-500');el.classList.add('border-transparent')});el.classList.remove('border-transparent');el.classList.add('bg-indigo-900/60','border-indigo-500');el.scrollIntoView({behavior:'smooth',block:'nearest'})}}
+function selectBibleVerse(bi,ci,vi){
+    if(AppState.currentProjectedType!=='biblia') {
+        document.querySelectorAll('#verses-list > div').forEach(el=>{
+            el.classList.remove('bg-indigo-900/60','border-indigo-500');
+            el.classList.add('border-transparent');
+        });
+    }
+    let el=document.getElementById(`verse-${vi+1}`);
+    if(el){
+        document.querySelectorAll('#verses-list > div').forEach(el=>{
+            el.classList.remove('bg-indigo-900/60','border-indigo-500');
+            el.classList.add('border-transparent');
+        });
+        el.classList.remove('border-transparent');
+        el.classList.add('bg-indigo-900/60','border-indigo-500');
+        el.scrollIntoView({behavior:'smooth',block:'nearest'});
+    }
+}
 
-function addBibleVerseToSetlist(bi,ci,vi){let bin=parseInt(bi),cin=parseInt(ci),vin=parseInt(vi),b=getSelectedBible();if(!b)return;let bk=b[bin],r=`${bk.name} ${cin+1}:${vin+1}`,v=document.getElementById('bible-version').value;if(!AppState.setlist.some(i=>i.type==='bible'&&i.bookIndex===bin&&i.chapterIndex===cin&&i.verseIndex===vin&&i.version===v)){AppState.setlist.push({type:'bible',id:r,title:r,bookIndex:bin,chapterIndex:cin,verseIndex:vin,version:v,text:bk.chapters[cin][vin],reference:r});saveSetlist();renderSetlist();showToast(`"${r}" na fila`)}else showToast("Já está na fila")}
+function addBibleVerseToSetlist(bi,ci,vi){
+    let bin=parseInt(bi),cin=parseInt(ci),vin=parseInt(vi),b=getSelectedBible();
+    if(!b) return;
+    let bk=b[bin], r=`${bk.name} ${cin+1}:${vin+1}`, v=document.getElementById('bible-version').value;
+    if(!AppState.setlist.some(i=>i.type==='bible'&&i.bookIndex===bin&&i.chapterIndex===cin&&i.verseIndex===vin&&i.version===v)){
+        AppState.setlist.push({type:'bible',id:r,title:r,bookIndex:bin,chapterIndex:cin,verseIndex:vin,version:v,text:bk.chapters[cin][vin],reference:r});
+        saveSetlist();
+        renderSetlist();
+        showToast(`"${r}" na fila`);
+    } else {
+        showToast("Já está na fila");
+    }
+}
 
 function projectBibleVerse(bi,ci,vi,v){
     let bin=parseInt(bi),cin=parseInt(ci),vin=parseInt(vi);
-    if(v)document.getElementById('bible-version').value=v;
+    if(v) document.getElementById('bible-version').value=v;
     AppState.isBlank=false;
     AppState.currentProjectedType='biblia';
     AppState.currentBibleState={book:bin,chapter:cin,verse:vin};
     selectBibleVerse(bin,cin,vin);
     let b=getSelectedBible();
-    if(!b){showToast("Versão da Bíblia não disponível");return;}
+    if(!b){ showToast("Versão da Bíblia não disponível"); return; }
     let bk=b[bin];
-    if(!bk||!bk.chapters||!bk.chapters[cin]||!bk.chapters[cin][vin]){showToast("Versículo não encontrado.");return}
-    let t=bk.chapters[cin][vin],r=`${bk.name} ${cin+1}:${vin+1} (${document.getElementById('bible-version').value})`;
+    if(!bk||!bk.chapters||!bk.chapters[cin]||!bk.chapters[cin][vin]){ showToast("Versículo não encontrado."); return; }
+    let t=bk.chapters[cin][vin], r=`${bk.name} ${cin+1}:${vin+1} (${document.getElementById('bible-version').value})`;
     addToHistory({type:'bible',id:r,title:r,bookIndex:bin,chapterIndex:cin,verseIndex:vin,version:document.getElementById('bible-version').value});
     document.getElementById('active-hymn-title').innerText=r;
     AppState.activeBibleVerseHtml=gerarHtmlVersiculo(t,r);
@@ -102,67 +169,181 @@ function projectBibleVerse(bi,ci,vi,v){
     atualizarDestaqueSetlist(`${bk.name} ${cin+1}:${vin+1}`);
 }
 
-function gerarHtmlVersiculo(t,r){return`<div class="preview-bible w-full h-full flex flex-col items-center justify-center p-6"><div class="verse-text-projector" style="text-align:center;">${escapeHtml(t)}</div><div class="verse-ref-projector" style="text-align:center;">${r}</div></div>`}
+function gerarHtmlVersiculo(t,r){
+    return`<div class="preview-bible w-full h-full flex flex-col items-center justify-center p-6"><div class="verse-text-projector" style="text-align:center;">${escapeHtml(t)}</div><div class="verse-ref-projector" style="text-align:center;">${r}</div></div>`;
+}
 
 function handleFastBibleSearch(){
     let b = getSelectedBible();
-    if (!b) { showToast("Versão da Bíblia não disponível"); return; }
-    let val = document.getElementById('bible-fast-search').value.trim().replace(/[\s:.-]+$/, '');
-    if(!val) return;
+    if (!b) return;
+    let inputEl = document.getElementById('bible-fast-search');
+    if (!inputEl) return;
+    let raw = inputEl.value.trim();
     
-    let bookQuery = val;
-    let chap = null, verse = null;
-    
-    let m = val.match(/^(.*?)(\d+)(?:[\s:.-]+(\d+))?$/);
-    if (m) {
-        let possibleBook = m[1].trim();
-        if (possibleBook) {
-            bookQuery = possibleBook;
-            chap = parseInt(m[2]);
-            if (m[3]) verse = parseInt(m[3]);
-        }
+    if(!raw){
+        document.getElementById('bible-book').value = '';
+        loadChapters();
+        return;
     }
-    
-    if (!bookQuery) return;
-    
-    let bqn = normalizeForSearch(bookQuery).replace(/\s/g, "");
-    let bql = bookQuery.toLowerCase().replace(/\s/g, "");
-    
+
+    // Extrai livro e números (suporta formatos: "Jo 3 16", "João 3:16", "1 Jo 2", "Sl 23")
+    let match = raw.match(/^([1-3]?\s*[\p{L}]+(?:\s+[\p{L}]+)?)\s*(\d+)?(?:[\s:.,-]+(\d+))?/u);
+    let bookPart = '', chapNum = null, verseNum = null;
+
+    if (match) {
+        bookPart = (match[1] || '').trim();
+        if (match[2]) chapNum = parseInt(match[2], 10);
+        if (match[3]) verseNum = parseInt(match[3], 10);
+    } else {
+        bookPart = raw.replace(/\d+.*$/, '').trim();
+    }
+
+    if (!bookPart) return;
+
+    let bqn = normalizeForSearch(bookPart).replace(/\s/g, "");
+    let bql = bookPart.toLowerCase().replace(/\s/g, "");
+
     let idx = BIBLE_ABBREV_MAP[bql];
     if(idx === undefined) idx = BIBLE_ABBREV_MAP[bqn];
     if(idx === undefined && bqn.length > 0) idx = b.findIndex(bk => normalizeForSearch(bk.name).replace(/\s/g, "") === bqn);
     if(idx === undefined && bqn.length >= 2) idx = b.findIndex(bk => normalizeForSearch(bk.name).replace(/\s/g, "").startsWith(bqn));
     if(idx === undefined && bqn.length >= 3) idx = b.findIndex(bk => normalizeForSearch(bk.name).replace(/\s/g, "").includes(bqn));
-    
+
     if(idx !== -1 && idx !== undefined){
-        if(String(document.getElementById('bible-book').value) !== String(idx)){
-            document.getElementById('bible-book').value = idx;
+        let bookSelect = document.getElementById('bible-book');
+        if(String(bookSelect.value) !== String(idx)){
+            bookSelect.value = idx;
             loadChapters();
         }
-        if(chap !== null && chap > 0){
-            let cI = chap - 1;
-            if(cI < b[idx].chapters.length){
-                if(String(document.getElementById('bible-chapter').value) !== String(cI)){
-                    document.getElementById('bible-chapter').value = cI;
+
+        if(chapNum !== null && chapNum > 0){
+            let cIdx = chapNum - 1;
+            let bkObj = b[idx];
+            if(bkObj && bkObj.chapters && cIdx < bkObj.chapters.length){
+                let chapSelect = document.getElementById('bible-chapter');
+                if(String(chapSelect.value) !== String(cIdx)){
+                    chapSelect.value = cIdx;
                     loadVerses();
                 }
-                if(verse && verse > 0){
-                    let vI = verse - 1;
-                    if(vI < b[idx].chapters[cI].length){
-                        document.getElementById('bible-verse-select').value = verse;
-                        setTimeout(()=>selectBibleVerse(idx, cI, vI), 100);
+
+                if(verseNum !== null && verseNum > 0){
+                    let vIdx = verseNum - 1;
+                    if(bkObj.chapters[cIdx] && vIdx < bkObj.chapters[cIdx].length){
+                        document.getElementById('bible-verse-select').value = verseNum;
+                        selectBibleVerse(idx, cIdx, vIdx);
                     }
                 }
-            } else {
-                showToast(`Capítulo ${chap} não existe em ${b[idx].name}`);
             }
         }
     }
 }
-const handleFastBibleSearchDebounced = debounce(handleFastBibleSearch, 200);
 
-function handleBibleEnter(e){if(e.key==='Enter'){e.preventDefault();document.getElementById('bible-fast-search').blur();let b=document.getElementById('bible-book').value,c=document.getElementById('bible-chapter').value,v=document.getElementById('bible-verse-select').value;if(b!==''&&c!==''&&v!=='')addBibleVerseToSetlist(b,c,parseInt(v)-1);else showToast("Termine a referência")}}
-function handleVersionChange(){let v=document.getElementById('bible-version').value;localStorage.setItem('bible_version',v);let bi=AppState.currentBibleState?AppState.currentBibleState.book:document.getElementById('bible-book').value,ci=AppState.currentBibleState?AppState.currentBibleState.chapter:document.getElementById('bible-chapter').value,vsv=document.getElementById('bible-verse-select').value,vi=AppState.currentBibleState?AppState.currentBibleState.verse:(vsv?parseInt(vsv)-1:null);if(bi!==""){document.getElementById('bible-book').value=bi;loadChapters();if(ci!==""&&ci!==null){document.getElementById('bible-chapter').value=ci;loadVerses();if(vi!==null&&vi>=0){document.getElementById('bible-verse-select').value=vi+1;selectBibleVerse(parseInt(bi),parseInt(ci),vi);if(AppState.currentBibleState)projectBibleVerse(parseInt(bi),parseInt(ci),vi,v)}}}else renderBibleBookList()}
-function scrollToVerse(){let v=document.getElementById('bible-verse-select').value;if(v){let el=document.getElementById(`verse-${v}`);if(el)el.scrollIntoView({behavior:'smooth',block:'center'})}}
-function loadSavedBibleVersion(){let s=localStorage.getItem('bible_version');if(s&&['ARC','ARA','NVI'].includes(s))document.getElementById('bible-version').value=s}
-function navBible(d){if(!AppState.currentBibleState)return;let b=getSelectedBible();if(!b)return;let bk=b[AppState.currentBibleState.book],c=bk.chapters[AppState.currentBibleState.chapter],nv=AppState.currentBibleState.verse+d;if(nv<0){let pc=AppState.currentBibleState.chapter-1;if(pc>=0&&bk.chapters[pc].length){AppState.currentBibleState.chapter=pc;AppState.currentBibleState.verse=bk.chapters[pc].length-1;document.getElementById('bible-chapter').value=pc;loadVerses();if(!AppState.isBlank)projectBibleVerse(AppState.currentBibleState.book,pc,AppState.currentBibleState.verse);else{selectBibleVerse(AppState.currentBibleState.book,pc,AppState.currentBibleState.verse);let t=bk.chapters[pc][AppState.currentBibleState.verse],r=`${bk.name} ${pc+1}:${AppState.currentBibleState.verse+1} (${document.getElementById('bible-version').value})`;AppState.activeBibleVerseHtml=gerarHtmlVersiculo(t,r);updateLocalPreview()}showToast(`Capítulo ${pc+1}`)}else showToast("Início do livro")}else if(nv>=c.length){let nc=AppState.currentBibleState.chapter+1;if(nc<bk.chapters.length&&bk.chapters[nc].length){AppState.currentBibleState.chapter=nc;AppState.currentBibleState.verse=0;document.getElementById('bible-chapter').value=nc;loadVerses();if(!AppState.isBlank)projectBibleVerse(AppState.currentBibleState.book,nc,0);else{selectBibleVerse(AppState.currentBibleState.book,nc,0);let t=bk.chapters[nc][0],r=`${bk.name} ${nc+1}:1 (${document.getElementById('bible-version').value})`;AppState.activeBibleVerseHtml=gerarHtmlVersiculo(t,r);updateLocalPreview()}showToast(`Capítulo ${nc+1}`)}else showToast("Fim do livro")}else{AppState.currentBibleState.verse=nv;if(!AppState.isBlank)projectBibleVerse(AppState.currentBibleState.book,AppState.currentBibleState.chapter,nv);else{selectBibleVerse(AppState.currentBibleState.book,AppState.currentBibleState.chapter,nv);let t=c[nv],r=`${bk.name} ${AppState.currentBibleState.chapter+1}:${nv+1} (${document.getElementById('bible-version').value})`;AppState.activeBibleVerseHtml=gerarHtmlVersiculo(t,r);updateLocalPreview()}}}
+// Reduzido para 50ms para responder instantaneamente durante a digitação
+const handleFastBibleSearchDebounced = debounce(handleFastBibleSearch, 50);
+
+function handleBibleEnter(e){
+    if(e.key==='Enter'){
+        e.preventDefault();
+        document.getElementById('bible-fast-search').blur();
+        let b=document.getElementById('bible-book').value,
+            c=document.getElementById('bible-chapter').value,
+            v=document.getElementById('bible-verse-select').value;
+        if(b!==''&&c!==''&&v!=='') addBibleVerseToSetlist(b,c,parseInt(v)-1);
+        else showToast("Termine a referência");
+    }
+}
+
+function handleVersionChange(){
+    let v=document.getElementById('bible-version').value;
+    localStorage.setItem('bible_version',v);
+    let bi=AppState.currentBibleState?AppState.currentBibleState.book:document.getElementById('bible-book').value,
+        ci=AppState.currentBibleState?AppState.currentBibleState.chapter:document.getElementById('bible-chapter').value,
+        vsv=document.getElementById('bible-verse-select').value,
+        vi=AppState.currentBibleState?AppState.currentBibleState.verse:(vsv?parseInt(vsv)-1:null);
+    if(bi!==""){
+        document.getElementById('bible-book').value=bi;
+        loadChapters();
+        if(ci!==""&&ci!==null){
+            document.getElementById('bible-chapter').value=ci;
+            loadVerses();
+            if(vi!==null&&vi>=0){
+                document.getElementById('bible-verse-select').value=vi+1;
+                selectBibleVerse(parseInt(bi),parseInt(ci),vi);
+                if(AppState.currentBibleState) projectBibleVerse(parseInt(bi),parseInt(ci),vi,v);
+            }
+        }
+    } else {
+        renderBibleBookList();
+    }
+}
+
+function scrollToVerse(){
+    let v=document.getElementById('bible-verse-select').value;
+    if(v){
+        let el=document.getElementById(`verse-${v}`);
+        if(el) el.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+}
+
+function loadSavedBibleVersion(){
+    let s=localStorage.getItem('bible_version');
+    if(s&&['ARC','ARA','NVI'].includes(s)) document.getElementById('bible-version').value=s;
+}
+
+function navBible(d){
+    if(!AppState.currentBibleState) return;
+    let b=getSelectedBible();
+    if(!b) return;
+    let bk=b[AppState.currentBibleState.book],
+        c=bk.chapters[AppState.currentBibleState.chapter],
+        nv=AppState.currentBibleState.verse+d;
+    if(nv<0){
+        let pc=AppState.currentBibleState.chapter-1;
+        if(pc>=0&&bk.chapters[pc].length){
+            AppState.currentBibleState.chapter=pc;
+            AppState.currentBibleState.verse=bk.chapters[pc].length-1;
+            document.getElementById('bible-chapter').value=pc;
+            loadVerses();
+            if(!AppState.isBlank) projectBibleVerse(AppState.currentBibleState.book,pc,AppState.currentBibleState.verse);
+            else {
+                selectBibleVerse(AppState.currentBibleState.book,pc,AppState.currentBibleState.verse);
+                let t=bk.chapters[pc][AppState.currentBibleState.verse],
+                    r=`${bk.name} ${pc+1}:${AppState.currentBibleState.verse+1} (${document.getElementById('bible-version').value})`;
+                AppState.activeBibleVerseHtml=gerarHtmlVersiculo(t,r);
+                updateLocalPreview();
+            }
+            showToast(`Capítulo ${pc+1}`);
+        } else {
+            showToast("Início do livro");
+        }
+    } else if(nv>=c.length){
+        let nc=AppState.currentBibleState.chapter+1;
+        if(nc<bk.chapters.length&&bk.chapters[nc].length){
+            AppState.currentBibleState.chapter=nc;
+            AppState.currentBibleState.verse=0;
+            document.getElementById('bible-chapter').value=nc;
+            loadVerses();
+            if(!AppState.isBlank) projectBibleVerse(AppState.currentBibleState.book,nc,0);
+            else {
+                selectBibleVerse(AppState.currentBibleState.book,nc,0);
+                let t=bk.chapters[nc][0],
+                    r=`${bk.name} ${nc+1}:1 (${document.getElementById('bible-version').value})`;
+                AppState.activeBibleVerseHtml=gerarHtmlVersiculo(t,r);
+                updateLocalPreview();
+            }
+            showToast(`Capítulo ${nc+1}`);
+        } else {
+            showToast("Fim do livro");
+        }
+    } else {
+        AppState.currentBibleState.verse=nv;
+        if(!AppState.isBlank) projectBibleVerse(AppState.currentBibleState.book,AppState.currentBibleState.chapter,nv);
+        else {
+            selectBibleVerse(AppState.currentBibleState.book,AppState.currentBibleState.chapter,nv);
+            let t=c[nv],
+                r=`${bk.name} ${AppState.currentBibleState.chapter+1}:${nv+1} (${document.getElementById('bible-version').value})`;
+            AppState.activeBibleVerseHtml=gerarHtmlVersiculo(t,r);
+            updateLocalPreview();
+        }
+    }
+}
