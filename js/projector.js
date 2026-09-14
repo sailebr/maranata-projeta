@@ -5,15 +5,13 @@ if (typeof window.getBaseFontSize === 'undefined') {
     };
 }
 
-function adjustFontSize(c, t, b, r) { 
+function adjustFontSize(c, t, b) { 
     if (!c || !t) return; 
-    // Garante que o texto nunca ultrapasse 4% da altura da tela (sempre menor que o título)
-    const maxLimit = c.clientHeight * 0.038;
+    const maxLimit = c.clientHeight * 0.045;
     const bs = Math.min(b || getBaseFontSize(c), maxLimit); 
     t.style.whiteSpace = 'normal'; 
     t.style.wordBreak = 'break-word'; 
     t.style.fontSize = bs + 'px'; 
-    if (r) r.style.fontSize = (bs * 0.85) + 'px'; 
     
     let s = 0, ts = Math.max(12, bs); 
     let cH = c.clientHeight;
@@ -22,7 +20,6 @@ function adjustFontSize(c, t, b, r) {
     while ((t.scrollHeight > cH + 5 || t.scrollWidth > cW + 5) && ts > 12 && s < 60) { 
         ts *= 0.95; 
         t.style.fontSize = ts + 'px'; 
-        if (r) r.style.fontSize = (ts * 0.85) + 'px'; 
         s++; 
         void t.offsetHeight; 
     } 
@@ -53,11 +50,11 @@ function getCurrentDisplayHTML() {
                     let rawTitle = p[0].replace(/^#|#$/g,'').trim();
                     let formattedTitle = escapeHtml(rawTitle);
                     if (formattedTitle.includes('(')) {
-                        formattedTitle = formattedTitle.replace('(', '<br><span style="font-size: 0.85em; opacity: 0.95;">(') + '</span>';
+                        formattedTitle = formattedTitle.replace('(', '<br><span style="font-size: 0.82em; opacity: 0.9;">(') + '</span>';
                     }
 
-                    // TÍTULO GRANDE E IMPONENTE: sempre maior que o corpo do louvor
-                    t = `<div class="textual-title" style="position:absolute;top:3%;left:4%;width:92%;text-align:center;font-size:clamp(22px, 6.2vh, 64px);line-height:1.2;letter-spacing:0.06em;font-weight:800;color:#fbbf24;text-shadow:0 2px 10px rgba(0,0,0,0.9);pointer-events:none;z-index:20;">${formattedTitle}</div>`; 
+                    // Título em destaque com tamanho fixado proporcionalmente à tela (não é reduzido pelo script)
+                    t = `<div class="textual-title" style="position:absolute;top:3.5%;left:3%;width:94%;text-align:center;font-size:clamp(20px, 5.8vmin, 58px);line-height:1.22;letter-spacing:0.07em;font-weight:800;color:#fbbf24;text-shadow:0 2px 10px rgba(0,0,0,0.95);pointer-events:none;z-index:20;">${formattedTitle}</div>`; 
                     c = p.slice(1).join('\n\n') || ''; 
                 } 
             } 
@@ -68,10 +65,10 @@ function getCurrentDisplayHTML() {
                 : '';
 
             return `
-                <div class="preview-textual w-full h-full relative flex flex-col justify-center items-center px-12 pt-28 pb-8" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%); font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+                <div class="preview-textual w-full h-full relative flex flex-col justify-center items-center px-10 pt-20 pb-8" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%); font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
                     ${t}
-                    <div class="textual-container w-full flex justify-start" style="max-width: 82%; padding-left: 6%;">
-                        <div class="textual-content font-semibold text-white uppercase" style="text-align: left; width: 100%; font-size: clamp(15px, 3.8vh, 40px); font-weight: 600; line-height: 1.72; letter-spacing: 0.02em; text-shadow: 0 1px 4px rgba(0,0,0,0.8);">
+                    <div class="textual-container w-full flex justify-start" style="max-width: 84%; padding-left: 5%;">
+                        <div class="textual-content font-semibold text-white uppercase" style="text-align: left; width: 100%; font-weight: 600; line-height: 1.72; letter-spacing: 0.02em; text-shadow: 0 1px 4px rgba(0,0,0,0.8);">
                             ${formatHymnText(c)}
                         </div>
                     </div>
@@ -92,15 +89,21 @@ async function updateLocalPreview() {
     let nh = applyDim(getCurrentDisplayHTML()); 
     if (nh !== AppState.lastConsoleHtml) { pc.innerHTML = nh; AppState.lastConsoleHtml = nh; } 
     void pc.offsetHeight; 
+    
     if (AppState.currentProjectedType === 'biblia' && !AppState.isBlank && !AppState.isFrozen) { 
         const c = pc.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); 
-        if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); 
+        if (c && te) {
+            adjustFontSize(c, te, getBaseFontSize(c));
+            if (re) re.style.fontSize = (parseFloat(te.style.fontSize) * 0.85) + 'px';
+        }
     } 
     if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.isTextual && !AppState.isBlank && !AppState.isFrozen) { 
         const wrapper = pc.querySelector('.preview-textual'); 
         const content = pc.querySelector('.textual-content'); 
         const title = pc.querySelector('.textual-title'); 
-        if (wrapper && content) adjustFontSize(wrapper, content, wrapper.clientHeight * 0.038, title); 
+        // No preview pequeno do operador, escala o título e o texto de forma independente e proporcional
+        if (title) title.style.fontSize = (pc.clientHeight * 0.068) + 'px';
+        if (wrapper && content) adjustFontSize(wrapper, content, wrapper.clientHeight * 0.044); 
     } 
     const dt = pc.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (pc.clientHeight * 0.08) + 'px'; 
     if (typeof updateMediaControlsUI === 'function') updateMediaControlsUI(); 
@@ -221,13 +224,16 @@ function initBroadcastChannel() {
                     
                     if (e.data.html.includes('preview-bible')) { 
                         const c = cw.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); 
-                        if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); 
+                        if (c && te) {
+                            adjustFontSize(c, te, getBaseFontSize(c));
+                            if (re) re.style.fontSize = (parseFloat(te.style.fontSize) * 0.85) + 'px';
+                        }
                     } 
                     if (e.data.html.includes('preview-textual')) { 
                         const wrapper = cw.querySelector('.preview-textual'); 
                         const content = cw.querySelector('.textual-content'); 
-                        const title = cw.querySelector('.textual-title'); 
-                        if (wrapper && content) adjustFontSize(wrapper, content, wrapper.clientHeight * 0.038, title); 
+                        // No telão, a proporção exata da Coletânea: título se impõe e o texto cabe de forma solta
+                        if (wrapper && content) adjustFontSize(wrapper, content, wrapper.clientHeight * 0.044); 
                     } 
                     if (e.data.html.includes('default-msg-text')) { 
                         const dt = cw.querySelector('.default-msg-text'); 
@@ -314,7 +320,7 @@ async function launchProjectorWindow() {
                 showToast(`Projeção enviada para a segunda tela (${w}x${h})`); 
             } else { 
                 const p = s.screens.find(s => s.isPrimary); 
-                if (p) { l = p.availLeft + p.availWidth; t = p.availWidth; h = p.availHeight; } 
+                if (p) { l = p.availLeft + p.availWidth; t = p.availTop; w = p.availWidth; h = p.availHeight; } 
                 si = "(Apenas uma tela)"; 
                 showToast("Apenas uma tela detectada. Arraste a janela para o projetor."); 
             } 
