@@ -82,6 +82,14 @@ function nextSlide() {
             updateLocalPreview();
             sendStateToProjector();
             scrollToActiveSlide();
+        } else {
+            // Ultrapassou o último slide: aciona Tela Preta apenas se já não estiver ativada
+            if (!AppState.isBlank) {
+                AppState.isBlank = true;
+                projectSlide();
+                updateButtonsUI();
+                showToast("Fim do louvor (Tela Preta ativada)");
+            }
         }
     } else if (AppState.currentProjectedType === 'biblia') {
         navBible(1);
@@ -90,12 +98,20 @@ function nextSlide() {
         let nextIdx = currIdx + 1;
         if (nextIdx < AppState.galleryImages.length) {
             projectGalleryImage(AppState.galleryImages[nextIdx].id);
+        } else {
+            if (!AppState.isBlank) {
+                AppState.isBlank = true;
+                projectSlide();
+                updateButtonsUI();
+                showToast("Fim da galeria (Tela Preta ativada)");
+            }
         }
     }
 }
 
 function prevSlide() {
     if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn) {
+        // Volta o slide nos bastidores sem desativar a Tela Preta (o telão continua preto até o operador apertar B)
         if (AppState.currentSlideIndex > 0) {
             AppState.currentSlideIndex--;
             renderSlidesGrid(AppState.currentHymn);
