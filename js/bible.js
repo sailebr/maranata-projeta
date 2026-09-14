@@ -71,7 +71,7 @@ function loadVerses(){
         let d=document.createElement('div');d.id=`verse-${i+1}`;d.className="verse-item hover:bg-indigo-900/20 cursor-pointer border border-transparent hover:border-indigo-500/30 transition-colors";
         d.innerHTML=`<div class="verse-header"><span class="verse-number">${i+1}</span><button class="verse-add-btn hover:text-emerald-300" onclick="addBibleVerseToSetlist(${bi},${ci},${i});event.stopPropagation();" title="Adicionar à fila" tabindex="-1"><i class="fa-solid fa-plus text-sm"></i></button></div><div class="verse-text">${escapeHtml(t)}</div>`;
         d.onclick=(e)=>{if(e.target.closest('button'))return;selectBibleVerse(parseInt(bi),parseInt(ci),i);AppState.currentBibleState={book:parseInt(bi),chapter:parseInt(ci),verse:i}};
-        d.ondblclick=(e)=>{if(e.target.closest('button'))return;if(AppState.isFrozen){addBibleVerseToSetlist(parseInt(bi),parseInt(ci),i);showToast("Adicionado à fila (Tela congelada)")}else{AppState.isBlank=false;projectBibleVerse(parseInt(bi),parseInt(ci),i);addBibleVerseToSetlist(parseInt(bi),parseInt(ci),i)}};
+        d.ondblclick=(e)=>{if(e.target.closest('button'))return;AppState.isBlank=false;projectBibleVerse(parseInt(bi),parseInt(ci),i);addBibleVerseToSetlist(parseInt(bi),parseInt(ci),i)};
         vd.appendChild(d)
     });
     document.getElementById('label-verse').innerText=`Versículo (1-${v.length})`;
@@ -81,7 +81,26 @@ function selectBibleVerse(bi,ci,vi){if(AppState.currentProjectedType!=='biblia')
 
 function addBibleVerseToSetlist(bi,ci,vi){let bin=parseInt(bi),cin=parseInt(ci),vin=parseInt(vi),b=getSelectedBible();if(!b)return;let bk=b[bin],r=`${bk.name} ${cin+1}:${vin+1}`,v=document.getElementById('bible-version').value;if(!AppState.setlist.some(i=>i.type==='bible'&&i.bookIndex===bin&&i.chapterIndex===cin&&i.verseIndex===vin&&i.version===v)){AppState.setlist.push({type:'bible',id:r,title:r,bookIndex:bin,chapterIndex:cin,verseIndex:vin,version:v,text:bk.chapters[cin][vin],reference:r});saveSetlist();renderSetlist();showToast(`"${r}" na fila`)}else showToast("Já está na fila")}
 
-function projectBibleVerse(bi,ci,vi,v){if(AppState.isFrozen){showToast("Ação Bloqueada: a tela está congelada.");return}document.activeElement?.blur();let bin=parseInt(bi),cin=parseInt(ci),vin=parseInt(vi);if(v)document.getElementById('bible-version').value=v;AppState.isBlank=false;AppState.currentProjectedType='biblia';AppState.currentBibleState={book:bin,chapter:cin,verse:vin};selectBibleVerse(bin,cin,vin);let b=getSelectedBible();if(!b){showToast("Versão da Bíblia não disponível");return;}let bk=b[bin];if(!bk||!bk.chapters||!bk.chapters[cin]||!bk.chapters[cin][vin]){showToast("Versículo não encontrado.");return}let t=bk.chapters[cin][vin],r=`${bk.name} ${cin+1}:${vin+1} (${document.getElementById('bible-version').value})`;addToHistory({type:'bible',id:r,title:r,bookIndex:bin,chapterIndex:cin,verseIndex:vin,version:document.getElementById('bible-version').value});document.getElementById('active-hymn-title').innerText=r;AppState.activeBibleVerseHtml=gerarHtmlVersiculo(t,r);updateLocalPreview();sendStateToProjector();updateButtonsUI();atualizarDestaqueSetlist(`${bk.name} ${cin+1}:${vin+1}`)}
+function projectBibleVerse(bi,ci,vi,v){
+    let bin=parseInt(bi),cin=parseInt(ci),vin=parseInt(vi);
+    if(v)document.getElementById('bible-version').value=v;
+    AppState.isBlank=false;
+    AppState.currentProjectedType='biblia';
+    AppState.currentBibleState={book:bin,chapter:cin,verse:vin};
+    selectBibleVerse(bin,cin,vin);
+    let b=getSelectedBible();
+    if(!b){showToast("Versão da Bíblia não disponível");return;}
+    let bk=b[bin];
+    if(!bk||!bk.chapters||!bk.chapters[cin]||!bk.chapters[cin][vin]){showToast("Versículo não encontrado.");return}
+    let t=bk.chapters[cin][vin],r=`${bk.name} ${cin+1}:${vin+1} (${document.getElementById('bible-version').value})`;
+    addToHistory({type:'bible',id:r,title:r,bookIndex:bin,chapterIndex:cin,verseIndex:vin,version:document.getElementById('bible-version').value});
+    document.getElementById('active-hymn-title').innerText=r;
+    AppState.activeBibleVerseHtml=gerarHtmlVersiculo(t,r);
+    updateLocalPreview();
+    sendStateToProjector();
+    updateButtonsUI();
+    atualizarDestaqueSetlist(`${bk.name} ${cin+1}:${vin+1}`);
+}
 
 function gerarHtmlVersiculo(t,r){return`<div class="preview-bible w-full h-full flex flex-col items-center justify-center p-6"><div class="verse-text-projector" style="text-align:center;">${escapeHtml(t)}</div><div class="verse-ref-projector" style="text-align:center;">${r}</div></div>`}
 
