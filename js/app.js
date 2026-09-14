@@ -73,8 +73,19 @@ function switchMainTab(tab) {
         contentBiblia.classList.add('flex');
         contentLouvor.classList.add('hidden');
         contentLouvor.classList.remove('flex');
+
+        // Inicializa a navegação da Bíblia sem depender do F3
+        if (typeof initBibleTab === 'function') {
+            initBibleTab();
+        } else if (typeof renderBibleChapters === 'function') {
+            renderBibleChapters();
+        }
+
         let bibleSearch = document.getElementById('bible-fast-search');
-        if (bibleSearch) bibleSearch.focus();
+        if (bibleSearch) {
+            bibleSearch.focus();
+            bibleSearch.dispatchEvent(new Event('input', { bubbles: true }));
+        }
     }
 }
 
@@ -158,7 +169,9 @@ function clearProjectionScreen() {
     updateLocalPreview();
     sendStateToProjector(true);
     updateButtonsUI();
-    atualizarDestaqueSetlist(null);
+    if (typeof atualizarDestaqueSetlist === 'function') {
+        atualizarDestaqueSetlist(null);
+    }
     showToast("Tela limpa");
 }
 
