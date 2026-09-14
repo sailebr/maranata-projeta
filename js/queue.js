@@ -23,6 +23,17 @@ function clearSetlistOnly() {
     showToast("Fila limpa"); 
 }
 
+function moveSetlistItem(fromIndex, toIndex) {
+    if (fromIndex < 0 || fromIndex >= AppState.setlist.length || toIndex < 0 || toIndex >= AppState.setlist.length) return;
+    let item = AppState.setlist.splice(fromIndex, 1)[0];
+    AppState.setlist.splice(toIndex, 0, item);
+    AppState.selectedQueueItem = item;
+    saveSetlist();
+    renderSetlist();
+}
+
+let draggedSetlistIndex = null;
+
 function renderSetlist() {
     let c = document.getElementById('setlist-container');
     if (!c) return;
@@ -52,9 +63,41 @@ function renderSetlist() {
         let cls = isProj ? 'projetando border-indigo-500 bg-indigo-950/60' : (isSelected ? 'border-indigo-400/80 bg-slate-800' : 'border-slate-800/60 bg-slate-900/60 hover:bg-slate-800/80');
 
         let d = document.createElement('div');
-        d.className = `setlist-item flex items-center justify-between p-1.5 rounded-lg border transition-colors cursor-pointer ${cls}`;
+        d.className = `setlist-item flex items-center justify-between p-1.5 rounded-lg border transition-colors cursor-grab active:cursor-grabbing ${cls}`;
         d.dataset.dbkey = item.db_key || '';
         d.dataset.reference = item.reference || '';
+        d.draggable = true;
+
+        // Drag and drop events
+        d.ondragstart = (e) => {
+            draggedSetlistIndex = index;
+            e.dataTransfer.effectAllowed = 'move';
+            d.classList.add('opacity-50');
+        };
+
+        d.ondragend = () => {
+            draggedSetlistIndex = null;
+            d.classList.remove('opacity-50');
+            document.querySelectorAll('.setlist-item').forEach(el => el.classList.remove('border-t-2', 'border-t-indigo-400', 'border-b-2', 'border-b-indigo-400'));
+        };
+
+        d.ondragover = (e) => {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            d.classList.add('border-t-2', 'border-t-indigo-400');
+        };
+
+        d.ondragleave = () => {
+            d.classList.remove('border-t-2', 'border-t-indigo-400');
+        };
+
+        d.ondrop = (e) => {
+            e.preventDefault();
+            d.classList.remove('border-t-2', 'border-t-indigo-400');
+            if (draggedSetlistIndex !== null && draggedSetlistIndex !== index) {
+                moveSetlistItem(draggedSetlistIndex, index);
+            }
+        };
 
         let tagHtml = '';
         if (item.type === 'hymn') {
@@ -69,14 +112,24 @@ function renderSetlist() {
             tagHtml = `<span class="ml-1.5 text-[8px] font-black px-1 py-0.5 rounded border text-cyan-400 border-cyan-800/50 bg-slate-950 shrink-0 whitespace-nowrap">MÍDIA</span>`;
         }
 
+        let isFirst = index === 0;
+        let isLast = index === AppState.setlist.length - 1;
+
         d.innerHTML = `
             <div class="flex items-center min-w-0 flex-1 overflow-hidden pointer-events-none">
+                <i class="fa-solid fa-grip-vertical text-slate-600 text-[10px] mr-1.5 shrink-0"></i>
                 <span class="text-[9px] font-black text-slate-500 w-4 shrink-0">${index + 1}.</span>
                 <span class="text-[10px] font-bold text-slate-200 uppercase truncate leading-tight">${escapeHtml(item.title)}</span>
                 ${tagHtml}
             </div>
-            <div class="flex items-center gap-1 shrink-0 ml-1">
-                <button onclick="event.stopPropagation(); removeSetlistItem(${index})" class="text-slate-500 hover:text-red-400 p-1 text-[11px] transition" title="Remover da fila">
+            <div class="flex items-center gap-0.5 shrink-0 ml-1">
+                <button onclick="event.stopPropagation(); moveSetlistItem(${index}, ${index - 1})" class="text-slate-500 hover:text-indigo-300 p-1 text-[9px] transition ${isFirst ? 'opacity-20 pointer-events-none' : ''}" title="Subir posição">
+                    <i class="fa-solid fa-chevron-up"></i>
+                </button>
+                <button onclick="event.stopPropagation(); moveSetlistItem(${index}, ${index + 1})" class="text-slate-500 hover:text-indigo-300 p-1 text-[9px] transition ${isLast ? 'opacity-20 pointer-events-none' : ''}" title="Descer posição">
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <button onclick="event.stopPropagation(); removeSetlistItem(${index})" class="text-slate-500 hover:text-red-400 p-1 text-[11px] transition ml-1" title="Remover da fila">
                     <i class="fa-solid fa-times"></i>
                 </button>
             </div>
