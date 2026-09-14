@@ -48,21 +48,21 @@ function getCurrentDisplayHTML() {
             if (s.startsWith('#')) { 
                 let p = s.split('\n\n'); 
                 if(p.length){ 
-                    t = `<div class="textual-title" style="position:absolute;top:2.2rem;left:0;width:100%;text-align:center;letter-spacing:0.08em;font-weight:900;color:#fbbf24;text-shadow:0 2px 8px rgba(0,0,0,0.8);pointer-events:none;z-index:20;">${escapeHtml(p[0].replace(/^#|#$/g,'').trim())}</div>`; 
+                    t = `<div class="textual-title" style="position:absolute;top:4%;left:0;width:100%;text-align:center;font-size:3.8vmin;letter-spacing:0.08em;font-weight:900;color:#fbbf24;text-shadow:0 2px 8px rgba(0,0,0,0.85);pointer-events:none;z-index:20;">${escapeHtml(p[0].replace(/^#|#$/g,'').trim())}</div>`; 
                     c = p.slice(1).join('\n\n')||''; 
                 } 
             } 
             
             let isLastSlide = (AppState.currentSlideIndex === AppState.currentHymn.qtd_slides - 1);
             let finalBadge = isLastSlide 
-                ? '<div style="position:absolute;bottom:12px;right:18px;font-size:12px;font-weight:900;letter-spacing:0.15em;text-transform:uppercase;color:#cbd5e1;opacity:0.55;pointer-events:none;z-index:30;">FINAL</div>' 
+                ? '<div style="position:absolute;bottom:3%;right:3%;font-size:1.8vmin;font-weight:900;letter-spacing:0.15em;text-transform:uppercase;color:#cbd5e1;opacity:0.55;pointer-events:none;z-index:30;">FINAL</div>' 
                 : '';
 
             return `
-                <div class="preview-textual w-full h-full relative flex flex-col justify-center items-center px-12 pt-16 pb-8" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%);">
+                <div class="preview-textual w-full h-full relative flex flex-col justify-center items-center" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%); padding-top: 7%; padding-bottom: 5%;">
                     ${t}
-                    <div class="textual-container w-full flex justify-start" style="max-width: 82%;">
-                        <div class="textual-content font-black text-white leading-relaxed tracking-wide uppercase" style="text-align: left; width: 100%; text-shadow: 0 2px 10px rgba(0,0,0,0.9);">
+                    <div class="textual-container w-full flex justify-start" style="max-width: 82%; padding-left: 6%;">
+                        <div class="textual-content font-black text-white uppercase" style="text-align: left; width: 100%; font-size: 3.8vmin; line-height: 1.5; letter-spacing: 0.02em; text-shadow: 0 2px 10px rgba(0,0,0,0.9);">
                             ${formatHymnText(c)}
                         </div>
                     </div>
@@ -78,16 +78,14 @@ function getCurrentDisplayHTML() {
 }
 
 async function updateLocalPreview() { 
+    if (AppState.isFrozen) return; 
     let pc = document.getElementById('preview-slide-content'); if(!pc) return; 
     let nh = applyDim(getCurrentDisplayHTML()); 
     if (nh !== AppState.lastConsoleHtml) { pc.innerHTML = nh; AppState.lastConsoleHtml = nh; } 
     void pc.offsetHeight; 
-    if (AppState.currentProjectedType === 'biblia' && !AppState.isBlank) { const c = pc.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); } 
-    if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.isTextual && !AppState.isBlank) { 
-        const wrapper = pc.querySelector('.preview-textual'); 
-        const content = pc.querySelector('.textual-content'); 
-        const title = pc.querySelector('.textual-title'); 
-        if (wrapper && content) adjustFontSize(wrapper, content, getBaseFontSize(wrapper) * 0.70, title); 
+    if (AppState.currentProjectedType === 'biblia' && !AppState.isBlank && !AppState.isFrozen) { 
+        const c = pc.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); 
+        if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); 
     } 
     const dt = pc.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (pc.clientHeight * 0.08) + 'px'; 
     if (typeof updateMediaControlsUI === 'function') updateMediaControlsUI(); 
@@ -95,19 +93,12 @@ async function updateLocalPreview() {
 }
 window.addEventListener('resize', updateLocalPreview);
 
-function updateStatusBadge() { let b = document.getElementById('status-badge'); if(!b) return; let a = []; if(AppState.isFrozen) a.push('❄️ CONGELADO (Livre)'); if(AppState.isBlank) a.push('⬛ TELA PRETA'); if(AppState.dimActive) a.push(`🌙 ESCURECIDO ${Math.round(AppState.dimOpacity*100)}%`); if(AppState.currentProjectedType === 'gallery') a.push('🖼️ GALERIA'); if(AppState.showClock) a.push('⏰ RELÓGIO ATIVO'); if(AppState.countdownTarget) a.push('⏳ CONTAGEM'); b.style.display = a.length ? 'block' : 'none'; b.innerHTML = a.join(' | '); }
+function updateStatusBadge() { let b = document.getElementById('status-badge'); if(!b) return; let a = []; if(AppState.isFrozen) a.push('❄️ CONGELADO'); if(AppState.isBlank) a.push('⬛ TELA PRETA'); if(AppState.dimActive) a.push(`🌙 ESCURECIDO ${Math.round(AppState.dimOpacity*100)}%`); if(AppState.currentProjectedType === 'gallery') a.push('🖼️ GALERIA'); if(AppState.showClock) a.push('⏰ RELÓGIO ATIVO'); if(AppState.countdownTarget) a.push('⏳ CONTAGEM'); b.style.display = a.length ? 'block' : 'none'; b.innerHTML = a.join(' | '); }
 
 async function sendStateToProjector(force) { 
-    if(!AppState.broadcastChannel) return; 
+    if(!AppState.broadcastChannel || (AppState.isFrozen && !force)) return; 
     
-    let nh, mediaUrlToSend;
-    if (AppState.isFrozen && AppState.frozenState) {
-        nh = AppState.frozenState.html;
-        mediaUrlToSend = AppState.frozenState.mediaURL;
-    } else {
-        nh = applyDim(getCurrentDisplayHTML());
-        mediaUrlToSend = (!AppState.isBlank && AppState.currentProjectedType === 'gallery' && AppState.activeMediaURL) ? AppState.activeMediaURL : null;
-    }
+    let nh = applyDim(getCurrentDisplayHTML()); 
     
     let countdownData = { active: false, text: '' };
     if (AppState.countdownTarget) {
@@ -118,6 +109,8 @@ async function sendStateToProjector(force) {
             countdownData.text = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
         }
     }
+
+    let mediaUrlToSend = (AppState.currentProjectedType === 'gallery' && AppState.activeMediaURL) ? AppState.activeMediaURL : null;
 
     if (nh !== AppState.lastSentHtml || mediaUrlToSend !== AppState.lastSentMedia || force || countdownData.active || AppState.showClock) { 
         AppState.lastSentHtml = nh; 
@@ -133,7 +126,7 @@ async function sendStateToProjector(force) {
     } 
 }
 
-async function projectSlide() { await updateLocalPreview(); await sendStateToProjector(); }
+async function projectSlide() { if (!AppState.isFrozen) { await updateLocalPreview(); await sendStateToProjector(); } }
 function showDefaultMessage() { if(!AppState.currentHymn && !AppState.isBlank && AppState.currentProjectedType !== 'biblia' && AppState.currentProjectedType !== 'gallery') updateLocalPreview(); }
 
 function initBroadcastChannel() { 
@@ -182,12 +175,6 @@ function initBroadcastChannel() {
                     if (e.data.html.includes('preview-bible')) { 
                         const c = cw.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); 
                         if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); 
-                    } 
-                    if (e.data.html.includes('preview-textual')) { 
-                        const wrapper = cw.querySelector('.preview-textual'); 
-                        const content = cw.querySelector('.textual-content'); 
-                        const title = cw.querySelector('.textual-title'); 
-                        if (wrapper && content) adjustFontSize(wrapper, content, getBaseFontSize(wrapper) * 0.70, title);
                     } 
                     if (e.data.html.includes('default-msg-text')) { 
                         const dt = cw.querySelector('.default-msg-text'); 
@@ -240,9 +227,8 @@ async function launchProjectorWindow() {
     document.getElementById('projector-status-text').innerText = "Conectado " + si; 
     if (window.projHeartbeat) clearInterval(window.projHeartbeat); 
     window.projHeartbeat = setInterval(() => { 
-        if (AppState.projectorWindow && !AppState.projectorWindow.closed && AppState.broadcastChannel) {
-            sendStateToProjector(true); 
-        } else if (AppState.projectorWindow && AppState.projectorWindow.closed) { 
+        if (AppState.projectorWindow && !AppState.projectorWindow.closed && AppState.broadcastChannel) sendStateToProjector(true); 
+        else if (AppState.projectorWindow && AppState.projectorWindow.closed) { 
             clearInterval(window.projHeartbeat); 
             document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-slate-600"; 
             document.getElementById('projector-status-text').innerText = "Desconectado"; 
@@ -255,22 +241,24 @@ async function launchProjectorWindow() {
 }
 
 function startProjectorMode() { initBroadcastChannel(); setTimeout(()=>{ AppState.broadcastChannel.postMessage({type:'requestState'}); },100); setTimeout(()=>{ if(AppState.broadcastChannel) AppState.broadcastChannel.postMessage({type:'projector-ready'}); },500); }
-function toggleBlank() { AppState.isBlank=!AppState.isBlank; projectSlide(); updateButtonsUI(); }
+
+function toggleBlank() { 
+    if(AppState.isFrozen){ showToast("Ação Bloqueada: a tela está congelada."); return; } 
+    AppState.isBlank = !AppState.isBlank; 
+    projectSlide(); 
+    updateButtonsUI(); 
+}
 
 async function toggleFreeze() { 
     if (!AppState.isFrozen && !AppState.currentHymn && AppState.currentProjectedType !== 'biblia' && AppState.currentProjectedType !== 'gallery' && !AppState.isBlank) { showToast("Nada para congelar"); return; } 
     AppState.isFrozen = !AppState.isFrozen; 
     if(AppState.isFrozen){ 
-        AppState.frozenState = { 
-            html: applyDim(getCurrentDisplayHTML()), 
-            mediaURL: (!AppState.isBlank && AppState.currentProjectedType === 'gallery' && AppState.activeMediaURL) ? AppState.activeMediaURL : null 
-        }; 
+        AppState.frozenState = {html: getCurrentDisplayHTML()}; 
         await updateLocalPreview(); 
-        showToast("Tela congelada (Operador livre)"); 
+        showToast("Tela congelada"); 
         if (AppState.currentProjectedType === 'gallery') {
             sendMediaCommand('pause');
         }
-        sendStateToProjector(true);
     } else { 
         AppState.frozenState = null; 
         await updateLocalPreview(); 
@@ -281,12 +269,50 @@ async function toggleFreeze() {
     updateStatusBadge(); 
 }
 
-function toggleClock() { AppState.showClock = !AppState.showClock; updateButtonsUI(); updateStatusBadge(); sendStateToProjector(true); }
-function updateButtonsUI() { let b = document.getElementById('btn-blank'); b.innerHTML = `<i class="fa-regular fa-eye-slash mr-2"></i> ${AppState.isBlank ? "Restaurar" : "Tela Preta"}`; let c = document.getElementById('btn-clock'); if(AppState.showClock) { c.classList.add('bg-red-700','text-white'); c.classList.remove('bg-slate-800','text-emerald-400'); } else { c.classList.remove('bg-red-700','text-white'); c.classList.add('bg-slate-800','text-emerald-400'); } let f = document.getElementById('btn-freeze'); if(AppState.isFrozen) { f.classList.add('btn-freeze-active'); f.innerHTML = `<i class="fa-solid fa-lock mr-2"></i> DESCONGELAR`; } else { f.classList.remove('btn-freeze-active'); f.innerHTML = `<i class="fa-solid fa-snowflake mr-2"></i> Congelar`; } let d = document.getElementById('btn-dim'); if(AppState.dimActive) { d.classList.add('bg-amber-700','text-white'); d.classList.remove('bg-slate-700','text-slate-300'); d.innerText = 'Desativar'; } else { d.classList.remove('bg-amber-700','text-white'); d.classList.add('bg-slate-700','text-slate-300'); d.innerText = 'Ativar'; } }
+function toggleClock() { 
+    if(AppState.isFrozen){ showToast("Ação Bloqueada: a tela está congelada."); return; } 
+    AppState.showClock = !AppState.showClock; 
+    updateButtonsUI(); 
+    updateStatusBadge(); 
+    sendStateToProjector(true); 
+}
+
+function updateButtonsUI() { 
+    let b = document.getElementById('btn-blank'); 
+    b.innerHTML = `<i class="fa-regular fa-eye-slash mr-2"></i> ${AppState.isBlank ? "Restaurar" : "Tela Preta"}`; 
+    let c = document.getElementById('btn-clock'); 
+    if(AppState.showClock) { 
+        c.classList.add('bg-red-700','text-white'); 
+        c.classList.remove('bg-slate-800','text-emerald-400'); 
+    } else { 
+        c.classList.remove('bg-red-700','text-white'); 
+        c.classList.add('bg-slate-800','text-emerald-400'); 
+    } 
+    let f = document.getElementById('btn-freeze'); 
+    if(AppState.isFrozen) { 
+        f.classList.add('btn-freeze-active'); 
+        f.innerHTML = `<i class="fa-solid fa-lock mr-2"></i> DESCONGELAR`; 
+    } else { 
+        f.classList.remove('btn-freeze-active'); 
+        f.innerHTML = `<i class="fa-solid fa-snowflake mr-2"></i> Congelar`; 
+    } 
+    let d = document.getElementById('btn-dim'); 
+    if(AppState.dimActive) { 
+        d.classList.add('bg-amber-700','text-white'); 
+        d.classList.remove('bg-slate-700','text-slate-300'); 
+        d.innerText = 'Desativar'; 
+    } else { 
+        d.classList.remove('bg-amber-700','text-white'); 
+        d.classList.add('bg-slate-700','text-slate-300'); 
+        d.innerText = 'Ativar'; 
+    } 
+}
 
 function projectLema() { 
+    if (AppState.isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; } 
+    document.activeElement?.blur(); 
     AppState.currentProjectedType = 'gallery'; 
-    AppState.activeMediaURL = toAbsoluteURL('LEMA.jpg'); 
+    AppState.activeMediaURL = toAbsoluteURL('LEMA.PNG'); 
     AppState.activeGalleryImageId = 'lema_static'; 
     AppState.isBlank = false; 
     document.getElementById('active-hymn-title').innerText = "LEMA"; 
