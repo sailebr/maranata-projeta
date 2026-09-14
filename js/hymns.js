@@ -29,9 +29,54 @@ function saveHymnsToLocalStorage() { let p = AppState.activeHymns.filter(h => h.
 function switchLibrary() { let l = document.getElementById('library-selector').value, f = l === 'all' ? AppState.activeHymns : AppState.activeHymns.filter(h => h.library === l); renderHymnsList(getSortedHymns(f)); }
 
 function filterHymns() { 
-    let t = normalizeForSearch(document.getElementById('search-input').value), l = document.getElementById('library-selector').value, b = l === 'all' ? AppState.activeHymns : AppState.activeHymns.filter(h => h.library === l); 
-    if(t) b = b.filter(h => normalizeForSearch(h.title).includes(t) || (h.isTextual && h.slidesText.some(s => normalizeForSearch(s).includes(t)))); 
-    renderHymnsList(getSortedHymns(b));
+    let term = normalizeForSearch(document.getElementById('search-input').value);
+    let l = document.getElementById('library-selector').value;
+    let b = l === 'all' ? AppState.activeHymns : AppState.activeHymns.filter(h => h.library === l); 
+
+    if (!term) {
+        renderHymnsList(getSortedHymns(b));
+        return;
+    }
+
+    let score = h => {
+        let t = normalizeForSearch(h.title);
+        let idRaw = normalizeForSearch(String(h.id || ''));
+        let idClean = idRaw.replace(/^0+/, '');
+        let termClean = term.replace(/^0+/, '');
+
+        // 1. Coincidência exata de ID (Prioridade máxima)
+        if (idRaw === term || (idClean && idClean === termClean)) return 5;
+
+        // 2. Início do ID ou início do Título
+        if (idRaw.startsWith(term) || (idClean && idClean.startsWith(termClean)) || t.startsWith(term)) return 3;
+
+        // 3. Início de alguma palavra no título
+        if (t.split(' ').some(w => w.startsWith(term))) return 2;
+
+        // 4. Termo contido no título ou no ID
+        if (t.includes(term) || idRaw.includes(term)) return 1;
+
+        // 5. Termo encontrado na letra (caso seja textual)
+        if (h.isTextual && h.slidesText && h.slidesText.some(s => normalizeForSearch(s).includes(term))) return 1;
+
+        return 0;
+    };
+
+    const libOrder = { coletanea: 1, cia: 2, avulsos: 3, adicionado: 4 };
+    const sortTie = (h1, h2) => {
+        if (h1.library !== h2.library) {
+            return (libOrder[h1.library] || 999) - (libOrder[h2.library] || 999);
+        }
+        return (parseInt(h1.id) || 0) - (parseInt(h2.id) || 0);
+    };
+
+    let filtered = b
+        .map(h => ({ h, s: score(h) }))
+        .filter(x => x.s > 0)
+        .sort((a, b) => (b.s - a.s) || sortTie(a.h, b.h))
+        .map(x => x.h);
+
+    renderHymnsList(filtered);
 }
 const filterHymnsDebounced = debounce(filterHymns, 150);
 
