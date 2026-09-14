@@ -208,7 +208,7 @@ function addBibleRangeToSetlist(bin, cin, startVi, endVi){
             startVerse: startVi,
             endVerse: endVi,
             version: v,
-            text: combinedText.join(' '),
+            text: combinedText.join('\n'),
             reference: ref
         });
         saveSetlist();
@@ -257,11 +257,11 @@ function projectBibleVerseRange(bin, cin, startVi, endVi, v){
     let textArray = [];
     for(let i = startVi; i <= endVi; i++){
         if(bk.chapters[cin][i]){
-            let prefix = (startVi !== endVi) ? `<strong>${i+1}</strong> ` : '';
-            textArray.push(`${prefix}${escapeHtml(bk.chapters[cin][i])}`);
+            let prefix = (startVi !== endVi) ? `<span style="color:#fbbf24;font-weight:700;margin-right:8px;">${i+1}</span>` : '';
+            textArray.push(`<div style="margin-bottom:0.75rem;">${prefix}${escapeHtml(bk.chapters[cin][i])}</div>`);
         }
     }
-    let fullText = textArray.join(' &nbsp; ');
+    let fullText = textArray.join('');
 
     addToHistory({
         type: 'bible', 
@@ -284,7 +284,7 @@ function projectBibleVerseRange(bin, cin, startVi, endVi, v){
 }
 
 function gerarHtmlVersiculo(t, r){
-    return `<div class="preview-bible w-full h-full flex flex-col items-center justify-center p-6"><div class="verse-text-projector" style="text-align:center;">${t}</div><div class="verse-ref-projector" style="text-align:center;">${r}</div></div>`;
+    return `<div class="preview-bible w-full h-full flex flex-col items-center justify-center p-8"><div class="verse-text-projector" style="text-align:left;width:100%;max-width:92%;">${t}</div><div class="verse-ref-projector" style="text-align:center;width:100%;margin-top:1rem;">${r}</div></div>`;
 }
 
 function handleFastBibleSearch(){
@@ -430,8 +430,8 @@ function navBible(d){
             if(!AppState.isBlank) projectBibleVerseRange(AppState.currentBibleState.book, pc, AppState.currentBibleState.verse, AppState.currentBibleState.verse);
             else {
                 selectBibleVerse(AppState.currentBibleState.book, pc, AppState.currentBibleState.verse, AppState.currentBibleState.verse);
-                let t = bk.chapters[pc][AppState.currentBibleState.verse],
-                    r = `${bk.name} ${pc+1}:${AppState.currentBibleState.verse+1} (${document.getElementById('bible-version').value})`;
+                let t = `<div style="margin-bottom:0.75rem;">${escapeHtml(bk.chapters[pc][AppState.currentBibleState.verse])}</div>`;
+                let r = `${bk.name} ${pc+1}:${AppState.currentBibleState.verse+1} (${document.getElementById('bible-version').value})`;
                 AppState.activeBibleVerseHtml = gerarHtmlVersiculo(t, r);
                 updateLocalPreview();
             }
@@ -451,8 +451,8 @@ function navBible(d){
             if(!AppState.isBlank) projectBibleVerseRange(AppState.currentBibleState.book, nc, 0, 0);
             else {
                 selectBibleVerse(AppState.currentBibleState.book, nc, 0, 0);
-                let t = bk.chapters[nc][0],
-                    r = `${bk.name} ${nc+1}:1 (${document.getElementById('bible-version').value})`;
+                let t = `<div style="margin-bottom:0.75rem;">${escapeHtml(bk.chapters[nc][0])}</div>`;
+                let r = `${bk.name} ${nc+1}:1 (${document.getElementById('bible-version').value})`;
                 AppState.activeBibleVerseHtml = gerarHtmlVersiculo(t, r);
                 updateLocalPreview();
             }
@@ -467,8 +467,8 @@ function navBible(d){
         if(!AppState.isBlank) projectBibleVerseRange(AppState.currentBibleState.book, AppState.currentBibleState.chapter, nv, nv);
         else {
             selectBibleVerse(AppState.currentBibleState.book, AppState.currentBibleState.chapter, nv, nv);
-            let t = c[nv],
-                r = `${bk.name} ${AppState.currentBibleState.chapter+1}:${nv+1} (${document.getElementById('bible-version').value})`;
+            let t = `<div style="margin-bottom:0.75rem;">${escapeHtml(c[nv])}</div>`;
+            let r = `${bk.name} ${AppState.currentBibleState.chapter+1}:${nv+1} (${document.getElementById('bible-version').value})`;
             AppState.activeBibleVerseHtml = gerarHtmlVersiculo(t, r);
             updateLocalPreview();
         }
