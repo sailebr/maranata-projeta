@@ -24,6 +24,7 @@ function renderBibleBookList(){
     let b = getSelectedBible();
     if (!b) { showToast("Versão da Bíblia não disponível"); return; }
     let v=document.getElementById('verses-list');
+    if(!v) return;
     v.innerHTML='';
     let g=document.createElement('div');
     g.className="grid grid-cols-3 gap-1 p-1";
@@ -94,36 +95,50 @@ function handleFastBibleSearch(){
     if (!b) return;
     let inputEl = document.getElementById('bible-fast-search');
     if (!inputEl) return;
-    let raw = inputEl.value.trim().replace(/[\s:.-]+$/, '');
+    let raw = inputEl.value.trim();
     if(!raw) {
         document.getElementById('bible-book').value = '';
         loadChapters();
         return;
     }
-    
-    // Suporta qualquer digitação como "luca 8", "lc 8", "lucas 8:1"
-    let bookQuery = raw;
-    let chap = null, verse = null;
-    let m = raw.match(/^(.*?)(\d+)(?:[\s:.-]+(\d+))?$/);
-    if (m) {
-        let possibleBook = m[1].trim();
-        if (possibleBook) {
-            bookQuery = possibleBook;
-            chap = parseInt(m[2], 10);
-            if (m[3]) verse = parseInt(m[3], 10);
+
+    let parts = raw.split(/[\s:.,-]+/).filter(Boolean);
+    if (!parts.length) return;
+
+    let bookParts = [];
+    let numParts = [];
+    let startIdx = 0;
+
+    if (['1','2','3'].includes(parts[0]) && parts.length > 1 && isNaN(parts[1])) {
+        bookParts.push(parts[0], parts[1]);
+        startIdx = 2;
+    } else if (isNaN(parts[0])) {
+        bookParts.push(parts[0]);
+        startIdx = 1;
+    }
+
+    for (let i = startIdx; i < parts.length; i++) {
+        if (!isNaN(parts[i])) {
+            numParts.push(parseInt(parts[i], 10));
+        } else {
+            bookParts.push(parts[i]);
         }
     }
-    
-    if (!bookQuery) return;
-    let bqn = normalizeForSearch(bookQuery).replace(/\s/g, "");
-    let bql = bookQuery.toLowerCase().replace(/\s/g, "");
-    
+
+    let bookStr = bookParts.join(' ').trim();
+    let chap = numParts.length > 0 ? numParts[0] : null;
+    let verse = numParts.length > 1 ? numParts[1] : null;
+
+    if (!bookStr) return;
+    let bqn = normalizeForSearch(bookStr).replace(/\s/g, "");
+    let bql = bookStr.toLowerCase().replace(/\s/g, "");
+
     let idx = BIBLE_ABBREV_MAP[bql];
     if(idx === undefined) idx = BIBLE_ABBREV_MAP[bqn];
     if(idx === undefined && bqn.length > 0) idx = b.findIndex(bk => normalizeForSearch(bk.name).replace(/\s/g, "") === bqn);
     if(idx === undefined && bqn.length >= 2) idx = b.findIndex(bk => normalizeForSearch(bk.name).replace(/\s/g, "").startsWith(bqn));
     if(idx === undefined && bqn.length >= 3) idx = b.findIndex(bk => normalizeForSearch(bk.name).replace(/\s/g, "").includes(bqn));
-    
+
     if(idx !== -1 && idx !== undefined){
         if(String(document.getElementById('bible-book').value) !== String(idx)){
             document.getElementById('bible-book').value = idx;
@@ -132,10 +147,9 @@ function handleFastBibleSearch(){
         if(chap !== null && chap > 0){
             let cI = chap - 1;
             if(cI < b[idx].chapters.length){
-                if(String(document.getElementById('bible-chapter').value) !== String(cI)){
-                    document.getElementById('bible-chapter').value = cI;
-                    loadVerses();
-                }
+                let chapSelect = document.getElementById('bible-chapter');
+                chapSelect.value = cI;
+                loadVerses();
                 if(verse && verse > 0){
                     let vI = verse - 1;
                     if(vI < b[idx].chapters[cI].length){
@@ -147,7 +161,7 @@ function handleFastBibleSearch(){
         }
     }
 }
-const handleFastBibleSearchDebounced = debounce(handleFastBibleSearch, 60);
+const handleFastBibleSearchDebounced = debounce(handleFastBibleSearch, 40);
 
 function handleBibleEnter(e){if(e.key==='Enter'){e.preventDefault();document.getElementById('bible-fast-search').blur();let b=document.getElementById('bible-book').value,c=document.getElementById('bible-chapter').value,v=document.getElementById('bible-verse-select').value;if(b!==''&&c!==''&&v!=='')addBibleVerseToSetlist(b,c,parseInt(v)-1);else showToast("Termine a referência")}}
 function handleVersionChange(){let v=document.getElementById('bible-version').value;localStorage.setItem('bible_version',v);let bi=AppState.currentBibleState?AppState.currentBibleState.book:document.getElementById('bible-book').value,ci=AppState.currentBibleState?AppState.currentBibleState.chapter:document.getElementById('bible-chapter').value,vsv=document.getElementById('bible-verse-select').value,vi=AppState.currentBibleState?AppState.currentBibleState.verse:(vsv?parseInt(vsv)-1:null);if(bi!==""){document.getElementById('bible-book').value=bi;loadChapters();if(ci!==""&&ci!==null){document.getElementById('bible-chapter').value=ci;loadVerses();if(vi!==null&&vi>=0){document.getElementById('bible-verse-select').value=vi+1;selectBibleVerse(parseInt(bi),parseInt(ci),vi);if(AppState.currentBibleState)projectBibleVerse(parseInt(bi),parseInt(ci),vi,v)}}}else renderBibleBookList()}
