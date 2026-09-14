@@ -68,7 +68,6 @@ function renderSetlist() {
         d.dataset.reference = item.reference || '';
         d.draggable = true;
 
-        // Drag and drop events
         d.ondragstart = (e) => {
             draggedSetlistIndex = index;
             e.dataTransfer.effectAllowed = 'move';
@@ -138,6 +137,10 @@ function renderSetlist() {
         d.onclick = () => {
             AppState.selectedQueueItem = item;
             renderSetlist();
+            // Com 1 clique simples, carrega a tela de slides imediatamente para visualização
+            if (item.type === 'hymn') {
+                previewHymn(item.db_key);
+            }
         };
 
         d.ondblclick = () => {
@@ -190,8 +193,15 @@ function navigateSetlist(direction) {
     }
 
     if (nextIdx >= 0 && nextIdx < AppState.setlist.length) {
-        AppState.selectedQueueItem = AppState.setlist[nextIdx];
+        let item = AppState.setlist[nextIdx];
+        AppState.selectedQueueItem = item;
         renderSetlist();
+        
+        // Ao navegar pelas setas do teclado na fila, também já atualiza a tela de slides
+        if (item.type === 'hymn') {
+            previewHymn(item.db_key);
+        }
+
         let items = document.querySelectorAll('#setlist-container .setlist-item');
         if (items[nextIdx]) {
             items[nextIdx].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -271,6 +281,10 @@ function renderHistory() {
                 <i class="fa-solid fa-plus"></i>
             </button>
         `;
+
+        d.onclick = () => {
+            if (item.type === 'hymn') previewHymn(item.db_key);
+        };
 
         d.ondblclick = () => handleItemProjection(item);
         c.appendChild(d);
