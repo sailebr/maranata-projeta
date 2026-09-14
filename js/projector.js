@@ -39,11 +39,24 @@ function getCurrentDisplayHTML() {
     if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn) { 
         if (AppState.currentHymn.isTextual) { 
             let s = AppState.currentHymn.slidesText[AppState.currentSlideIndex], t = '', c = s; 
-            if (s.startsWith('#')) { let p = s.split('\n\n'); if(p.length){ t = `<div class="textual-title">${escapeHtml(p[0].replace(/^#|#$/g,'').trim())}</div>`; c = p.slice(1).join('\n\n')||''; } } 
-            return `<div class="preview-textual w-full h-full" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%);">${t}<div class="textual-content">${formatHymnText(c)}</div></div>`; 
+            if (s.startsWith('#')) { 
+                let p = s.split('\n\n'); 
+                if(p.length){ 
+                    t = `<div class="textual-title">${escapeHtml(p[0].replace(/^#|#$/g,'').trim())}</div>`; 
+                    c = p.slice(1).join('\n\n')||''; 
+                } 
+            } 
+            
+            // Indicador "FINAL" discreto no último slide de hinos textuais
+            let isLastSlide = (AppState.currentSlideIndex === AppState.currentHymn.qtd_slides - 1);
+            let finalBadge = isLastSlide 
+                ? '<div style="position:absolute;bottom:12px;right:18px;font-size:12px;font-weight:900;letter-spacing:0.15em;text-transform:uppercase;color:#cbd5e1;opacity:0.55;pointer-events:none;z-index:30;">FINAL</div>' 
+                : '';
+
+            return `<div class="preview-textual w-full h-full relative" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%);">${t}<div class="textual-content">${formatHymnText(c)}</div>${finalBadge}</div>`; 
         } else { 
             let u = getImageURL(AppState.currentHymn, AppState.currentSlideIndex); 
-            return `<div class="w-full h-full"><img src="${u}" data-original-src="${u}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20fill%3D%22%23ef4444%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3Eimagem%20n%C3%A3o%20encontrada%3C%2Ftext%3E%3C%2Fsvg%3E';console.error('[ALERTA DE DIRETÓRIO] Arquivo não localizado: '+this.getAttribute('data-original-src'));if(!window._imageErrorNotified){window._imageErrorNotified=true;showToast('Algumas imagens falharam. Verifique o console (F12) para a lista exata.');}"></div>`; 
+            return `<div class="w-full h-full"><img src="${u}" data-original-src="${u}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20fill%3D%22%23ef4444%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3Eimagem%20n%C3%A3o%20encontrada%3C%2Ftext%3E%3C%2Fsvg%3E';console.error('[ALERTA DE DIRETÓRIO] Arquivo não localizado: '+this.getAttribute('data-original-src'));if(!window._imageErrorNotified){window._imageErrorNotified=true;showToast('Algumas imagens falharam. Verifique o console (F12) para a lista exata.');}"></div>`; 
         } 
     } 
     return '<div class="w-full h-full flex items-center justify-center bg-black default-msg-text" style="color:#64748b;font-weight:900;letter-spacing:0.3em;text-transform:uppercase;text-shadow:2px 2px 4px rgba(0,0,0,0.5);">IGREJA CRISTÃ MARANATA</div>'; 
@@ -249,4 +262,15 @@ async function toggleFreeze() {
 
 function toggleClock() { AppState.showClock = !AppState.showClock; updateButtonsUI(); updateStatusBadge(); sendStateToProjector(true); }
 function updateButtonsUI() { let b = document.getElementById('btn-blank'); b.innerHTML = `<i class="fa-regular fa-eye-slash mr-2"></i> ${AppState.isBlank ? "Restaurar" : "Tela Preta"}`; let c = document.getElementById('btn-clock'); if(AppState.showClock) { c.classList.add('bg-red-700','text-white'); c.classList.remove('bg-slate-800','text-emerald-400'); } else { c.classList.remove('bg-red-700','text-white'); c.classList.add('bg-slate-800','text-emerald-400'); } let f = document.getElementById('btn-freeze'); if(AppState.isFrozen) { f.classList.add('btn-freeze-active'); f.innerHTML = `<i class="fa-solid fa-lock mr-2"></i> DESCONGELAR`; } else { f.classList.remove('btn-freeze-active'); f.innerHTML = `<i class="fa-solid fa-snowflake mr-2"></i> Congelar`; } let d = document.getElementById('btn-dim'); if(AppState.dimActive) { d.classList.add('bg-amber-700','text-white'); d.classList.remove('bg-slate-700','text-slate-300'); d.innerText = 'Desativar'; } else { d.classList.remove('bg-amber-700','text-white'); d.classList.add('bg-slate-700','text-slate-300'); d.innerText = 'Ativar'; } }
-function projectLema() { AppState.currentProjectedType = 'gallery'; AppState.activeMediaURL = toAbsoluteURL('LEMA.PNG'); AppState.activeGalleryImageId = 'lema_static'; AppState.isBlank = false; document.getElementById('active-hymn-title').innerText = "LEMA"; addToHistory({type:'gallery', id:'lema', title:'LEMA'}); updateLocalPreview(); sendStateToProjector(); updateButtonsUI(); }
+
+function projectLema() { 
+    AppState.currentProjectedType = 'gallery'; 
+    AppState.activeMediaURL = toAbsoluteURL('LEMA.jpg'); 
+    AppState.activeGalleryImageId = 'lema_static'; 
+    AppState.isBlank = false; 
+    document.getElementById('active-hymn-title').innerText = "LEMA"; 
+    addToHistory({type:'gallery', id:'lema', title:'LEMA'}); 
+    updateLocalPreview(); 
+    sendStateToProjector(); 
+    updateButtonsUI(); 
+}
