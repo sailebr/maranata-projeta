@@ -5,7 +5,7 @@ function adjustFontSize(c, t, b, r) {
     t.style.whiteSpace = 'normal'; 
     t.style.wordBreak = 'break-word'; 
     t.style.fontSize = bs + 'px'; 
-    if (r) r.style.fontSize = bs + 'px'; 
+    if (r) r.style.fontSize = (bs * 0.85) + 'px'; 
     
     let s = 0, ts = Math.max(12, bs); 
     let cH = c.clientHeight;
@@ -14,7 +14,7 @@ function adjustFontSize(c, t, b, r) {
     while ((t.scrollHeight > cH + 5 || t.scrollWidth > cW + 5) && ts > 12 && s < 60) { 
         ts *= 0.95; 
         t.style.fontSize = ts + 'px'; 
-        if (r) r.style.fontSize = ts + 'px'; 
+        if (r) r.style.fontSize = (ts * 0.85) + 'px'; 
         s++; 
         void t.offsetHeight; 
     } 
@@ -42,18 +42,27 @@ function getCurrentDisplayHTML() {
             if (s.startsWith('#')) { 
                 let p = s.split('\n\n'); 
                 if(p.length){ 
-                    t = `<div class="textual-title">${escapeHtml(p[0].replace(/^#|#$/g,'').trim())}</div>`; 
+                    t = `<div class="textual-title" style="text-align:center;width:100%;letter-spacing:0.08em;font-weight:900;color:#fbbf24;text-shadow:0 2px 8px rgba(0,0,0,0.8);margin-bottom:1.5rem;">${escapeHtml(p[0].replace(/^#|#$/g,'').trim())}</div>`; 
                     c = p.slice(1).join('\n\n')||''; 
                 } 
             } 
             
-            // Indicador "FINAL" discreto no último slide de hinos textuais
             let isLastSlide = (AppState.currentSlideIndex === AppState.currentHymn.qtd_slides - 1);
             let finalBadge = isLastSlide 
                 ? '<div style="position:absolute;bottom:12px;right:18px;font-size:12px;font-weight:900;letter-spacing:0.15em;text-transform:uppercase;color:#cbd5e1;opacity:0.55;pointer-events:none;z-index:30;">FINAL</div>' 
                 : '';
 
-            return `<div class="preview-textual w-full h-full relative" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%);">${t}<div class="textual-content">${formatHymnText(c)}</div>${finalBadge}</div>`; 
+            return `
+                <div class="preview-textual w-full h-full relative flex flex-col justify-center items-center px-12 py-8" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%);">
+                    ${t}
+                    <div class="textual-container w-full flex justify-start" style="max-width: 82%;">
+                        <div class="textual-content font-black text-white leading-relaxed tracking-wide uppercase" style="text-align: left; width: 100%; text-shadow: 0 2px 10px rgba(0,0,0,0.9);">
+                            ${formatHymnText(c)}
+                        </div>
+                    </div>
+                    ${finalBadge}
+                </div>
+            `; 
         } else { 
             let u = getImageURL(AppState.currentHymn, AppState.currentSlideIndex); 
             return `<div class="w-full h-full"><img src="${u}" data-original-src="${u}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20fill%3D%22%23ef4444%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3Eimagem%20n%C3%A3o%20encontrada%3C%2Ftext%3E%3C%2Fsvg%3E';console.error('[ALERTA DE DIRETÓRIO] Arquivo não localizado: '+this.getAttribute('data-original-src'));if(!window._imageErrorNotified){window._imageErrorNotified=true;showToast('Algumas imagens falharam. Verifique o console (F12) para a lista exata.');}"></div>`; 
@@ -72,7 +81,7 @@ async function updateLocalPreview() {
         const wrapper = pc.querySelector('.preview-textual'); 
         const content = pc.querySelector('.textual-content'); 
         const title = pc.querySelector('.textual-title'); 
-        if (wrapper && content) adjustFontSize(content, content, getBaseFontSize(wrapper)*1.2, title); 
+        if (wrapper && content) adjustFontSize(wrapper, content, getBaseFontSize(wrapper) * 0.70, title); 
     } 
     const dt = pc.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (pc.clientHeight * 0.08) + 'px'; 
     if (typeof updateMediaControlsUI === 'function') updateMediaControlsUI(); 
@@ -169,7 +178,7 @@ function initBroadcastChannel() {
                         const wrapper = cw.querySelector('.preview-textual'); 
                         const content = cw.querySelector('.textual-content'); 
                         const title = cw.querySelector('.textual-title'); 
-                        if (wrapper && content) adjustFontSize(content, content, getBaseFontSize(wrapper) * 1.2, title);
+                        if (wrapper && content) adjustFontSize(content, content, getBaseFontSize(wrapper) * 0.70, title);
                     } 
                     if (e.data.html.includes('default-msg-text')) { const dt = cw.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (r.clientHeight * 0.08) + 'px'; } 
                 }
