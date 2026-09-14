@@ -1,13 +1,13 @@
 if (typeof window.getBaseFontSize === 'undefined') {
     window.getBaseFontSize = function(c) { 
-        if (!c || c.clientHeight === 0) return 40; 
-        return c.clientHeight * 0.07; 
+        if (!c || c.clientHeight === 0) return 48; 
+        return c.clientHeight * 0.088; 
     };
 }
 
 function adjustFontSize(c, t, b) { 
     if (!c || !t) return; 
-    const maxLimit = c.clientHeight * 0.045;
+    const maxLimit = c.clientHeight * 0.065;
     const bs = Math.min(b || getBaseFontSize(c), maxLimit); 
     t.style.whiteSpace = 'normal'; 
     t.style.wordBreak = 'break-word'; 
@@ -53,7 +53,6 @@ function getCurrentDisplayHTML() {
                         formattedTitle = formattedTitle.replace('(', '<br><span style="font-size: 0.82em; opacity: 0.9;">(') + '</span>';
                     }
 
-                    // Título em destaque com tamanho fixado proporcionalmente à tela (não é reduzido pelo script)
                     t = `<div class="textual-title" style="position:absolute;top:3.5%;left:3%;width:94%;text-align:center;font-size:clamp(20px, 5.8vmin, 58px);line-height:1.22;letter-spacing:0.07em;font-weight:800;color:#fbbf24;text-shadow:0 2px 10px rgba(0,0,0,0.95);pointer-events:none;z-index:20;">${formattedTitle}</div>`; 
                     c = p.slice(1).join('\n\n') || ''; 
                 } 
@@ -94,14 +93,13 @@ async function updateLocalPreview() {
         const c = pc.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); 
         if (c && te) {
             adjustFontSize(c, te, getBaseFontSize(c));
-            if (re) re.style.fontSize = (parseFloat(te.style.fontSize) * 0.85) + 'px';
+            if (re) re.style.fontSize = Math.max(11, parseFloat(te.style.fontSize) * 0.55) + 'px';
         }
     } 
     if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.isTextual && !AppState.isBlank && !AppState.isFrozen) { 
         const wrapper = pc.querySelector('.preview-textual'); 
         const content = pc.querySelector('.textual-content'); 
         const title = pc.querySelector('.textual-title'); 
-        // No preview pequeno do operador, escala o título e o texto de forma independente e proporcional
         if (title) title.style.fontSize = (pc.clientHeight * 0.068) + 'px';
         if (wrapper && content) adjustFontSize(wrapper, content, wrapper.clientHeight * 0.044); 
     } 
@@ -226,13 +224,12 @@ function initBroadcastChannel() {
                         const c = cw.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); 
                         if (c && te) {
                             adjustFontSize(c, te, getBaseFontSize(c));
-                            if (re) re.style.fontSize = (parseFloat(te.style.fontSize) * 0.85) + 'px';
+                            if (re) re.style.fontSize = Math.max(14, parseFloat(te.style.fontSize) * 0.55) + 'px';
                         }
                     } 
                     if (e.data.html.includes('preview-textual')) { 
                         const wrapper = cw.querySelector('.preview-textual'); 
                         const content = cw.querySelector('.textual-content'); 
-                        // No telão, a proporção exata da Coletânea: título se impõe e o texto cabe de forma solta
                         if (wrapper && content) adjustFontSize(wrapper, content, wrapper.clientHeight * 0.044); 
                     } 
                     if (e.data.html.includes('default-msg-text')) { 
@@ -320,7 +317,7 @@ async function launchProjectorWindow() {
                 showToast(`Projeção enviada para a segunda tela (${w}x${h})`); 
             } else { 
                 const p = s.screens.find(s => s.isPrimary); 
-                if (p) { l = p.availLeft + p.availWidth; t = p.availTop; w = p.availWidth; h = p.availHeight; } 
+                if (p) { l = p.availLeft + p.availWidth; t = p.availWidth; h = p.availHeight; } 
                 si = "(Apenas uma tela)"; 
                 showToast("Apenas uma tela detectada. Arraste a janela para o projetor."); 
             } 
