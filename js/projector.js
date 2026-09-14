@@ -49,7 +49,14 @@ function getCurrentDisplayHTML() {
             if (s.startsWith('#')) { 
                 let p = s.split('\n\n'); 
                 if (p.length) { 
-                    t = `<div class="textual-title" style="position:absolute;top:2.2rem;left:0;width:100%;text-align:center;letter-spacing:0.08em;font-weight:700;color:#fbbf24;text-shadow:0 2px 6px rgba(0,0,0,0.7);pointer-events:none;z-index:20;">${escapeHtml(p[0].replace(/^#|#$/g,'').trim())}</div>`; 
+                    let rawTitle = p[0].replace(/^#|#$/g,'').trim();
+                    // Quebra o título em 2 linhas se houver parênteses para manter a proporção da Coletânea
+                    let formattedTitle = escapeHtml(rawTitle);
+                    if (formattedTitle.includes('(')) {
+                        formattedTitle = formattedTitle.replace('(', '<br><span style="font-size: 0.85em; opacity: 0.95;">(') + '</span>';
+                    }
+
+                    t = `<div class="textual-title" style="position:absolute;top:2.8%;left:5%;width:90%;text-align:center;font-size:clamp(18px, 5.0vmin, 52px);line-height:1.22;letter-spacing:0.06em;font-weight:700;color:#fbbf24;text-shadow:0 2px 8px rgba(0,0,0,0.85);pointer-events:none;z-index:20;">${formattedTitle}</div>`; 
                     c = p.slice(1).join('\n\n') || ''; 
                 } 
             } 
@@ -60,7 +67,7 @@ function getCurrentDisplayHTML() {
                 : '';
 
             return `
-                <div class="preview-textual w-full h-full relative flex flex-col justify-center items-center px-12 pt-16 pb-8" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%); font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+                <div class="preview-textual w-full h-full relative flex flex-col justify-center items-center px-12 pt-24 pb-8" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%); font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
                     ${t}
                     <div class="textual-container w-full flex justify-start" style="max-width: 82%;">
                         <div class="textual-content font-semibold text-white uppercase" style="text-align: left; width: 100%; font-weight: 600; line-height: 1.72; letter-spacing: 0.02em; text-shadow: 0 1px 4px rgba(0,0,0,0.8);">
@@ -235,7 +242,7 @@ function initBroadcastChannel() {
                         document.getElementById('proj-alert-ph').appendChild(ad); 
                     } 
                     if (ad.innerText !== e.data.alert) ad.innerText = e.data.alert; 
-                } else if (ad) {
+                } else if (ad) { 
                     ad.remove(); 
                 }
                 
@@ -272,17 +279,17 @@ function initBroadcastChannel() {
                         document.getElementById('proj-clock-ph').appendChild(cdo); 
                     } 
                     if (cdo.innerText !== e.data.countdown.text) cdo.innerText = e.data.countdown.text; 
-                } else if (cdo) {
+                } else if (cdo) { 
                     cdo.remove(); 
                 }
             } 
-        } else if (e.data.type === 'media_control') {
-            if (typeof SmartMediaSystem !== 'undefined') SmartMediaSystem.control(e.data.action);
-        } else if (e.data.type === 'media_heartbeat') {
-            if (typeof handleMediaHeartbeat === 'function') handleMediaHeartbeat(e.data.data);
-        } else if (e.data.type === 'requestState') {
+        } else if (e.data.type === 'media_control') { 
+            if (typeof SmartMediaSystem !== 'undefined') SmartMediaSystem.control(e.data.action); 
+        } else if (e.data.type === 'media_heartbeat') { 
+            if (typeof handleMediaHeartbeat === 'function') handleMediaHeartbeat(e.data.data); 
+        } else if (e.data.type === 'requestState') { 
             sendStateToProjector(true); 
-        } else if (e.data.type === 'projector-ready') {
+        } else if (e.data.type === 'projector-ready') { 
             sendStateToProjector(true); 
         } else if (e.data.type === 'projector-closed') { 
             document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-slate-600"; 
@@ -331,7 +338,7 @@ async function launchProjectorWindow() {
     
     if (window.projHeartbeat) clearInterval(window.projHeartbeat); 
     window.projHeartbeat = setInterval(() => { 
-        if (AppState.projectorWindow && !AppState.projectorWindow.closed && AppState.broadcastChannel) {
+        if (AppState.projectorWindow && !AppState.projectorWindow.closed && AppState.broadcastChannel) { 
             sendStateToProjector(true); 
         } else if (AppState.projectorWindow && AppState.projectorWindow.closed) { 
             clearInterval(window.projHeartbeat); 
@@ -371,9 +378,9 @@ async function toggleFreeze() {
         AppState.frozenState = { html: getCurrentDisplayHTML() }; 
         await updateLocalPreview(); 
         showToast("Tela congelada"); 
-        if (AppState.currentProjectedType === 'gallery') {
-            sendMediaCommand('pause');
-        }
+        if (AppState.currentProjectedType === 'gallery') { 
+            sendMediaCommand('pause'); 
+        } 
     } else { 
         AppState.frozenState = null; 
         await updateLocalPreview(); 
