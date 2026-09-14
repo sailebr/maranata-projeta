@@ -21,7 +21,12 @@ window.debounce = function(fn, delay) {
 };
 var debounce = window.debounce;
 
-const libraryPaths = { coletanea: localStorage.getItem('path_coletanea') || "COLETANEA/", cia: localStorage.getItem('path_cia') || "CIA/", avulsos: localStorage.getItem('path_avulsos') || "AVULSOS/", adicionado: localStorage.getItem('path_adicionado') || "ADICIONADO/" };
+const libraryPaths = { 
+    coletanea: localStorage.getItem('path_coletanea') || "COLETANEA/", 
+    cia: localStorage.getItem('path_cia') || "CIA/", 
+    avulsos: localStorage.getItem('path_avulsos') || "AVULSOS/", 
+    adicionado: localStorage.getItem('path_adicionado') || "ADICIONADO/" 
+};
 const HYMNS_PER_PAGE = 30;
 
 const normalizeCache = new Map();
@@ -102,7 +107,7 @@ function nextSlide() {
             }
         }
     } else if (AppState.currentProjectedType === 'biblia') {
-        navBible(1);
+        if (typeof navBible === 'function') navBible(1);
     } else if (AppState.currentProjectedType === 'gallery' && AppState.galleryImages.length > 0) {
         let currIdx = AppState.galleryImages.findIndex(i => i.id === AppState.activeGalleryImageId);
         let nextIdx = currIdx + 1;
@@ -129,7 +134,7 @@ function prevSlide() {
             scrollToActiveSlide();
         }
     } else if (AppState.currentProjectedType === 'biblia') {
-        navBible(-1);
+        if (typeof navBible === 'function') navBible(-1);
     } else if (AppState.currentProjectedType === 'gallery' && AppState.galleryImages.length > 0) {
         let currIdx = AppState.galleryImages.findIndex(i => i.id === AppState.activeGalleryImageId);
         let prevIdx = currIdx - 1;
