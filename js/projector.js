@@ -7,7 +7,8 @@ if (typeof window.getBaseFontSize === 'undefined') {
 
 function adjustFontSize(c, t, b, r) { 
     if (!c || !t) return; 
-    const maxLimit = c.clientHeight * 0.045;
+    // Garante que o texto nunca ultrapasse 4% da altura da tela (sempre menor que o título)
+    const maxLimit = c.clientHeight * 0.038;
     const bs = Math.min(b || getBaseFontSize(c), maxLimit); 
     t.style.whiteSpace = 'normal'; 
     t.style.wordBreak = 'break-word'; 
@@ -50,13 +51,13 @@ function getCurrentDisplayHTML() {
                 let p = s.split('\n\n'); 
                 if (p.length) { 
                     let rawTitle = p[0].replace(/^#|#$/g,'').trim();
-                    // Quebra o título em 2 linhas se houver parênteses para manter a proporção da Coletânea
                     let formattedTitle = escapeHtml(rawTitle);
                     if (formattedTitle.includes('(')) {
                         formattedTitle = formattedTitle.replace('(', '<br><span style="font-size: 0.85em; opacity: 0.95;">(') + '</span>';
                     }
 
-                    t = `<div class="textual-title" style="position:absolute;top:2.8%;left:5%;width:90%;text-align:center;font-size:clamp(18px, 5.0vmin, 52px);line-height:1.22;letter-spacing:0.06em;font-weight:700;color:#fbbf24;text-shadow:0 2px 8px rgba(0,0,0,0.85);pointer-events:none;z-index:20;">${formattedTitle}</div>`; 
+                    // TÍTULO GRANDE E IMPONENTE: sempre maior que o corpo do louvor
+                    t = `<div class="textual-title" style="position:absolute;top:3%;left:4%;width:92%;text-align:center;font-size:clamp(22px, 6.2vh, 64px);line-height:1.2;letter-spacing:0.06em;font-weight:800;color:#fbbf24;text-shadow:0 2px 10px rgba(0,0,0,0.9);pointer-events:none;z-index:20;">${formattedTitle}</div>`; 
                     c = p.slice(1).join('\n\n') || ''; 
                 } 
             } 
@@ -67,10 +68,10 @@ function getCurrentDisplayHTML() {
                 : '';
 
             return `
-                <div class="preview-textual w-full h-full relative flex flex-col justify-center items-center px-12 pt-24 pb-8" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%); font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+                <div class="preview-textual w-full h-full relative flex flex-col justify-center items-center px-12 pt-28 pb-8" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%); font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
                     ${t}
-                    <div class="textual-container w-full flex justify-start" style="max-width: 82%;">
-                        <div class="textual-content font-semibold text-white uppercase" style="text-align: left; width: 100%; font-weight: 600; line-height: 1.72; letter-spacing: 0.02em; text-shadow: 0 1px 4px rgba(0,0,0,0.8);">
+                    <div class="textual-container w-full flex justify-start" style="max-width: 82%; padding-left: 6%;">
+                        <div class="textual-content font-semibold text-white uppercase" style="text-align: left; width: 100%; font-size: clamp(15px, 3.8vh, 40px); font-weight: 600; line-height: 1.72; letter-spacing: 0.02em; text-shadow: 0 1px 4px rgba(0,0,0,0.8);">
                             ${formatHymnText(c)}
                         </div>
                     </div>
@@ -99,7 +100,7 @@ async function updateLocalPreview() {
         const wrapper = pc.querySelector('.preview-textual'); 
         const content = pc.querySelector('.textual-content'); 
         const title = pc.querySelector('.textual-title'); 
-        if (wrapper && content) adjustFontSize(wrapper, content, wrapper.clientHeight * 0.042, title); 
+        if (wrapper && content) adjustFontSize(wrapper, content, wrapper.clientHeight * 0.038, title); 
     } 
     const dt = pc.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (pc.clientHeight * 0.08) + 'px'; 
     if (typeof updateMediaControlsUI === 'function') updateMediaControlsUI(); 
@@ -226,7 +227,7 @@ function initBroadcastChannel() {
                         const wrapper = cw.querySelector('.preview-textual'); 
                         const content = cw.querySelector('.textual-content'); 
                         const title = cw.querySelector('.textual-title'); 
-                        if (wrapper && content) adjustFontSize(wrapper, content, wrapper.clientHeight * 0.042, title); 
+                        if (wrapper && content) adjustFontSize(wrapper, content, wrapper.clientHeight * 0.038, title); 
                     } 
                     if (e.data.html.includes('default-msg-text')) { 
                         const dt = cw.querySelector('.default-msg-text'); 
@@ -313,7 +314,7 @@ async function launchProjectorWindow() {
                 showToast(`Projeção enviada para a segunda tela (${w}x${h})`); 
             } else { 
                 const p = s.screens.find(s => s.isPrimary); 
-                if (p) { l = p.availLeft + p.availWidth; t = p.availTop; w = p.availWidth; h = p.availHeight; } 
+                if (p) { l = p.availLeft + p.availWidth; t = p.availWidth; h = p.availHeight; } 
                 si = "(Apenas uma tela)"; 
                 showToast("Apenas uma tela detectada. Arraste a janela para o projetor."); 
             } 
