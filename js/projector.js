@@ -1,4 +1,10 @@
-const getBaseFontSize = c => { if (!c || c.clientHeight === 0) return 40; return c.clientHeight * 0.07; };
+if (typeof window.getBaseFontSize === 'undefined') {
+    window.getBaseFontSize = function(c) { 
+        if (!c || c.clientHeight === 0) return 40; 
+        return c.clientHeight * 0.07; 
+    };
+}
+
 function adjustFontSize(c, t, b, r) { 
     if (!c || !t) return; 
     const bs = b || getBaseFontSize(c); 
@@ -42,21 +48,21 @@ function getCurrentDisplayHTML() {
             if (s.startsWith('#')) { 
                 let p = s.split('\n\n'); 
                 if(p.length){ 
-                    t = `<div class="textual-title" style="text-align:center;width:100%;letter-spacing:0.08em;font-weight:900;color:#fbbf24;text-shadow:0 2px 8px rgba(0,0,0,0.8);margin-bottom:1.5rem;">${escapeHtml(p[0].replace(/^#|#$/g,'').trim())}</div>`; 
+                    t = `<div class="textual-title" style="position:absolute;top:5%;left:0;width:100%;text-align:center;font-size:clamp(18px, 4.2vh, 44px);letter-spacing:0.08em;font-weight:900;color:#fbbf24;text-shadow:0 2px 10px rgba(0,0,0,0.85);pointer-events:none;z-index:20;">${escapeHtml(p[0].replace(/^#|#$/g,'').trim())}</div>`; 
                     c = p.slice(1).join('\n\n')||''; 
                 } 
             } 
             
             let isLastSlide = (AppState.currentSlideIndex === AppState.currentHymn.qtd_slides - 1);
             let finalBadge = isLastSlide 
-                ? '<div style="position:absolute;bottom:12px;right:18px;font-size:12px;font-weight:900;letter-spacing:0.15em;text-transform:uppercase;color:#cbd5e1;opacity:0.55;pointer-events:none;z-index:30;">FINAL</div>' 
+                ? '<div style="position:absolute;bottom:3%;right:3%;font-size:clamp(10px, 2vh, 18px);font-weight:900;letter-spacing:0.15em;text-transform:uppercase;color:#cbd5e1;opacity:0.55;pointer-events:none;z-index:30;">FINAL</div>' 
                 : '';
 
             return `
-                <div class="preview-textual w-full h-full relative flex flex-col justify-center items-center px-12 py-8" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%);">
+                <div class="preview-textual w-full h-full relative flex flex-col justify-center items-center" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%); padding-top: 8%; padding-bottom: 6%;">
                     ${t}
-                    <div class="textual-container w-full flex justify-start" style="max-width: 82%;">
-                        <div class="textual-content font-black text-white leading-relaxed tracking-wide uppercase" style="text-align: left; width: 100%; text-shadow: 0 2px 10px rgba(0,0,0,0.9);">
+                    <div class="textual-container w-full flex justify-start" style="max-width: 80%; padding-left: 5%;">
+                        <div class="textual-content font-black text-white uppercase" style="text-align: left; width: 100%; font-size: clamp(16px, 4.8vh, 50px); line-height: 1.55; letter-spacing: 0.03em; text-shadow: 0 2px 12px rgba(0,0,0,0.9);">
                             ${formatHymnText(c)}
                         </div>
                     </div>
@@ -76,12 +82,9 @@ async function updateLocalPreview() {
     let nh = applyDim(getCurrentDisplayHTML()); 
     if (nh !== AppState.lastConsoleHtml) { pc.innerHTML = nh; AppState.lastConsoleHtml = nh; } 
     void pc.offsetHeight; 
-    if (AppState.currentProjectedType === 'biblia' && !AppState.isBlank) { const c = pc.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); } 
-    if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.isTextual && !AppState.isBlank) { 
-        const wrapper = pc.querySelector('.preview-textual'); 
-        const content = pc.querySelector('.textual-content'); 
-        const title = pc.querySelector('.textual-title'); 
-        if (wrapper && content) adjustFontSize(wrapper, content, getBaseFontSize(wrapper) * 0.70, title); 
+    if (AppState.currentProjectedType === 'biblia' && !AppState.isBlank) { 
+        const c = pc.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); 
+        if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); 
     } 
     const dt = pc.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (pc.clientHeight * 0.08) + 'px'; 
     if (typeof updateMediaControlsUI === 'function') updateMediaControlsUI(); 
@@ -173,14 +176,14 @@ function initBroadcastChannel() {
                     cw.innerHTML = e.data.html; 
                     lastProjHtml = e.data.html; 
                     void cw.offsetHeight; 
-                    if (e.data.html.includes('preview-bible')) { const c = cw.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); } 
-                    if (e.data.html.includes('preview-textual')) { 
-                        const wrapper = cw.querySelector('.preview-textual'); 
-                        const content = cw.querySelector('.textual-content'); 
-                        const title = cw.querySelector('.textual-title'); 
-                        if (wrapper && content) adjustFontSize(content, content, getBaseFontSize(wrapper) * 0.70, title);
+                    if (e.data.html.includes('preview-bible')) { 
+                        const c = cw.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); 
+                        if (c && te) adjustFontSize(c, te, getBaseFontSize(c), re); 
                     } 
-                    if (e.data.html.includes('default-msg-text')) { const dt = cw.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (r.clientHeight * 0.08) + 'px'; } 
+                    if (e.data.html.includes('default-msg-text')) { 
+                        const dt = cw.querySelector('.default-msg-text'); 
+                        if (dt) dt.style.fontSize = (r.clientHeight * 0.08) + 'px'; 
+                    } 
                 }
                 
                 let ad = r.querySelector('.projector-alert'); if(e.data.alert && e.data.alert.trim()) { if(!ad) { ad = document.createElement('div'); ad.className = 'projector-alert fade-in'; document.getElementById('proj-alert-ph').appendChild(ad); } if (ad.innerText !== e.data.alert) ad.innerText = e.data.alert; } else if(ad) ad.remove(); 
