@@ -47,8 +47,6 @@ function renderGalleryGrid(){
 }
 
 function projectGalleryImage(id){
-    if(AppState.isFrozen){showToast("Ação Bloqueada: a tela está congelada.");return}
-    document.activeElement?.blur();
     let img=AppState.galleryImages.find(i=>i.id===id);
     if(!img)return;
     AppState.currentProjectedType='gallery';
@@ -132,7 +130,6 @@ function projetarCustomUrl() {
     let isVideoRadio = document.getElementById('media-type-video').checked;
 
     if (!url) { showToast("Informe o link da mídia!"); return; }
-    if (AppState.isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; }
     document.activeElement?.blur();
 
     AppState.currentProjectedType = 'gallery';
