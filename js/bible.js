@@ -123,23 +123,40 @@ function loadVerses() {
             if (e.target.closest('button')) return;
             if (!AppState.selectedVerses) AppState.selectedVerses = [];
             
+            let tempSelection = [...AppState.selectedVerses];
+            
             if (e.shiftKey && lastSelectedVerse !== null) {
                 let start = Math.min(lastSelectedVerse, i);
                 let end = Math.max(lastSelectedVerse, i);
-                AppState.selectedVerses = [];
-                for (let j = start; j <= end; j++) AppState.selectedVerses.push(j);
+                tempSelection = [];
+                for (let j = start; j <= end; j++) {
+                    if (tempSelection.length < 4) {
+                        tempSelection.push(j);
+                    } else {
+                        showToast("Limite de 4 versículos atingido.");
+                        break;
+                    }
+                }
             } else if (e.ctrlKey || e.metaKey) {
-                let idx = AppState.selectedVerses.indexOf(i);
-                if (idx > -1) AppState.selectedVerses.splice(idx, 1);
-                else AppState.selectedVerses.push(i);
-                lastSelectedVerse = i;
+                let idx = tempSelection.indexOf(i);
+                if (idx > -1) {
+                    tempSelection.splice(idx, 1);
+                } else {
+                    if (tempSelection.length >= 4) {
+                        showToast("Limite de 4 versículos atingido.");
+                    } else {
+                        tempSelection.push(i);
+                        lastSelectedVerse = i;
+                    }
+                }
             } else {
-                AppState.selectedVerses = [i];
+                tempSelection = [i];
                 lastSelectedVerse = i;
             }
             
-            if (AppState.selectedVerses.length === 0) AppState.selectedVerses = [i];
-            AppState.selectedVerses.sort((a, b) => a - b);
+            if (tempSelection.length === 0) tempSelection = [i];
+            tempSelection.sort((a, b) => a - b);
+            AppState.selectedVerses = tempSelection;
             
             selectBibleVerse(parseInt(bi), parseInt(ci), AppState.selectedVerses);
             AppState.currentBibleState = { book: parseInt(bi), chapter: parseInt(ci), verse: AppState.selectedVerses[0], verses: AppState.selectedVerses };
