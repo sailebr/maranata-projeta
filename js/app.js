@@ -83,7 +83,6 @@ function nextSlide() {
             sendStateToProjector();
             scrollToActiveSlide();
         } else {
-            // Ultrapassou o último slide: aciona Tela Preta apenas se já não estiver ativada
             if (!AppState.isBlank) {
                 AppState.isBlank = true;
                 projectSlide();
@@ -111,7 +110,6 @@ function nextSlide() {
 
 function prevSlide() {
     if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn) {
-        // Volta o slide nos bastidores sem desativar a Tela Preta (o telão continua preto até o operador apertar B)
         if (AppState.currentSlideIndex > 0) {
             AppState.currentSlideIndex--;
             renderSlidesGrid(AppState.currentHymn);
@@ -250,9 +248,7 @@ function showToast(m) { let t = document.createElement('div'); t.className = 'to
 function toAbsoluteURL(r) { if (!r) return ''; if (r.startsWith('data:') || r.startsWith('http')) return r; try { return new URL(r, location.href).href; } catch (e) { return r; } }
 function toggleModoLeitura() { document.body.classList.toggle('modo-leitura'); let b = document.getElementById('btn-modo-leitura'); if (document.body.classList.contains('modo-leitura')) { b.classList.replace('bg-slate-800', 'bg-indigo-600'); b.classList.replace('text-slate-300', 'text-white'); showToast("Modo de Leitura ATIVADO"); } else { b.classList.replace('bg-indigo-600', 'bg-slate-800'); b.classList.replace('text-white', 'text-slate-300'); showToast("Modo de Leitura DESATIVADO"); } }
 
-// --- FUNÇÕES DE ACESSIBILIDADE (WAI-ARIA) ---
 let lastFocusedElement = null;
-
 function openModal(modalId) {
     let modal = document.getElementById(modalId);
     if (!modal) return;
@@ -275,7 +271,6 @@ function closeModal(modalId) {
         document.body.focus();
     }
 }
-// ---------------------------------------------
 
 function openHelpModal() { openModal('help-modal'); }
 function closeHelpModal() { closeModal('help-modal'); }
