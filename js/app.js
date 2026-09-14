@@ -33,6 +33,203 @@ function getActiveTab() {
     return null;
 }
 
+function switchMainTab(tab) {
+    let tabLouvorBtn = document.getElementById('tab-louvor-btn');
+    let tabBibliaBtn = document.getElementById('tab-biblia-btn');
+    let contentLouvor = document.getElementById('tab-content-louvor');
+    let contentBiblia = document.getElementById('tab-content-biblia');
+
+    if (!tabLouvorBtn || !tabBibliaBtn || !contentLouvor || !contentBiblia) return;
+
+    if (tab === 'louvor') {
+        tabLouvorBtn.className = "flex-1 py-1.5 text-[10px] font-black uppercase text-indigo-400 border-b-2 border-indigo-500 bg-slate-800/40";
+        tabBibliaBtn.className = "flex-1 py-1.5 text-[10px] font-black uppercase text-slate-500 border-b-2 border-transparent";
+        contentLouvor.classList.remove('hidden');
+        contentLouvor.classList.add('flex');
+        contentBiblia.classList.add('hidden');
+        contentBiblia.classList.remove('flex');
+        let searchInput = document.getElementById('search-input');
+        if (searchInput) searchInput.focus();
+    } else if (tab === 'biblia') {
+        tabBibliaBtn.className = "flex-1 py-1.5 text-[10px] font-black uppercase text-indigo-400 border-b-2 border-indigo-500 bg-slate-800/40";
+        tabLouvorBtn.className = "flex-1 py-1.5 text-[10px] font-black uppercase text-slate-500 border-b-2 border-transparent";
+        contentBiblia.classList.remove('hidden');
+        contentBiblia.classList.add('flex');
+        contentLouvor.classList.add('hidden');
+        contentLouvor.classList.remove('flex');
+        let bibleSearch = document.getElementById('bible-fast-search');
+        if (bibleSearch) bibleSearch.focus();
+    }
+}
+
+function updateRightPanelTitle(h) {
+    let t = document.getElementById('right-panel-title');
+    if (!t) return;
+    if (AppState.isGalleryMode) {
+        t.innerHTML = '<i class="fa-regular fa-images mr-1 text-indigo-400"></i> Galeria';
+    } else if (h && h.title) {
+        t.innerHTML = `<i class="fa-regular fa-clone mr-1 text-indigo-400"></i> ${escapeHtml(h.title)}`;
+    } else {
+        t.innerHTML = '<i class="fa-regular fa-clone mr-1 text-indigo-400"></i> Miniaturas do Slide';
+    }
+}
+
+function nextSlide() {
+    if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn) {
+        if (AppState.currentSlideIndex < AppState.currentHymn.qtd_slides - 1) {
+            AppState.currentSlideIndex++;
+            renderSlidesGrid(AppState.currentHymn);
+            updateLocalPreview();
+            sendStateToProjector();
+            scrollToActiveSlide();
+        }
+    } else if (AppState.currentProjectedType === 'biblia') {
+        navBible(1);
+    } else if (AppState.currentProjectedType === 'gallery' && AppState.galleryImages.length > 0) {
+        let currIdx = AppState.galleryImages.findIndex(i => i.id === AppState.activeGalleryImageId);
+        let nextIdx = currIdx + 1;
+        if (nextIdx < AppState.galleryImages.length) {
+            projectGalleryImage(AppState.galleryImages[nextIdx].id);
+        }
+    }
+}
+
+function prevSlide() {
+    if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn) {
+        if (AppState.currentSlideIndex > 0) {
+            AppState.currentSlideIndex--;
+            renderSlidesGrid(AppState.currentHymn);
+            updateLocalPreview();
+            sendStateToProjector();
+            scrollToActiveSlide();
+        }
+    } else if (AppState.currentProjectedType === 'biblia') {
+        navBible(-1);
+    } else if (AppState.currentProjectedType === 'gallery' && AppState.galleryImages.length > 0) {
+        let currIdx = AppState.galleryImages.findIndex(i => i.id === AppState.activeGalleryImageId);
+        let prevIdx = currIdx - 1;
+        if (prevIdx >= 0) {
+            projectGalleryImage(AppState.galleryImages[prevIdx].id);
+        }
+    }
+}
+
+function clearProjectionScreen() {
+    AppState.currentHymn = null;
+    AppState.activeBibleVerseHtml = '';
+    AppState.activeGalleryImageId = null;
+    AppState.activeMediaURL = null;
+    AppState.currentBibleState = null;
+    AppState.currentSlideIndex = 0;
+    AppState.isBlank = false;
+    document.getElementById('active-hymn-title').innerText = "Nenhum Louvor";
+    updateRightPanelTitle();
+    renderSlidesGrid(null);
+    updateLocalPreview();
+    sendStateToProjector(true);
+    updateButtonsUI();
+    atualizarDestaqueSetlist(null);
+    showToast("Tela limpa");
+}
+
+function setAlert(txt) {
+    let inp = document.getElementById('alert-input');
+    if (inp) {
+        inp.value = txt;
+        inp.focus();
+    }
+}
+
+function sendPersistentAlert() {
+    let inp = document.getElementById('alert-input');
+    if (!inp) return;
+    let txt = inp.value.trim();
+    if (!txt) {
+        showToast("Digite o aviso");
+        return;
+    }
+    AppState.persistentAlertText = txt;
+    let area = document.getElementById('alert-persistent-area');
+    let disp = document.getElementById('alert-text-display');
+    if (area && disp) {
+        disp.innerText = txt;
+        area.classList.remove('hidden');
+        area.classList.add('flex');
+    }
+    inp.value = '';
+    sendStateToProjector(true);
+    updateStatusBadge();
+    showToast("Aviso enviado ao telão");
+}
+
+function dismissAlert() {
+    AppState.persistentAlertText = "";
+    let area = document.getElementById('alert-persistent-area');
+    if (area) {
+        area.classList.add('hidden');
+        area.classList.remove('flex');
+    }
+    sendStateToProjector(true);
+    updateStatusBadge();
+    showToast("Aviso removido");
+}
+
+function toggleCountdown() {
+    if (AppState.countdownTarget) {
+        AppState.countdownTarget = null;
+        updateStatusBadge();
+        sendStateToProjector(true);
+        showToast("Contagem cancelada");
+    } else {
+        openModal('countdown-modal');
+    }
+}
+
+function closeCountdownModal() { closeModal('countdown-modal'); }
+
+function startCountdownFromModal() {
+    let inp = document.getElementById('countdown-input');
+    if (!inp || !inp.value) return;
+    let parts = inp.value.split(':');
+    let now = new Date();
+    let target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), parseInt(parts[0]), parseInt(parts[1]), 0);
+    if (target.getTime() <= now.getTime()) {
+        target.setDate(target.getDate() + 1);
+    }
+    AppState.countdownTarget = target.getTime();
+    closeCountdownModal();
+    updateStatusBadge();
+    sendStateToProjector(true);
+    showToast("Contagem iniciada");
+}
+
+function updateDimOpacity() {
+    let s = document.getElementById('dim-slider');
+    if (s) {
+        AppState.dimOpacity = parseFloat(s.value);
+        if (AppState.dimActive) {
+            updateLocalPreview();
+            sendStateToProjector();
+            updateStatusBadge();
+        }
+    }
+}
+
+function toggleDim() {
+    AppState.dimActive = !AppState.dimActive;
+    updateLocalPreview();
+    sendStateToProjector();
+    updateButtonsUI();
+    updateStatusBadge();
+    showToast(AppState.dimActive ? "Escurecimento ativado" : "Escurecimento desativado");
+}
+
+function sendMediaCommand(action) {
+    if (AppState.broadcastChannel) {
+        AppState.broadcastChannel.postMessage({ type: 'media_control', action: action });
+    }
+}
+
 function showToast(m) { let t = document.createElement('div'); t.className = 'toast'; t.innerText = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2500); }
 function toAbsoluteURL(r) { if (!r) return ''; if (r.startsWith('data:') || r.startsWith('http')) return r; try { return new URL(r, location.href).href; } catch (e) { return r; } }
 function toggleModoLeitura() { document.body.classList.toggle('modo-leitura'); let b = document.getElementById('btn-modo-leitura'); if (document.body.classList.contains('modo-leitura')) { b.classList.replace('bg-slate-800', 'bg-indigo-600'); b.classList.replace('text-slate-300', 'text-white'); showToast("Modo de Leitura ATIVADO"); } else { b.classList.replace('bg-indigo-600', 'bg-slate-800'); b.classList.replace('text-white', 'text-slate-300'); showToast("Modo de Leitura DESATIVADO"); } }
