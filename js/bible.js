@@ -1,4 +1,5 @@
-const BIBLE_ABBREV_MAP = {'gn':0,'ge':0,'gên':0,'gen':0,'êx':1,'ex':1,'exo':1,'lv':2,'lev':2,'leví':2,'nm':3,'núm':3,'num':3,'dt':4,'deu':4,'deut':4,'js':5,'jos':5,'jz':6,'juí':6,'jui':6,'rt':7,'rut':7,'1sm':8,'1 sa':8,'1sam':8,'2sm':9,'2 sa':9,'2sam':9,'1rs':10,'1 re':10,'1rei':10,'2rs':11,'2 re':11,'2rei':11,'1cr':12,'1 cr':12,'2cr':13,'2cr':13,'ed':14,'esd':14,'ne':15,'nee':15,'neem':15,'et':16,'est':16,'jó':17,'job':17,'sl':18,'sal':18,'salm':18,'pv':19,'pro':19,'prov':19,'ec':20,'ecl':20,'ct':21,'can':21,'cant':21,'is':22,'isa':22,'jr':23,'jer':23,'lm':24,'lam':24,'ez':25,'eze':25,'dn':26,'dan':26,'os':27,'ose':27,'jl':28,'joe':28,'am':29,'amós':29,'ob':30,'obd':30,'jn':31,'jon':31,'mq':32,'miq':32,'na':33,'naum':33,'hc':34,'hab':34,'zf':35,'sof':35,'ag':36,'age':36,'zc':37,'zac':37,'ml':38,'mal':38,'mt':39,'mat':39,'mc':40,'mar':40,'marc':40,'lc':41,'luc':41,'jo':42,'joão':42,'joao':42,'at':43,'atos':43,'rm':44,'rom':44,'1co':45,'1 co':45,'1cor':45,'2co':46,'2 co':46,'2cor':46,'gl':47,'gál':47,'gal':47,'ef':48,'efé':48,'efe':48,'fp':49,'fil':49,'cl':50,'col':50,'1ts':51,'1 te':51,'1tes':51,'2ts':52,'2 te':52,'2tes':52,'1tm':53,'1 ti':53,'1tim':53,'2tm':54,'2 ti':54,'2tim':54,'tt':55,'tit':55,'fm':56,'file':56,'hb':57,'heb':57,'tg':58,'tia':58,'1pe':59,'1 pe':59,'1ped':59,'2pe':60,'2 pe':60,'2ped':60,'1jo':61,'1 jo':61,'1joã':61,'2jo':62,'2 jo':62,'3jo':63,'3 jo':63,'jd':64,'jud':64,'ap':65,'apo':65,'apoc':65};
+// js/bible.js
+const BIBLE_ABBREV_MAP = {'gn':0,'ge':0,'gên':0,'gen':0,'êx':1,'ex':1,'exo':1,'lv':2,'lev':2,'leví':2,'nm':3,'núm':3,'num':3,'dt':4,'deu':4,'deut':4,'js':5,'jos':5,'jz':6,'juí':6,'jui':6,'rt':7,'rut':7,'1sm':8,'1 sa':8,'1sam':8,'2sm':9,'2 sa':9,'2sam':9,'1rs':10,'1 re':10,'1rei':10,'2rs':11,'2 re':11,'2rei':11,'1cr':12,'1 cr':12,'2cr':13,'2 cr':13,'ed':14,'esd':14,'ne':15,'nee':15,'neem':15,'et':16,'est':16,'jó':17,'job':17,'sl':18,'sal':18,'salm':18,'pv':19,'pro':19,'prov':19,'ec':20,'ecl':20,'ct':21,'can':21,'cant':21,'is':22,'isa':22,'jr':23,'jer':23,'lm':24,'lam':24,'ez':25,'eze':25,'dn':26,'dan':26,'os':27,'ose':27,'jl':28,'joe':28,'am':29,'amós':29,'ob':30,'obd':30,'jn':31,'jon':31,'mq':32,'miq':32,'na':33,'naum':33,'hc':34,'hab':34,'zf':35,'sof':35,'ag':36,'age':36,'zc':37,'zac':37,'ml':38,'mal':38,'mt':39,'mat':39,'mc':40,'mar':40,'marc':40,'lc':41,'luc':41,'jo':42,'joão':42,'joao':42,'at':43,'atos':43,'rm':44,'rom':44,'1co':45,'1 co':45,'1cor':45,'2co':46,'2 co':46,'2cor':46,'gl':47,'gál':47,'gal':47,'ef':48,'efé':48,'efe':48,'fp':49,'fil':49,'cl':50,'col':50,'1ts':51,'1 te':51,'1tes':51,'2ts':52,'2 te':52,'2tes':52,'1tm':53,'1 ti':53,'1tim':53,'2tm':54,'2 ti':54,'2tim':54,'tt':55,'tit':55,'fm':56,'file':56,'hb':57,'heb':57,'tg':58,'tia':58,'1pe':59,'1 pe':59,'1ped':59,'2pe':60,'2 pe':60,'2ped':60,'1jo':61,'1 jo':61,'1joã':61,'2jo':62,'2 jo':62,'3jo':63,'3 jo':63,'jd':64,'jud':64,'ap':65,'apo':65,'apoc':65};
 
 function getSelectedBible() {
     let v = document.getElementById('bible-version').value;
@@ -89,6 +90,20 @@ function selectBibleVerse(bi, ci, versesArray) {
     if (verses.length > 0) { let firstEl = document.getElementById(`verse-${verses[0] + 1}`); if (firstEl) firstEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
 }
 
+function syncBiblePanel(bi, ci, versesArray, v) {
+    if (v) document.getElementById('bible-version').value = v;
+    if (String(document.getElementById('bible-book').value) !== String(bi) || String(document.getElementById('bible-chapter').value) !== String(ci)) {
+        document.getElementById('bible-book').value = bi;
+        loadChapters();
+        document.getElementById('bible-chapter').value = ci;
+        loadVerses();
+    }
+    if (versesArray && versesArray.length > 0) {
+        document.getElementById('bible-verse-select').value = versesArray[0] + 1;
+        selectBibleVerse(bi, ci, versesArray);
+    }
+}
+
 function addBibleVerseToSetlist(bi, ci, vi_param) {
     let bin = parseInt(bi), cin = parseInt(ci), versesArray = Array.isArray(vi_param) ? vi_param : [parseInt(vi_param)];
     versesArray.sort((a, b) => a - b);
@@ -107,9 +122,10 @@ function projectBibleVerse(bi, ci, vi_param, v) {
     if (AppState.isFrozen) { showToast("Ação Bloqueada."); return; } document.activeElement?.blur();
     let bin = parseInt(bi), cin = parseInt(ci), versesArray = Array.isArray(vi_param) ? vi_param : [parseInt(vi_param)];
     if (versesArray.length === 0) return; versesArray.sort((a, b) => a - b);
-    if (v) document.getElementById('bible-version').value = v;
+    
+    syncBiblePanel(bin, cin, versesArray, v);
+    
     AppState.isBlank = false; AppState.currentProjectedType = 'biblia'; AppState.currentBibleState = { book: bin, chapter: cin, verse: versesArray[0], verses: versesArray };
-    selectBibleVerse(bin, cin, versesArray);
     
     let b = getSelectedBible(); if (!b) return; let bk = b[bin]; if (!bk || !bk.chapters || !bk.chapters[cin]) return;
     let t = versesArray.map(idx => { let numPrefix = versesArray.length > 1 ? `<sup style="font-size:0.55em; color:#fbbf24; opacity:0.9; margin-right:4px;">${idx + 1}</sup>` : ''; return numPrefix + escapeHtml(bk.chapters[cin][idx]); }).join(' ');
@@ -137,6 +153,8 @@ function projectMixedBibleItems(itemsArray) {
 
     let firstItem = itemsArray[0];
     AppState.currentBibleState = { book: firstItem.bookIndex, chapter: firstItem.chapterIndex, verse: firstItem.verseIndex, verses: firstItem.verses || [firstItem.verseIndex] };
+
+    syncBiblePanel(firstItem.bookIndex, firstItem.chapterIndex, firstItem.verses || [firstItem.verseIndex], firstItem.version);
 
     let b = getSelectedBible();
     if (!b) { showToast("Versão da Bíblia não disponível"); return; }
