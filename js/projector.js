@@ -4,12 +4,21 @@ if (typeof window.getBaseFontSize === 'undefined') {
 
 function adjustFontSize(c, t, b) { 
     if (!c || !t) return; 
-    const maxLimit = c.clientHeight * 0.065;
+    const maxLimit = c.clientHeight * 0.075;
     const bs = Math.min(b || getBaseFontSize(c), maxLimit); 
     t.style.whiteSpace = 'normal'; t.style.wordBreak = 'break-word'; t.style.fontSize = bs + 'px'; 
-    let s = 0, ts = Math.max(12, bs), cH = c.clientHeight, cW = c.clientWidth;
-    while ((t.scrollHeight > cH + 5 || t.scrollWidth > cW + 5) && ts > 12 && s < 60) { 
-        ts *= 0.95; t.style.fontSize = ts + 'px'; s++; void t.offsetHeight; 
+    
+    let re = c.querySelector('.verse-ref-projector');
+    if (re) re.style.fontSize = Math.max(10, bs * 0.55) + 'px';
+
+    let s = 0, ts = Math.max(10, bs), cH = c.clientHeight, cW = c.clientWidth;
+    
+    while ((c.scrollHeight > cH + 2 || t.scrollWidth > cW + 5) && ts > 10 && s < 100) { 
+        ts *= 0.95; 
+        t.style.fontSize = ts + 'px'; 
+        if (re) re.style.fontSize = Math.max(10, ts * 0.55) + 'px';
+        s++; 
+        void c.offsetHeight; 
     } 
 }
 
@@ -57,8 +66,8 @@ async function updateLocalPreview() {
     void pc.offsetHeight; 
     
     if (AppState.currentProjectedType === 'biblia' && !AppState.isBlank && !AppState.isFrozen) { 
-        const c = pc.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); 
-        if (c && te) { adjustFontSize(c, te, getBaseFontSize(c)); if (re) re.style.fontSize = Math.max(11, parseFloat(te.style.fontSize) * 0.55) + 'px'; }
+        const c = pc.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'); 
+        if (c && te) { adjustFontSize(c, te, getBaseFontSize(c)); }
     } 
     if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.isTextual && !AppState.isBlank && !AppState.isFrozen) { 
         const wrapper = pc.querySelector('.preview-textual'), content = pc.querySelector('.textual-content'), title = pc.querySelector('.textual-title'); 
@@ -127,7 +136,7 @@ function initBroadcastChannel() {
                 } else if (!e.data.mediaURL && e.data.html !== lastProjHtml) {
                     if (lastProjMedia && typeof SmartMediaSystem !== 'undefined') { SmartMediaSystem.destroy(cw); lastProjMedia = ""; }
                     cw.innerHTML = e.data.html; lastProjHtml = e.data.html; void cw.offsetHeight; 
-                    if (e.data.html.includes('preview-bible')) { const c = cw.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'), re = c?.querySelector('.verse-ref-projector'); if (c && te) { adjustFontSize(c, te, getBaseFontSize(c)); if (re) re.style.fontSize = Math.max(14, parseFloat(te.style.fontSize) * 0.55) + 'px'; } } 
+                    if (e.data.html.includes('preview-bible')) { const c = cw.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'); if (c && te) { adjustFontSize(c, te, getBaseFontSize(c)); } } 
                     if (e.data.html.includes('preview-textual')) { const wrapper = cw.querySelector('.preview-textual'), content = cw.querySelector('.textual-content'); if (wrapper && content) adjustFontSize(wrapper, content, wrapper.clientHeight * 0.044); } 
                     if (e.data.html.includes('default-msg-text')) { const dt = cw.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (r.clientHeight * 0.08) + 'px'; } 
                 }
