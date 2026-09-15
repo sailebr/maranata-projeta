@@ -6,7 +6,7 @@ function loadSavedSetlist() {
 
 function clearSetlistOnly() { 
     if(!AppState.setlist.length) return; 
-    AppState.setlist = []; AppState.selectedQueueItem = null; AppState.selectedSetlistIndices = [];
+    AppState.setlist = []; AppState.selectedQueueItem = null; AppState.selectedSetlistIndices = []; AppState.activeBibleReferences = [];
     saveSetlist(); renderSetlist(); showToast("Fila limpa"); 
 }
 
@@ -27,13 +27,18 @@ function renderSetlist() {
     c.innerHTML = '';
     AppState.setlist.forEach((item, index) => {
         let isProj = false;
-        if (item.type === 'hymn' && AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.db_key === item.db_key) isProj = true;
-        else if (item.type === 'bible' && AppState.currentProjectedType === 'biblia' && AppState.currentBibleState) {
-            if (item.bookIndex === AppState.currentBibleState.book && item.chapterIndex === AppState.currentBibleState.chapter) {
+        if (item.type === 'hymn' && AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.db_key === item.db_key) {
+            isProj = true;
+        } else if (item.type === 'bible' && AppState.currentProjectedType === 'biblia') {
+            if (AppState.activeBibleReferences && AppState.activeBibleReferences.includes(item.reference)) {
+                isProj = true;
+            } else if (AppState.currentBibleState && item.bookIndex === AppState.currentBibleState.book && item.chapterIndex === AppState.currentBibleState.chapter) {
                 if (AppState.currentBibleState.verses && AppState.currentBibleState.verses.includes(item.verseIndex)) isProj = true;
                 else if (AppState.currentBibleState.verse === item.verseIndex) isProj = true;
             }
-        } else if (item.type === 'gallery' && AppState.currentProjectedType === 'gallery' && AppState.activeGalleryImageId === item.id) isProj = true;
+        } else if (item.type === 'gallery' && AppState.currentProjectedType === 'gallery' && AppState.activeGalleryImageId === item.id) {
+            isProj = true;
+        }
 
         let isSelected = AppState.selectedSetlistIndices.includes(index);
         let cls = isProj ? 'projetando border-indigo-500 bg-indigo-950/60' : (isSelected ? 'border-indigo-400/80 bg-slate-800' : 'border-slate-800/60 bg-slate-900/60 hover:bg-slate-800/80');
@@ -93,13 +98,19 @@ function projectSelectedSetlistItems() {
     if (!AppState.selectedSetlistIndices || AppState.selectedSetlistIndices.length === 0) return;
     let itemsToProject = AppState.selectedSetlistIndices.map(i => AppState.setlist[i]);
     let firstItem = itemsToProject[0];
-    let isAllBible = itemsToProject.every(it => it.type === 'bible' && it.bookIndex === firstItem.bookIndex && it.chapterIndex === firstItem.chapterIndex);
+    let isAllBible = itemsToProject.every(it => it.type === 'bible');
     
     if (isAllBible && itemsToProject.length > 1) {
-        AppState.isBlank = false;
-        let versesIndices = itemsToProject.map(it => parseInt(it.verseIndex));
-        projectBibleVerse(firstItem.bookIndex, firstItem.chapterIndex, versesIndices, firstItem.version);
-    } else handleItemProjection(firstItem);
+        if (typeof projectMixedBibleItems === 'function') {
+            projectMixedBibleItems(itemsToProject);
+        } else {
+            AppState.isBlank = false;
+            let versesIndices = itemsToProject.map(it => parseInt(it.verseIndex));
+            projectBibleVerse(firstItem.bookIndex, firstItem.chapterIndex, versesIndices, firstItem.version);
+        }
+    } else {
+        handleItemProjection(firstItem);
+    }
 }
 
 function handleItemProjection(item) {
