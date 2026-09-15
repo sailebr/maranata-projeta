@@ -85,6 +85,80 @@ function updateRightPanelTitle(h) {
     else t.innerHTML = '<i class="fa-regular fa-clone mr-1 text-indigo-400"></i> Miniaturas do Slide';
 }
 
+function nextSlide() {
+    if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn) {
+        if (AppState.currentSlideIndex < AppState.currentHymn.qtd_slides - 1) {
+            AppState.currentSlideIndex++;
+            if(typeof renderSlidesGrid === 'function') renderSlidesGrid(AppState.currentHymn);
+            if(typeof updateLocalPreview === 'function') updateLocalPreview();
+            if(typeof sendStateToProjector === 'function') sendStateToProjector();
+            if(typeof scrollToActiveSlide === 'function') scrollToActiveSlide();
+        } else {
+            if (!AppState.isBlank) {
+                AppState.isBlank = true;
+                if(typeof projectSlide === 'function') projectSlide();
+                if(typeof updateButtonsUI === 'function') updateButtonsUI();
+                showToast("Fim do louvor (Tela Preta ativada)");
+            }
+        }
+    } else if (AppState.currentProjectedType === 'biblia') {
+        if (typeof navBible === 'function') navBible(1);
+    } else if (AppState.currentProjectedType === 'gallery' && AppState.galleryImages.length > 0) {
+        let currIdx = AppState.galleryImages.findIndex(i => i.id === AppState.activeGalleryImageId);
+        let nextIdx = currIdx + 1;
+        if (nextIdx < AppState.galleryImages.length) {
+            if(typeof projectGalleryImage === 'function') projectGalleryImage(AppState.galleryImages[nextIdx].id);
+        } else {
+            if (!AppState.isBlank) {
+                AppState.isBlank = true;
+                if(typeof projectSlide === 'function') projectSlide();
+                if(typeof updateButtonsUI === 'function') updateButtonsUI();
+                showToast("Fim da galeria (Tela Preta ativada)");
+            }
+        }
+    }
+}
+
+function prevSlide() {
+    if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn) {
+        if (AppState.currentSlideIndex > 0) {
+            AppState.currentSlideIndex--;
+            if(typeof renderSlidesGrid === 'function') renderSlidesGrid(AppState.currentHymn);
+            if(typeof updateLocalPreview === 'function') updateLocalPreview();
+            if(typeof sendStateToProjector === 'function') sendStateToProjector();
+            if(typeof scrollToActiveSlide === 'function') scrollToActiveSlide();
+        }
+    } else if (AppState.currentProjectedType === 'biblia') {
+        if (typeof navBible === 'function') navBible(-1);
+    } else if (AppState.currentProjectedType === 'gallery' && AppState.galleryImages.length > 0) {
+        let currIdx = AppState.galleryImages.findIndex(i => i.id === AppState.activeGalleryImageId);
+        let prevIdx = currIdx - 1;
+        if (prevIdx >= 0) {
+            if(typeof projectGalleryImage === 'function') projectGalleryImage(AppState.galleryImages[prevIdx].id);
+        }
+    }
+}
+
+function clearProjectionScreen() {
+    AppState.currentHymn = null;
+    AppState.activeBibleVerseHtml = '';
+    AppState.activeGalleryImageId = null;
+    AppState.activeMediaURL = null;
+    AppState.currentBibleState = null;
+    AppState.currentSlideIndex = 0;
+    AppState.isBlank = false;
+    AppState.activeBibleReferences = [];
+    let activeTitle = document.getElementById('active-hymn-title');
+    if (activeTitle) activeTitle.innerText = "Nenhum Louvor";
+    updateRightPanelTitle();
+    if(typeof renderSlidesGrid === 'function') renderSlidesGrid(null);
+    if(typeof updateLocalPreview === 'function') updateLocalPreview();
+    if(typeof sendStateToProjector === 'function') sendStateToProjector(true);
+    if(typeof updateButtonsUI === 'function') updateButtonsUI();
+    if(typeof atualizarDestaqueSetlist === 'function') atualizarDestaqueSetlist(null);
+    showToast("Tela limpa");
+}
+
 function showToast(m) { let t = document.createElement('div'); t.className = 'toast'; t.innerText = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2500); }
 function toAbsoluteURL(r) { if (!r) return ''; if (r.startsWith('data:') || r.startsWith('http')) return r; try { return new URL(r, location.href).href; } catch (e) { return r; } }
 function toggleModoLeitura() { document.body.classList.toggle('modo-leitura'); let b = document.getElementById('btn-modo-leitura'); if (document.body.classList.contains('modo-leitura')) { b.classList.replace('bg-slate-800', 'bg-indigo-600'); b.classList.replace('text-slate-300', 'text-white'); showToast("Modo de Leitura ATIVADO"); } else { b.classList.replace('bg-indigo-600', 'bg-slate-800'); b.classList.replace('text-white', 'text-slate-300'); showToast("Modo de Leitura DESATIVADO"); } }
@@ -111,18 +185,18 @@ async function aguardarCiaEInicializar() {
         document.body.innerHTML = `<div id="projector-bg" style="width:100vw;height:100vh;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:none !important;"><div id="projector-root" style="aspect-ratio:16/9;width:100%;max-height:100vh;max-width:177.777vh;position:relative;overflow:hidden;background:#000;"></div></div>`;
         document.getElementById('projector-bg').addEventListener('dblclick', () => { if (!document.fullscreenElement) { document.documentElement.requestFullscreen().catch(err => console.log(err)); } else { document.exitFullscreen(); } });
         window.addEventListener('beforeunload', () => { if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({ type: 'projector-closed' }); });
-        startProjectorMode();
+        if(typeof startProjectorMode === 'function') startProjectorMode();
         return;
     }
-    loadHymnsFromLocalStorage();
-    loadSavedSetlist();
-    initBroadcastChannel();
-    loadSavedBibleVersion();
-    showDefaultMessage();
-    updateLocalPreview();
-    updateStatusBadge();
-    renderHistory();
-    setTimeout(initBible, 500);
+    if(typeof loadHymnsFromLocalStorage === 'function') loadHymnsFromLocalStorage();
+    if(typeof loadSavedSetlist === 'function') loadSavedSetlist();
+    if(typeof initBroadcastChannel === 'function') initBroadcastChannel();
+    if(typeof loadSavedBibleVersion === 'function') loadSavedBibleVersion();
+    if(typeof showDefaultMessage === 'function') showDefaultMessage();
+    if(typeof updateLocalPreview === 'function') updateLocalPreview();
+    if(typeof updateStatusBadge === 'function') updateStatusBadge();
+    if(typeof renderHistory === 'function') renderHistory();
+    if(typeof initBible === 'function') setTimeout(initBible, 500);
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aguardarCiaEInicializar); else aguardarCiaEInicializar();
