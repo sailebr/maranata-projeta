@@ -76,6 +76,7 @@ function renderSetlist() {
             AppState.selectedQueueItem = item; 
             renderSetlist();
             if (item.type === 'hymn' && tempSelection.length === 1) previewHymn(item.db_key);
+            if (item.type === 'bible' && tempSelection.length === 1) { if (typeof syncBiblePanel === 'function') syncBiblePanel(item.bookIndex, item.chapterIndex, item.verses || [item.verseIndex], item.version); }
         };
 
         d.ondblclick = () => projectSelectedSetlistItems();
@@ -146,6 +147,7 @@ function navigateSetlist(direction) {
         AppState.selectedQueueItem = item; AppState.selectedSetlistIndices = [nextIdx]; lastSelectedSetlistIndex = nextIdx;
         renderSetlist();
         if (item.type === 'hymn') previewHymn(item.db_key);
+        if (item.type === 'bible') { if (typeof syncBiblePanel === 'function') syncBiblePanel(item.bookIndex, item.chapterIndex, item.verses || [item.verseIndex], item.version); }
         let items = document.querySelectorAll('#setlist-container .setlist-item');
         if (items[nextIdx]) items[nextIdx].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
