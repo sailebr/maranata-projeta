@@ -182,7 +182,8 @@ function projectMixedBibleItems(itemsArray) {
     }
 }
 
-function gerarHtmlVersiculo(t, r) { return `<div class="preview-bible w-full h-full flex flex-col items-center justify-center p-6"><div class="verse-text-projector" style="text-align:center;">${t}</div><div class="verse-ref-projector" style="text-align:center;">${r}</div></div>`; }
+// CORREÇÃO: Utilizando 5% de padding em vez de pixels absolutos (p-6) para caber na miniatura!
+function gerarHtmlVersiculo(t, r) { return `<div class="preview-bible w-full h-full flex flex-col items-center justify-center" style="padding: 5%;"><div class="verse-text-projector" style="text-align:center;">${t}</div><div class="verse-ref-projector" style="text-align:center; margin-top:2vh;">${r}</div></div>`; }
 
 function handleFastBibleSearch() {
     let b = getSelectedBible(); if (!b) return; let val = document.getElementById('bible-fast-search').value.trim().replace(/[\s:.-]+$/, ''); if (!val) return;
