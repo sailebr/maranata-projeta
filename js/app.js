@@ -2,7 +2,7 @@ window.AppState = {
     activeHymns: [], setlist: [], 
     recentHistory: (() => { try { return JSON.parse(localStorage.getItem('maranata_history') || '[]'); } catch(e) { return []; } })(),
     currentHymn: null, currentSlideIndex: 0, currentProjectedType: 'louvor',
-    activeBibleVerseHtml: '', activeGalleryImage: null, activeGalleryImageId: null, selectedGalleryImageId: null, activeMediaURL: null, currentBibleState: null,
+    activeBibleVerseHtml: '', activeGalleryImage: null, activeGalleryImageId: null, selectedGalleryImageId: null, activeMediaURL: null, currentBibleState: null, activeBibleReferences: [],
     projectorWindow: null, isBlank: false, isFrozen: false, frozenState: null, persistentAlertText: "", showClock: false, broadcastChannel: null,
     galleryDB: null, galleryImages: [], isGalleryMode: false,
     dimActive: false, dimOpacity: 0.3, lastSentHtml: "", lastConsoleHtml: "", lastSentMedia: null,
