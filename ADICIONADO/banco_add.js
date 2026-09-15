@@ -5,8 +5,8 @@ const bancoAdd = [
     "qtd_slides": 5,
     "isTextual": true,
     "slidesText": [
-      "#TUDO O QUE PRECISAMOS#\n\nO meu coração abri,\nPara teus mistérios\nOs meus olhos foram abertos,\nPara contemplar a tua salvação;\nOuço a tua voz, pois o meu coração não está endurecido.",
-      "(CORO)\nA tua doutrina, Senhor, goteja em meu coração,\nA tua palavra é viva e eficaz;\nTudo o que preciso é de ti, Jesus,\nA pérola de grande valor.\n\\(INSTRUMENTOS)",
+      "#TUDO O QUE PRECISAMOS#\n\nO meu coração abri, \nPara teus mistérios\nOs meus olhos foram abertos, \nPara contemplar a tua salvação;\nOuço a tua voz, pois o meu coração não está endurecido.",
+      "(CORO)\nA tua doutrina, Senhor, goteja em meu coração,\nA tua palavra é viva e eficaz;\nTudo o que preciso é de ti, Jesus,\nA pérola de grande valor.\n\\(Instrumentos)",
       "Bem-aventurados os meus olhos\nPorque vejo a tua glória,\nQue eu possa ouvir a tua voz e\ncompreender com o meu coração;\nQue a tua palavra seja semeada em mim\nE possa gerar frutos de justiça.",
       "(CORO)\nA tua doutrina, Senhor, goteja em meu coração,\nA tua palavra é viva e eficaz;\nTudo o que preciso é de ti, Jesus,\nA pérola de grande valor.",
       "(FINAL)\nQuem tem ouvidos para ouvir, ouça:\nTudo o que precisamos é de ti, Jesus."
@@ -20,10 +20,10 @@ const bancoAdd = [
     "qtd_slides": 6,
     "isTextual": true,
     "slidesText": [
-      "#A LUZ QUE BRILHA MAIS QUE O SOL#\n\nA luz que brilha mais que o sol,\nA luz que brilha em mim,\nA luz que dissipa as trevas,\nAssim é Jesus em mim.",
-      "A luz que brilha mais que o sol,\nA luz que brilha em mim,\nA luz revela a minha vida,\nAssim é Jesus em mim.",
+      "#A LUZ QUE BRILHA MAIS QUE O SOL#\n\nA luz que brilha mais que o sol, \nA luz que brilha em mim,\nA luz que dissipa as trevas,\nAssim é Jesus em mim.",
+      "A luz que brilha mais que o sol,\nA luz que brilha em mim,\nA luz revela a minha vida, \nAssim é Jesus em mim.",
       "A luz que brilha mais que o sol,\nA luz que brilha em mim,\nA luz que mudou meu caminho,\nAssim é Jesus em mim.",
-      "A luz que brilha mais que o sol,\nA luz que brilha em mim,\nA luz que mudou minha vida,\nAssim é Jesus em mim.\n\\(INSTRUMENTOS)",
+      "A luz que brilha mais que o sol,\nA luz que brilha in mim,\nA luz que mudou minha vida,\nAssim é Jesus em mim.\n\\ (Instrumentos)",
       "A luz que dissipa as trevas,\nAssim é Jesus em mim,\nA luz revela a minha vida,\nAssim é Jesus em mim.",
       "A luz que mudou meu caminho,\nAssim é Jesus em mim,\nA luz que mudou minha vida,\nAssim é Jesus em mim.\nA luz que mudou minha vida,\nAssim é Jesus em mim."
     ],
@@ -37,11 +37,11 @@ const bancoAdd = [
     "isTextual": true,
     "slidesText": [
       "#MARANATA É O GRITO#\n\nMaranata é o Grito: o Noivo vem!\nMaranata é renúncia, para a obra trabalharei.\nEntregarei tudo ao Senhor",
-      "(Varões) E quando saíres\n(Servas) Jesus lhe convida\n(Varões) para os becos e valados\n(Servas) Jesus lhe convida\n(Varões) Dai um grito\n(Servas) Jesus lhe convida\n(Varões) Aos que encontrarem\n(Todos) Diz o Senhor:",
-      "(CORO)\nO Noivo Vem, e lhe convida\nPara a ceia na eternidade\nO Noivo Vem, e lhe convida\nPara a ceia na eternidade",
+      "(Varões) E quando saíres  \n(Servas) Jesus lhe convida\n(Varões) para os becos e valados    \n(Servas) Jesus lhe convida\n(Varões) Dai um grito                        \n(Servas) Jesus lhe convida\n(Varões) Aos que encontrarem\n(Todos) Diz o Senhor:",
+      "(CORO) \nO Noivo Vem, e lhe convida\nPara a ceia na eternidade\nO Noivo Vem, e lhe convida\nPara a ceia na eternidade",
       "(Varões) Eu sou Jesus, às ordens do Pai\n(Varões) Vou lhe buscar para comigo morar\n(Varões) Lá no calvário por ti me entreguei\n(Varões) E do pecado lhe resgatei\n(Todos) Expresse assim:",
-      "(CORO)\nO Noivo Vem, e lhe convida\nPara a ceia na eternidade\nO Noivo Vem, e lhe convida\nPara a ceia na eternidade",
-      "(FINAL)\n(Servas) Ele Vem!\n(Varões) Ele Vem!\nToda a igreja proclame:\nOra Vem Senhor Jesus."
+      "(CORO) \nO Noivo Vem, e lhe convida\nPara a ceia na eternidade\nO Noivo Vem, e lhe convida\nPara a ceia na eternidade",
+      "(Final)\n\\(Servas) Ele Vem!    \n(Varões) Ele Vem!\nToda a igreja proclame: \nOra Vem Senhor Jesus."
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -55,7 +55,7 @@ const bancoAdd = [
       "#NOSSAS VIDAS SÃO MUDADAS#\n\nNossas vidas são mudadas\nPara andarmos mui felizes,\nQuando ouvimos a palavra,\nDo nosso amigo e juiz.",
       "Ele julga a nossa causa\nE apaga a transgressão,\nDe todo mal somos guardados,\nCaminhamos em sua luz.",
       "Luz que brilha a cada instante\nPara sermos identificados,\nNaquele grande dia,\nE por Jesus arrebatados.",
-      "(Cantar 2x)\nMaranata! É o nosso grito,\nMaranata! Vem, Jesus!\nEm breve a trombeta soará,\nNo céu com ele quero estar.\n\n(FINAL)\nNo céu com ele quero estar."
+      "(Cantar 2x)\nMaranata! É o nosso grito,\nMaranata! Vem, Jesus!\nEm breve a trombeta soará,\nNo céu com ele quero estar.\n\n\\Final: No céu com ele quero estar."
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -80,7 +80,7 @@ const bancoAdd = [
     "isTextual": true,
     "slidesText": [
       "#NAS BATALHAS SOU UM VENCEDOR#\n\nNas batalhas sou um vencedor\nUso as armas espirituais\nRevestido de toda armadura\nde Deus\nSerei fortalecido no Senhor",
-      "Tenho cingido os lombos\ncom a verdade\nE vestida a couraça da justiça\nE calçados os pés\nNa preparação\nDo evangelho da paz",
+      "Tenho cingido os lombos\ncom a verdade\nE vestida a couraça da justiça\nE calçado os pés\nNa preparação\nDo evangelho da paz",
       "Tenho sobretudo o escudo da fé\nE também o capacete da salvação\nE a espada do espírito\nQue é a palavra\nde Deus",
       "Nas batalhas sou um vencedor\nUso as armas espirituais\nRevestido de toda armadura de Deus\nSerei fortalecido no Senhor\nE na força do seu poder"
     ],
@@ -93,8 +93,8 @@ const bancoAdd = [
     "qtd_slides": 2,
     "isTextual": true,
     "slidesText": [
-      "#NASCEU UM NOVO DIA#\n\nNasceu um novo dia\nBrilhou a luz do Teu amor\nA paz veio então reinar\nQuando Jesus em mim, habitou!",
-      "Nasceu um novo dia\nBrilhou a luz do Teu amor\nA paz veio então reinar\nQuando Jesus em mim, habitou!"
+      "#NASCEU UM NOVO DIA#\n\nNasceu um novo dia\nBrilhou a luz do Teu amor\nA paz veio então reinar \nQuando Jesus em mim, habitou!",
+      "Nasceu um novo dia\nBrilhou a luz do Teu amor\nA paz veio então reinar \nQuando Jesus em mim, habitou!"
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -107,7 +107,7 @@ const bancoAdd = [
     "slidesText": [
       "#O DIA DO SENHOR VIRÁ (O SOL DA JUSTIÇA)#\n\nO dia do Senhor virá\nCom juízo sobre todo mal;\nVem depressa, vem depressa,\nGrande bênção está a te esperar.",
       "O Sol da justiça nascerá,\nSalvação trará em suas asas;\nVem depressa, vem depressa,\nEm suas asas te abrigar.",
-      "O Sol da justiça nascerá,\nSalvação e libertação;\nSaireis e anunciareis,\nEm suas asas ainda há lugar.\nVem depressa, vem depressa,\nEm suas asas te abrigar."
+      "O Sol da justiça nascerá,\nSalvação e libertação;\nSaireis e anunciareis,\nEm suas asas inda há lugar.\nVem depressa, vem depressa,\nEm suas asas te abrigar."
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -119,9 +119,9 @@ const bancoAdd = [
     "isTextual": true,
     "slidesText": [
       "#O SENHOR É O BOM PASTOR#\n\nO Senhor é o bom pastor,\nEle é o Salvador,\nO Deus de paz e de alegria,\nO Deus de amor.",
-      "(CORO)\nEle vem me buscar e vai me levar\nPara a cidade celestial.\nVocê também pode ir,\nÉ só andar no caminho de Cristo Jesus.",
+      "(Coro) \nEle vem me buscar e vai me levar\nPara a cidade celestial.\nVocê também pode ir,\nÉ só andar no caminho de Cristo Jesus.",
       "Ele cura e salva,\nFala aos corações,\nCuida dos seus filhos\nCom muito amor.",
-      "(CORO 2X)\nEle vem me buscar e vai me levar\nPara a cidade celestial.\nVocê também pode ir,\nÉ só andar no caminho de Cristo Jesus.\n\n(FINAL)\nNo caminho de Cristo Jesus."
+      "(Coro 2X)\nEle vem me buscar e vai me levar\nPara a cidade celestial.\nVocê também pode ir,\nÉ só andar no caminho de Cristo Jesus.\n\n\\Final: No caminho de Cristo Jesus."
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -144,19 +144,19 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-  "id": "011",
-  "titulo": "PAI, TUA BELEZA ME ADMIRA",
-  "qtd_slides": 5,
-  "isTextual": true,
-  "slidesText": [
-    "#PAI, TUA BELEZA ME ADMIRA#\n\nPai, tua beleza me admira,\nNo universo que criaste\nEu posso ver como tu és (como tu és);\nPai, até nas mais pequenas coisas\nExiste tanta harmonia,\nPerfeita é a obra das tuas mãos.",
-    "(CORO)\nCom teu poder fundaste a terra,\nLevantaste montes, separaste mares;\nNo céu puseste o sol e a lua,\nSomente ao teu mandar a vida se formou.",
-    "E do barro tu fizeste o homem\nÀ tua imagem e semelhança\nPara estar perante ti e te louvar;\nPai, ouve esta minha adoração,\nÉ a mais sincera expressão\nDo amor que há dentro de mim.",
-    "(CORO)\nCom teu poder fundaste a terra,\nLevantaste montes, separaste mares;\nNo céu puseste o sol e a lua,\nSomente ao teu mandar a vida se formou.",
-    "E do barro tu fizeste o homem\nÀ tua imagem e semelhança\nPara estar perante ti e te louvar;\nPai, ouve esta minha adoração,\nÉ a mais sincera expressão\nDo amor que há dentro de mim."
-  ],
-  "pasta": "adicional",
-  "formato": "txt"
+    "id": "011",
+    "titulo": "PAI, TUA BELEZA ME ADMIRA",
+    "qtd_slides": 5,
+    "isTextual": true,
+    "slidesText": [
+      "#PAI, TUA BELEZA ME ADMIRA#\n\nPai, tua beleza me admira,\nNo universo que criaste\nEu posso ver como tu és (como tu és);\nPai, até nas mais pequenas coisas\nExiste tanta harmonia,\nPerfeita é a obra das tuas mãos.",
+      "(CORO)\nCom teu poder fundaste a terra,\nLevantaste montes, separaste mares;\nNo céu puseste o sol e a lua,\nSomente ao teu mandar a vida se formou.",
+      "E do barro tu fizeste o homem\nÀ tua imagem e semelhança\nPara estar perante ti e te louvar;\nPai, ouve esta minha adoração,\nÉ a mais sincera expressão\nDo amor que há dentro de mim.",
+      "(CORO)\nCom teu poder fundaste a terra,\nLevantaste montes, separaste mares;\nNo céu puseste o sol e a lua,\nSomente ao teu mandar a vida se formou.",
+      "E do barro tu fizeste o homem\nÀ tua imagem e semelhança\nPara estar perante ti e te louvar;\nPai, ouve esta minha adoração,\nÉ a mais sincera expressão\nDo amor que há dentro de mim."
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
   },
   {
     "id": "012",
@@ -164,9 +164,9 @@ const bancoAdd = [
     "qtd_slides": 3,
     "isTextual": true,
     "slidesText": [
-      "#PREPARAI-VOS, Ó IGREJA AMADA#\n\nPreparai-vos, ó igreja amada,\nPois o noivo em breve virá!\nÓ, noiva amada, ataviada,\nPreparada para o noivo está!",
-      "Com alegria, a proclamar:\nOh! Jesus, meu Senhor, vem nos buscar!\nA noiva pronta e preparada\nAnseia estar logo em seu novo lar!",
-      "Candeia acesa e revestida,\nAguarda pronta o noivo a vir buscar!\nCom fé sabemos e vigiamos,\nAnsiando este dia chegar!"
+      "#PREPARAI-VOS, Ó IGREJA AMADA#\n\nPreparai-vos, ó igreja amada,\nPois o noivo em breve virá! \nÓ, noiva amada, ataviada, \nPreparada para o noivo está!",
+      "Com alegria, a proclamar: \nOh! Jesus, meu Senhor, vem nos buscar! \nA noiva pronta e preparada \nAnseia estar logo em seu novo lar!",
+      "Candeia acesa e revestida, \nAguarda pronta o noivo a vir buscar! \nCom fé sabemos e vigiamos, \nAnsiando este dia chegar!"
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -189,9 +189,9 @@ const bancoAdd = [
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
-      "#QUEM IRÁ?#\n\n(BIS)\nQuem irá? Quem irá?\nLevar a preciosa semente?",
+      "#QUEM IRÁ?#\n\n(bis)\nQuem irá? Quem irá?\nLevar a preciosa semente?",
       "Aquele que leva a preciosa semente\nAndando e chorando,\nVoltará, sim, com alegria\n\\\nTrazendo consigo os seus molhos (bis)",
-      "(BIS)\nEu irei, sim, irei\nLevar a Palavra de Deus",
+      "(bis)\nEu irei, sim, irei\nLevar a Palavra de Deus",
       "Aquele que leva a preciosa semente\nAndando e chorando,\nVoltará, sim, com alegria\n\\\nTrazendo consigo os seus molhos (3x)"
     ],
     "pasta": "adicional",
@@ -219,8 +219,8 @@ const bancoAdd = [
     "isTextual": true,
     "slidesText": [
       "#QUERO SER FIEL#\n\nQuero ser fiel a ti, Jesus.\nFazer sempre a tua vontade.\nGuardar a tua palavra,\nQue é luz e vida para o meu caminho.",
-      "(CORO)\nSer fiel, ser fiel, ser fiel até o fim.\nSer fiel, ser fiel até meu Jesus voltar!",
-      "Quero andar na tua luz, Senhor,\nSó assim estou seguro;\nQuero proclamar em alta voz:\n“Jesus ressuscitou ao terceiro dia,\nEstá vivo e reina em meu viver”.\n\n(CORO)\nSer fiel, ser fiel, ser fiel até o fim.\nSer fiel, ser fiel até meu Jesus voltar!\n\n(FINAL)\nJesus está vivo, reina em meu viver,\nE em breve voltará"
+      "(Coro) \nSer fiel, ser fiel, ser fiel até o fim.\nSer fiel, ser fiel até meu Jesus voltar!",
+      "Quero andar na tua luz, Senhor,\nSó assim estou seguro;\nQuero proclamar em alta voz:\n“Jesus ressuscitou ao terceiro dia,\nEstá vivo e reina em meu viver”.\n\n(Coro)\nSer fiel, ser fiel, ser fiel até o fim.\nSer fiel, ser fiel até meu Jesus voltar!\n\\Final: Jesus está vivo, reina em meu viver,\nE em breve voltará"
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -234,7 +234,7 @@ const bancoAdd = [
       "#SOU O SANTO#\n\nSou o Santo, o Verdadeiro,\nTenho a chave de Davi;\nA porta aberta está, pra que possas me adorar!",
       "Sou o Santo, o Verdadeiro,\nTenho a chave de Davi;\nA porta aberta está, pra que possas me adorar!",
       "Guardaste as minhas palavras,\nNão negaste o meu nome;\nTambém eu te guardarei,\nEis que venho sem demora.",
-      "Então, guarda o que tens,\nPara que ninguém tome a tua coroa.\n\\Então, guarda o que tens,\nPara que ninguém tome a tua coroa."
+      "Então, guarda o que tens, \nPara que ninguém tome a tua coroa.\n\\Então, guarda o que tens, \nPara que ninguém tome a tua coroa."
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -245,10 +245,10 @@ const bancoAdd = [
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
-      "#TODO-PODEROSO ÉS#\n\nTodo-poderoso és, (3x)\nSenhor, meu Deus.\nTodo-poderoso és, (sim)\nTodo-poderoso és, (sim)\nTodo-poderoso és,\nSenhor, meu Deus.",
-      "Hananias, Misael e Azarias,\nDa fornalha os livrou;\nElias quando foi orar,\nFogo do céu desceu\nE ele provou por quê.",
-      "Todo-poderoso és, (3x)\nSenhor, meu Deus.\nTodo-poderoso és, (sim)\nTodo-poderoso és, (sim)\nTodo-poderoso és,\nSenhor, meu Deus.",
-      "O paralítico se levantou,\nA filha de Jairo ressuscitou,\nOs milagres aconteceram por quê\n\nTodo-poderoso és, (3x)\nSenhor, meu Deus.\nTodo-poderoso és, (sim)\nTodo-poderoso és, (sim)\nTodo-poderoso és,\nSenhor Jesus."
+      "#TODO-PODEROSO ÉS#\n\nTodo-poderoso és, (3x) \nSenhor, meu Deus.\nTodo-poderoso és, (sim)\nTodo-poderoso és, (sim)\nTodo-poderoso és,\nSenhor, meu Deus.",
+      "Hananias, Misael e Azarias,\nDa fornalha os livrou;\nElias quando foi orar,\nFogo do céu desceu \nE ele provou por quê.",
+      "Todo-poderoso és, (3x) \nSenhor, meu Deus.\nTodo-poderoso és, (sim)\nTodo-poderoso és, (sim)\nTodo-poderoso és,\nSenhor, meu Deus.",
+      "O paralítico se levantou, \nA filha de Jairo ressuscitou,\nOs milagres aconteceram por quê\n\nTodo-poderoso és, (3x)\nSenhor, meu Deus.\nTodo-poderoso és, (sim)\nTodo-poderoso és, (sim)\nTodo-poderoso és,\nSenhor Jesus."
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -289,9 +289,9 @@ const bancoAdd = [
     "isTextual": true,
     "slidesText": [
       "#QUERO OUVIR (MEU QUERER)#\n\nQuero ouvir a tua voz, ó meu Senhor,\nA falar tão pura e meiga ao coração\nE sentir o toque do teu Santo Espírito\nPara que eu possa renovar a comunhão.",
-      "(CORO) (BIS)\nQuero louvar, com alegria em meu viver\nRenovar a minha fé, entregar todo o meu ser.\n\\(INSTRUMENTOS)",
-      "Quero falar deste seu imenso amor.\nE dizer a todo o mundo que Jesus é o Salvador.\nQue lá na cruz ele morreu para nos salvar\nDerramou seu sangue puro e a vida eterna dá.",
-      "(CORO) (BIS)\nQuero louvar, com alegria em meu viver\nRenovar a minha fé, entregar todo o meu ser."
+      "(Coro) (bis)\nQuero louvar, com alegria em meu viver\nRenovar a minha fé, entregar todo o meu ser.\n\\(Instrumentos)",
+      "Quero falar deste seu imenso amor.\nE dizer a todo o mundo que Jesus é o Salvador.\nQue lá na cruz ele morreu para nos salvar \nDerramou seu sangue puro e a vida eterna dá.",
+      "(Coro) (bis)\nQuero louvar, com alegria em meu viver\nRenovar a minha fé, entregar todo o meu ser."
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -365,7 +365,7 @@ const bancoAdd = [
     "isTextual": true,
     "slidesText": [
       "#ALGUÉM ESTÁ AGORA (À PORTA DO TEU CORAÇÃO)#\n\nAlguém está agora\nÀ porta do teu coração\nE com uma voz tão meiga te diz:\n\"Filho meu, ó quanto eu te amei,\nMeu sangue derramei pra te salvar\"",
-      "Este alguém é Jesus, Ele te ama\nEle te chama e quer te salvar\nJesus está a te esperar, Ele te ama\nEle te chama e quer te salvar",
+      "Este alguém é Jesus, Ele te ama\nEle te chama e quer te salvar \nJesus está a te esperar, Ele te ama\nEle te chama e quer te salvar",
       "Jesus está agora\nÀ porta do teu coração (deixa-o entrar)\nDeixa-o entrar (deixa-o viver)\nDeixa-o viver e reinar em teu ser",
       "Jesus está a te esperar, Ele te ama\nEle te chama e quer te salvar\nJesus está a te esperar, Ele te ama\nEle te chama e quer te salvar\n\\\n(INSTRUMENTOS)",
       "Jesus está a te esperar, Ele te ama\nEle te chama e quer te salvar\nJesus está a te esperar, Ele te ama\nEle te chama e quer te salvar"
@@ -379,10 +379,10 @@ const bancoAdd = [
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
-      "#DEUS EXCELSO#\n\nO meu Deus é dono de todo poder\nAbriu o mar e fez o povo passar\nE no deserto fez cair o maná\nO meu Deus fez o cego voltar a ver\nO paralítico se levantar\nE é o Deus que agora quer operar.",
+      "#DEUS EXCELSO#\n\nO meu Deus é dono de todo poder\nAbriu o mar e fez o povo passar \nE no deserto fez cair o maná\nO meu Deus fez o cego voltar a ver\nO paralítico se levantar\nE é o Deus que agora quer operar.",
       "És o Deus excelso o Deus criador\nSanto, Santo Oleiro Deus de paz e perdão\nEle é o Alfa e o Ômega, Princípio e o Fim\nEsse é o meu Deus que fez a terra existir.\nDeus que me amou primeiro antes de eu nascer\nQue te ama também e quer falar com você\nEle é o grande EU SOU o Deus El Shaddai\nMaravilhoso Deus Excelso é o Senhor.",
-      "O meu Deus cuida da minha família\nAbre porta onde não há saída\nMe ensina a perseverar.\nO meu Deus nunca desampara os seus servos\nNa fornalha Ele está presente\nNa batalha Ele dá vitória\nO meu Deus cumpre as suas promessas\nPorque é Fiel, sim é Fiel.",
-      "(BIS)\nÉs o Deus excelso o Deus criador\nSanto, Santo Oleiro Deus de paz e perdão\nEle é o Alfa e o Ômega, Princípio e o Fim\nEsse é o meu Deus que fez a terra existir.\nDeus que me amou primeiro antes de eu nascer\nQue te ama também e quer falar com você\nEle é o grande EU SOU o Deus El Shaddai\nMaravilhoso Deus Excelso é o Senhor.\n\n(FINAL)\nA DEUS SEJA O LOUVOR"
+      "O meu Deus cuida da minha família \nAbre porta onde não há saída\nMe ensina a perseverar.\nO meu Deus nunca desampara os seus servos\nNa fornalha Ele está presente\nNa batalha Ele dá vitória\nO meu Deus cumpre as suas promessas \nPorque é Fiel, sim é Fiel.",
+      "(bis)\nÉs o Deus excelso o Deus criador\nSanto, Santo Oleiro Deus de paz e perdão\nEle é o Alfa e o Ômega, Princípio e o Fim\nEsse é o meu Deus que fez a terra existir.\nDeus que me amou primeiro antes de eu nascer\nQue te ama também e quer falar com você\nEle é o grande EU SOU o Deus El Shaddai\nMaravilhoso Deus Excelso é o Senhor.\n\\\n(FINAL)\nA DEUS SEJA O LOUVOR"
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -426,8 +426,8 @@ const bancoAdd = [
     "slidesText": [
       "#O CLAMOR PELO SANGUE DE JESUS#\n\nÓ meu Senhor, meu Deus prostrado\nEstou em tua presença,\nClamando o poder do sangue de Jesus\nSobre mim.",
       "Suplico ó Deus de todo o coração\nO sangue que Jesus na cruz verteu\nPara salvar e libertar aquele que clama.",
-      "(Varões)\nClamo agora por esse sangue\nVem limpar as minhas vestes,\nVem libertar.",
-      "(Varões)\nÓ meu Senhor, em comunhão estou,\nPronto para te exaltar\nE te adorar, Senhor."
+      "CLAMO (Varões)\n\\CLAMO AGORA POR ESSE SANGUE\nVem limpar as minhas\nVestes vem libertar.",
+      "AGORA (Varões)\n\\Ó MEU SENHOR EM\nCOMUNHÃO ESTOU\nPRONTO PARA TE\nEXALTAR E TE ADORAR SENHOR."
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -441,7 +441,7 @@ const bancoAdd = [
       "#A DEUS LOUVAI#\n\n(CANTAR 2X)\nA DEUS LOUVAI COM GRATIDÃO!\nLOUVAI POR SUA SALVAÇÃO!\nLOUVAI PORQUE ELE NOS DEU O SEU FILHO JESUS!",
       "(CANTAR 2X)\nE DIGA AO FRACO: \"FORTE SOU!\"\nDIGA AO POBRE: \"RICO ESTOU!\"\nPOR TUDO O QUE, POR MIM JESUS FEZ NA CRUZ.",
       "(CANTAR 2X)\nA DEUS LOUVAI COM GRATIDÃO!\nLOUVAI POR SUA SALVAÇÃO!\nLOUVAI PORQUE ELE NOS DEU O SEU FILHO JESUS!",
-      "(CANTAR 2X)\nE DIGA AO FRACO: \"FORTE SOU!\"\nDIGA AO POBRE: \"RICO ESTOU!\"\nPOR TUDO O QUE, POR MIM JESUS FEZ NA CRUZ.\n\n(FINAL)\nLOUVAI!"
+      "(CANTAR 2X)\nE DIGA AO FRACO: \"FORTE SOU!\"\nDIGA AO POBRE: \"RICO ESTOU!\"\nPOR TUDO O QUE, POR MIM JESUS FEZ NA CRUZ.\n\\\n(FINAL)\nLOUVAI!"
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -454,7 +454,7 @@ const bancoAdd = [
     "slidesText": [
       "#EU CLAMO, EU ORO#\n\nEu clamo, eu oro pelo sangue lá da cruz,\nEu clamo, eu oro pelo Espírito que reluz.",
       "Quando eu olho para a cruz,\nSei que a vitória chegará,\nPois por mim morreu Jesus\nQue não me abandona nem me abandonará.",
-      "(BIS)\nEu clamo, eu oro pelo sangue lá da cruz,\nEu clamo, eu oro pelo Espírito que reluz."
+      "(bis)\nEu clamo, eu oro pelo sangue lá da cruz,\nEu clamo, eu oro pelo Espírito que reluz."
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -490,7 +490,7 @@ const bancoAdd = [
     "qtd_slides": 3,
     "isTextual": true,
     "slidesText": [
-      "#MUITO EM BREVE O REI VEM!#\n\n(BIS)\nMuito em breve o Rei vem,\n(Sim, Jesus vem!)\nMuito em breve o Rei vem,\n(Sim, Jesus vem!)\nMuito em breve o Rei vem,\n(Sim, Jesus vem!)\nMeu Senhor Jesus vem.",
+      "#MUITO EM BREVE O REI VEM!#\n\n(bis)\nMuito em breve o Rei vem,\n(Sim, Jesus vem!)\nMuito em breve o Rei vem,\n(Sim, Jesus vem!)\nMuito em breve o Rei vem,\n(Sim, Jesus vem!)\nMeu Senhor Jesus vem.",
       "Vem depressa, pois ele te chama\nTe convida a participar da festa,\nTudo já está preparado,\nMeu Senhor Jesus vem.",
       "Vem buscar um povo preparado,\nO Espírito nos tem revelado,\nVigiai, o Rei vem, ele vem."
     ],
@@ -504,7 +504,7 @@ const bancoAdd = [
     "isTextual": true,
     "slidesText": [
       "#A SALVAÇÃO#\n\nEu vivia na escuridão,\nMas Jesus um dia me viu;\nEle me salvou e me perdoou,\nPara sempre em minha vida\nVou lhe adorar.",
-      "(BIS)\nJesus me aconselhou\nA seguir o seu caminho,\nE no céu um dia estarei.\nE no livro da vida\nO meu nome encontrarei.",
+      "(bis)\nJesus me aconselhou\nA seguir o seu caminho,\nE no céu um dia estarei.\n\\E no livro da vida\nO meu nome encontrarei.",
       "A alegria nunca acabará,\nPois com Jesus pra sempre eu viverei.\nEu me lembro quando Jesus me disse:\n“Filho meu, não me esquecerei de ti,\n(Não me esquecerei de ti)",
       "(CANTAR 2X)\nMe escutaste e me seguiste\nE em tua vida milagres operarei;\nEu sou teu Deus e te digo:\nNão temas, tu és meu”."
     ],
