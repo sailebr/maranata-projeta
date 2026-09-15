@@ -9,14 +9,14 @@ function adjustFontSize(c, t, b) {
     t.style.whiteSpace = 'normal'; t.style.wordBreak = 'break-word'; t.style.fontSize = bs + 'px'; 
     
     let re = c.querySelector('.verse-ref-projector');
-    if (re) re.style.fontSize = Math.max(10, bs * 0.55) + 'px';
+    if (re) re.style.fontSize = Math.max(6, bs * 0.55) + 'px';
 
-    let s = 0, ts = Math.max(10, bs), cH = c.clientHeight, cW = c.clientWidth;
+    let s = 0, ts = Math.max(4, bs), cH = c.clientHeight, cW = c.clientWidth;
     
-    while ((c.scrollHeight > cH + 2 || t.scrollWidth > cW + 5) && ts > 10 && s < 100) { 
+    while ((c.scrollHeight > cH + 2 || t.scrollWidth > cW + 5) && ts > 4 && s < 200) { 
         ts *= 0.95; 
         t.style.fontSize = ts + 'px'; 
-        if (re) re.style.fontSize = Math.max(10, ts * 0.55) + 'px';
+        if (re) re.style.fontSize = Math.max(4, ts * 0.55) + 'px';
         s++; 
         void c.offsetHeight; 
     } 
