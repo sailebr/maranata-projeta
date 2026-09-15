@@ -112,7 +112,8 @@ function projectBibleVerse(bi, ci, vi_param, v) {
     selectBibleVerse(bin, cin, versesArray);
     
     let b = getSelectedBible(); if (!b) return; let bk = b[bin]; if (!bk || !bk.chapters || !bk.chapters[cin]) return;
-    let t = versesArray.map(idx => { let numPrefix = versesArray.length > 1 ? `<sup style="font-size:0.55em; opacity:0.8; margin-right:4px;">${idx + 1}</sup>` : ''; return numPrefix + escapeHtml(bk.chapters[cin][idx]); }).join(' ');
+    // CORREÇÃO DA COR: span color adicionado.
+    let t = versesArray.map(idx => { let numPrefix = versesArray.length > 1 ? `<sup style="font-size:0.55em; color:#fbbf24; opacity:0.9; margin-right:4px;">${idx + 1}</sup>` : ''; return numPrefix + escapeHtml(bk.chapters[cin][idx]); }).join(' ');
     let isContiguous = versesArray.every((val, i, arr) => i === 0 || val === arr[i - 1] + 1);
     let refStr = (isContiguous && versesArray.length > 1) ? `${versesArray[0] + 1}-${versesArray[versesArray.length - 1] + 1}` : versesArray.map(n => n + 1).join(', ');
     
@@ -151,8 +152,9 @@ function projectMixedBibleItems(itemsArray) {
         let ch = bk.chapters[it.chapterIndex];
 
         let vArray = it.verses || [it.verseIndex];
+        // CORREÇÃO DA COR: span color adicionado.
         let t = vArray.map(idx => {
-            let numPrefix = `<sup style="font-size:0.55em; opacity:0.8; margin-right:4px;">${idx + 1}</sup>`;
+            let numPrefix = `<sup style="font-size:0.55em; color:#fbbf24; opacity:0.9; margin-right:4px;">${idx + 1}</sup>`;
             return numPrefix + escapeHtml(ch[idx]);
         }).join(' ');
 
@@ -182,7 +184,6 @@ function projectMixedBibleItems(itemsArray) {
     }
 }
 
-// CORREÇÃO: Utilizando 5% de padding em vez de pixels absolutos (p-6) para caber na miniatura!
 function gerarHtmlVersiculo(t, r) { return `<div class="preview-bible w-full h-full flex flex-col items-center justify-center" style="padding: 5%;"><div class="verse-text-projector" style="text-align:center;">${t}</div><div class="verse-ref-projector" style="text-align:center; margin-top:2vh;">${r}</div></div>`; }
 
 function handleFastBibleSearch() {
