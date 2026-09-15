@@ -115,12 +115,71 @@ function projectBibleVerse(bi, ci, vi_param, v) {
     let t = versesArray.map(idx => { let numPrefix = versesArray.length > 1 ? `<sup style="font-size:0.55em; opacity:0.8; margin-right:4px;">${idx + 1}</sup>` : ''; return numPrefix + escapeHtml(bk.chapters[cin][idx]); }).join(' ');
     let isContiguous = versesArray.every((val, i, arr) => i === 0 || val === arr[i - 1] + 1);
     let refStr = (isContiguous && versesArray.length > 1) ? `${versesArray[0] + 1}-${versesArray[versesArray.length - 1] + 1}` : versesArray.map(n => n + 1).join(', ');
-    let r = `${bk.name} ${cin + 1}:${refStr} (${document.getElementById('bible-version').value})`;
+    
+    let baseRef = `${bk.name} ${cin + 1}:${refStr}`;
+    let r = `${baseRef} (${document.getElementById('bible-version').value})`;
+    
+    AppState.activeBibleReferences = [baseRef];
     
     addToHistory({ type: 'bible', id: r, title: r, bookIndex: bin, chapterIndex: cin, verseIndex: versesArray[0], verses: versesArray, version: document.getElementById('bible-version').value });
     document.getElementById('active-hymn-title').innerText = r;
     AppState.activeBibleVerseHtml = gerarHtmlVersiculo(t, r);
-    updateLocalPreview(); sendStateToProjector(); updateButtonsUI(); atualizarDestaqueSetlist(r.split(' (')[0]);
+    updateLocalPreview(); sendStateToProjector(); updateButtonsUI(); 
+    if (typeof atualizarDestaqueSetlist === 'function') atualizarDestaqueSetlist(AppState.activeBibleReferences);
+}
+
+function projectMixedBibleItems(itemsArray) {
+    if (AppState.isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; }
+    document.activeElement?.blur();
+
+    AppState.isBlank = false;
+    AppState.currentProjectedType = 'biblia';
+
+    let firstItem = itemsArray[0];
+    AppState.currentBibleState = { book: firstItem.bookIndex, chapter: firstItem.chapterIndex, verse: firstItem.verseIndex, verses: firstItem.verses || [firstItem.verseIndex] };
+
+    let b = getSelectedBible();
+    if (!b) { showToast("Versão da Bíblia não disponível"); return; }
+
+    let texts = [];
+    let refs = [];
+    let rawRefs = [];
+
+    itemsArray.forEach(it => {
+        let bk = b[it.bookIndex];
+        if (!bk || !bk.chapters || !bk.chapters[it.chapterIndex]) return;
+        let ch = bk.chapters[it.chapterIndex];
+
+        let vArray = it.verses || [it.verseIndex];
+        let t = vArray.map(idx => {
+            let numPrefix = `<sup style="font-size:0.55em; opacity:0.8; margin-right:4px;">${idx + 1}</sup>`;
+            return numPrefix + escapeHtml(ch[idx]);
+        }).join(' ');
+
+        texts.push(t);
+        let isContiguous = vArray.every((val, i, arr) => i === 0 || val === arr[i - 1] + 1);
+        let refStr = (isContiguous && vArray.length > 1) ? `${vArray[0] + 1}-${vArray[vArray.length - 1] + 1}` : vArray.map(n => n + 1).join(', ');
+        let fullRef = `${bk.name} ${it.chapterIndex + 1}:${refStr}`;
+        refs.push(fullRef);
+        rawRefs.push(it.reference || fullRef);
+    });
+
+    let finalHtmlText = texts.join('<br><br>');
+    let finalReference = refs.join('; ') + ` (${document.getElementById('bible-version').value})`;
+
+    AppState.activeBibleReferences = rawRefs;
+
+    addToHistory({ type: 'bible', id: finalReference, title: finalReference, bookIndex: firstItem.bookIndex, chapterIndex: firstItem.chapterIndex, verseIndex: firstItem.verseIndex, verses: firstItem.verses, version: firstItem.version });
+    document.getElementById('active-hymn-title').innerText = finalReference;
+
+    AppState.activeBibleVerseHtml = gerarHtmlVersiculo(finalHtmlText, finalReference);
+    updateLocalPreview();
+    sendStateToProjector();
+    updateButtonsUI();
+
+    if (typeof atualizarDestaqueSetlist === 'function') {
+        atualizarDestaqueSetlist(rawRefs);
+    }
 }
 
 function gerarHtmlVersiculo(t, r) { return `<div class="preview-bible w-full h-full flex flex-col items-center justify-center p-6"><div class="verse-text-projector" style="text-align:center;">${t}</div><div class="verse-ref-projector" style="text-align:center;">${r}</div></div>`; }
