@@ -441,6 +441,25 @@
             case 'KeyB':
                 window.toggleBlank();
                 break;
+            case 'F8':
+                if (typeof clearProjectionScreen === 'function') clearProjectionScreen();
+                break;
+            case 'F2':
+                if (typeof toggleGalleryMode === 'function') toggleGalleryMode();
+                break;
+            case 'F9':
+                if (typeof launchProjectorWindow === 'function') launchProjectorWindow();
+                break;
+            case 'F3':
+                var tab = (typeof getActiveTab === 'function') ? getActiveTab() : null;
+                if (tab === 'biblia') {
+                    var bf = document.getElementById('bible-fast-search');
+                    if (bf) { bf.value = ''; var bb = document.getElementById('bible-book'); if (bb) bb.value = ''; if (typeof loadChapters === 'function') loadChapters(); bf.focus(); }
+                } else if (tab === 'louvor') {
+                    var si = document.getElementById('search-input');
+                    if (si) { si.value = ''; if (typeof filterHymnsDebounced === 'function') filterHymnsDebounced(); si.focus(); }
+                }
+                break;
             default:
                 tratado = false;
         }
