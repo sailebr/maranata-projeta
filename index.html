@@ -299,45 +299,49 @@
 
 <script>
 (function () {
+
+    function ajusteClassico(c, t, b) {
+        var maxLimit = c.clientHeight * 0.075;
+        var bs = Math.max(6, Math.min(b || (c.clientHeight * 0.088), maxLimit));
+        t.style.whiteSpace = 'normal';
+        t.style.wordBreak = 'break-word';
+        t.style.fontSize = bs + 'px';
+        var re2 = c.querySelector('.verse-ref-projector');
+        if (re2) re2.style.fontSize = Math.max(6, bs * 0.55) + 'px';
+        var style = window.getComputedStyle(c);
+        var availH = c.clientHeight - (parseFloat(style.paddingTop) || 0) - (parseFloat(style.paddingBottom) || 0);
+        var availW = c.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
+        var ts2 = bs, s2 = 0;
+        while ((t.scrollHeight > availH || t.scrollWidth > availW) && ts2 > 6 && s2 < 200) {
+            ts2 *= 0.95;
+            t.style.fontSize = ts2 + 'px';
+            if (re2) re2.style.fontSize = Math.max(4, ts2 * 0.55) + 'px';
+            s2++;
+        }
+    }
+
+    function aplicarBibliaGrande(c, t) {
+        var base = Math.max(30, Math.min(c.clientHeight * 0.085, 110));
+        t.style.fontSize = base + 'px';
+        var re = c.querySelector('.verse-ref-projector');
+        if (re) re.style.fontSize = Math.max(14, base * 0.45) + 'px';
+        var ts = base, g = 0;
+        var limH = c.clientHeight * 0.92, limW = c.clientWidth * 0.96;
+        while ((t.scrollHeight > limH || t.scrollWidth > limW) && ts > 30 && g < 50) {
+            ts *= 0.95;
+            t.style.fontSize = ts + 'px';
+            if (re) re.style.fontSize = Math.max(12, ts * 0.45) + 'px';
+            g++;
+        }
+    }
+
     window.adjustFontSize = function (c, t, b) {
         if (!c || !t) return;
         if (!c.clientHeight || !c.clientWidth) return;
-
         var isBible = c.classList && c.classList.contains('preview-bible');
         var isProjector = !!(c.closest && c.closest('#projector-root'));
-
-        if (isBible && isProjector) {
-            var base = Math.max(30, Math.min(c.clientHeight * 0.085, 110));
-            t.style.fontSize = base + 'px';
-            var re = c.querySelector('.verse-ref-projector');
-            if (re) re.style.fontSize = Math.max(14, base * 0.45) + 'px';
-            var ts = base, g = 0;
-            var limH = c.clientHeight * 0.92, limW = c.clientWidth * 0.96;
-            while ((t.scrollHeight > limH || t.scrollWidth > limW) && ts > 30 && g < 50) {
-                ts *= 0.95;
-                t.style.fontSize = ts + 'px';
-                if (re) re.style.fontSize = Math.max(12, ts * 0.45) + 'px';
-                g++;
-            }
-        } else {
-            var maxLimit = c.clientHeight * 0.075;
-            var bs = Math.max(6, Math.min(b || (c.clientHeight * 0.088), maxLimit));
-            t.style.whiteSpace = 'normal';
-            t.style.wordBreak = 'break-word';
-            t.style.fontSize = bs + 'px';
-            var re2 = c.querySelector('.verse-ref-projector');
-            if (re2) re2.style.fontSize = Math.max(6, bs * 0.55) + 'px';
-            var style = window.getComputedStyle(c);
-            var availH = c.clientHeight - (parseFloat(style.paddingTop) || 0) - (parseFloat(style.paddingBottom) || 0);
-            var availW = c.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
-            var ts2 = bs, s2 = 0;
-            while ((t.scrollHeight > availH || t.scrollWidth > availW) && ts2 > 6 && s2 < 200) {
-                ts2 *= 0.95;
-                t.style.fontSize = ts2 + 'px';
-                if (re2) re2.style.fontSize = Math.max(4, ts2 * 0.55) + 'px';
-                s2++;
-            }
-        }
+        if (isBible && isProjector) aplicarBibliaGrande(c, t);
+        else ajusteClassico(c, t, b);
     };
 
     function redesenharProj() {
@@ -354,13 +358,13 @@
         var ultimo = 0;
         return function () {
             var agora = Date.now();
-            if (agora - ultimo < 150) return;
+            if (agora - ultimo < 100) return;
             ultimo = agora;
             fn();
         };
     }
 
-    window.avancarProjecao = comTrava(function () {
+    function avancarInterno() {
         if (!window.AppState || AppState.isFrozen) return;
         if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn) {
             if (AppState.currentSlideIndex < AppState.currentHymn.qtd_slides - 1) {
@@ -379,9 +383,9 @@
             if (ci + 1 < AppState.galleryImages.length && typeof projectGalleryImage === 'function') projectGalleryImage(AppState.galleryImages[ci + 1].id);
             else if (!AppState.isBlank) toggleBlank();
         }
-    });
+    }
 
-    window.voltarProjecao = comTrava(function () {
+    function voltarInterno() {
         if (!window.AppState || AppState.isFrozen) return;
         if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn) {
             if (AppState.currentSlideIndex > 0) {
@@ -397,16 +401,51 @@
             var ci2 = AppState.galleryImages.findIndex(function (i) { return i.id === AppState.activeGalleryImageId; });
             if (ci2 - 1 >= 0 && typeof projectGalleryImage === 'function') projectGalleryImage(AppState.galleryImages[ci2 - 1].id);
         }
-    });
+    }
+
+    window.avancarProjecao = comTrava(avancarInterno);
+    window.voltarProjecao = comTrava(voltarInterno);
+
+    window.nextSlide = window.avancarProjecao;
+    window.prevSlide = window.voltarProjecao;
 
     var toggleBlankAnterior = window.toggleBlank;
-    var ultimoToggleBlank = 0;
+    var ultimoTB = 0;
     window.toggleBlank = function () {
-        var agora = Date.now();
-        if (agora - ultimoToggleBlank < 150) return;
-        ultimoToggleBlank = agora;
+        var a = Date.now();
+        if (a - ultimoTB < 100) return;
+        ultimoTB = a;
         toggleBlankAnterior();
     };
+
+    window.addEventListener('keydown', function (e) {
+        if (window.name === 'MaranataProjetor' || location.hash.includes('projetor')) return;
+        var ae = document.activeElement;
+        if (ae && ['INPUT', 'TEXTAREA', 'SELECT'].includes(ae.tagName)) return;
+        var tratado = true;
+        switch (e.code) {
+            case 'ArrowRight':
+            case 'PageDown':
+                window.avancarProjecao();
+                break;
+            case 'ArrowLeft':
+            case 'PageUp':
+                window.voltarProjecao();
+                break;
+            case 'ArrowUp':
+                if (typeof navigateSetlist === 'function') navigateSetlist(-1);
+                break;
+            case 'ArrowDown':
+                if (typeof navigateSetlist === 'function') navigateSetlist(1);
+                break;
+            case 'KeyB':
+                window.toggleBlank();
+                break;
+            default:
+                tratado = false;
+        }
+        if (tratado) e.preventDefault();
+    }, true);
 
     window.addEventListener('resize', function () {
         requestAnimationFrame(redesenharProj);
