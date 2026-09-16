@@ -139,8 +139,9 @@ if (typeof window.getBaseFontSize === 'undefined') {
 
 function adjustFontSize(c, t, b) {
     if (!c || !t) return;
+    if (c.clientHeight === 0 || c.clientWidth === 0) return;
     const maxLimit = c.clientHeight * 0.075;
-    const bs = Math.min(b || getBaseFontSize(c), maxLimit);
+    const bs = Math.max(12, Math.min(b || getBaseFontSize(c), maxLimit));
     t.style.whiteSpace = 'normal';
     t.style.wordBreak = 'break-word';
     t.style.fontSize = bs + 'px';
@@ -153,7 +154,7 @@ function adjustFontSize(c, t, b) {
     let availH = c.clientHeight - (parseFloat(style.paddingTop) || 0) - (parseFloat(style.paddingBottom) || 0);
     let availW = c.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
 
-    while ((t.scrollHeight > availH || t.scrollWidth > availW) && ts > 4 && s < 200) {
+    while ((t.scrollHeight > availH || t.scrollWidth > availW) && ts > 12 && s < 200) {
         ts *= 0.95;
         t.style.fontSize = ts + 'px';
         if (re) re.style.fontSize = Math.max(4, ts * 0.55) + 'px';
