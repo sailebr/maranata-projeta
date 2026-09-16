@@ -389,10 +389,7 @@ function clearProjectionScreen() {
 
 function avancarProjecao() {
     if (!window.AppState || AppState.isFrozen) return;
-    if (AppState.isBlank) {
-        toggleBlank();
-        return;
-    }
+    if (AppState.isBlank) return;
     if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn) {
         if (AppState.currentSlideIndex < AppState.currentHymn.qtd_slides - 1) {
             AppState.currentSlideIndex++;
@@ -410,10 +407,7 @@ function avancarProjecao() {
 
 function voltarProjecao() {
     if (!window.AppState || AppState.isFrozen) return;
-    if (AppState.isBlank) {
-        toggleBlank();
-        return;
-    }
+    if (AppState.isBlank) return;
     if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn) {
         if (AppState.currentSlideIndex > 0) {
             AppState.currentSlideIndex--;
