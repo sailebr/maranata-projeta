@@ -110,6 +110,7 @@ async function aguardarCiaEInicializar() {
         document.documentElement.style.background = '#000'; document.body.style.background = '#000';
         document.body.innerHTML = `<div id="projector-bg" style="width:100vw;height:100vh;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:none !important;"><div id="projector-root" style="aspect-ratio:16/9;width:100%;max-height:100vh;max-width:177.777vh;position:relative;overflow:hidden;background:#000;"></div></div>`;
         document.getElementById('projector-bg').addEventListener('dblclick', () => { if (!document.fullscreenElement) { document.documentElement.requestFullscreen().catch(err => console.log(err)); } else { document.exitFullscreen(); } });
+        window.addEventListener('resize', () => { requestAnimationFrame(() => { if (typeof aplicarFontesProj === 'function') aplicarFontesProj(); }); setTimeout(() => { if (typeof aplicarFontesProj === 'function') aplicarFontesProj(); }, 150); });
         window.addEventListener('beforeunload', () => { if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({ type: 'projector-closed' }); });
         startProjectorMode();
         return;
@@ -139,9 +140,9 @@ if (typeof window.getBaseFontSize === 'undefined') {
 
 function adjustFontSize(c, t, b) {
     if (!c || !t) return;
-    if (c.clientHeight === 0 || c.clientWidth === 0) return;
+    if (c.clientHeight < 150 || c.clientWidth < 150) return;
     const maxLimit = c.clientHeight * 0.075;
-    const bs = Math.max(12, Math.min(b || getBaseFontSize(c), maxLimit));
+    const bs = Math.max(14, Math.min(b || getBaseFontSize(c), maxLimit));
     t.style.whiteSpace = 'normal';
     t.style.wordBreak = 'break-word';
     t.style.fontSize = bs + 'px';
@@ -154,12 +155,25 @@ function adjustFontSize(c, t, b) {
     let availH = c.clientHeight - (parseFloat(style.paddingTop) || 0) - (parseFloat(style.paddingBottom) || 0);
     let availW = c.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
 
-    while ((t.scrollHeight > availH || t.scrollWidth > availW) && ts > 12 && s < 200) {
+    while ((t.scrollHeight > availH || t.scrollWidth > availW) && ts > 14 && s < 200) {
         ts *= 0.95;
         t.style.fontSize = ts + 'px';
         if (re) re.style.fontSize = Math.max(4, ts * 0.55) + 'px';
         s++;
     }
+}
+
+function aplicarFontesProj() {
+    let r = document.getElementById('projector-root');
+    if (!r) return;
+    let cw = r.querySelector('#proj-content');
+    if (!cw) return;
+    const c = cw.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector');
+    if (c && te) adjustFontSize(c, te, getBaseFontSize(c));
+    const w = cw.querySelector('.preview-textual'), ct = w?.querySelector('.textual-content');
+    if (w && ct) adjustFontSize(w, ct, w.clientHeight * 0.044);
+    const dt = cw.querySelector('.default-msg-text');
+    if (dt) dt.style.fontSize = (r.clientHeight * 0.08) + 'px';
 }
 
 function applyDim(html) {
@@ -299,9 +313,8 @@ function initBroadcastChannel() {
                 } else if (!e.data.mediaURL && e.data.html !== lastProjHtml) {
                     if (lastProjMedia && typeof SmartMediaSystem !== 'undefined') { SmartMediaSystem.destroy(cw); lastProjMedia = ""; }
                     cw.innerHTML = e.data.html; lastProjHtml = e.data.html; void cw.offsetHeight;
-                    if (e.data.html.includes('preview-bible')) { const c = cw.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'); if (c && te) { adjustFontSize(c, te, getBaseFontSize(c)); } }
-                    if (e.data.html.includes('preview-textual')) { const wrapper = cw.querySelector('.preview-textual'), content = cw.querySelector('.textual-content'); if (wrapper && content) adjustFontSize(wrapper, content, wrapper.clientHeight * 0.044); }
-                    if (e.data.html.includes('default-msg-text')) { const dt = cw.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (r.clientHeight * 0.08) + 'px'; }
+                    requestAnimationFrame(() => { if (typeof aplicarFontesProj === 'function') aplicarFontesProj(); });
+                    setTimeout(() => { if (typeof aplicarFontesProj === 'function') aplicarFontesProj(); }, 150);
                 }
                 let ad = r.querySelector('.projector-alert');
                 if (e.data.alert && e.data.alert.trim()) { if (!ad) { ad = document.createElement('div'); ad.className = 'projector-alert fade-in'; document.getElementById('proj-alert-ph').appendChild(ad); } if (ad.innerText !== e.data.alert) ad.innerText = e.data.alert; } else if (ad) ad.remove();
