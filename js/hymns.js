@@ -58,13 +58,11 @@ async function renderSlidesGrid(h) {
         if(h.isTextual){ 
             let t = h.slidesText[i-1], c = t.replace(/^#.*#\n\n/,'').trim(), s = formatHymnText(c); 
             th = `
-            <div class="w-full h-full bg-black relative overflow-hidden pointer-events-none" style="container-type: inline-size;">
-                <div class="virtual-screen" style="position: absolute; top: 0; left: 0; width: 1280px; height: 720px; transform-origin: 0 0; transform: scale(calc(100cqi / 1280));">
-                    <div class="preview-textual w-full h-full relative flex flex-col justify-center items-center px-10 pt-20 pb-8" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%); font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-                        <div class="textual-container w-full flex justify-start" style="max-width: 84%; padding-left: 5%;">
-                            <div class="textual-content font-semibold text-white uppercase" style="text-align: left; width: 100%; font-weight: 600; line-height: 1.72; letter-spacing: 0.02em; text-shadow: 0 1px 4px rgba(0,0,0,0.8);">
-                                ${s}
-                            </div>
+            <div class="w-full h-full bg-black relative overflow-hidden pointer-events-none">
+                <div class="preview-textual w-full h-full relative flex flex-col justify-center items-center" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%); padding: 10% 4% 6% 4%;">
+                    <div class="textual-container w-full flex justify-start" style="max-width: 84%; padding-left: 5%;">
+                        <div class="textual-content font-semibold text-white uppercase" style="text-align: left; width: 100%; font-weight: 600; line-height: 1.72; letter-spacing: 0.02em; text-shadow: 0 1px 4px rgba(0,0,0,0.8);">
+                            ${s}
                         </div>
                     </div>
                 </div>
@@ -81,16 +79,10 @@ async function renderSlidesGrid(h) {
         setTimeout(() => {
             let thumbs = g.querySelectorAll('.slide-thumb');
             thumbs.forEach(thumb => {
-                let vs = thumb.querySelector('.virtual-screen');
-                if (vs && !CSS.supports('container-type', 'inline-size')) {
-                    let tw = thumb.clientWidth > 10 ? thumb.clientWidth : 160;
-                    vs.style.transform = `scale(${tw / 1280})`;
-                }
-                
                 let wrapper = thumb.querySelector('.preview-textual');
                 let content = thumb.querySelector('.textual-content');
                 if(wrapper && content && typeof adjustFontSize === 'function') {
-                    adjustFontSize(wrapper, content, 720 * 0.044);
+                    adjustFontSize(wrapper, content, wrapper.clientHeight * 0.044);
                 }
             });
         }, 50);
