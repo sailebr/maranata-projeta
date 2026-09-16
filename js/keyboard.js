@@ -69,7 +69,6 @@ window.addEventListener('keydown', (e) => {
             else if (hm && !hm.classList.contains('hidden')) closeHelpModal();
             else if (cm && !cm.classList.contains('hidden')) closeCountdownModal();
             else if (om && !om.classList.contains('hidden')) closeOnlineMediaModal();
-            else if (AppState.isBlank) toggleBlank();
             else return;
         }
         e.preventDefault(); return;
