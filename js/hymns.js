@@ -45,14 +45,20 @@ async function renderSlidesGrid(h) {
     let g = document.getElementById('slides-grid'); 
     if(!h){ g.innerHTML=''; updateRightPanelTitle(); return; } 
     g.innerHTML=''; updateRightPanelTitle(h); 
+    
     for(let i=1;i<=h.qtd_slides;i++){ 
-        let a = (h === AppState.currentHymn && i-1 === AppState.currentSlideIndex && AppState.currentProjectedType === 'louvor'), d = document.createElement('div'); 
+        let a = (h === AppState.currentHymn && i-1 === AppState.currentSlideIndex && AppState.currentProjectedType === 'louvor');
+        let d = document.createElement('div'); 
         d.className = `slide-thumb rounded-md overflow-hidden relative cursor-pointer transition-all ${a?'active ring-2 ring-indigo-400 z-10':'border border-slate-800 hover:border-slate-500'}`; 
+        
+        // Força a miniatura a manter a proporção correta 16:9 
+        d.style.aspectRatio = "16/9";
+        
         d.onclick = async() => { if(h === AppState.currentHymn){ AppState.currentProjectedType='louvor'; AppState.currentSlideIndex = i-1; await renderSlidesGrid(AppState.currentHymn); await updateLocalPreview(); await sendStateToProjector(); scrollToActiveSlide(); }else showToast("Dê duplo clique na Fila para projetar"); }; 
         let th = ''; 
         if(h.isTextual){ 
             let t = h.slidesText[i-1], c = t.replace(/^#.*#\n\n/,'').trim(), s = formatHymnText(c); 
-            th = `<div class="w-full h-full bg-gradient-to-br from-indigo-950 to-slate-900 flex items-center justify-center p-2 relative overflow-hidden pointer-events-none"><div class="thumb-text text-white text-center font-black z-10 uppercase leading-snug w-full opacity-0">${s}</div></div>`; 
+            th = `<div class="w-full h-full bg-gradient-to-br from-indigo-950 to-slate-900 flex items-center justify-center p-2 relative overflow-hidden pointer-events-none"><div class="thumb-text text-white text-center font-black z-10 uppercase leading-snug w-full opacity-0" style="transition: opacity 0.2s;">${s}</div></div>`; 
         }else{ 
             let u = typeof getImageURL === 'function' ? getImageURL(h,i-1) : ''; 
             th = `<div class="w-full h-full bg-black flex items-center justify-center overflow-hidden pointer-events-none"><img src="${u}" data-original-src="${u}" class="w-full h-full object-contain" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20fill%3D%22%23ef4444%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3Eimagem%20n%C3%A3o%20encontrada%3C%2Ftext%3E%3C%2Fsvg%3E';"></div>`; 
@@ -60,18 +66,43 @@ async function renderSlidesGrid(h) {
         d.innerHTML = `${th}<div class="absolute bottom-1 right-1 bg-black/80 text-white text-[10px] px-1.5 py-0.5 rounded font-black z-20 shadow pointer-events-none">${i}</div>`; 
         g.appendChild(d); 
     } 
+    
     if(h.isTextual) {
+        // Aumentamos o tempo de 50ms para 100ms para garantir que a interface já foi desenhada pelo navegador
         setTimeout(() => {
             let thumbs = g.querySelectorAll('.slide-thumb');
             thumbs.forEach(thumb => {
                 let c = thumb.firstElementChild;
                 let t = c.querySelector('.thumb-text');
-                if(c && t && typeof adjustFontSize === 'function') {
-                    adjustFontSize(c, t, getBaseFontSize(c));
+                if(c && t) {
+                    // Reseta os valores para a miniatura
+                    t.style.fontSize = '12px';
+                    t.style.whiteSpace = 'normal';
+                    t.style.wordBreak = 'break-word';
+                    t.style.transform = 'none';
+                    
+                    let availH = c.clientHeight - 8; // Retira o padding
+                    let availW = c.clientWidth - 8;
+                    
+                    if (availH > 0 && availW > 0) {
+                        let overflowH = t.scrollHeight;
+                        let overflowW = t.scrollWidth;
+                        
+                        // Calcula exatamente quanto o texto precisa encolher
+                        let scaleH = availH / overflowH;
+                        let scaleW = availW / overflowW;
+                        let scale = Math.min(scaleH, scaleW, 1);
+                        
+                        // Aplica o encolhimento perfeitamente
+                        if (scale < 1) {
+                            t.style.transform = `scale(${scale * 0.95})`; // 0.95 de margem de segurança
+                            t.style.transformOrigin = 'center center';
+                        }
+                    }
                     t.classList.remove('opacity-0');
                 }
             });
-        }, 50);
+        }, 100);
     }
 }
 
