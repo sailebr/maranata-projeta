@@ -392,8 +392,8 @@ document.addEventListener('keydown', function(e) {
             break;
         case 'Escape':
             e.preventDefault();
-            if (window.AppState && !AppState.isBlank && typeof toggleBlank === 'function') {
-                toggleBlank();
+            if (window.AppState && AppState.isBlank) {
+                if (typeof toggleBlank === 'function') toggleBlank();
             }
             break;
     }
@@ -419,7 +419,9 @@ function avancarProjecao() {
 function voltarProjecao() {
     if (!window.AppState || AppState.isFrozen) return;
     if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn) {
-        if (AppState.currentSlideIndex > 0) {
+        if (AppState.isBlank) {
+            if (typeof toggleBlank === 'function') toggleBlank();
+        } else if (AppState.currentSlideIndex > 0) {
             AppState.currentSlideIndex--;
             if (typeof renderSlidesGrid === 'function') renderSlidesGrid(AppState.currentHymn);
             if (typeof updateLocalPreview === 'function') updateLocalPreview();
