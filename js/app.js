@@ -349,10 +349,10 @@ async function toggleFreeze() {
 function toggleClock() { if (AppState.isFrozen) { showToast("Ação Bloqueada"); return; } AppState.showClock = !AppState.showClock; updateButtonsUI(); updateStatusBadge(); sendStateToProjector(true); }
 
 function updateButtonsUI() {
-    let b = document.getElementById('btn-blank'); b.innerHTML = `<i class="fa-regular fa-eye-slash mr-2"></i> ${AppState.isBlank ? "Restaurar" : "Tela Preta"}`;
-    let c = document.getElementById('btn-clock'); if (AppState.showClock) { c.classList.add('bg-red-700', 'text-white'); c.classList.remove('bg-slate-800', 'text-emerald-400'); } else { c.classList.remove('bg-red-700', 'text-white'); c.classList.add('bg-slate-800', 'text-emerald-400'); }
-    let f = document.getElementById('btn-freeze'); if (AppState.isFrozen) { f.classList.add('btn-freeze-active'); f.innerHTML = `<i class="fa-solid fa-lock mr-2"></i> DESCONGELAR`; } else { f.classList.remove('btn-freeze-active'); f.innerHTML = `<i class="fa-solid fa-snowflake mr-2"></i> Congelar`; }
-    let d = document.getElementById('btn-dim'); if (AppState.dimActive) { d.classList.add('bg-amber-700', 'text-white'); d.classList.remove('bg-slate-700', 'text-slate-300'); d.innerText = 'Desativar'; } else { d.classList.remove('bg-amber-700', 'text-white'); d.classList.add('bg-slate-700', 'text-slate-300'); d.innerText = 'Ativar'; }
+    let b = document.getElementById('btn-blank'); if (b) b.innerHTML = `<i class="fa-regular fa-eye-slash mr-2"></i> ${AppState.isBlank ? "Restaurar" : "Tela Preta"}`;
+    let c = document.getElementById('btn-clock'); if (c) { if (AppState.showClock) { c.classList.add('bg-red-700', 'text-white'); c.classList.remove('bg-slate-800', 'text-emerald-400'); } else { c.classList.remove('bg-red-700', 'text-white'); c.classList.add('bg-slate-800', 'text-emerald-400'); } }
+    let f = document.getElementById('btn-freeze'); if (f) { if (AppState.isFrozen) { f.classList.add('btn-freeze-active'); f.innerHTML = `<i class="fa-solid fa-lock mr-2"></i> DESCONGELAR`; } else { f.classList.remove('btn-freeze-active'); f.innerHTML = `<i class="fa-solid fa-snowflake mr-2"></i> Congelar`; } }
+    let d = document.getElementById('btn-dim'); if (d) { if (AppState.dimActive) { d.classList.add('bg-amber-700', 'text-white'); d.classList.remove('bg-slate-700', 'text-slate-300'); d.innerText = 'Desativar'; } else { d.classList.remove('bg-amber-700', 'text-white'); d.classList.add('bg-slate-700', 'text-slate-300'); d.innerText = 'Ativar'; } }
 }
 
 function projectLema() { if (AppState.isFrozen) { showToast("Bloqueado"); return; } document.activeElement?.blur(); AppState.currentProjectedType = 'gallery'; AppState.activeMediaURL = toAbsoluteURL('LEMA.PNG'); AppState.activeGalleryImageId = 'lema_static'; AppState.isBlank = false; document.getElementById('active-hymn-title').innerText = "LEMA"; addToHistory({type: 'gallery', id: 'lema', title: 'LEMA'}); updateLocalPreview(); sendStateToProjector(); updateButtonsUI(); }
@@ -365,6 +365,27 @@ function startCountdownFromModal() { let inp = document.getElementById('countdow
 function updateDimOpacity() { let s = document.getElementById('dim-slider'); if (s) { AppState.dimOpacity = parseFloat(s.value); if (AppState.dimActive) { updateLocalPreview(); sendStateToProjector(); updateStatusBadge(); } } }
 function toggleDim() { AppState.dimActive = !AppState.dimActive; updateLocalPreview(); sendStateToProjector(); updateButtonsUI(); updateStatusBadge(); showToast(AppState.dimActive ? "Escurecimento ativado" : "Escurecimento desativado"); }
 function sendMediaCommand(action) { if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({ type: 'media_control', action: action }); }
+
+function clearProjectionScreen() {
+    document.activeElement?.blur();
+    AppState.currentHymn = null;
+    AppState.currentBibleState = null;
+    AppState.activeBibleVerseHtml = '';
+    AppState.activeMediaURL = null;
+    AppState.activeGalleryImageId = null;
+    AppState.selectedGalleryImageId = null;
+    AppState.currentSlideIndex = 0;
+    AppState.isBlank = false;
+    let t = document.getElementById('active-hymn-title');
+    if (t) t.innerText = "Nenhum Louvor";
+    updateRightPanelTitle();
+    if (typeof renderSlidesGrid === 'function' && !AppState.isGalleryMode) renderSlidesGrid(null);
+    updateLocalPreview();
+    sendStateToProjector(true);
+    updateButtonsUI();
+    if (typeof atualizarDestaqueSetlist === 'function') atualizarDestaqueSetlist(null);
+    showToast("Tela limpa");
+}
 
 function avancarProjecao() {
     if (!window.AppState || AppState.isFrozen) return;
