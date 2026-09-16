@@ -382,18 +382,13 @@ document.addEventListener('keydown', function(e) {
             break;
         case 'b':
         case 'B':
-        case 'F8':
             e.preventDefault();
-            if (typeof toggleBlank === 'function') toggleBlank();
-            break;
-        case 'F9':
-            e.preventDefault();
-            if (typeof toggleFreeze === 'function') toggleFreeze();
+            toggleBlank();
             break;
         case 'Escape':
             e.preventDefault();
             if (window.AppState && AppState.isBlank) {
-                if (typeof toggleBlank === 'function') toggleBlank();
+                toggleBlank();
             }
             break;
     }
@@ -401,6 +396,10 @@ document.addEventListener('keydown', function(e) {
 
 function avancarProjecao() {
     if (!window.AppState || AppState.isFrozen) return;
+    if (AppState.isBlank) {
+        toggleBlank();
+        return;
+    }
     if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn) {
         if (AppState.currentSlideIndex < AppState.currentHymn.qtd_slides - 1) {
             AppState.currentSlideIndex++;
@@ -408,8 +407,8 @@ function avancarProjecao() {
             if (typeof updateLocalPreview === 'function') updateLocalPreview();
             if (typeof sendStateToProjector === 'function') sendStateToProjector();
             if (typeof scrollToActiveSlide === 'function') scrollToActiveSlide();
-        } else if (!AppState.isBlank) {
-            if (typeof toggleBlank === 'function') toggleBlank();
+        } else {
+            toggleBlank();
         }
     } else if (AppState.currentProjectedType === 'biblia') {
         if (typeof navBible === 'function') navBible(1);
@@ -418,10 +417,12 @@ function avancarProjecao() {
 
 function voltarProjecao() {
     if (!window.AppState || AppState.isFrozen) return;
+    if (AppState.isBlank) {
+        toggleBlank();
+        return;
+    }
     if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn) {
-        if (AppState.isBlank) {
-            if (typeof toggleBlank === 'function') toggleBlank();
-        } else if (AppState.currentSlideIndex > 0) {
+        if (AppState.currentSlideIndex > 0) {
             AppState.currentSlideIndex--;
             if (typeof renderSlidesGrid === 'function') renderSlidesGrid(AppState.currentHymn);
             if (typeof updateLocalPreview === 'function') updateLocalPreview();
