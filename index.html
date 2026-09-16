@@ -299,30 +299,45 @@
 
 <script>
 (function () {
-    var ajusteAnterior = window.adjustFontSize;
-
-    function aplicarBiblia(c, t) {
-        if (!c || !t) return;
-        if (!c.clientHeight || !c.clientWidth) return;
-        if (c.clientHeight < 120) return;
-        var base = Math.max(30, Math.min(c.clientHeight * 0.085, 110));
-        t.style.fontSize = base + 'px';
-        var re = c.querySelector('.verse-ref-projector');
-        if (re) re.style.fontSize = Math.max(14, base * 0.45) + 'px';
-        var ts = base, g = 0;
-        var limH = c.clientHeight * 0.92, limW = c.clientWidth * 0.96;
-        while ((t.scrollHeight > limH || t.scrollWidth > limW) && ts > 30 && g < 50) {
-            ts *= 0.95;
-            t.style.fontSize = ts + 'px';
-            if (re) re.style.fontSize = Math.max(12, ts * 0.45) + 'px';
-            g++;
-        }
-    }
-
     window.adjustFontSize = function (c, t, b) {
         if (!c || !t) return;
-        if (c.classList && c.classList.contains('preview-bible')) { aplicarBiblia(c, t); return; }
-        if (typeof ajusteAnterior === 'function') ajusteAnterior(c, t, b);
+        if (!c.clientHeight || !c.clientWidth) return;
+
+        var isBible = c.classList && c.classList.contains('preview-bible');
+        var isProjector = !!(c.closest && c.closest('#projector-root'));
+
+        if (isBible && isProjector) {
+            var base = Math.max(30, Math.min(c.clientHeight * 0.085, 110));
+            t.style.fontSize = base + 'px';
+            var re = c.querySelector('.verse-ref-projector');
+            if (re) re.style.fontSize = Math.max(14, base * 0.45) + 'px';
+            var ts = base, g = 0;
+            var limH = c.clientHeight * 0.92, limW = c.clientWidth * 0.96;
+            while ((t.scrollHeight > limH || t.scrollWidth > limW) && ts > 30 && g < 50) {
+                ts *= 0.95;
+                t.style.fontSize = ts + 'px';
+                if (re) re.style.fontSize = Math.max(12, ts * 0.45) + 'px';
+                g++;
+            }
+        } else {
+            var maxLimit = c.clientHeight * 0.075;
+            var bs = Math.max(6, Math.min(b || (c.clientHeight * 0.088), maxLimit));
+            t.style.whiteSpace = 'normal';
+            t.style.wordBreak = 'break-word';
+            t.style.fontSize = bs + 'px';
+            var re2 = c.querySelector('.verse-ref-projector');
+            if (re2) re2.style.fontSize = Math.max(6, bs * 0.55) + 'px';
+            var style = window.getComputedStyle(c);
+            var availH = c.clientHeight - (parseFloat(style.paddingTop) || 0) - (parseFloat(style.paddingBottom) || 0);
+            var availW = c.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
+            var ts2 = bs, s2 = 0;
+            while ((t.scrollHeight > availH || t.scrollWidth > availW) && ts2 > 6 && s2 < 200) {
+                ts2 *= 0.95;
+                t.style.fontSize = ts2 + 'px';
+                if (re2) re2.style.fontSize = Math.max(4, ts2 * 0.55) + 'px';
+                s2++;
+            }
+        }
     };
 
     function redesenharProj() {
@@ -332,7 +347,7 @@
         if (!cw) return;
         var c = cw.querySelector('.preview-bible');
         var te = c ? c.querySelector('.verse-text-projector') : null;
-        if (c && te) aplicarBiblia(c, te);
+        if (c && te) window.adjustFontSize(c, te);
     }
 
     function comTrava(fn) {
