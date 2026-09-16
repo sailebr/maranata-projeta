@@ -56,13 +56,14 @@ async function renderSlidesGrid(h) {
         let th = ''; 
         if(h.isTextual){ 
             let t = h.slidesText[i-1], c = t.replace(/^#.*#\n\n/,'').trim(), s = formatHymnText(c); 
-            th = `<div class="w-full h-full bg-gradient-to-br from-indigo-950 to-slate-900 relative overflow-hidden pointer-events-none flex items-center justify-center">
-                    <div style="width: 250%; height: 250%; transform: scale(0.4); display: flex; align-items: center; justify-content: center; padding: 4%;">
-                        <div class="text-white text-center font-black uppercase w-full" style="font-size: 20px; line-height: 1.4; word-break: break-word;">
-                            ${s}
-                        </div>
+            th = `
+            <div class="preview-textual w-full h-full relative flex flex-col justify-center items-center pointer-events-none" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%); padding: 4% 0;">
+                <div class="textual-container w-full flex justify-start" style="max-width: 84%; padding-left: 5%;">
+                    <div class="textual-content font-semibold text-white uppercase" style="text-align: left; width: 100%; font-weight: 600; line-height: 1.72; letter-spacing: 0.02em;">
+                        ${s}
                     </div>
-                  </div>`; 
+                </div>
+            </div>`; 
         }else{ 
             let u = typeof getImageURL === 'function' ? getImageURL(h,i-1) : ''; 
             th = `<div class="w-full h-full bg-black flex items-center justify-center overflow-hidden pointer-events-none"><img src="${u}" data-original-src="${u}" class="w-full h-full object-contain" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20fill%3D%22%23ef4444%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3Eimagem%20n%C3%A3o%20encontrada%3C%2Ftext%3E%3C%2Fsvg%3E';"></div>`; 
@@ -70,6 +71,19 @@ async function renderSlidesGrid(h) {
         d.innerHTML = `${th}<div class="absolute bottom-1 right-1 bg-black/80 text-white text-[10px] px-1.5 py-0.5 rounded font-black z-20 shadow pointer-events-none">${i}</div>`; 
         g.appendChild(d); 
     } 
+    
+    if(h.isTextual) {
+        setTimeout(() => {
+            let thumbs = g.querySelectorAll('.slide-thumb');
+            thumbs.forEach(thumb => {
+                let wrapper = thumb.querySelector('.preview-textual');
+                let content = thumb.querySelector('.textual-content');
+                if(wrapper && content && typeof adjustFontSize === 'function') {
+                    adjustFontSize(wrapper, content, wrapper.clientHeight * 0.08);
+                }
+            });
+        }, 100);
+    }
 }
 
 function scrollToActiveSlide() { setTimeout(() => { let container = document.getElementById('slides-grid'); let activeEl = document.querySelector('#slides-grid .slide-thumb.active'); if(container && activeEl) { let scrollPos = activeEl.offsetTop - container.offsetTop - (container.clientHeight / 2) + (activeEl.clientHeight / 2); container.scrollTo({ top: scrollPos, behavior: 'smooth' }); } }, 100); }
