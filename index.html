@@ -1,466 +1,319 @@
-window.AppState = {
-    activeHymns: [], setlist: [], 
-    recentHistory: (() => { try { return JSON.parse(localStorage.getItem('maranata_history') || '[]'); } catch(e) { return []; } })(),
-    currentHymn: null, currentSlideIndex: 0, currentProjectedType: 'louvor',
-    activeBibleVerseHtml: '', activeGalleryImage: null, activeGalleryImageId: null, selectedGalleryImageId: null, activeMediaURL: null, currentBibleState: null, activeBibleReferences: [],
-    projectorWindow: null, isBlank: false, isFrozen: false, frozenState: null, persistentAlertText: "", showClock: false, broadcastChannel: null,
-    galleryDB: null, galleryImages: [], isGalleryMode: false,
-    dimActive: false, dimOpacity: 0.3, lastSentHtml: "", lastConsoleHtml: "", lastSentMedia: null,
-    currentHymnsRenderQueue: [], hymnsRenderIndex: 0, lastPreviewedHymnDbKey: null,
-    selectedQueueItem: null, selectedSetlistIndices: [], peer: null, remoteConn: null, countdownTarget: null
-};
-var AppState = window.AppState;
-let lastSelectedSetlistIndex = null;
+<!DOCTYPE html>
+<script>
+(function () {
+    // Redireciona celulares e tablets para a versão mobile.
+    // A página mobile não redireciona de volta, evitando loop.
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+        || (window.matchMedia && window.matchMedia("(max-width: 900px)").matches);
 
-window.debounce = function(fn, delay) {
-    let timer;
-    return (...args) => {
-        clearTimeout(timer);
-        timer = setTimeout(() => fn(...args), delay);
-    };
-};
-var debounce = window.debounce;
-
-const libraryPaths = { 
-    coletanea: localStorage.getItem('path_coletanea') || "COLETANEA/", 
-    cia: localStorage.getItem('path_cia') || "CIA/", 
-    avulsos: localStorage.getItem('path_avulsos') || "AVULSOS/", 
-    adicionado: localStorage.getItem('path_adicionado') || "ADICIONADO/" 
-};
-const HYMNS_PER_PAGE = 30;
-const normalizeCache = new Map();
-
-function normalizeForSearch(s) { 
-    if (!s) return ""; 
-    if (normalizeCache.has(s)) return normalizeCache.get(s);
-    const result = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9\s]/g, "").toLowerCase().trim();
-    normalizeCache.set(s, result);
-    return result;
-}
-
-function escapeHtml(s) {
-    const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-    return s.replace(/[&<>"']/g, c => map[c]);
-}
-
-function getActiveTab() {
-    if (document.getElementById('tab-content-biblia') && !document.getElementById('tab-content-biblia').classList.contains('hidden')) return 'biblia';
-    if (document.getElementById('tab-content-louvor') && !document.getElementById('tab-content-louvor').classList.contains('hidden')) return 'louvor';
-    return null;
-}
-
-function switchMainTab(tab) {
-    let tabLouvorBtn = document.getElementById('tab-louvor-btn');
-    let tabBibliaBtn = document.getElementById('tab-biblia-btn');
-    let contentLouvor = document.getElementById('tab-content-louvor');
-    let contentBiblia = document.getElementById('tab-content-biblia');
-
-    if (!tabLouvorBtn || !tabBibliaBtn || !contentLouvor || !contentBiblia) return;
-
-    if (tab === 'louvor') {
-        tabLouvorBtn.className = "flex-1 py-1.5 text-[10px] font-black uppercase text-indigo-400 border-b-2 border-indigo-500 bg-slate-800/40";
-        tabBibliaBtn.className = "flex-1 py-1.5 text-[10px] font-black uppercase text-slate-500 border-b-2 border-transparent";
-        contentLouvor.classList.remove('hidden'); contentLouvor.classList.add('flex');
-        contentBiblia.classList.add('hidden'); contentBiblia.classList.remove('flex');
-        let searchInput = document.getElementById('search-input');
-        if (searchInput) searchInput.focus();
-    } else if (tab === 'biblia') {
-        tabBibliaBtn.className = "flex-1 py-1.5 text-[10px] font-black uppercase text-indigo-400 border-b-2 border-indigo-500 bg-slate-800/40";
-        tabLouvorBtn.className = "flex-1 py-1.5 text-[10px] font-black uppercase text-slate-500 border-b-2 border-transparent";
-        contentBiblia.classList.remove('hidden'); contentBiblia.classList.add('flex');
-        contentLouvor.classList.add('hidden'); contentLouvor.classList.remove('flex');
-        let bibleSearch = document.getElementById('bible-fast-search');
-        if (bibleSearch) {
-            bibleSearch.focus();
-            bibleSearch.dispatchEvent(new Event('input', { bubbles: true }));
+    if (isMobile && !window.location.pathname.toLowerCase().endsWith('/mobile.html')) {
+        const mobileUrl = new URL('mobile.html', window.location.href);
+        window.location.replace(mobileUrl.href);
+    }
+})();
+</script>
+<html lang="pt-BR">
+<head>
+    <script>
+        if (window.innerWidth <= 768) {
+            window.location.href = "mobile.html";
         }
-    }
-}
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Maranata Projeta - ICM - Igreja Cristã Maranata</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
 
-function updateRightPanelTitle(h) {
-    let t = document.getElementById('right-panel-title');
-    if (!t) return;
-    if (AppState.isGalleryMode) t.innerHTML = '<i class="fa-regular fa-images mr-1 text-indigo-400"></i> Galeria';
-    else if (h && h.title) t.innerHTML = `<i class="fa-regular fa-clone mr-1 text-indigo-400"></i> ${escapeHtml(h.title)}`;
-    else t.innerHTML = '<i class="fa-regular fa-clone mr-1 text-indigo-400"></i> Miniaturas do Slide';
-}
+<div id="app-wrapper">
+    <header class="bg-slate-950 border-b border-slate-900 px-3 py-1.5 flex items-center justify-between shrink-0 h-[45px]">
+        <div class="flex items-center gap-2">
+            <div class="bg-indigo-700 p-1.5 rounded-lg text-white"><i class="fa-solid fa-tv text-xs"></i></div>
+            <div>
+                <h1 class="text-xs font-black tracking-widest text-white leading-none">MARANATA PROJETA</h1>
+                <p class="text-[7px] text-indigo-400 font-bold uppercase leading-none mt-0.5">Projetado para 1366x768</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <div id="status-tag" class="flex items-center gap-1 bg-slate-900 px-2 py-0.5 rounded-full text-[9px] border border-slate-800"><span class="h-1.5 w-1.5 rounded-full bg-slate-600" id="status-dot"></span><span id="projector-status-text" class="text-slate-400 font-bold">Desconectado</span></div>
+            <button id="btn-modo-leitura" onclick="toggleModoLeitura()" tabindex="-1" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md text-[9px] font-bold transition"><i class="fa-solid fa-text-height"></i> Leitura</button>
+            <button onclick="openHelpModal()" tabindex="-1" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md text-[9px] font-bold transition"><i class="fa-solid fa-keyboard"></i> Atalhos</button>
+            <div class="flex items-center gap-1">
+                <button onclick="launchProjectorWindow()" tabindex="-1" class="bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded-md text-[9px] font-black flex items-center gap-1 shadow"><i class="fa-solid fa-external-link"></i> INICIAR PROJEÇÃO</button>
+                <span title="Após abrir o telão, dê um duplo clique na janela preta para ativar a tela cheia" class="text-slate-500 hover:text-slate-300 cursor-help text-[11px]">&#9432;</span>
+            </div>
+        </div>
+    </header>
 
-function showToast(m) { let t = document.createElement('div'); t.className = 'toast'; t.innerText = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2500); }
-function toAbsoluteURL(r) { if (!r) return ''; if (r.startsWith('data:') || r.startsWith('http')) return r; try { return new URL(r, location.href).href; } catch (e) { return r; } }
-function toggleModoLeitura() { document.body.classList.toggle('modo-leitura'); let b = document.getElementById('btn-modo-leitura'); if (document.body.classList.contains('modo-leitura')) { b.classList.replace('bg-slate-800', 'bg-indigo-600'); b.classList.replace('text-slate-300', 'text-white'); showToast("Modo de Leitura ATIVADO"); } else { b.classList.replace('bg-indigo-600', 'bg-slate-800'); b.classList.replace('text-white', 'text-slate-300'); showToast("Modo de Leitura DESATIVADO"); } }
-
-let lastFocusedElement = null;
-function openModal(modalId) { let modal = document.getElementById(modalId); if (!modal) return; lastFocusedElement = document.activeElement; modal.classList.remove('hidden'); modal.classList.add('flex'); let firstInput = modal.querySelector('input, textarea, select, button'); if (firstInput) setTimeout(() => firstInput.focus(), 50); }
-function closeModal(modalId) { let modal = document.getElementById(modalId); if (!modal) return; modal.classList.add('hidden'); modal.classList.remove('flex'); if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') { lastFocusedElement.focus(); lastFocusedElement = null; } else document.body.focus(); }
-function openHelpModal() { openModal('help-modal'); }
-function closeHelpModal() { closeModal('help-modal'); }
-
-function waitForCondition(condFn, timeout = 10000) {
-    return new Promise((resolve, reject) => {
-        if (condFn()) return resolve();
-        const interval = setInterval(() => { if (condFn()) { clearInterval(interval); clearTimeout(timer); resolve(); } }, 50);
-        const timer = setTimeout(() => { clearInterval(interval); showToast("Erro ao carregar bancos de dados."); reject(new Error("Timeout na inicialização")); }, timeout);
-    });
-}
-
-async function aguardarCiaEInicializar() {
-    try { await Promise.all([ waitForCondition(() => typeof bancoCias !== 'undefined'), waitForCondition(() => typeof bancoLouvores !== 'undefined'), waitForCondition(() => typeof bancoAvulsos !== 'undefined'), waitForCondition(() => typeof bancoAdd !== 'undefined') ]); } catch (e) { return; }
-    let isP = window.name === "MaranataProjetor" || location.search.includes('projetor=1') || location.hash.includes('projetor');
-    if (isP) {
-        document.documentElement.style.background = '#000'; document.body.style.background = '#000';
-        document.body.innerHTML = `<div id="projector-bg" style="width:100vw;height:100vh;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:none !important;"><div id="projector-root" style="aspect-ratio:16/9;width:100%;max-height:100vh;max-width:177.777vh;position:relative;overflow:hidden;background:#000;"></div></div>`;
-        document.getElementById('projector-bg').addEventListener('dblclick', () => { if (!document.fullscreenElement) { document.documentElement.requestFullscreen().catch(err => console.log(err)); } else { document.exitFullscreen(); } });
-        window.addEventListener('beforeunload', () => { if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({ type: 'projector-closed' }); });
-        startProjectorMode();
-        return;
-    }
-    loadHymnsFromLocalStorage();
-    loadSavedSetlist();
-    initBroadcastChannel();
-    loadSavedBibleVersion();
-    showDefaultMessage();
-    updateLocalPreview();
-    updateStatusBadge();
-    renderHistory();
-    setTimeout(initBible, 500);
-}
-
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aguardarCiaEInicializar); else aguardarCiaEInicializar();
-window.addEventListener('beforeunload', (e) => {
-    if (AppState.persistentAlertText || (AppState.projectorWindow && !AppState.projectorWindow.closed) || (AppState.currentProjectedType === 'gallery' && AppState.activeMediaURL)) { e.preventDefault(); e.returnValue = 'Você tem uma projeção ativa. Deseja sair?'; }
-});
-
-if (typeof window.getBaseFontSize === 'undefined') {
-    window.getBaseFontSize = function(c) { 
-        if (!c || c.clientHeight === 0) return 48; 
-        return c.clientHeight * 0.088; 
-    };
-}
-
-function adjustFontSize(c, t, b) { 
-    if (!c || !t) return; 
-    const maxLimit = c.clientHeight * 0.075;
-    const bs = Math.min(b || getBaseFontSize(c), maxLimit); 
-    t.style.whiteSpace = 'normal'; 
-    t.style.wordBreak = 'break-word'; 
-    t.style.fontSize = bs + 'px'; 
-    
-    let re = c.querySelector('.verse-ref-projector');
-    if (re) re.style.fontSize = Math.max(6, bs * 0.55) + 'px';
-
-    let s = 0, ts = Math.max(4, bs);
-    let style = window.getComputedStyle(c);
-    let availH = c.clientHeight - (parseFloat(style.paddingTop) || 0) - (parseFloat(style.paddingBottom) || 0);
-    let availW = c.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
-    
-    while ((t.scrollHeight > availH || t.scrollWidth > availW) && ts > 4 && s < 200) { 
-        ts *= 0.95; 
-        t.style.fontSize = ts + 'px'; 
-        if (re) re.style.fontSize = Math.max(4, ts * 0.55) + 'px';
-        s++; 
-    } 
-}
-
-function applyDim(html) {
-    if (AppState.dimActive && !AppState.isBlank && AppState.currentProjectedType !== 'gallery') {
-        return `<div style="opacity:${AppState.dimOpacity};width:100%;height:100%;">${html}</div>`;
-    }
-    return html;
-}
-
-function getCurrentDisplayHTML() { 
-    if (AppState.isBlank) return '<div class="w-full h-full bg-black"></div>'; 
-    if (AppState.currentProjectedType === 'gallery' && AppState.activeMediaURL) {
-        if (typeof SmartMediaSystem !== 'undefined') {
-            return `<div class="w-full h-full relative overflow-hidden">${SmartMediaSystem.getHTML(AppState.activeMediaURL, 'thumb')}</div>`;
-        }
-        return `<div class="w-full h-full"><img src="${AppState.activeMediaURL}" class="w-full h-full object-cover"></div>`;
-    } 
-    if (AppState.currentProjectedType === 'biblia' && AppState.activeBibleVerseHtml) return AppState.activeBibleVerseHtml; 
-    if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn) { 
-        if (AppState.currentHymn.isTextual) { 
-            let s = AppState.currentHymn.slidesText[AppState.currentSlideIndex], t = '', c = s; 
-            if (s.startsWith('#')) { 
-                let p = s.split('\n\n'); 
-                if (p.length) { 
-                    let rawTitle = p[0].replace(/^#|#$/g,'').trim();
-                    let formattedTitle = escapeHtml(rawTitle);
-                    if (formattedTitle.includes('(')) {
-                        formattedTitle = formattedTitle.replace('(', '<br><span style="font-size: 0.82em; opacity: 0.9;">(') + '</span>';
-                    }
-
-                    t = `<div class="textual-title" style="position:absolute;top:3.5%;left:3%;width:94%;text-align:center;font-size:clamp(20px, 5.8vmin, 58px);line-height:1.22;letter-spacing:0.07em;font-weight:800;color:#fbbf24;text-shadow:0 2px 10px rgba(0,0,0,0.95);pointer-events:none;z-index:20;">${formattedTitle}</div>`; 
-                    c = p.slice(1).join('\n\n') || ''; 
-                } 
-            } 
+    <main class="flex-1 flex flex-row overflow-hidden p-1.5 gap-1.5">
+        <section class="left-col bg-slate-950/80 border border-slate-800 rounded-xl flex flex-col overflow-hidden h-full">
+            <div class="flex border-b border-slate-800 bg-slate-900/40 shrink-0">
+                <button id="tab-louvor-btn" onclick="switchMainTab('louvor')" tabindex="-1" class="flex-1 py-1.5 text-[10px] font-black uppercase text-indigo-400 border-b-2 border-indigo-500 bg-slate-800/40"><i class="fa-solid fa-music mr-1"></i> Louvor</button>
+                <button id="tab-biblia-btn" onclick="switchMainTab('biblia')" tabindex="-1" class="flex-1 py-1.5 text-[10px] font-black uppercase text-slate-500 border-b-2 border-transparent"><i class="fa-solid fa-book-bible mr-1"></i> Bíblia</button>
+            </div>
             
-            let isLastSlide = (AppState.currentSlideIndex === AppState.currentHymn.qtd_slides - 1);
-            let finalBadge = isLastSlide 
-                ? '<div style="position:absolute;bottom:12px;right:18px;font-size:12px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#cbd5e1;opacity:0.55;pointer-events:none;z-index:30;">FINAL</div>' 
-                : '';
-
-            return `
-                <div class="preview-textual w-full h-full relative flex flex-col justify-center items-center px-10 pt-20 pb-8" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%); font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-                    ${t}
-                    <div class="textual-container w-full flex justify-start" style="max-width: 84%; padding-left: 5%;">
-                        <div class="textual-content font-semibold text-white uppercase" style="text-align: left; width: 100%; font-weight: 600; line-height: 1.72; letter-spacing: 0.02em; text-shadow: 0 1px 4px rgba(0,0,0,0.8);">
-                            ${typeof formatHymnText === 'function' ? formatHymnText(c) : escapeHtml(c)}
-                        </div>
+            <div id="tab-content-louvor" class="flex flex-col flex-1 overflow-hidden">
+                <div class="p-1.5 border-b border-slate-800 shrink-0">
+                    <div class="flex justify-between items-center gap-1 mb-1">
+                        <label class="text-[8px] font-black text-slate-500 uppercase">Biblioteca</label>
+                        <button onclick="openTempHymnModal()" tabindex="-1" class="text-[8px] font-black bg-emerald-600 hover:bg-emerald-500 text-white px-2 py-0.5 rounded shadow-sm"><i class="fa-solid fa-plus-circle"></i> Add Temporário</button>
                     </div>
-                    ${finalBadge}
+                    <select id="library-selector" onchange="switchLibrary()" tabindex="-1" class="w-full bg-slate-900 border border-slate-700 rounded p-1 text-[9px] text-indigo-300 font-bold uppercase outline-none cursor-pointer">
+                        <option value="all">Todas as Bibliotecas</option>
+                        <option value="coletanea">Coletânea</option><option value="cia">CIA</option><option value="avulsos">Avulsos</option><option value="adicionado">Adicionado</option>
+                    </select>
+                    <div class="relative mt-1">
+                        <input type="text" id="search-input" oninput="filterHymnsDebounced()" placeholder="Buscar título ou letra..." class="w-full bg-slate-900 border border-slate-700 rounded p-1 pl-6 text-[9px] outline-none focus:border-indigo-500">
+                        <i class="fa-solid fa-magnifying-glass absolute left-1.5 top-1.5 text-slate-500 text-[9px]"></i>
+                    </div>
                 </div>
-            `; 
-        } else { 
-            let u = typeof getImageURL === 'function' ? getImageURL(AppState.currentHymn, AppState.currentSlideIndex) : ''; 
-            return `<div class="w-full h-full"><img src="${u}" data-original-src="${u}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20fill%3D%22%23ef4444%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3Eimagem%20n%C3%A3o%20encontrada%3C%2Ftext%3E%3C%2Fsvg%3E';console.error('[ALERTA DE DIRETÓRIO] Arquivo não localizado: '+this.getAttribute('data-original-src'));if(!window._imageErrorNotified){window._imageErrorNotified=true;showToast('Algumas imagens falharam. Verifique o console (F12) para a lista exata.');}"></div>`; 
-        } 
-    } 
-    return '<div class="w-full h-full flex items-center justify-center bg-black default-msg-text" style="color:#64748b;font-weight:900;letter-spacing:0.3em;text-transform:uppercase;text-shadow:2px 2px 4px rgba(0,0,0,0.5);">IGREJA CRISTÃ MARANATA</div>'; 
-}
+                <div id="hymns-list" class="flex-1 overflow-y-auto p-1 space-y-0.5"></div>
+            </div>
 
-async function updateLocalPreview() { 
-    if (AppState.isFrozen) return; 
-    let pc = document.getElementById('preview-slide-content'); if (!pc) return; 
-    let nh = applyDim(getCurrentDisplayHTML()); 
-    if (nh !== AppState.lastConsoleHtml) { pc.innerHTML = nh; AppState.lastConsoleHtml = nh; } 
-    void pc.offsetHeight; 
-    
-    if (AppState.currentProjectedType === 'biblia' && !AppState.isBlank && !AppState.isFrozen) { 
-        const c = pc.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'); 
-        if (c && te) { adjustFontSize(c, te, getBaseFontSize(c)); }
-    } 
-    if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.isTextual && !AppState.isBlank && !AppState.isFrozen) { 
-        const wrapper = pc.querySelector('.preview-textual'), content = pc.querySelector('.textual-content'), title = pc.querySelector('.textual-title'); 
-        if (title) title.style.fontSize = (pc.clientHeight * 0.068) + 'px';
-        if (wrapper && content) adjustFontSize(wrapper, content, wrapper.clientHeight * 0.044); 
-    } 
-    const dt = pc.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (pc.clientHeight * 0.08) + 'px'; 
-    if (typeof updateMediaControlsUI === 'function') updateMediaControlsUI(); 
-    updateStatusBadge(); 
-}
-window.addEventListener('resize', updateLocalPreview);
+            <div id="tab-content-biblia" class="hidden flex-col flex-1 overflow-hidden">
+                <div class="p-1.5 border-b border-slate-800 shrink-0 space-y-1.5">
+                    <div class="relative">
+                        <input type="text" id="bible-fast-search" oninput="handleFastBibleSearchDebounced()" onkeydown="handleBibleEnter(event)" placeholder="Busca Rápida (F3/F8). Ex: Jo 3 16 ou Jó 1" class="w-full bg-slate-900 border border-indigo-500/50 rounded p-1 pl-6 text-[10px] text-white font-bold outline-none focus:border-indigo-400 transition">
+                        <i class="fa-solid fa-bolt absolute left-1.5 top-1.5 text-indigo-400 text-[9px]"></i>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1">
+                        <div><label class="text-[7px] font-black text-slate-500 uppercase">Versão</label><select id="bible-version" onchange="handleVersionChange()" tabindex="-1" class="w-full bg-slate-900 border border-slate-700 rounded p-1 text-[9px] outline-none cursor-pointer"><option value="ARC">ARC</option><option value="ARA">ARA</option><option value="NVI">NVI</option></select></div>
+                        <div><label class="text-[7px] font-black text-slate-500 uppercase">Livro</label><select id="bible-book" onchange="handleBookSelectChange()" tabindex="-1" class="w-full bg-slate-900 border border-slate-700 rounded p-1 text-[9px] outline-none cursor-pointer"></select></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1">
+                        <div><label id="label-chapter" class="text-[10px] font-black text-slate-500 uppercase">Capítulo</label><select id="bible-chapter" onchange="loadVerses()" tabindex="-1" class="w-full bg-slate-900 border border-slate-700 rounded p-1 text-[9px] outline-none cursor-pointer"></select></div>
+                        <div><label id="label-verse" class="text-[10px] font-black text-slate-500 uppercase">Versículo</label><select id="bible-verse-select" onchange="scrollToVerse()" tabindex="-1" class="w-full bg-slate-900 border border-slate-700 rounded p-1 text-[9px] outline-none cursor-pointer"></select></div>
+                    </div>
+                </div>
+                <div id="verses-list" class="flex-1 overflow-y-auto p-1 space-y-1 bg-slate-950/30"></div>
+            </div>
+        </section>
+        
+        <section class="flex-1 min-w-0 flex flex-col gap-1.5 overflow-hidden h-full">
+            <div class="flex gap-2 shrink-0 h-[240px] w-full">
+                <div class="h-full aspect-video bg-black rounded-lg border border-slate-700 shadow-xl relative overflow-hidden shrink-0">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div id="preview-slide-content" class="w-full h-full"></div>
+                        <div id="status-badge" class="status-badge" style="display:none"></div>
+                    </div>
+                </div>
+                
+                <div class="flex-1 flex flex-col bg-slate-900/40 p-2 rounded-lg border border-slate-800">
+                    <div class="flex flex-col items-center bg-slate-950/80 p-1.5 rounded-md border border-slate-800 mb-2 shrink-0 shadow-sm">
+                        <span class="bg-indigo-600 text-white px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-wider mb-1 w-full text-center"><i class="fa-solid fa-play mr-1"></i> Projetando</span>
+                        <span id="active-hymn-title" class="text-[10px] font-bold text-slate-200 uppercase truncate w-full text-center">Nenhum Louvor</span>
+                    </div>
 
-function updateStatusBadge() { 
-    let b = document.getElementById('status-badge'); if (!b) return; 
-    let a = []; 
-    if (AppState.isFrozen) a.push('❄️ CONGELADO'); 
-    if (AppState.isBlank) a.push('⬛ TELA PRETA'); 
-    if (AppState.dimActive) a.push(`🌙 ESCURECIDO ${Math.round(AppState.dimOpacity * 100)}%`); 
-    if (AppState.currentProjectedType === 'gallery') a.push('🖼️ GALERIA'); 
-    if (AppState.showClock) a.push('⏰ RELÓGIO ATIVO'); 
-    if (AppState.countdownTarget) a.push('⏳ CONTAGEM'); 
-    b.style.display = a.length ? 'block' : 'none'; 
-    b.innerHTML = a.join(' | '); 
-}
+                    <div id="slide-controls" class="flex gap-1.5 flex-1 mt-1.5">
+                        <button onclick="prevSlide()" tabindex="-1" class="ctrl-btn flex-1"><i class="fa-solid fa-arrow-left mr-2"></i> Anterior</button>
+                        <button onclick="nextSlide()" tabindex="-1" class="ctrl-btn flex-1">Próximo <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                    </div>
 
-async function sendStateToProjector(force) { 
-    if (!AppState.broadcastChannel || (AppState.isFrozen && !force)) return; 
-    let nh = applyDim(getCurrentDisplayHTML()), countdownData = { active: false, text: '' };
-    if (AppState.countdownTarget) {
-        let diff = AppState.countdownTarget - Date.now();
-        if (diff > 0) {
-            let h = Math.floor(diff / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
-            countdownData.active = true; countdownData.text = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-        }
-    }
-    let mediaUrlToSend = (AppState.currentProjectedType === 'gallery' && AppState.activeMediaURL) ? AppState.activeMediaURL : null;
-    if (nh !== AppState.lastSentHtml || mediaUrlToSend !== AppState.lastSentMedia || force || countdownData.active || AppState.showClock) { 
-        AppState.lastSentHtml = nh; AppState.lastSentMedia = mediaUrlToSend;
-        AppState.broadcastChannel.postMessage({ type: 'update', html: nh, mediaURL: mediaUrlToSend, alert: AppState.persistentAlertText, showClock: AppState.showClock, countdown: countdownData }); 
-    } 
-}
+                    <div id="media-controls" class="hidden gap-1.5 flex-1 mt-1.5">
+                        <button onclick="sendMediaCommand('restart')" tabindex="-1" class="ctrl-btn flex-1"><i class="fa-solid fa-rotate-left mr-2"></i> Reiniciar</button>
+                        <button onclick="sendMediaCommand('pause')" tabindex="-1" class="ctrl-btn ctrl-btn-warning flex-1"><i class="fa-solid fa-pause mr-2"></i> Pausar</button>
+                        <button onclick="sendMediaCommand('play')" tabindex="-1" class="ctrl-btn ctrl-btn-primary flex-1"><i class="fa-solid fa-play mr-2"></i> Play</button>
+                    </div>
 
-async function projectSlide() { if (!AppState.isFrozen) { await updateLocalPreview(); await sendStateToProjector(); } }
-function showDefaultMessage() { if (!AppState.currentHymn && !AppState.isBlank && AppState.currentProjectedType !== 'biblia' && AppState.currentProjectedType !== 'gallery') updateLocalPreview(); }
+                    <div id="media-progress-container" class="hidden mt-1.5 w-full bg-slate-900/80 border border-slate-700 rounded-full h-4 overflow-hidden relative">
+                        <div id="media-progress-bar" class="bg-indigo-500 h-full transition-all duration-1000 ease-linear rounded-full" style="width: 0%;"></div>
+                        <div id="media-time-display" class="absolute inset-0 flex items-center justify-center text-[11px] text-white font-bold" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.9);">00:00 / 00:00</div>
+                    </div>
 
-function initBroadcastChannel() { 
-    AppState.broadcastChannel = new BroadcastChannel('maranata_projetor'); 
-    let lastProjHtml = "", lastProjMedia = ""; 
-    AppState.broadcastChannel.onmessage = (e) => { 
-        if (e.data.type === 'update') { 
-            let r = document.getElementById('projector-root'); 
-            if (r) { 
-                let cw = r.querySelector('#proj-content'); 
-                if (!cw) { 
-                    r.innerHTML = ''; cw = document.createElement('div'); cw.id = 'proj-content'; cw.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#000;'; r.appendChild(cw); 
-                    let ap = document.createElement('div'); ap.id = 'proj-alert-ph'; ap.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;'; r.appendChild(ap); 
-                    let cp = document.createElement('div'); cp.id = 'proj-clock-ph'; cp.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9998;'; r.appendChild(cp); 
-                } 
-                if (e.data.mediaURL && e.data.mediaURL !== lastProjMedia) {
-                    if (lastProjMedia && typeof SmartMediaSystem !== 'undefined') SmartMediaSystem.destroy(cw);
-                    if (typeof SmartMediaSystem !== 'undefined') {
-                        cw.innerHTML = SmartMediaSystem.getHTML(e.data.mediaURL, 'player');
-                        let m = SmartMediaSystem.parseMedia(e.data.mediaURL);
-                        if (m && m.type === 'youtube') { let pd = cw.querySelector(`#yt-player-${m.ytId}`); if (pd) SmartMediaSystem.initYouTubeAPI(pd.id, m.ytId, m.startTime, (data) => { AppState.broadcastChannel.postMessage({type: 'media_heartbeat', data: data}); }); }
-                    } else cw.innerHTML = `<img src="${e.data.mediaURL}" class="w-full h-full object-cover">`;
-                    lastProjMedia = e.data.mediaURL; lastProjHtml = "";
-                } else if (!e.data.mediaURL && e.data.html !== lastProjHtml) {
-                    if (lastProjMedia && typeof SmartMediaSystem !== 'undefined') { SmartMediaSystem.destroy(cw); lastProjMedia = ""; }
-                    cw.innerHTML = e.data.html; lastProjHtml = e.data.html; void cw.offsetHeight; 
-                    if (e.data.html.includes('preview-bible')) { const c = cw.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector'); if (c && te) { adjustFontSize(c, te, getBaseFontSize(c)); } } 
-                    if (e.data.html.includes('preview-textual')) { const wrapper = cw.querySelector('.preview-textual'), content = cw.querySelector('.textual-content'); if (wrapper && content) adjustFontSize(wrapper, content, wrapper.clientHeight * 0.044); } 
-                    if (e.data.html.includes('default-msg-text')) { const dt = cw.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (r.clientHeight * 0.08) + 'px'; } 
-                }
-                let ad = r.querySelector('.projector-alert'); 
-                if (e.data.alert && e.data.alert.trim()) { if (!ad) { ad = document.createElement('div'); ad.className = 'projector-alert fade-in'; document.getElementById('proj-alert-ph').appendChild(ad); } if (ad.innerText !== e.data.alert) ad.innerText = e.data.alert; } else if (ad) ad.remove(); 
-                let cd = r.querySelector('#proj-clock-elem'); 
-                if (e.data.showClock) { if (!cd) { cd = document.createElement('div'); cd.id = 'proj-clock-elem'; cd.className = 'projector-clock fade-in'; document.getElementById('proj-clock-ph').appendChild(cd); } const uc = () => { if (cd) cd.innerText = new Date().toLocaleTimeString('pt-BR'); }; uc(); if (!window.clockInterval) window.clockInterval = setInterval(uc, 1000); } else if (cd) { cd.remove(); if (window.clockInterval) { clearInterval(window.clockInterval); window.clockInterval = null; } } 
-                let cdo = r.querySelector('#proj-countdown-elem'); 
-                if (e.data.countdown && e.data.countdown.active) { if (!cdo) { cdo = document.createElement('div'); cdo.id = 'proj-countdown-elem'; cdo.className = 'projector-clock fade-in'; cdo.style.color = '#fbbf24'; cdo.style.right = 'auto'; cdo.style.left = '3%'; cdo.style.borderColor = 'rgba(251, 191, 36, 0.3)'; cdo.style.textShadow = '0 0 10px rgba(251, 191, 36, 0.5)'; document.getElementById('proj-clock-ph').appendChild(cdo); } if (cdo.innerText !== e.data.countdown.text) cdo.innerText = e.data.countdown.text; } else if (cdo) cdo.remove();
-            } 
-        } else if (e.data.type === 'media_control') { if (typeof SmartMediaSystem !== 'undefined') SmartMediaSystem.control(e.data.action); } 
-        else if (e.data.type === 'media_heartbeat') { if (typeof handleMediaHeartbeat === 'function') handleMediaHeartbeat(e.data.data); } 
-        else if (e.data.type === 'requestState') sendStateToProjector(true); 
-        else if (e.data.type === 'projector-ready') sendStateToProjector(true); 
-        else if (e.data.type === 'projector-closed') { document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-slate-600"; document.getElementById('projector-status-text').innerText = "Desconectado"; } 
-    }; 
-}
+                    <div class="flex gap-1.5 flex-1 mt-1.5">
+                        <button id="btn-freeze" onclick="toggleFreeze()" tabindex="-1" class="ctrl-btn ctrl-btn-warning flex-1"><i class="fa-solid fa-snowflake mr-2"></i> Congelar</button>
+                        <button onclick="toggleBlank()" id="btn-blank" tabindex="-1" class="ctrl-btn ctrl-btn-danger flex-1"><i class="fa-regular fa-eye-slash mr-2"></i> Tela Preta</button>
+                    </div>
+                    
+                    <div class="flex items-center gap-1 mt-1.5">
+                        <span class="text-[8px] text-slate-500 font-bold">Escurecer</span>
+                        <input type="range" id="dim-slider" class="dim-slider flex-1" min="0.1" max="1" step="0.05" value="0.3" oninput="updateDimOpacity()">
+                        <button id="btn-dim" onclick="toggleDim()" class="text-[8px] bg-slate-700 hover:bg-slate-600 text-slate-300 px-1.5 py-0.5 rounded font-bold transition">Ativar</button>
+                    </div>
+                    
+                    <div class="flex gap-1.5 mt-1.5">
+                        <button id="btn-gallery" onclick="toggleGalleryMode()" tabindex="-1" class="ctrl-btn ctrl-btn-primary flex-1"><i class="fa-regular fa-images mr-2"></i> Galeria</button>
+                        <button onclick="projectLema()" tabindex="-1" class="ctrl-btn ctrl-btn-lema flex-1" title="Projetar Lema da Igreja"><i class="fa-solid fa-flag mr-2"></i> Lema</button>
+                    </div>
+                </div>
+            </div>
 
-async function launchProjectorWindow() { 
-    if (AppState.projectorWindow && !AppState.projectorWindow.closed) { AppState.projectorWindow.focus(); return; } 
-    let u = location.href.split('#')[0].split('?')[0] + '#projetor', l = 0, t = 0, w = 1280, h = 720, si = ""; 
-    try { 
-        if ('getScreenDetails' in window) { const s = await window.getScreenDetails(); const sc = s.screens.find(s => !s.isPrimary); if (sc) { l = sc.availLeft; t = sc.availTop; w = sc.width; h = sc.height; si = `(Tela 2: ${w}x${h})`; showToast(`Projeção enviada para a segunda tela`); } else { const p = s.screens.find(s => s.isPrimary); if (p) { l = p.availLeft + p.availWidth; t = p.availWidth; h = p.availHeight; } si = "(Apenas uma tela)"; showToast("Arraste a janela para o projetor."); } } else throw new Error("API não suportada"); 
-    } catch (e) { let pW = window.screen.availWidth, pH = window.screen.availHeight, pL = window.screen.availLeft || 0; l = pL < 0 ? pL - pW : pL + pW; t = window.screen.availTop || 0; w = pW; h = pH; si = "(Fallback manual)"; showToast("Detecção automática falhou."); } 
-    let ah = Math.round(w * 9 / 16); if (ah > h) { w = Math.round(h * 16 / 9); ah = h; } else h = ah; 
-    AppState.projectorWindow = window.open(u, "MaranataProjetor", `left=${l},top=${t},width=${w},height=${h},menubar=no,toolbar=no,resizable=yes`); 
-    if (!AppState.projectorWindow) { alert("Permita pop-ups!"); return; } 
-    document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-green-500"; document.getElementById('projector-status-text').innerText = "Conectado " + si; 
-    if (window.projHeartbeat) clearInterval(window.projHeartbeat); 
-    window.projHeartbeat = setInterval(() => { 
-        if (AppState.projectorWindow && !AppState.projectorWindow.closed && AppState.broadcastChannel) sendStateToProjector(true); 
-        else if (AppState.projectorWindow && AppState.projectorWindow.closed) { clearInterval(window.projHeartbeat); document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-slate-600"; document.getElementById('projector-status-text').innerText = "Desconectado"; if (window.clockInterval) clearInterval(window.clockInterval); } 
-    }, 2000); 
-    AppState.projectorWindow.addEventListener('beforeunload', () => { if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({type: 'projector-closed'}); }); 
-    AppState.projectorWindow.addEventListener('load', () => sendStateToProjector(true)); 
-    AppState.projectorWindow.addEventListener('focus', () => sendStateToProjector(true)); 
-}
+            <div class="bg-slate-900/60 border border-slate-800 rounded-xl flex-1 flex flex-col min-h-0 overflow-hidden relative">
+                <div class="flex justify-between items-center bg-slate-800/40 border-b border-slate-800 p-1.5 shrink-0">
+                    <div class="flex gap-2">
+                        <button id="tab-setlist-btn" onclick="switchSideTab('setlist')" tabindex="-1" class="text-[10px] font-black uppercase text-indigo-400 px-2 py-0.5 rounded bg-slate-900"><i class="fa-regular fa-list-alt mr-1"></i> Fila</button>
+                        <button id="tab-history-btn" onclick="switchSideTab('history')" tabindex="-1" class="text-[10px] font-black uppercase text-slate-500 px-2 py-0.5 rounded hover:bg-slate-800 transition"><i class="fa-solid fa-clock-rotate-left mr-1"></i> Histórico</button>
+                        <button id="tab-added-btn" onclick="switchSideTab('added')" tabindex="-1" class="text-[10px] font-black uppercase text-slate-500 px-2 py-0.5 rounded hover:bg-slate-800 transition"><i class="fa-solid fa-folder-plus mr-1"></i> Adicionados</button>
+                    </div>
+                    <button onclick="clearSetlistOnly()" tabindex="-1" class="text-[9px] font-bold text-slate-500 hover:text-red-400 transition bg-slate-950 px-2 py-0.5 rounded border border-slate-800"><i class="fa-solid fa-trash-can mr-1"></i>Limpar Fila</button>
+                </div>
+                <div id="setlist-container" class="flex-1 overflow-y-auto p-1.5 space-y-1"></div>
+                <div id="history-container" class="hidden flex-1 overflow-y-auto p-1.5 space-y-1"></div>
+                <div id="added-container" class="hidden flex-1 overflow-y-auto p-1.5 space-y-1"></div>
+            </div>
 
-function startProjectorMode() { initBroadcastChannel(); setTimeout(() => { AppState.broadcastChannel.postMessage({type: 'requestState'}); }, 100); setTimeout(() => { if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({type: 'projector-ready'}); }, 500); }
-function toggleBlank() { if (AppState.isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; } AppState.isBlank = !AppState.isBlank; projectSlide(); updateButtonsUI(); }
-async function toggleFreeze() { 
-    if (!AppState.isFrozen && !AppState.currentHymn && AppState.currentProjectedType !== 'biblia' && AppState.currentProjectedType !== 'gallery' && !AppState.isBlank) { showToast("Nada para congelar"); return; } 
-    AppState.isFrozen = !AppState.isFrozen; 
-    if (AppState.isFrozen) { AppState.frozenState = { html: getCurrentDisplayHTML() }; await updateLocalPreview(); showToast("Tela congelada"); if (AppState.currentProjectedType === 'gallery') sendMediaCommand('pause'); } 
-    else { AppState.frozenState = null; await updateLocalPreview(); await sendStateToProjector(true); showToast("Descongelado"); } 
-    updateButtonsUI(); updateStatusBadge(); 
-}
-function toggleClock() { if (AppState.isFrozen) { showToast("Ação Bloqueada"); return; } AppState.showClock = !AppState.showClock; updateButtonsUI(); updateStatusBadge(); sendStateToProjector(true); }
+            <div class="flex gap-1 items-center bg-slate-900/80 border border-slate-800 rounded-lg p-1 shrink-0">
+                <i class="fa-solid fa-bullhorn text-slate-500 text-[10px] ml-1"></i>
+                <input type="text" id="alert-input" placeholder="Aviso para o telão..." class="flex-1 bg-slate-950 border border-slate-700 rounded p-1 text-[9px] text-white outline-none focus:border-indigo-500">
+                <div class="flex gap-1 border-r border-slate-700 pr-1.5">
+                    <button onclick="setAlert('Dono do veículo placa [   ] favor comparecer à portaria')" tabindex="-1" class="bg-slate-800 text-slate-300 hover:text-white text-[9px] px-2 py-1 rounded transition" title="Veículo"><i class="fa-solid fa-car"></i></button>
+                    <button onclick="setAlert('Mãe da criança [   ] favor comparecer à salinha')" tabindex="-1" class="bg-slate-800 text-slate-300 hover:text-white text-[9px] px-2 py-1 rounded transition" title="Criança"><i class="fa-solid fa-child"></i></button>
+                </div>
+                <button onclick="sendPersistentAlert()" tabindex="-1" class="bg-red-700 hover:bg-red-600 text-white px-3 py-1 rounded text-[9px] font-bold shadow transition"><i class="fa-solid fa-paper-plane mr-1"></i>Enviar</button>
+                <button id="btn-clock" onclick="toggleClock()" tabindex="-1" class="bg-slate-800 text-emerald-400 border border-slate-700 px-3 py-1 rounded text-[9px] font-bold transition"><i class="fa-regular fa-clock"></i></button>
+                <button id="btn-countdown" onclick="toggleCountdown()" tabindex="-1" class="bg-slate-800 text-amber-400 border border-slate-700 px-3 py-1 rounded text-[9px] font-bold transition"><i class="fa-solid fa-hourglass-half"></i></button>
+            </div>
 
-function updateButtonsUI() { 
-    let b = document.getElementById('btn-blank'); b.innerHTML = `<i class="fa-regular fa-eye-slash mr-2"></i> ${AppState.isBlank ? "Restaurar" : "Tela Preta"}`; 
-    let c = document.getElementById('btn-clock'); if (AppState.showClock) { c.classList.add('bg-red-700', 'text-white'); c.classList.remove('bg-slate-800', 'text-emerald-400'); } else { c.classList.remove('bg-red-700', 'text-white'); c.classList.add('bg-slate-800', 'text-emerald-400'); } 
-    let f = document.getElementById('btn-freeze'); if (AppState.isFrozen) { f.classList.add('btn-freeze-active'); f.innerHTML = `<i class="fa-solid fa-lock mr-2"></i> DESCONGELAR`; } else { f.classList.remove('btn-freeze-active'); f.innerHTML = `<i class="fa-solid fa-snowflake mr-2"></i> Congelar`; } 
-    let d = document.getElementById('btn-dim'); if (AppState.dimActive) { d.classList.add('bg-amber-700', 'text-white'); d.classList.remove('bg-slate-700', 'text-slate-300'); d.innerText = 'Desativar'; } else { d.classList.remove('bg-amber-700', 'text-white'); d.classList.add('bg-slate-700', 'text-slate-300'); d.innerText = 'Ativar'; } 
-}
+            <div id="alert-persistent-area" class="hidden shrink-0 bg-red-900/90 border border-red-500 rounded-lg p-1.5 px-3 flex justify-between items-center shadow">
+                <div class="flex items-center gap-2 overflow-hidden">
+                    <i class="fa-solid fa-triangle-exclamation text-red-300 text-[10px] animate-pulse"></i>
+                    <span id="alert-text-display" class="text-[10px] font-bold text-white truncate"></span>
+                </div>
+                <button onclick="dismissAlert()" tabindex="-1" class="bg-black/40 hover:bg-black text-red-100 text-[8px] font-black px-2 py-1 rounded shrink-0 transition">REMOVER AVISO (ESC)</button>
+            </div>
+        </section>
+        
+        <section class="right-col bg-slate-950/80 border border-slate-800 rounded-xl flex flex-col overflow-hidden h-full">
+            <div class="p-1.5 border-b border-slate-800 flex justify-between items-center bg-slate-900/40 shrink-0">
+                <h2 id="right-panel-title" class="text-[10px] font-black text-slate-300 uppercase tracking-wide"><i class="fa-regular fa-clone mr-1 text-indigo-400"></i> Miniaturas do Slide</h2>
+                <div class="flex gap-1">
+                    <button id="btn-search-online" onclick="openOnlineMediaModal()" tabindex="-1" class="hidden text-[8px] font-black bg-indigo-700 hover:bg-indigo-600 text-white px-2 py-0.5 rounded shadow-sm"><i class="fa-solid fa-link mr-1"></i> LINK</button>
+                    <button id="btn-add-gallery" onclick="document.getElementById('gallery-upload').click()" tabindex="-1" class="hidden text-[8px] font-black bg-indigo-600 hover:bg-indigo-500 text-white px-2 py-0.5 rounded shadow-sm"><i class="fa-solid fa-plus"></i> ADD</button>
+                </div>
+                <input type="file" id="gallery-upload" multiple accept="image/*" class="hidden" onchange="addImagesToGallery(this.files)">
+            </div>
+            <div id="slides-grid" class="flex-1 overflow-y-auto p-1.5 flex flex-col gap-1.5 content-start pb-6"></div>
+        </section>
+    </main>
+</div>
 
-function projectLema() { if (AppState.isFrozen) { showToast("Bloqueado"); return; } document.activeElement?.blur(); AppState.currentProjectedType = 'gallery'; AppState.activeMediaURL = toAbsoluteURL('LEMA.PNG'); AppState.activeGalleryImageId = 'lema_static'; AppState.isBlank = false; document.getElementById('active-hymn-title').innerText = "LEMA"; addToHistory({type: 'gallery', id: 'lema', title: 'LEMA'}); updateLocalPreview(); sendStateToProjector(); updateButtonsUI(); }
-function setAlert(txt) { let inp = document.getElementById('alert-input'); if (inp) { inp.value = txt; inp.focus(); } }
-function sendPersistentAlert() { let inp = document.getElementById('alert-input'); if (!inp) return; let txt = inp.value.trim(); if (!txt) { showToast("Digite o aviso"); return; } AppState.persistentAlertText = txt; let area = document.getElementById('alert-persistent-area'), disp = document.getElementById('alert-text-display'); if (area && disp) { disp.innerText = txt; area.classList.remove('hidden'); area.classList.add('flex'); } inp.value = ''; sendStateToProjector(true); updateStatusBadge(); showToast("Aviso enviado"); }
-function dismissAlert() { AppState.persistentAlertText = ""; let area = document.getElementById('alert-persistent-area'); if (area) { area.classList.add('hidden'); area.classList.remove('flex'); } sendStateToProjector(true); updateStatusBadge(); showToast("Aviso removido"); }
-function toggleCountdown() { if (AppState.countdownTarget) { AppState.countdownTarget = null; updateStatusBadge(); sendStateToProjector(true); showToast("Contagem cancelada"); } else openModal('countdown-modal'); }
-function closeCountdownModal() { closeModal('countdown-modal'); }
-function startCountdownFromModal() { let inp = document.getElementById('countdown-input'); if (!inp || !inp.value) return; let parts = inp.value.split(':'), now = new Date(), target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), parseInt(parts[0]), parseInt(parts[1]), 0); if (target.getTime() <= now.getTime()) target.setDate(target.getDate() + 1); AppState.countdownTarget = target.getTime(); closeCountdownModal(); updateStatusBadge(); sendStateToProjector(true); showToast("Contagem iniciada"); }
-function updateDimOpacity() { let s = document.getElementById('dim-slider'); if (s) { AppState.dimOpacity = parseFloat(s.value); if (AppState.dimActive) { updateLocalPreview(); sendStateToProjector(); updateStatusBadge(); } } }
-function toggleDim() { AppState.dimActive = !AppState.dimActive; updateLocalPreview(); sendStateToProjector(); updateButtonsUI(); updateStatusBadge(); showToast(AppState.dimActive ? "Escurecimento ativado" : "Escurecimento desativado"); }
-function sendMediaCommand(action) { if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({ type: 'media_control', action: action }); }
+<div id="temp-hymn-modal" role="dialog" aria-modal="true" aria-labelledby="temp-modal-title" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-lg rounded-2xl p-4 max-h-[95vh] overflow-auto">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-white font-black text-sm"><i class="fa-solid fa-clock mr-2 text-emerald-400"></i> <span id="temp-modal-title">Novo Louvor Temporário</span></h3>
+            <button onclick="closeTempHymnModal()" class="text-slate-500 hover:text-white"><i class="fa-solid fa-times"></i></button>
+        </div>
+        <div class="space-y-3">
+            <div><label class="text-xs font-bold text-indigo-400">Título *</label><input type="text" id="temp-hymn-title" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-sm text-white"></div>
+            <div><label class="text-xs font-bold text-indigo-400">Letra * (linhas em branco separam slides)</label><textarea id="temp-hymn-lyrics" rows="20" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-sm text-white font-mono"></textarea></div>
+            <p class="text-[9px] text-amber-400">Use \ para pular linha vazia. (CORO), (INTRO) ficam amarelos. Salvo apenas no navegador.</p>
+        </div>
+        <div class="mt-5 flex justify-end gap-2">
+            <button onclick="closeTempHymnModal()" class="text-xs text-slate-400 px-4 py-2">Cancelar</button>
+            <button onclick="saveTempHymn()" class="bg-emerald-600 hover:bg-emerald-500 px-6 py-2 rounded-lg text-xs font-black text-white">SALVAR</button>
+        </div>
+    </div>
+</div>
 
-function limparProjecao() {
-    AppState.currentHymn = null;
-    AppState.currentBibleState = null;
-    AppState.activeBibleVerseHtml = '';
-    AppState.activeMediaURL = null;
-    AppState.isBlank = false;
-    updateLocalPreview();
-    sendStateToProjector(true);
-    updateButtonsUI();
-}
+<div id="countdown-modal" role="dialog" aria-modal="true" aria-labelledby="countdown-modal-title" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-xs rounded-2xl p-6 text-center shadow-2xl">
+        <h3 id="countdown-modal-title" class="text-white font-black text-base mb-2"><i class="fa-solid fa-hourglass-half text-amber-400 mr-2"></i> Cronômetro do Culto</h3>
+        <p class="text-slate-400 text-[10px] mb-4">Digite a hora que o culto vai iniciar (Formato 24h).</p>
+        <input type="time" id="countdown-input" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-center text-lg text-white mb-4" value="19:30">
+        <div class="flex gap-2">
+            <button onclick="closeCountdownModal()" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-lg text-xs font-bold w-full transition">Cancelar</button>
+            <button onclick="startCountdownFromModal()" class="bg-amber-600 hover:bg-amber-500 text-white px-4 py-2 rounded-lg text-xs font-black w-full transition">INICIAR</button>
+        </div>
+    </div>
+</div>
 
-document.addEventListener('keydown', function(e) {
-    if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
-    switch(e.key) {
-        case 'ArrowRight':
-        case 'ArrowDown':
-        case 'PageDown':
-            e.preventDefault();
-            avancarProjecao();
-            break;
-        case 'ArrowLeft':
-        case 'ArrowUp':
-        case 'PageUp':
-            e.preventDefault();
-            voltarProjecao();
-            break;
-        case 'b':
-        case 'B':
-            e.preventDefault();
-            toggleBlank();
-            break;
-        case 'F2':
-            e.preventDefault();
-            if (typeof toggleModoLeitura === 'function') toggleModoLeitura();
-            break;
-        case 'F3':
-            e.preventDefault();
-            let sb = document.getElementById('search-input') || document.getElementById('bible-fast-search');
-            if (sb) sb.focus();
-            break;
-        case 'F8':
-            e.preventDefault();
-            limparProjecao();
-            break;
-        case 'F9':
-            e.preventDefault();
-            if (typeof toggleFreeze === 'function') toggleFreeze();
-            break;
-        case 'Escape':
-            e.preventDefault();
-            if (window.AppState && AppState.isBlank) {
-                toggleBlank();
-            } else {
-                closeModal('help-modal');
-                closeModal('countdown-modal');
-            }
-            break;
-    }
-});
+<div id="online-media-modal" role="dialog" aria-modal="true" aria-labelledby="online-media-title" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-2xl rounded-2xl p-5 shadow-2xl flex flex-col gap-4">
+        <div class="flex justify-between items-center pb-3 border-b border-slate-800 shrink-0">
+            <h3 id="online-media-title" class="text-white font-black text-sm flex items-center gap-2">
+                <i class="fa-solid fa-link text-indigo-400"></i>
+                <span>Adicionar Mídia por Link (Imagem, Vídeo ou YouTube)</span>
+            </h3>
+            <button onclick="closeOnlineMediaModal()" class="text-slate-500 hover:text-white transition"><i class="fa-solid fa-times text-lg"></i></button>
+        </div>
+        <div class="space-y-3">
+            <div>
+                <label class="text-xs font-bold text-indigo-400 block mb-1">Link / URL da Mídia *</label>
+                <div class="relative">
+                    <input type="text" id="custom-media-url" oninput="updateCustomUrlPreview()" placeholder="Cole o link (ex: imagem.jpg, video.mp4 ou https://youtube.com/watch?v=...)" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 pl-8 text-xs text-white outline-none focus:border-indigo-500 font-mono transition">
+                    <i class="fa-solid fa-globe absolute left-2.5 top-3 text-slate-500 text-xs"></i>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="text-xs font-bold text-slate-400 block mb-1">Nome (Opcional)</label>
+                    <input type="text" id="custom-media-title" placeholder="Ex: Fundo Ceia / Vídeo Louvor" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none focus:border-indigo-500 transition">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-slate-400 block mb-1">Modo de Exibição</label>
+                    <div class="flex gap-2 pt-0.5">
+                        <label class="flex-1 bg-slate-950 border border-slate-800 rounded-lg p-2 flex items-center gap-2 cursor-pointer hover:border-slate-600 transition">
+                            <input type="radio" name="media_type_radio" id="media-type-image" checked onchange="updateCustomUrlPreview()" class="accent-indigo-500">
+                            <span class="text-xs text-slate-200 font-bold"><i class="fa-solid fa-image text-indigo-400 mr-1"></i> Foto / Capa</span>
+                        </label>
+                        <label class="flex-1 bg-slate-950 border border-slate-800 rounded-lg p-2 flex items-center gap-2 cursor-pointer hover:border-slate-600 transition">
+                            <input type="radio" name="media_type_radio" id="media-type-video" onchange="updateCustomUrlPreview()" class="accent-amber-500">
+                            <span class="text-xs text-slate-200 font-bold"><i class="fa-solid fa-film text-amber-400 mr-1"></i> Vídeo Loop</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div>
+            <label class="text-[10px] font-black text-slate-500 uppercase tracking-wider block mb-1">Pré-Visualização</label>
+            <div id="custom-media-preview" class="w-full aspect-video bg-black rounded-xl border border-slate-800 flex items-center justify-center overflow-hidden relative shadow-inner">
+                <div class="text-slate-600 text-xs font-semibold">Cole um link acima para visualizar</div>
+            </div>
+        </div>
+        <div class="pt-2 border-t border-slate-800 flex justify-end gap-2 shrink-0">
+            <button onclick="clearCustomUrlForm()" class="text-xs text-slate-400 hover:text-white px-3 py-2 transition">Limpar</button>
+            <button onclick="salvarCustomUrlNaGaleria()" class="bg-emerald-700 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow"><i class="fa-solid fa-plus"></i> Salvar na Galeria</button>
+            <button onclick="projetarCustomUrl()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2 rounded-lg text-xs font-black transition flex items-center gap-1.5 shadow"><i class="fa-solid fa-play"></i> PROJETAR AGORA</button>
+        </div>
+    </div>
+</div>
 
-function avancarProjecao() {
-    if (!window.AppState || AppState.isFrozen) return;
-    if (AppState.isBlank) {
-        toggleBlank();
-        return;
-    }
-    if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn) {
-        if (AppState.currentSlideIndex < AppState.currentHymn.qtd_slides - 1) {
-            AppState.currentSlideIndex++;
-            if (typeof renderSlidesGrid === 'function') renderSlidesGrid(AppState.currentHymn);
-            if (typeof updateLocalPreview === 'function') updateLocalPreview();
-            if (typeof sendStateToProjector === 'function') sendStateToProjector();
-            if (typeof scrollToActiveSlide === 'function') scrollToActiveSlide();
-        } else {
-            toggleBlank();
-        }
-    } else if (AppState.currentProjectedType === 'biblia') {
-        if (typeof navBible === 'function') navBible(1);
-    }
-}
+<div id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-modal-title" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl p-5 shadow-2xl">
+        <div class="flex justify-between items-center mb-4">
+            <h3 id="help-modal-title" class="text-white font-black text-sm uppercase"><i class="fa-solid fa-keyboard text-indigo-400 mr-2"></i> Guia Rápido de Atalhos</h3>
+            <button onclick="closeHelpModal()" class="text-slate-500 hover:text-white transition"><i class="fa-solid fa-times text-lg"></i></button>
+        </div>
+        <div class="space-y-2">
+            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Iniciar Projeção (Abre Janela)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">F9</kbd></div>
+            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Passar Slides (Avançar/Voltar)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">Setas ⬅ ➡</kbd></div>
+            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Navegar na Fila de Projeção</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">Setas ⬆ ⬇</kbd></div>
+            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Projetar Item Selecionado (Fila)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">Espaço</kbd></div>
+            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Add à Fila (Louvor/Bíblia)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">+ ou =</kbd></div>
+            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Focar Aviso para o Telão</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">A</kbd></div>
+            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Ativar/Desativar Modo Leitura</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">L</kbd></div>
+            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Tela Preta (Ocultar Tudo)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">B</kbd></div>
+            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Escurecer Tela (Modo Dim)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">O</kbd></div>
+            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Modo Galeria Externa</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">F2</kbd></div>
+            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Focar/Limpar Busca (Louvor/Bíblia)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">F3</kbd></div>
+            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Limpar Tela Projetada</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">F8</kbd></div>
+        </div>
+        <div class="mt-5 text-center">
+            <button onclick="closeHelpModal()" class="bg-indigo-600 hover:bg-indigo-500 px-6 py-2 rounded-lg text-xs font-black text-white w-full transition shadow">ENTENDIDO</button>
+        </div>
+    </div>
+</div>
 
-function voltarProjecao() {
-    if (!window.AppState || AppState.isFrozen) return;
-    if (AppState.isBlank) {
-        toggleBlank();
-        return;
-    }
-    if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn) {
-        if (AppState.currentSlideIndex > 0) {
-            AppState.currentSlideIndex--;
-            if (typeof renderSlidesGrid === 'function') renderSlidesGrid(AppState.currentHymn);
-            if (typeof updateLocalPreview === 'function') updateLocalPreview();
-            if (typeof sendStateToProjector === 'function') sendStateToProjector();
-            if (typeof scrollToActiveSlide === 'function') scrollToActiveSlide();
-        }
-    } else if (AppState.currentProjectedType === 'biblia') {
-        if (typeof navBible === 'function') navBible(-1);
-    }
-}
+<script src="BIBLIA/ARC.js"></script>
+<script src="BIBLIA/ARA.js"></script>
+<script src="BIBLIA/NVI.js"></script>
+<script src="COLETANEA/banco_louvores.js"></script>
+<script src="AVULSOS/banco_avulsos.js"></script>
+<script src="CIA/banco_cias.js"></script>
+<script src="ADICIONADO/banco_add.js"></script>
+
+<script src="js/app.js"></script>
+<script src="js/smart-media.js"></script>
+<script src="js/projector.js"></script>
+<script src="js/hymns.js"></script>
+<script src="js/bible.js"></script>
+<script src="js/queue.js"></script>
+<script src="js/gallery.js"></script>
+<script src="js/keyboard.js"></script>
+
+</body>
+</html>
