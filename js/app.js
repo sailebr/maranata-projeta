@@ -365,6 +365,17 @@ function updateDimOpacity() { let s = document.getElementById('dim-slider'); if 
 function toggleDim() { AppState.dimActive = !AppState.dimActive; updateLocalPreview(); sendStateToProjector(); updateButtonsUI(); updateStatusBadge(); showToast(AppState.dimActive ? "Escurecimento ativado" : "Escurecimento desativado"); }
 function sendMediaCommand(action) { if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({ type: 'media_control', action: action }); }
 
+function limparProjecao() {
+    AppState.currentHymn = null;
+    AppState.currentBibleState = null;
+    AppState.activeBibleVerseHtml = '';
+    AppState.activeMediaURL = null;
+    AppState.isBlank = false;
+    updateLocalPreview();
+    sendStateToProjector(true);
+    updateButtonsUI();
+}
+
 document.addEventListener('keydown', function(e) {
     if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
     switch(e.key) {
@@ -385,10 +396,30 @@ document.addEventListener('keydown', function(e) {
             e.preventDefault();
             toggleBlank();
             break;
+        case 'F2':
+            e.preventDefault();
+            if (typeof toggleModoLeitura === 'function') toggleModoLeitura();
+            break;
+        case 'F3':
+            e.preventDefault();
+            let sb = document.getElementById('search-input') || document.getElementById('bible-fast-search');
+            if (sb) sb.focus();
+            break;
+        case 'F8':
+            e.preventDefault();
+            limparProjecao();
+            break;
+        case 'F9':
+            e.preventDefault();
+            if (typeof toggleFreeze === 'function') toggleFreeze();
+            break;
         case 'Escape':
             e.preventDefault();
             if (window.AppState && AppState.isBlank) {
                 toggleBlank();
+            } else {
+                closeModal('help-modal');
+                closeModal('countdown-modal');
             }
             break;
     }
