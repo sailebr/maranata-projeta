@@ -1,11 +1,11 @@
 const keyboardShortcuts = {
-    'ArrowRight': (e) => { e.preventDefault(); nextSlide(); },
-    'ArrowLeft': (e) => { e.preventDefault(); prevSlide(); },
-    'ArrowUp': (e) => { e.preventDefault(); navigateSetlist(-1); },
-    'ArrowDown': (e) => { e.preventDefault(); navigateSetlist(1); },
+    'ArrowRight': (e) => { e.preventDefault(); if (typeof avancarProjecao === 'function') avancarProjecao(); else if (typeof nextSlide === 'function') nextSlide(); },
+    'ArrowLeft': (e) => { e.preventDefault(); if (typeof voltarProjecao === 'function') voltarProjecao(); else if (typeof prevSlide === 'function') prevSlide(); },
+    'ArrowUp': (e) => { e.preventDefault(); if (typeof navigateSetlist === 'function') navigateSetlist(-1); },
+    'ArrowDown': (e) => { e.preventDefault(); if (typeof navigateSetlist === 'function') navigateSetlist(1); },
     'KeyB': (e) => { e.preventDefault(); toggleBlank(); },
     'KeyO': (e) => { e.preventDefault(); toggleDim(); },
-    'F2': (e) => { e.preventDefault(); toggleGalleryMode(); },
+    'F2': (e) => { e.preventDefault(); if (typeof toggleGalleryMode === 'function') toggleGalleryMode(); },
     'F9': (e) => { e.preventDefault(); launchProjectorWindow(); },
     'F3': (e) => { handleSearchClear(e, 'F3'); },
     'F8': (e) => { handleSearchClear(e, 'F8'); }
@@ -15,7 +15,7 @@ function handleAddShortcut(e) {
     e.preventDefault();
     let activeTab = getActiveTab();
     if (activeTab === 'biblia') {
-        if (AppState.currentBibleState) addBibleVerseToSetlist(AppState.currentBibleState.book, AppState.currentBibleState.chapter, AppState.currentBibleState.verse);
+        if (AppState.currentBibleState) addBibleVerseToSetlist(AppState.currentBibleState.book, AppState.currentBibleState.chapter, AppState.currentBibleState.verses || AppState.currentBibleState.verse);
         else showToast("Selecione um versículo");
     } else if (activeTab === 'louvor') {
         if (AppState.lastPreviewedHymnDbKey) addToSetlist(AppState.lastPreviewedHymnDbKey);
@@ -27,16 +27,24 @@ function handleSearchClear(e, k) {
     e.preventDefault();
     let isInput = document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName);
     if (!isInput) document.activeElement?.blur();
-    
-    if (k === 'F8') { clearProjectionScreen(); return; }
+
+    if (k === 'F8') { if (typeof clearProjectionScreen === 'function') clearProjectionScreen(); return; }
     let activeTab = getActiveTab();
     if (activeTab === 'biblia') {
-        document.getElementById('bible-fast-search').value = '';
-        document.getElementById('bible-book').value = '';
-        loadChapters(); document.getElementById('bible-fast-search').focus(); showToast("Busca limpa");
+        let fs = document.getElementById('bible-fast-search');
+        let fb = document.getElementById('bible-book');
+        if (fs) fs.value = '';
+        if (fb) fb.value = '';
+        if (typeof loadChapters === 'function') loadChapters();
+        if (fs) fs.focus();
+        showToast("Busca limpa");
     } else if (activeTab === 'louvor') {
-        document.getElementById('search-input').value = ''; document.getElementById('search-input').focus();
-        if (k === 'F3' && typeof filterHymnsDebounced === 'function') filterHymnsDebounced();
+        let si = document.getElementById('search-input');
+        if (si) {
+            si.value = '';
+            si.focus();
+            if (typeof filterHymnsDebounced === 'function') filterHymnsDebounced();
+        }
         showToast("Busca limpa");
     }
 }
@@ -46,15 +54,24 @@ document.addEventListener('contextmenu', function(e) {
 }, false);
 
 window.addEventListener('keydown', (e) => {
+    if (window.name === 'MaranataProjetor' || location.hash.includes('projetor')) return;
+
     if (['F1', 'F4', 'F5', 'F6', 'F7', 'F10'].includes(e.key) || e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) || (e.ctrlKey && (e.key === 'u' || e.key === 'U'))) { e.preventDefault(); return false; }
 
     if (e.code === 'Escape') {
         if (AppState.persistentAlertText) dismissAlert();
-        else if (!document.getElementById('temp-hymn-modal').classList.contains('hidden')) closeTempHymnModal();
-        else if (!document.getElementById('help-modal').classList.contains('hidden')) closeHelpModal();
-        else if (!document.getElementById('countdown-modal').classList.contains('hidden')) closeCountdownModal();
-        else if (!document.getElementById('online-media-modal').classList.contains('hidden')) closeOnlineMediaModal();
-        else return;
+        else {
+            let tm = document.getElementById('temp-hymn-modal');
+            let hm = document.getElementById('help-modal');
+            let cm = document.getElementById('countdown-modal');
+            let om = document.getElementById('online-media-modal');
+            if (tm && !tm.classList.contains('hidden') && typeof closeTempHymnModal === 'function') closeTempHymnModal();
+            else if (hm && !hm.classList.contains('hidden')) closeHelpModal();
+            else if (cm && !cm.classList.contains('hidden')) closeCountdownModal();
+            else if (om && !om.classList.contains('hidden')) closeOnlineMediaModal();
+            else if (AppState.isBlank) toggleBlank();
+            else return;
+        }
         e.preventDefault(); return;
     }
 
@@ -68,11 +85,11 @@ window.addEventListener('keydown', (e) => {
     if (isI && !['F3', 'F8'].includes(e.code)) return;
 
     if (e.code === 'Space' || e.code === 'Enter') {
-        if (AppState.selectedSetlistIndices && AppState.selectedSetlistIndices.length > 0) {
+        if (AppState.selectedSetlistIndices && AppState.selectedSetlistIndices.length > 0 && typeof projectSelectedSetlistItems === 'function') {
             e.preventDefault(); projectSelectedSetlistItems();
             if (document.activeElement) document.activeElement.blur();
             return;
-        } else if (AppState.selectedQueueItem) {
+        } else if (AppState.selectedQueueItem && typeof handleItemProjection === 'function') {
             e.preventDefault(); handleItemProjection(AppState.selectedQueueItem);
             if (document.activeElement) document.activeElement.blur();
             return;
@@ -81,7 +98,7 @@ window.addEventListener('keydown', (e) => {
 
     if (e.code === 'NumpadAdd' || e.code === 'Equal') { handleAddShortcut(e); return; }
     if (!isI) {
-        if (e.code === 'KeyA') { e.preventDefault(); document.getElementById('alert-input').focus(); return; }
+        if (e.code === 'KeyA') { e.preventDefault(); let ai = document.getElementById('alert-input'); if (ai) ai.focus(); return; }
         if (e.code === 'KeyL') { e.preventDefault(); toggleModoLeitura(); return; }
     }
 
