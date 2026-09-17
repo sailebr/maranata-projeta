@@ -2,42 +2,65 @@ if (typeof window.getBaseFontSize === 'undefined') {
     window.getBaseFontSize = function(c) { if (!c || c.clientHeight === 0) return 48; return c.clientHeight * 0.088; };
 }
 
+var STAGE_W = 1366, STAGE_H = 768;
+
 function adjustFontSize(c, t, b) {
     if (!c || !t) return;
-    if (c.clientHeight < 150 || c.clientWidth < 150) return;
-    const maxLimit = c.clientHeight * 0.075;
-    const bs = Math.max(14, Math.min(b || getBaseFontSize(c), maxLimit));
+    if (!c.clientHeight || !c.clientWidth) return;
+    var maxLimit = c.clientHeight * 0.075;
+    var bs = Math.max(6, Math.min(b || getBaseFontSize(c), maxLimit));
     t.style.whiteSpace = 'normal';
     t.style.wordBreak = 'break-word';
     t.style.fontSize = bs + 'px';
 
-    let re = c.querySelector('.verse-ref-projector');
-    if (re) re.style.fontSize = Math.max(6, bs * 0.55) + 'px';
+    var re2 = c.querySelector('.verse-ref-projector');
+    if (re2) {
+        re2.style.fontSize = Math.max(6, bs * 0.55) + 'px';
+        re2.style.marginTop = Math.max(4, c.clientHeight * 0.064) + 'px';
+    }
 
-    let s = 0, ts = Math.max(4, bs);
-    let style = window.getComputedStyle(c);
-    let availH = c.clientHeight - (parseFloat(style.paddingTop) || 0) - (parseFloat(style.paddingBottom) || 0);
-    let availW = c.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
-
-    while ((t.scrollHeight > availH || t.scrollWidth > availW) && ts > 14 && s < 200) {
-        ts *= 0.95;
-        t.style.fontSize = ts + 'px';
-        if (re) re.style.fontSize = Math.max(4, ts * 0.55) + 'px';
-        s++;
+    var style = window.getComputedStyle(c);
+    var availH = c.clientHeight - (parseFloat(style.paddingTop) || 0) - (parseFloat(style.paddingBottom) || 0);
+    var availW = c.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
+    var ts2 = bs, s2 = 0;
+    while ((t.scrollHeight > availH || t.scrollWidth > availW) && ts2 > 6 && s2 < 200) {
+        ts2 *= 0.95;
+        t.style.fontSize = ts2 + 'px';
+        if (re2) re2.style.fontSize = Math.max(4, ts2 * 0.55) + 'px';
+        s2++;
     }
 }
 
-function aplicarFontesProj() {
-    let r = document.getElementById('projector-root');
-    if (!r) return;
-    let cw = r.querySelector('#proj-content');
-    if (!cw) return;
-    const c = cw.querySelector('.preview-bible'), te = c?.querySelector('.verse-text-projector');
+function aplicarFontesStage(stage) {
+    var c = stage.querySelector('.preview-bible'), te = c ? c.querySelector('.verse-text-projector') : null;
     if (c && te) adjustFontSize(c, te, getBaseFontSize(c));
-    const w = cw.querySelector('.preview-textual'), ct = w?.querySelector('.textual-content');
+    var w = stage.querySelector('.preview-textual'), ct = w ? w.querySelector('.textual-content') : null;
     if (w && ct) adjustFontSize(w, ct, w.clientHeight * 0.044);
-    const dt = cw.querySelector('.default-msg-text');
-    if (dt) dt.style.fontSize = (r.clientHeight * 0.08) + 'px';
+    var dt = stage.querySelector('.default-msg-text');
+    if (dt) dt.style.fontSize = (STAGE_H * 0.08) + 'px';
+}
+
+function ajustarEscalaProj() {
+    var r = document.getElementById('projector-root');
+    var stage = document.getElementById('proj-stage');
+    if (!r || !stage) return;
+    if (r.clientWidth < 10 || r.clientHeight < 10) return;
+    var k = Math.min(r.clientWidth / STAGE_W, r.clientHeight / STAGE_H);
+    if (k > 0 && isFinite(k)) stage.style.transform = 'scale(' + k + ')';
+}
+
+function posAtualizacao(stage) {
+    aplicarFontesStage(stage);
+    ajustarEscalaProj();
+    requestAnimationFrame(ajustarEscalaProj);
+    setTimeout(ajustarEscalaProj, 100);
+    setTimeout(ajustarEscalaProj, 300);
+    setTimeout(ajustarEscalaProj, 800);
+    setTimeout(function () {
+        var st = document.getElementById('proj-stage');
+        if (st) aplicarFontesStage(st);
+        ajustarEscalaProj();
+    }, 1200);
 }
 
 function applyDim(html) {
@@ -98,8 +121,9 @@ async function updateLocalPreview() {
 }
 window.addEventListener('resize', updateLocalPreview);
 window.addEventListener('resize', () => {
-    requestAnimationFrame(() => { if (typeof aplicarFontesProj === 'function') aplicarFontesProj(); });
-    setTimeout(() => { if (typeof aplicarFontesProj === 'function') aplicarFontesProj(); }, 150);
+    requestAnimationFrame(ajustarEscalaProj);
+    setTimeout(ajustarEscalaProj, 150);
+    setTimeout(ajustarEscalaProj, 500);
 });
 
 function updateMediaControlsUI() {
@@ -179,25 +203,26 @@ function initBroadcastChannel() {
         if (e.data.type === 'update') {
             let r = document.getElementById('projector-root');
             if (r) {
-                let cw = r.querySelector('#proj-content');
-                if (!cw) {
-                    r.innerHTML = ''; cw = document.createElement('div'); cw.id = 'proj-content'; cw.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#000;'; r.appendChild(cw);
+                let stage = r.querySelector('#proj-stage');
+                if (!stage) {
+                    r.innerHTML = '';
+                    let cw = document.createElement('div'); cw.id = 'proj-content'; cw.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#000;'; r.appendChild(cw);
+                    stage = document.createElement('div'); stage.id = 'proj-stage'; stage.style.cssText = 'width:' + STAGE_W + 'px;height:' + STAGE_H + 'px;position:relative;overflow:hidden;transform-origin:center center;background:#000;flex-shrink:0;'; cw.appendChild(stage);
                     let ap = document.createElement('div'); ap.id = 'proj-alert-ph'; ap.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;'; r.appendChild(ap);
                     let cp = document.createElement('div'); cp.id = 'proj-clock-ph'; cp.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9998;'; r.appendChild(cp);
                 }
                 if (e.data.mediaURL && e.data.mediaURL !== lastProjMedia) {
-                    if (lastProjMedia && typeof SmartMediaSystem !== 'undefined') SmartMediaSystem.destroy(cw);
+                    if (lastProjMedia && typeof SmartMediaSystem !== 'undefined') SmartMediaSystem.destroy(stage);
                     if (typeof SmartMediaSystem !== 'undefined') {
-                        cw.innerHTML = SmartMediaSystem.getHTML(e.data.mediaURL, 'player');
+                        stage.innerHTML = SmartMediaSystem.getHTML(e.data.mediaURL, 'player');
                         let m = SmartMediaSystem.parseMedia(e.data.mediaURL);
-                        if (m && m.type === 'youtube') { let pd = cw.querySelector(`#yt-player-${m.ytId}`); if (pd) SmartMediaSystem.initYouTubeAPI(pd.id, m.ytId, m.startTime, (data) => { AppState.broadcastChannel.postMessage({type: 'media_heartbeat', data: data}); }); }
-                    } else cw.innerHTML = `<img src="${e.data.mediaURL}" class="w-full h-full object-cover">`;
+                        if (m && m.type === 'youtube') { let pd = stage.querySelector(`#yt-player-${m.ytId}`); if (pd) SmartMediaSystem.initYouTubeAPI(pd.id, m.ytId, m.startTime, (data) => { AppState.broadcastChannel.postMessage({type: 'media_heartbeat', data: data}); }); }
+                    } else stage.innerHTML = `<img src="${e.data.mediaURL}" class="w-full h-full object-cover">`;
                     lastProjMedia = e.data.mediaURL; lastProjHtml = "";
                 } else if (!e.data.mediaURL && e.data.html !== lastProjHtml) {
-                    if (lastProjMedia && typeof SmartMediaSystem !== 'undefined') { SmartMediaSystem.destroy(cw); lastProjMedia = ""; }
-                    cw.innerHTML = e.data.html; lastProjHtml = e.data.html; void cw.offsetHeight;
-                    requestAnimationFrame(() => { if (typeof aplicarFontesProj === 'function') aplicarFontesProj(); });
-                    setTimeout(() => { if (typeof aplicarFontesProj === 'function') aplicarFontesProj(); }, 150);
+                    if (lastProjMedia && typeof SmartMediaSystem !== 'undefined') { SmartMediaSystem.destroy(stage); lastProjMedia = ""; }
+                    stage.innerHTML = e.data.html; lastProjHtml = e.data.html; void stage.offsetHeight;
+                    posAtualizacao(stage);
                 }
                 let ad = r.querySelector('.projector-alert');
                 if (e.data.alert && e.data.alert.trim()) { if (!ad) { ad = document.createElement('div'); ad.className = 'projector-alert fade-in'; document.getElementById('proj-alert-ph').appendChild(ad); } if (ad.innerText !== e.data.alert) ad.innerText = e.data.alert; } else if (ad) ad.remove();
@@ -205,6 +230,7 @@ function initBroadcastChannel() {
                 if (e.data.showClock) { if (!cd) { cd = document.createElement('div'); cd.id = 'proj-clock-elem'; cd.className = 'projector-clock fade-in'; document.getElementById('proj-clock-ph').appendChild(cd); } const uc = () => { if (cd) cd.innerText = new Date().toLocaleTimeString('pt-BR'); }; uc(); if (!window.clockInterval) window.clockInterval = setInterval(uc, 1000); } else if (cd) { cd.remove(); if (window.clockInterval) { clearInterval(window.clockInterval); window.clockInterval = null; } }
                 let cdo = r.querySelector('#proj-countdown-elem');
                 if (e.data.countdown && e.data.countdown.active) { if (!cdo) { cdo = document.createElement('div'); cdo.id = 'proj-countdown-elem'; cdo.className = 'projector-clock fade-in'; cdo.style.color = '#fbbf24'; cdo.style.right = 'auto'; cdo.style.left = '3%'; cdo.style.borderColor = 'rgba(251, 191, 36, 0.3)'; cdo.style.textShadow = '0 0 10px rgba(251, 191, 36, 0.5)'; document.getElementById('proj-clock-ph').appendChild(cdo); } if (cdo.innerText !== e.data.countdown.text) cdo.innerText = e.data.countdown.text; } else if (cdo) cdo.remove();
+                ajustarEscalaProj();
             }
         } else if (e.data.type === 'media_control') { if (typeof SmartMediaSystem !== 'undefined') SmartMediaSystem.control(e.data.action); }
         else if (e.data.type === 'media_heartbeat') { if (typeof handleMediaHeartbeat === 'function') handleMediaHeartbeat(e.data.data); }
@@ -311,3 +337,90 @@ function sendMediaCommand(action) {
         else if (action === 'restart') { vid.currentTime = 0; vid.play().catch(() => {}); }
     });
 }
+
+if (!window.clearProjectionScreen) {
+    window.clearProjectionScreen = function () {
+        if (!window.AppState) return;
+        try { if (document.activeElement) document.activeElement.blur(); } catch (err) {}
+        AppState.currentHymn = null;
+        AppState.currentBibleState = null;
+        AppState.activeBibleVerseHtml = '';
+        AppState.activeMediaURL = null;
+        AppState.activeGalleryImageId = null;
+        AppState.selectedGalleryImageId = null;
+        AppState.currentSlideIndex = 0;
+        AppState.isBlank = false;
+        let t = document.getElementById('active-hymn-title');
+        if (t) t.innerText = "Nenhum Louvor";
+        if (typeof updateRightPanelTitle === 'function') updateRightPanelTitle();
+        if (typeof renderSlidesGrid === 'function' && !AppState.isGalleryMode) renderSlidesGrid(null);
+        updateLocalPreview();
+        sendStateToProjector(true);
+        updateButtonsUI();
+        if (typeof atualizarDestaqueSetlist === 'function') atualizarDestaqueSetlist(null);
+        showToast("Tela limpa");
+    };
+}
+
+function comTrava(fn) {
+    var ultimo = 0;
+    return function () {
+        var agora = Date.now();
+        if (agora - ultimo < 100) return;
+        ultimo = agora;
+        fn();
+    };
+}
+
+function avancarInterno() {
+    if (!window.AppState || AppState.isFrozen) return;
+    if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn) {
+        if (AppState.currentSlideIndex < AppState.currentHymn.qtd_slides - 1) {
+            AppState.currentSlideIndex++;
+            if (typeof renderSlidesGrid === 'function') renderSlidesGrid(AppState.currentHymn);
+            updateLocalPreview();
+            sendStateToProjector();
+            if (typeof scrollToActiveSlide === 'function') scrollToActiveSlide();
+        } else if (!AppState.isBlank) {
+            toggleBlank();
+        }
+    } else if (AppState.currentProjectedType === 'biblia') {
+        if (typeof navBible === 'function') navBible(1);
+    } else if (AppState.currentProjectedType === 'gallery' && AppState.galleryImages && AppState.galleryImages.length > 0) {
+        var ci = AppState.galleryImages.findIndex(function (i) { return i.id === AppState.activeGalleryImageId; });
+        if (ci + 1 < AppState.galleryImages.length && typeof projectGalleryImage === 'function') projectGalleryImage(AppState.galleryImages[ci + 1].id);
+        else if (!AppState.isBlank) toggleBlank();
+    }
+}
+
+function voltarInterno() {
+    if (!window.AppState || AppState.isFrozen) return;
+    if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn) {
+        if (AppState.currentSlideIndex > 0) {
+            AppState.currentSlideIndex--;
+            if (typeof renderSlidesGrid === 'function') renderSlidesGrid(AppState.currentHymn);
+            updateLocalPreview();
+            sendStateToProjector();
+            if (typeof scrollToActiveSlide === 'function') scrollToActiveSlide();
+        }
+    } else if (AppState.currentProjectedType === 'biblia') {
+        if (typeof navBible === 'function') navBible(-1);
+    } else if (AppState.currentProjectedType === 'gallery' && AppState.galleryImages && AppState.galleryImages.length > 0) {
+        var ci2 = AppState.galleryImages.findIndex(function (i) { return i.id === AppState.activeGalleryImageId; });
+        if (ci2 - 1 >= 0 && typeof projectGalleryImage === 'function') projectGalleryImage(AppState.galleryImages[ci2 - 1].id);
+    }
+}
+
+window.avancarProjecao = comTrava(avancarInterno);
+window.voltarProjecao = comTrava(voltarInterno);
+window.nextSlide = window.avancarProjecao;
+window.prevSlide = window.voltarProjecao;
+
+var toggleBlankAnterior = window.toggleBlank;
+var ultimoTB = 0;
+window.toggleBlank = function () {
+    var a = Date.now();
+    if (a - ultimoTB < 100) return;
+    ultimoTB = a;
+    toggleBlankAnterior();
+};
