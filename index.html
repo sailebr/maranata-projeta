@@ -344,28 +344,10 @@
         }
     }
 
-    function aplicarBibliaGrande(c, t) {
-        var base = Math.max(30, Math.min(c.clientHeight * 0.085, 110));
-        t.style.fontSize = base + 'px';
-        var re = c.querySelector('.verse-ref-projector');
-        if (re) re.style.fontSize = Math.max(14, base * 0.45) + 'px';
-        var ts = base, g = 0;
-        var limH = c.clientHeight * 0.92, limW = c.clientWidth * 0.96;
-        while ((t.scrollHeight > limH || t.scrollWidth > limW) && ts > 30 && g < 50) {
-            ts *= 0.95;
-            t.style.fontSize = ts + 'px';
-            if (re) re.style.fontSize = Math.max(12, ts * 0.45) + 'px';
-            g++;
-        }
-    }
-
     window.adjustFontSize = function (c, t, b) {
         if (!c || !t) return;
         if (!c.clientHeight || !c.clientWidth) return;
-        var isBible = c.classList && c.classList.contains('preview-bible');
-        var isProjector = !!(c.closest && c.closest('#projector-root'));
-        if (isBible && isProjector) aplicarBibliaGrande(c, t);
-        else ajusteClassico(c, t, b);
+        ajusteClassico(c, t, b);
     };
 
     function redesenharProj() {
