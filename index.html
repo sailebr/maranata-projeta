@@ -300,6 +300,30 @@
 <script>
 (function () {
 
+    if (!window.clearProjectionScreen) {
+        window.clearProjectionScreen = function () {
+            if (!window.AppState) return;
+            try { if (document.activeElement) document.activeElement.blur(); } catch (err) {}
+            AppState.currentHymn = null;
+            AppState.currentBibleState = null;
+            AppState.activeBibleVerseHtml = '';
+            AppState.activeMediaURL = null;
+            AppState.activeGalleryImageId = null;
+            AppState.selectedGalleryImageId = null;
+            AppState.currentSlideIndex = 0;
+            AppState.isBlank = false;
+            var t = document.getElementById('active-hymn-title');
+            if (t) t.innerText = "Nenhum Louvor";
+            if (typeof updateRightPanelTitle === 'function') updateRightPanelTitle();
+            if (typeof renderSlidesGrid === 'function' && !AppState.isGalleryMode) renderSlidesGrid(null);
+            if (typeof updateLocalPreview === 'function') updateLocalPreview();
+            if (typeof sendStateToProjector === 'function') sendStateToProjector(true);
+            if (typeof updateButtonsUI === 'function') updateButtonsUI();
+            if (typeof atualizarDestaqueSetlist === 'function') atualizarDestaqueSetlist(null);
+            if (typeof showToast === 'function') showToast("Tela limpa");
+        };
+    }
+
     function ajusteClassico(c, t, b) {
         var maxLimit = c.clientHeight * 0.075;
         var bs = Math.max(6, Math.min(b || (c.clientHeight * 0.088), maxLimit));
