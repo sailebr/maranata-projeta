@@ -1,24 +1,26 @@
 const keyboardShortcuts = {
     'ArrowRight': (e) => { e.preventDefault(); if (typeof avancarProjecao === 'function') avancarProjecao(); else if (typeof nextSlide === 'function') nextSlide(); },
     'ArrowLeft': (e) => { e.preventDefault(); if (typeof voltarProjecao === 'function') voltarProjecao(); else if (typeof prevSlide === 'function') prevSlide(); },
+    'PageDown': (e) => { e.preventDefault(); if (typeof avancarProjecao === 'function') avancarProjecao(); else if (typeof nextSlide === 'function') nextSlide(); },
+    'PageUp': (e) => { e.preventDefault(); if (typeof voltarProjecao === 'function') voltarProjecao(); else if (typeof prevSlide === 'function') prevSlide(); },
     'ArrowUp': (e) => { e.preventDefault(); if (typeof navigateSetlist === 'function') navigateSetlist(-1); },
     'ArrowDown': (e) => { e.preventDefault(); if (typeof navigateSetlist === 'function') navigateSetlist(1); },
     'KeyB': (e) => { e.preventDefault(); toggleBlank(); },
     'KeyO': (e) => { e.preventDefault(); toggleDim(); },
     'F2': (e) => { e.preventDefault(); if (typeof toggleGalleryMode === 'function') toggleGalleryMode(); },
-    'F9': (e) => { e.preventDefault(); launchProjectorWindow(); },
+    'F9': (e) => { e.preventDefault(); if (typeof launchProjectorWindow === 'function') launchProjectorWindow(); },
     'F3': (e) => { handleSearchClear(e, 'F3'); },
     'F8': (e) => { handleSearchClear(e, 'F8'); }
 };
 
 function handleAddShortcut(e) {
-    e.preventDefault();
-    let activeTab = getActiveTab();
+    if (e && e.preventDefault) e.preventDefault();
+    let activeTab = (typeof getActiveTab === 'function') ? getActiveTab() : null;
     if (activeTab === 'biblia') {
-        if (AppState.currentBibleState) addBibleVerseToSetlist(AppState.currentBibleState.book, AppState.currentBibleState.chapter, AppState.currentBibleState.verses || AppState.currentBibleState.verse);
+        if (AppState.currentBibleState && typeof addBibleVerseToSetlist === 'function') addBibleVerseToSetlist(AppState.currentBibleState.book, AppState.currentBibleState.chapter, AppState.currentBibleState.verses || AppState.currentBibleState.verse);
         else showToast("Selecione um versículo");
     } else if (activeTab === 'louvor') {
-        if (AppState.lastPreviewedHymnDbKey) addToSetlist(AppState.lastPreviewedHymnDbKey);
+        if (AppState.lastPreviewedHymnDbKey && typeof addToSetlist === 'function') addToSetlist(AppState.lastPreviewedHymnDbKey);
         else showToast("Selecione um louvor");
     }
 }
@@ -29,7 +31,7 @@ function handleSearchClear(e, k) {
     if (!isInput) document.activeElement?.blur();
 
     if (k === 'F8') { if (typeof clearProjectionScreen === 'function') clearProjectionScreen(); return; }
-    let activeTab = getActiveTab();
+    let activeTab = (typeof getActiveTab === 'function') ? getActiveTab() : null;
     if (activeTab === 'biblia') {
         let fs = document.getElementById('bible-fast-search');
         let fb = document.getElementById('bible-book');
@@ -56,7 +58,10 @@ document.addEventListener('contextmenu', function(e) {
 window.addEventListener('keydown', (e) => {
     if (window.name === 'MaranataProjetor' || location.hash.includes('projetor')) return;
 
-    if (['F1', 'F4', 'F5', 'F6', 'F7', 'F10'].includes(e.key) || e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) || (e.ctrlKey && (e.key === 'u' || e.key === 'U'))) { e.preventDefault(); return false; }
+    if (['F1', 'F4', 'F5', 'F6', 'F7', 'F10'].includes(e.key) || e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) || (e.ctrlKey && ['u', 'U'].includes(e.key))) {
+        e.preventDefault();
+        return;
+    }
 
     if (e.code === 'Escape') {
         if (AppState.persistentAlertText) dismissAlert();
@@ -71,7 +76,8 @@ window.addEventListener('keydown', (e) => {
             else if (om && !om.classList.contains('hidden')) closeOnlineMediaModal();
             else return;
         }
-        e.preventDefault(); return;
+        e.preventDefault();
+        return;
     }
 
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -85,17 +91,21 @@ window.addEventListener('keydown', (e) => {
 
     if (e.code === 'Space' || e.code === 'Enter') {
         if (AppState.selectedSetlistIndices && AppState.selectedSetlistIndices.length > 0 && typeof projectSelectedSetlistItems === 'function') {
-            e.preventDefault(); projectSelectedSetlistItems();
+            e.preventDefault();
+            projectSelectedSetlistItems();
             if (document.activeElement) document.activeElement.blur();
             return;
-        } else if (AppState.selectedQueueItem && typeof handleItemProjection === 'function') {
-            e.preventDefault(); handleItemProjection(AppState.selectedQueueItem);
+        }
+        if (AppState.selectedQueueItem && typeof handleItemProjection === 'function') {
+            e.preventDefault();
+            handleItemProjection(AppState.selectedQueueItem);
             if (document.activeElement) document.activeElement.blur();
             return;
         }
     }
 
     if (e.code === 'NumpadAdd' || e.code === 'Equal') { handleAddShortcut(e); return; }
+
     if (!isI) {
         if (e.code === 'KeyA') { e.preventDefault(); let ai = document.getElementById('alert-input'); if (ai) ai.focus(); return; }
         if (e.code === 'KeyL') { e.preventDefault(); toggleModoLeitura(); return; }
