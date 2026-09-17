@@ -325,18 +325,24 @@
     }
 
     function ajusteClassico(c, t, b) {
+        var isProjector = !!(c.closest && c.closest('#projector-root'));
+
+        if (isProjector && c.clientHeight < 200) return;
+
         var maxLimit = c.clientHeight * 0.075;
-        var bs = Math.max(6, Math.min(b || (c.clientHeight * 0.088), maxLimit));
+        var minSize = isProjector ? 28 : 6;
+        var bs = Math.max(minSize, Math.min(b || (c.clientHeight * 0.088), maxLimit));
         t.style.whiteSpace = 'normal';
         t.style.wordBreak = 'break-word';
         t.style.fontSize = bs + 'px';
         var re2 = c.querySelector('.verse-ref-projector');
-        if (re2) re2.style.fontSize = Math.max(6, bs * 0.55) + 'px';
+        if (re2) re2.style.fontSize = Math.max(minSize * 0.5, bs * 0.55) + 'px';
         var style = window.getComputedStyle(c);
         var availH = c.clientHeight - (parseFloat(style.paddingTop) || 0) - (parseFloat(style.paddingBottom) || 0);
         var availW = c.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
         var ts2 = bs, s2 = 0;
-        while ((t.scrollHeight > availH || t.scrollWidth > availW) && ts2 > 6 && s2 < 200) {
+        var tsMin = isProjector ? 28 : 6;
+        while ((t.scrollHeight > availH || t.scrollWidth > availW) && ts2 > tsMin && s2 < 200) {
             ts2 *= 0.95;
             t.style.fontSize = ts2 + 'px';
             if (re2) re2.style.fontSize = Math.max(4, ts2 * 0.55) + 'px';
