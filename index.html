@@ -366,8 +366,23 @@
         var r = document.getElementById('projector-root');
         var stage = document.getElementById('proj-stage');
         if (!r || !stage) return;
+        if (r.clientWidth < 10 || r.clientHeight < 10) return;
         var k = Math.min(r.clientWidth / STAGE_W, r.clientHeight / STAGE_H);
         if (k > 0 && isFinite(k)) stage.style.transform = 'scale(' + k + ')';
+    }
+
+    function posAtualizacao(stage) {
+        aplicarFontesStage(stage);
+        ajustarEscalaProj();
+        requestAnimationFrame(ajustarEscalaProj);
+        setTimeout(ajustarEscalaProj, 100);
+        setTimeout(ajustarEscalaProj, 300);
+        setTimeout(ajustarEscalaProj, 800);
+        setTimeout(function () {
+            var st = document.getElementById('proj-stage');
+            if (st) aplicarFontesStage(st);
+            ajustarEscalaProj();
+        }, 1200);
     }
 
     function initBroadcastChannel() {
@@ -396,7 +411,7 @@
                     } else if (!e.data.mediaURL && e.data.html !== lastProjHtml) {
                         if (lastProjMedia && typeof SmartMediaSystem !== 'undefined') { SmartMediaSystem.destroy(stage); lastProjMedia = ""; }
                         stage.innerHTML = e.data.html; lastProjHtml = e.data.html; void stage.offsetHeight;
-                        aplicarFontesStage(stage);
+                        posAtualizacao(stage);
                     }
                     let ad = r.querySelector('.projector-alert');
                     if (e.data.alert && e.data.alert.trim()) { if (!ad) { ad = document.createElement('div'); ad.className = 'projector-alert fade-in'; document.getElementById('proj-alert-ph').appendChild(ad); } if (ad.innerText !== e.data.alert) ad.innerText = e.data.alert; } else if (ad) ad.remove();
@@ -404,7 +419,7 @@
                     if (e.data.showClock) { if (!cd) { cd = document.createElement('div'); cd.id = 'proj-clock-elem'; cd.className = 'projector-clock fade-in'; document.getElementById('proj-clock-ph').appendChild(cd); } const uc = () => { if (cd) cd.innerText = new Date().toLocaleTimeString('pt-BR'); }; uc(); if (!window.clockInterval) window.clockInterval = setInterval(uc, 1000); } else if (cd) { cd.remove(); if (window.clockInterval) { clearInterval(window.clockInterval); window.clockInterval = null; } }
                     let cdo = r.querySelector('#proj-countdown-elem');
                     if (e.data.countdown && e.data.countdown.active) { if (!cdo) { cdo = document.createElement('div'); cdo.id = 'proj-countdown-elem'; cdo.className = 'projector-clock fade-in'; cdo.style.color = '#fbbf24'; cdo.style.right = 'auto'; cdo.style.left = '3%'; cdo.style.borderColor = 'rgba(251, 191, 36, 0.3)'; cdo.style.textShadow = '0 0 10px rgba(251, 191, 36, 0.5)'; document.getElementById('proj-clock-ph').appendChild(cdo); } if (cdo.innerText !== e.data.countdown.text) cdo.innerText = e.data.countdown.text; } else if (cdo) cdo.remove();
-                    ajustarEscalaProj();
+                    posAtualizacao(stage);
                 }
             } else if (e.data.type === 'media_control') { if (typeof SmartMediaSystem !== 'undefined') SmartMediaSystem.control(e.data.action); }
             else if (e.data.type === 'media_heartbeat') { if (typeof handleMediaHeartbeat === 'function') handleMediaHeartbeat(e.data.data); }
