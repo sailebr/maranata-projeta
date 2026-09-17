@@ -102,6 +102,43 @@ window.addEventListener('resize', () => {
     setTimeout(() => { if (typeof aplicarFontesProj === 'function') aplicarFontesProj(); }, 150);
 });
 
+function updateMediaControlsUI() {
+    let slideControls = document.getElementById('slide-controls');
+    let mediaControls = document.getElementById('media-controls');
+    let mediaProgress = document.getElementById('media-progress-container');
+    if (!slideControls || !mediaControls) return;
+
+    let isVideo = false;
+    if (AppState.currentProjectedType === 'gallery' && AppState.activeMediaURL) {
+        if (typeof SmartMediaSystem !== 'undefined') {
+            let m = SmartMediaSystem.parseMedia(AppState.activeMediaURL);
+            if (m && (m.type === 'youtube' || m.type === 'video' || m.type === 'raw_html')) isVideo = true;
+        } else if (typeof AppState.activeMediaURL === 'string' && AppState.activeMediaURL.startsWith('<video')) {
+            isVideo = true;
+        }
+    }
+
+    if (isVideo) {
+        slideControls.classList.add('hidden'); slideControls.classList.remove('flex');
+        mediaControls.classList.remove('hidden'); mediaControls.classList.add('flex');
+        if (mediaProgress) mediaProgress.classList.remove('hidden');
+    } else {
+        slideControls.classList.remove('hidden'); slideControls.classList.add('flex');
+        mediaControls.classList.add('hidden'); mediaControls.classList.remove('flex');
+        if (mediaProgress) mediaProgress.classList.add('hidden');
+    }
+}
+
+function handleMediaHeartbeat(data) {
+    let progressbar = document.getElementById('media-progress-bar');
+    let timeDisplay = document.getElementById('media-time-display');
+    if (!progressbar || !timeDisplay || !data || !data.duration) return;
+    let percent = (data.time / data.duration) * 100;
+    progressbar.style.width = `${percent}%`;
+    let formatTime = (s) => { s = Math.floor(s); let m = Math.floor(s / 60), sec = s % 60; return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`; };
+    timeDisplay.innerText = `${formatTime(data.time)} / ${formatTime(data.duration)}`;
+}
+
 function updateStatusBadge() {
     let b = document.getElementById('status-badge'); if (!b) return;
     let a = [];
@@ -198,7 +235,9 @@ async function launchProjectorWindow() {
 }
 
 function startProjectorMode() { initBroadcastChannel(); setTimeout(() => { AppState.broadcastChannel.postMessage({type: 'requestState'}); }, 100); setTimeout(() => { if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({type: 'projector-ready'}); }, 500); }
+
 function toggleBlank() { if (AppState.isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; } AppState.isBlank = !AppState.isBlank; projectSlide(); updateButtonsUI(); }
+
 async function toggleFreeze() {
     if (!AppState.isFrozen && !AppState.currentHymn && AppState.currentProjectedType !== 'biblia' && AppState.currentProjectedType !== 'gallery' && !AppState.isBlank) { showToast("Nada para congelar"); return; }
     AppState.isFrozen = !AppState.isFrozen;
@@ -206,6 +245,7 @@ async function toggleFreeze() {
     else { AppState.frozenState = null; await updateLocalPreview(); await sendStateToProjector(true); showToast("Descongelado"); }
     updateButtonsUI(); updateStatusBadge();
 }
+
 function toggleClock() { if (AppState.isFrozen) { showToast("Ação Bloqueada"); return; } AppState.showClock = !AppState.showClock; updateButtonsUI(); updateStatusBadge(); sendStateToProjector(true); }
 
 function updateButtonsUI() {
@@ -216,12 +256,58 @@ function updateButtonsUI() {
 }
 
 function projectLema() { if (AppState.isFrozen) { showToast("Bloqueado"); return; } document.activeElement?.blur(); AppState.currentProjectedType = 'gallery'; AppState.activeMediaURL = toAbsoluteURL('LEMA.PNG'); AppState.activeGalleryImageId = 'lema_static'; AppState.isBlank = false; document.getElementById('active-hymn-title').innerText = "LEMA"; addToHistory({type: 'gallery', id: 'lema', title: 'LEMA'}); updateLocalPreview(); sendStateToProjector(); updateButtonsUI(); }
+
 function setAlert(txt) { let inp = document.getElementById('alert-input'); if (inp) { inp.value = txt; inp.focus(); } }
 function sendPersistentAlert() { let inp = document.getElementById('alert-input'); if (!inp) return; let txt = inp.value.trim(); if (!txt) { showToast("Digite o aviso"); return; } AppState.persistentAlertText = txt; let area = document.getElementById('alert-persistent-area'), disp = document.getElementById('alert-text-display'); if (area && disp) { disp.innerText = txt; area.classList.remove('hidden'); area.classList.add('flex'); } inp.value = ''; sendStateToProjector(true); updateStatusBadge(); showToast("Aviso enviado"); }
 function dismissAlert() { AppState.persistentAlertText = ""; let area = document.getElementById('alert-persistent-area'); if (area) { area.classList.add('hidden'); area.classList.remove('flex'); } sendStateToProjector(true); updateStatusBadge(); showToast("Aviso removido"); }
-function toggleCountdown() { if (AppState.countdownTarget) { AppState.countdownTarget = null; updateStatusBadge(); sendStateToProjector(true); showToast("Contagem cancelada"); } else openModal('countdown-modal'); }
+
+let countdownInterval = null;
+
+function toggleCountdown() { if (AppState.isFrozen) { showToast("Ação Bloqueada"); return; } if (AppState.countdownTarget) { stopCountdown(); showToast("Contagem cancelada"); } else openModal('countdown-modal'); }
+
+function stopCountdown() {
+    AppState.countdownTarget = null;
+    if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
+    let btn = document.getElementById('btn-countdown');
+    if (btn) btn.classList.remove('bg-amber-700', 'text-white');
+    updateStatusBadge();
+    sendStateToProjector(true);
+}
+
 function closeCountdownModal() { closeModal('countdown-modal'); }
-function startCountdownFromModal() { let inp = document.getElementById('countdown-input'); if (!inp || !inp.value) return; let parts = inp.value.split(':'), now = new Date(), target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), parseInt(parts[0]), parseInt(parts[1]), 0); if (target.getTime() <= now.getTime()) target.setDate(target.getDate() + 1); AppState.countdownTarget = target.getTime(); closeCountdownModal(); updateStatusBadge(); sendStateToProjector(true); showToast("Contagem iniciada"); }
+
+function startCountdownFromModal() {
+    let inp = document.getElementById('countdown-input');
+    if (!inp || !inp.value) { showToast("Digite um horário válido"); return; }
+    let parts = inp.value.split(':'), h = parseInt(parts[0]), m = parseInt(parts[1]);
+    if (isNaN(h) || isNaN(m) || h < 0 || h > 23 || m < 0 || m > 59) { showToast("Horário inválido. Use HH:MM"); return; }
+    let now = new Date();
+    let target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0);
+    if (target.getTime() <= now.getTime()) target.setDate(target.getDate() + 1);
+    AppState.countdownTarget = target.getTime();
+    if (countdownInterval) clearInterval(countdownInterval);
+    countdownInterval = setInterval(() => {
+        if (!AppState.countdownTarget) { clearInterval(countdownInterval); countdownInterval = null; return; }
+        if (AppState.countdownTarget - Date.now() <= 0) { stopCountdown(); showToast("Hora do culto!"); }
+        else { sendStateToProjector(true); updateStatusBadge(); }
+    }, 1000);
+    let btn = document.getElementById('btn-countdown');
+    if (btn) btn.classList.add('bg-amber-700', 'text-white');
+    closeCountdownModal();
+    updateStatusBadge();
+    sendStateToProjector(true);
+    showToast("Contagem iniciada");
+}
+
 function updateDimOpacity() { let s = document.getElementById('dim-slider'); if (s) { AppState.dimOpacity = parseFloat(s.value); if (AppState.dimActive) { updateLocalPreview(); sendStateToProjector(); updateStatusBadge(); } } }
 function toggleDim() { AppState.dimActive = !AppState.dimActive; updateLocalPreview(); sendStateToProjector(); updateButtonsUI(); updateStatusBadge(); showToast(AppState.dimActive ? "Escurecimento ativado" : "Escurecimento desativado"); }
-function sendMediaCommand(action) { if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({ type: 'media_control', action: action }); }
+
+function sendMediaCommand(action) {
+    if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({ type: 'media_control', action: action });
+    let vids = document.querySelectorAll('#preview-slide-content video');
+    vids.forEach(vid => {
+        if (action === 'play') vid.play().catch(() => {});
+        else if (action === 'pause') vid.pause();
+        else if (action === 'restart') { vid.currentTime = 0; vid.play().catch(() => {}); }
+    });
+}
