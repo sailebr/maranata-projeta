@@ -42,6 +42,7 @@ function loadGalleryFromDB(){ if(!AppState.galleryDB)return; let tx=AppState.gal
 
 function addImagesToGallery(files){
     if(!files.length)return;
+    if(!AppState.galleryDB){ showToast("Banco de imagens indisponível"); return; }
     Array.from(files).forEach(f=>{
         let r=new FileReader();
         r.onload=ev=>{
@@ -57,6 +58,7 @@ function addImagesToGallery(files){
 
 function removeImageFromGallery(id){
     if(!confirm("Excluir?"))return;
+    if(!AppState.galleryDB){ showToast("Banco de imagens indisponível"); return; }
     let tx=AppState.galleryDB.transaction("images","readwrite"); tx.onerror=()=>{showToast("Erro ao excluir imagem.");}; tx.objectStore("images").delete(id);
     tx.oncomplete=()=>{ AppState.galleryImages=AppState.galleryImages.filter(i=>i.id!==id); if(AppState.currentProjectedType==='gallery'&&AppState.activeGalleryImageId===id)clearProjectionScreen(); if(AppState.isGalleryMode)renderGalleryGrid(); showToast("Excluída"); };
 }
@@ -85,8 +87,12 @@ function projetarCustomUrl() {
 function salvarCustomUrlNaGaleria() {
     let url = document.getElementById('custom-media-url').value.trim(), title = document.getElementById('custom-media-title').value.trim() || 'Mídia Salva', isVideoRadio = document.getElementById('media-type-video').checked;
     if (!url) { showToast("Informe o link!"); return; }
+    if(!AppState.galleryDB){ showToast("Banco de imagens indisponível"); return; }
     let mediaData = url, m = (typeof SmartMediaSystem !== 'undefined') ? SmartMediaSystem.parseMedia(url) : { type: 'image', url: url };
     if (m && m.type === 'image' && isVideoRadio) mediaData = `<video src="${url}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>`;
     let img = { id: 'img_' + Date.now() + Math.random().toString(36).substr(2, 5), name: title, data: mediaData };
-    if (AppState.galleryDB) { let tx = AppState.galleryDB.transaction("images", "readwrite"); tx.onerror = () => { showToast("Armazenamento cheio?"); }; tx.objectStore("images").add(img); tx.oncomplete = () => { AppState.galleryImages.push(img); if (AppState.isGalleryMode) renderGalleryGrid(); showToast("Salvo"); closeOnlineMediaModal(); }; }
+    let tx = AppState.galleryDB.transaction("images", "readwrite");
+    tx.onerror = () => { showToast("Armazenamento cheio?"); };
+    tx.objectStore("images").add(img);
+    tx.oncomplete = () => { AppState.galleryImages.push(img); if (AppState.isGalleryMode) renderGalleryGrid(); showToast("Salvo"); closeOnlineMediaModal(); };
 }
