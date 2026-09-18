@@ -166,7 +166,7 @@ const bancoAdd = [
     "slidesText": [
       "#PREPARAI-VOS, Ó IGREJA AMADA#\n\nPreparai-vos, ó igreja amada,\nPois o noivo em breve virá! \nÓ, noiva amada, ataviada, \nPreparada para o noivo está!",
       "Com alegria, a proclamar: \nOh! Jesus, meu Senhor, vem nos buscar! \nA noiva pronta e preparada \nAnseia estar logo em seu novo lar!",
-      "Candeia acesa e revestida, \nAguarda pronta o noivo a vir buscar! \nCom fé寒 sabemos e vigiamos, \nAnsiando este dia chegar!"
+      "Candeia acesa e revestida, \nAguarda pronta o noivo a vir buscar! \nCom fé sabemos e vigiamos, \nAnsiando este dia chegar!"
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -177,7 +177,7 @@ const bancoAdd = [
     "qtd_slides": 2,
     "isTextual": true,
     "slidesText": [
-      "#QUANDO FALO COM DEUS#\n\nQuando falo com Deus as lágrimas correm,\nA sua presença me envolve tão forte,\nEm paz me deito, pego no sono,\nPois em seus braços eu descanso;\nBem cedo acordo e me levanto,\nPois sei que Jesus me sustentou.",
+      "#QUANDO FALO COM DEUS#\n\nQuando关心 com Deus as lágrimas correm,\nA sua presença me envolve tão forte,\nEm paz me deito, pego no sono,\nPois em seus braços eu descanso;\nBem cedo acordo e me levanto,\nPois sei que Jesus me sustentou.",
       "Quando falo com Deus a luz me envolve,\nTransporto para a eternidade,\nEstou no plano de Deus;\nPeço todo dia ao meu Senhor\nQue salve a minha família\nPra juntos louvarmos ao bom Pastor\nQue cuida de nós com amor."
     ],
     "pasta": "adicional",
@@ -630,6 +630,21 @@ const bancoAdd = [
       "Cantarei lá na glória minha canção\nAo redor do teu trono em perfeita adoração",
       "(CORO)\nComo não entoar Teu louvor?\nComo deixar de proclamar\nTeu amor tão singular?\nComo não Te exaltar, meu Senhor?",
       "Se existe no meu coração a canção eterna\nSe há no meu coração a canção eterna\nSe há no meu coração a canção de eterna gratidão\nCantarei, cantarei, cantarei!"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "045",
+    "titulo": "QUANDO DOBRO OS MEUS JOELHOS EM ORAÇÃO",
+    "qtd_slides": 5,
+    "isTextual": true,
+    "slidesText": [
+      "#QUANDO DOBRO OS MEUS JOELHOS EM ORAÇÃO#\n\nQuando dobro os meus joelhos em oração\nVejo quão pequeno sou diante do teu poder\nSei que posso derramar meu coração em teu altar\nPois de ti vem a resposta, vem o perdão",
+      "(CORO)\nEu quero voltar, voltar ao primeiro amor\nEu quero te servir, Senhor, com todo o meu vigor\nPois se cheguei até aqui não posso mais olhar pra trás\nEu quero prosseguir contigo até o fim",
+      "Quando vejo o que fizeste em meu viver\nTantas bênçãos recebidas sem merecer\nO meu coração transborda de gratidão\nQue darei a ti, Senhor, senão o meu louvor?",
+      "(CORO 2X)\nEu quero voltar, voltar ao primeiro amor\nEu quero te servir, Senhor, com todo o meu vigor\nPois se cheguei até aqui não posso mais olhar pra trás\nEu quero prosseguir contigo até o fim",
+      "(FINAL)\nEu quero prosseguir contigo até o fim"
     ],
     "pasta": "adicional",
     "formato": "txt"
