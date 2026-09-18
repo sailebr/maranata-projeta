@@ -90,9 +90,9 @@
                 <button onclick="genImg()" class="w-full bg-emerald-600 text-white font-bold py-3.5 rounded-lg text-sm uppercase btn-icon">
                     <i class="fa-solid fa-image mr-2"></i>Gerar Imagem
                 </button>
-                <a href="index.html" class="w-full bg-slate-800 text-slate-300 font-bold py-2.5 rounded-lg text-xs uppercase border border-slate-700 btn-icon flex items-center justify-center">
+                <button onclick="voltarInicio()" class="w-full bg-slate-800 text-slate-300 font-bold py-2.5 rounded-lg text-xs uppercase border border-slate-700 btn-icon flex items-center justify-center">
                     <i class="fa-solid fa-arrow-left mr-2"></i>Voltar
-                </a>
+                </button>
             </div>
         </div>
     </div>
@@ -120,6 +120,10 @@
         const $ = id => document.getElementById(id);
         let currentTab = 'SONHO', fontSize = 24, imgData = null;
 
+        function voltarInicio() {
+            window.location.href = 'mobile.html';
+        }
+
         function selectTab(name, btn) {
             currentTab = name;
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -133,9 +137,16 @@
 
         $('date-input').value = new Date().toISOString().split('T')[0];
 
-        function genImg() {
+        async function genImg() {
             let txt = $('dom-text').value.trim();
             if(!txt) return alert("Escreva o conteúdo primeiro.");
+
+            try {
+                if (document.fonts && document.fonts.load) {
+                    await document.fonts.load('700 24px Inter');
+                    await document.fonts.load('900 48px Inter');
+                }
+            } catch (e) {}
 
             let cvs = $('preview-canvas'), ctx = cvs.getContext('2d');
             let isVert = $('vertical-img').checked, isJust = $('justify-text').checked, hasDate = $('include-date').checked;
