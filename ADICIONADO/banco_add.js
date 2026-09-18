@@ -149,7 +149,7 @@ const bancoAdd = [
     "qtd_slides": 5,
     "isTextual": true,
     "slidesText": [
-      "#PAI, TUA BELEZA ME ADMIRA#\n\nPai, tua beleza me admira,\nNo universo que criaste\nEu posso ver como tu és (como tu és)\nPai, até nas mais pequenas coisas\nExiste tanta harmonia,\nPerfeita é a obra das tuas mãos.",
+      "#PAI, TUA BELEZA ME ADMIRA#\n\nPai, tua beleza me admira,\nNo universo que criaste\nEu posso ver como tu és (como tu és);\nPai, até nas mais pequenas coisas\nExiste tanta harmonia,\nPerfeita é a obra das tuas mãos.",
       "(CORO)\nCom teu poder fundaste a terra,\nLevantaste montes, separaste mares;\nNo céu puseste o sol e a lua,\nSomente ao teu mandar a vida se formou.",
       "E do barro tu fizeste o homem\nÀ tua imagem e semelhança\nPara estar perante ti e te louvar;\nPai, ouve esta minha adoração,\nÉ a mais sincera expressão\nDo amor que há dentro de mim.",
       "(CORO)\nCom teu poder fundaste a terra,\nLevantaste montes, separaste mares;\nNo céu puseste o sol e a lua,\nSomente ao teu mandar a vida se formou.",
@@ -166,7 +166,7 @@ const bancoAdd = [
     "slidesText": [
       "#PREPARAI-VOS, Ó IGREJA AMADA#\n\nPreparai-vos, ó igreja amada,\nPois o noivo em breve virá! \nÓ, noiva amada, ataviada, \nPreparada para o noivo está!",
       "Com alegria, a proclamar: \nOh! Jesus, meu Senhor, vem nos buscar! \nA noiva pronta e preparada \nAnseia estar logo em seu novo lar!",
-      "Candeia acesa e revestida, \nAguarda pronta o noivo a vir buscar! \nCom fé sabemos e vigiamos, \nAnsiando este dia chegar!"
+      "Candeia acesa e revestida, \nAguarda pronta o noivo a vir buscar! \nCom fé寒 sabemos e vigiamos, \nAnsiando este dia chegar!"
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -612,6 +612,24 @@ const bancoAdd = [
       "#JESUS CURA E SALVA#\n\nJesus cura e salva\nJesus é o meu salvador\nJesus é meu amigo\nE ele é o meu Redentor",
       "Quando estou doente, cura ele dá\nQuando estou triste, a paz vem reinar\nQuando estou doente, cura ele dá\nQuando estou triste, a paz vem reinar",
       "Jesus é força e esperança\nJesus é o Príncipe da Paz\nJesus é força e esperança\nJesus é o Príncipe da Paz"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "044",
+    "titulo": "COMO NÃO ENTOAR TEU LOUVOR",
+    "qtd_slides": 8,
+    "isTextual": true,
+    "slidesText": [
+      "#COMO NÃO ENTOAR TEU LOUVOR#\n\nTua canção meu Deus, vinda lá dos céus\nEcoa em meu viver\nMesmo na escuridão, com a tua mão\nVens me socorrer",
+      "(CORO)\nComo não entoar Teu louvor?\nComo deixar de proclamar\nTeu amor tão singular?\nComo não Te exaltar, meu Senhor?\nSe existe no meu coração\nA canção de eterna gratidão",
+      "Sempre elevarei meu olhar ao céu\nPois tu és a minha paz\nPor onde quer que eu for\nEspalharei Senhor, o canto que me dás",
+      "(CORO)\nComo não entoar Teu louvor?\nComo deixar de proclamar\nTeu amor tão singular?\nComo não Te exaltar, meu Senhor?\nSe existe no meu coração\nA canção de eterna gratidão",
+      "Cantarei quando a dor chegar, quando sorrir\nCantarei quando eu vacilar, cantarei ao cair\nCantarei pois me erguerás com Tua mão\nCantarei pois me escutarás indo a Ti em oração",
+      "Cantarei lá na glória minha canção\nAo redor do teu trono em perfeita adoração",
+      "(CORO)\nComo não entoar Teu louvor?\nComo deixar de proclamar\nTeu amor tão singular?\nComo não Te exaltar, meu Senhor?",
+      "Se existe no meu coração a canção eterna\nSe há no meu coração a canção eterna\nSe há no meu coração a canção de eterna gratidão\nCantarei, cantarei, cantarei!"
     ],
     "pasta": "adicional",
     "formato": "txt"
