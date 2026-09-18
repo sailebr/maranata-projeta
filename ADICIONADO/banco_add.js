@@ -177,8 +177,8 @@ const bancoAdd = [
     "qtd_slides": 2,
     "isTextual": true,
     "slidesText": [
-      "#QUANDO FALO COM DEUS#\n\nQuando关心 com Deus as lágrimas correm,\nA sua presença me envolve tão forte,\nEm paz me deito, pego no sono,\nPois em seus braços eu descanso;\nBem cedo acordo e me levanto,\nPois sei que Jesus me sustentou.",
-      "Quando falo com Deus a luz me envolve,\nTransporto para a eternidade,\nEstou no plano de Deus;\nPeço todo dia ao meu Senhor\nQue salve a minha família\nPra juntos louvarmos ao bom Pastor\nQue cuida de nós com amor."
+      "#QUANDO FALO COM DEUS#\n\nQuando falo com Deus as lágrimas correm,\nA sua presença me envolve tão forte,\nEm paz me deito, pego no sono,\nPois em seus braços eu descanso;\nBem cedo acordo e me levanto,\nPois sei que Jesus me sustentou.",
+      "Quando关心 com Deus a luz me envolve,\nTransporto para a eternidade,\nEstou no plano de Deus;\nPeço todo dia ao meu Senhor\nQue salve a minha família\nPra juntos louvarmos ao bom Pastor\nQue cuida de nós com amor."
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -636,15 +636,17 @@ const bancoAdd = [
   },
   {
     "id": "045",
-    "titulo": "QUANDO DOBRO OS MEUS JOELHOS EM ORAÇÃO",
-    "qtd_slides": 5,
+    "titulo": "AO DOBRAR OS JOELHOS",
+    "qtd_slides": 7,
     "isTextual": true,
     "slidesText": [
-      "#QUANDO DOBRO OS MEUS JOELHOS EM ORAÇÃO#\n\nQuando dobro os meus joelhos em oração\nVejo quão pequeno sou diante do teu poder\nSei que posso derramar meu coração em teu altar\nPois de ti vem a resposta, vem o perdão",
-      "(CORO)\nEu quero voltar, voltar ao primeiro amor\nEu quero te servir, Senhor, com todo o meu vigor\nPois se cheguei até aqui não posso mais olhar pra trás\nEu quero prosseguir contigo até o fim",
-      "Quando vejo o que fizeste em meu viver\nTantas bênçãos recebidas sem merecer\nO meu coração transborda de gratidão\nQue darei a ti, Senhor, senão o meu louvor?",
-      "(CORO 2X)\nEu quero voltar, voltar ao primeiro amor\nEu quero te servir, Senhor, com todo o meu vigor\nPois se cheguei até aqui não posso mais olhar pra trás\nEu quero prosseguir contigo até o fim",
-      "(FINAL)\nEu quero prosseguir contigo até o fim"
+      "#AO DOBRAR OS JOELHOS#\n\nAo dobrar os seus joelhos\nPosso ouvir sua oração\nSe sentindo tão pequeno\nDiante da provação",
+      "Se a porta não abriu\n(Se a porta não abriu)\nSe a cura não chegou\n(A cura não chegou)\nSe a fome não cessou\nSeja forte, suporte a dor\nHoje a bênção chegou",
+      "(CORO)\nHoje é o seu dia, toma posse da sua bênção\nReceba o seu milagre, receba o meu amor\nSinta o calor aquecendo sua alma\nComo um gesto de amor",
+      "Ao dobrar os seus joelhos\nPosso ouvir sua oração\nSe sentindo tão pequeno\nDiante da provação",
+      "Se a porta não abriu\n(Se a porta não abriu)\nSe a cura não chegou\n(A cura não chegou)\nSe a fome não cessou\nSeja forte, suporte a dor\nHoje a bênção chegou",
+      "(CORO 2X)\nHoje é o seu dia, toma posse da sua bênção\nReceba o seu milagre, receba o meu amor\nSinta o calor aquecendo sua alma\nComo um gesto de amor",
+      "(FINAL)\nEu sou Jesus\nEu sou seu Pai\nEu sou o Consolador\n\nEu sou Jesus\nEu sou seu Pai\nEu sou o Consolador"
     ],
     "pasta": "adicional",
     "formato": "txt"
