@@ -74,7 +74,13 @@ function loadVerses() {
             selectBibleVerse(parseInt(bi), parseInt(ci), i);
             AppState.currentBibleState = { book: parseInt(bi), chapter: parseInt(ci), verse: i, verses: [i] };
         };
-        d.ondblclick = (e) => { if (e.target.closest('button')) return; addBibleVerseToSetlist(parseInt(bi), parseInt(ci), i); };
+        d.ondblclick = (e) => {
+            if (e.target.closest('button')) return;
+            if (AppState.isFrozen) { addBibleVerseToSetlist(parseInt(bi), parseInt(ci), i); showToast("Adicionado à fila (Tela congelada)"); return; }
+            AppState.isBlank = false;
+            projectBibleVerse(parseInt(bi), parseInt(ci), i);
+            addBibleVerseToSetlist(parseInt(bi), parseInt(ci), i);
+        };
         vd.appendChild(d);
     });
     document.getElementById('label-verse').innerText = `Versículo (1-${v.length})`;
@@ -200,7 +206,7 @@ function projectMixedBibleItems(itemsArray) {
     }
 }
 
-function gerarHtmlVersiculo(t, r) { return `<div class="preview-bible w-full h-full flex flex-col items-center justify-center" style="padding: 5%; container-type: size;"><div class="verse-text-projector" style="text-align:center;font-size:clamp(28px,7vh,96px);font-size:7.5cqh;">${t}</div><div class="verse-ref-projector" style="text-align:center;margin-top:2vh;margin-top:6.4cqh;font-size:clamp(14px,3.2vh,44px);font-size:4.1cqh;">${r}</div></div>`; }
+function gerarHtmlVersiculo(t, r) { return `<div class="preview-bible w-full h-full flex flex-col items-center justify-center" style="padding: 5%;"><div class="verse-text-projector" style="text-align:center;font-size:clamp(28px,7vh,96px);">${t}</div><div class="verse-ref-projector" style="text-align:center;margin-top:2vh;font-size:clamp(14px,3.2vh,44px);">${r}</div></div>`; }
 
 function handleFastBibleSearch() {
     let b = getSelectedBible(); if (!b) return; let val = document.getElementById('bible-fast-search').value.trim().replace(/[\s:.-]+$/, ''); if (!val) return;
