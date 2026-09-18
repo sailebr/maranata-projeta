@@ -41,9 +41,57 @@ function renderNextHymnsBatch() { if (AppState.hymnsRenderIndex >= AppState.curr
 function previewHymn(k) { let h = AppState.activeHymns.find(x => x.db_key === k); if(!h) return; if(AppState.isGalleryMode) toggleGalleryMode(); renderSlidesGrid(h); updateLocalPreview(); atualizarDestaqueSetlist(k); AppState.lastPreviewedHymnDbKey = k; }
 async function selectHymnFromSetlist(k) { let h = AppState.activeHymns.find(x => x.db_key === k); if(!h) return; if(AppState.isGalleryMode) toggleGalleryMode(); AppState.isBlank = false; AppState.currentProjectedType = 'louvor'; AppState.currentHymn = h; AppState.currentSlideIndex = 0; addToHistory({type:'hymn', db_key: h.db_key, id: h.id, title: h.title, library: h.library, isTextual: h.isTextual||false, slidesText: h.slidesText}); document.getElementById('active-hymn-title').innerText = h.title; await renderSlidesGrid(AppState.currentHymn); await updateLocalPreview(); await sendStateToProjector(); scrollToActiveSlide(); updateButtonsUI(); atualizarDestaqueSetlist(k); }
 
+function construirThumb(h, i) {
+    let th = ''; 
+    if(h.isTextual){ 
+        let t = h.slidesText[i], c = t.replace(/^#.*#\n\n/,'').trim(), s = formatHymnText(c); 
+        th = `
+        <div class="w-full h-full bg-black relative overflow-hidden pointer-events-none">
+            <div class="preview-textual w-full h-full relative flex flex-col justify-center items-center" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%); padding: 10% 4% 6% 4%;">
+                <div class="textual-container w-full flex justify-start" style="max-width: 84%; padding-left: 5%;">
+                    <div class="textual-content font-semibold text-white uppercase" style="text-align: left; width: 100%; font-weight: 600; line-height: 1.72; letter-spacing: 0.02em; text-shadow: 0 1px 4px rgba(0,0,0,0.8);">
+                        ${s}
+                    </div>
+                </div>
+            </div>
+        </div>`; 
+    }else{ 
+        let u = typeof getImageURL === 'function' ? getImageURL(h,i) : ''; 
+        th = `<div class="w-full h-full bg-black flex items-center justify-center overflow-hidden pointer-events-none"><img src="${u}" data-original-src="${u}" class="w-full h-full object-contain" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20fill%3D%22%23ef4444%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3Eimagem%20n%C3%A3o%20encontrada%3C%2Ftext%3E%3C%2Fsvg%3E';"></div>`; 
+    } 
+    return th;
+}
+
+function ajustarFontesThumbs(g) {
+    let thumbs = g.querySelectorAll('.slide-thumb');
+    thumbs.forEach(thumb => {
+        let wrapper = thumb.querySelector('.preview-textual');
+        let content = thumb.querySelector('.textual-content');
+        if(wrapper && content && typeof adjustFontSize === 'function') {
+            adjustFontSize(wrapper, content, wrapper.clientHeight * 0.044);
+        }
+    });
+}
+
 async function renderSlidesGrid(h) { 
     let g = document.getElementById('slides-grid'); 
     if(!h){ g.innerHTML=''; updateRightPanelTitle(); return; } 
+
+    if (AppState.currentHymn === h && g.querySelectorAll('.slide-thumb').length === h.qtd_slides) {
+        let thumbs = g.querySelectorAll('.slide-thumb');
+        thumbs.forEach((thumb, idx) => {
+            let isActive = (idx === AppState.currentSlideIndex && AppState.currentProjectedType === 'louvor');
+            thumb.classList.toggle('active', isActive);
+            thumb.classList.toggle('ring-2', isActive);
+            thumb.classList.toggle('ring-indigo-400', isActive);
+            thumb.classList.toggle('z-10', isActive);
+            thumb.classList.toggle('border', !isActive);
+            thumb.classList.toggle('border-slate-800', !isActive);
+        });
+        updateRightPanelTitle(h);
+        return;
+    }
+
     g.innerHTML=''; updateRightPanelTitle(h); 
     
     for(let i=1;i<=h.qtd_slides;i++){ 
@@ -54,38 +102,12 @@ async function renderSlidesGrid(h) {
         
         d.onclick = async() => { if(h === AppState.currentHymn){ AppState.currentProjectedType='louvor'; AppState.currentSlideIndex = i-1; await renderSlidesGrid(AppState.currentHymn); await updateLocalPreview(); await sendStateToProjector(); scrollToActiveSlide(); }else showToast("Dê duplo clique na Fila para projetar"); }; 
         
-        let th = ''; 
-        if(h.isTextual){ 
-            let t = h.slidesText[i-1], c = t.replace(/^#.*#\n\n/,'').trim(), s = formatHymnText(c); 
-            th = `
-            <div class="w-full h-full bg-black relative overflow-hidden pointer-events-none">
-                <div class="preview-textual w-full h-full relative flex flex-col justify-center items-center" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%); padding: 10% 4% 6% 4%;">
-                    <div class="textual-container w-full flex justify-start" style="max-width: 84%; padding-left: 5%;">
-                        <div class="textual-content font-semibold text-white uppercase" style="text-align: left; width: 100%; font-weight: 600; line-height: 1.72; letter-spacing: 0.02em; text-shadow: 0 1px 4px rgba(0,0,0,0.8);">
-                            ${s}
-                        </div>
-                    </div>
-                </div>
-            </div>`; 
-        }else{ 
-            let u = typeof getImageURL === 'function' ? getImageURL(h,i-1) : ''; 
-            th = `<div class="w-full h-full bg-black flex items-center justify-center overflow-hidden pointer-events-none"><img src="${u}" data-original-src="${u}" class="w-full h-full object-contain" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20fill%3D%22%23ef4444%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3Eimagem%20n%C3%A3o%20encontrada%3C%2Ftext%3E%3C%2Fsvg%3E';"></div>`; 
-        } 
-        d.innerHTML = `${th}<div class="absolute bottom-1 right-1 bg-black/80 text-white text-[10px] px-1.5 py-0.5 rounded font-black z-20 shadow pointer-events-none">${i}</div>`; 
+        d.innerHTML = `${construirThumb(h, i-1)}<div class="absolute bottom-1 right-1 bg-black/80 text-white text-[10px] px-1.5 py-0.5 rounded font-black z-20 shadow pointer-events-none">${i}</div>`; 
         g.appendChild(d); 
     } 
     
     if(h.isTextual) {
-        setTimeout(() => {
-            let thumbs = g.querySelectorAll('.slide-thumb');
-            thumbs.forEach(thumb => {
-                let wrapper = thumb.querySelector('.preview-textual');
-                let content = thumb.querySelector('.textual-content');
-                if(wrapper && content && typeof adjustFontSize === 'function') {
-                    adjustFontSize(wrapper, content, wrapper.clientHeight * 0.044);
-                }
-            });
-        }, 50);
+        setTimeout(() => ajustarFontesThumbs(g), 50);
     }
 }
 
