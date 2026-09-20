@@ -178,7 +178,7 @@ const bancoAdd = [
     "isTextual": true,
     "slidesText": [
       "#QUANDO FALO COM DEUS#\n\nQuando falo com Deus as lágrimas correm,\nA sua presença me envolve tão forte,\nEm paz me deito, pego no sono,\nPois em seus braços eu descanso;\nBem cedo acordo e me levanto,\nPois sei que Jesus me sustentou.",
-      "Quando关心 com Deus a luz me envolve,\nTransporto para a eternidade,\nEstou no plano de Deus;\nPeço todo dia ao meu Senhor\nQue salve a minha família\nPra juntos louvarmos ao bom Pastor\nQue cuida de nós com amor."
+      "Quando falo com Deus a luz me envolve,\nTransporto para a eternidade,\nEstou no plano de Deus;\nPeço todo dia ao meu Senhor\nQue salve a minha família\nPra juntos louvarmos ao bom Pastor\nQue cuida de nós com amor."
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -647,6 +647,22 @@ const bancoAdd = [
       "Se a porta não abriu\n(Se a porta não abriu)\nSe a cura não chegou\n(A cura não chegou)\nSe a fome não cessou\nSeja forte, suporte a dor\nHoje a bênção chegou",
       "(CORO 2X)\nHoje é o seu dia, toma posse da sua bênção\nReceba o seu milagre, receba o meu amor\nSinta o calor aquecendo sua alma\nComo um gesto de amor",
       "(FINAL)\nEu sou Jesus\nEu sou seu Pai\nEu sou o Consolador\n\nEu sou Jesus\nEu sou seu Pai\nEu sou o Consolador"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "046",
+    "titulo": "EU NÃO POSSO IMAGINAR",
+    "qtd_slides": 6,
+    "isTextual": true,
+    "slidesText": [
+      "#EU NÃO POSSO IMAGINAR#\n\nIgual ao brilho das estrelas\nComo um rio que corre para o mar\nDesde agora e para sempre\nQuero o teu amor pra mim.",
+      "És aquilo que importa \nA verdade que eu posso ver\nQuando sonho está perdido\nTu estas bem junto a mim.",
+      "Minha benção\nVem de ti. Por isso vou leva-la\nComigo.",
+      "Eu não posso imaginar\nUma vida sem tua luz\nVida sem direção\nSem tua mão\nPra superar a provação\nEu não posso imaginar\nIsso é impossível, Oh! Senhor\nPois só em Ti tudo é real\nE pra recomeçar\nNão posso imaginar-me sozinho.",
+      "Me ergueste em minhas quedas\nTeu amor deu forças pra seguir\nE ao chamar por Teu auxílio\nTu estavas a me ouvir.",
+      "Minha benção\nVem de ti. Por isso vou leva-la\nComigo."
     ],
     "pasta": "adicional",
     "formato": "txt"
