@@ -215,12 +215,13 @@ const bancoAdd = [
   {
     "id": "016",
     "titulo": "QUERO SER FIEL",
-    "qtd_slides": 3,
+    "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
       "#QUERO SER FIEL#\n\nQuero ser fiel a ti, Jesus.\nFazer sempre a tua vontade.\nGuardar a tua palavra,\nQue é luz e vida para o meu caminho.",
       "(CORO) (BIS)\nSer fiel, ser fiel, ser fiel até o fim.\nSer fiel, ser fiel até meu Jesus voltar!",
-      "Quero andar na tua luz, Senhor,\nSó assim estou seguro;\nQuero proclamar em alta voz:\n“Jesus ressuscitou ao terceiro dia,\nEstá vivo e reina em meu viver”.\n\n(CORO)\nSer fiel, ser fiel, ser fiel até o fim.\nSer fiel, ser fiel até meu Jesus voltar!\n(FINAL) Jesus está vivo, reina em meu viver,\nE em breve voltará"
+      "Quero andar na tua luz, Senhor,\nSó assim estou seguro;\nQuero proclamar em alta voz:\n“Jesus ressuscitou ao terceiro dia,\nEstá vivo e reina em meu viver”.",
+      "(CORO)\nSer fiel, ser fiel, ser fiel até o fim.\nSer fiel, ser fiel até meu Jesus voltar!\n(FINAL) Jesus está vivo, reina em meu viver,\nE em breve voltará"
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -242,13 +243,14 @@ const bancoAdd = [
   {
     "id": "018",
     "titulo": "TODO-PODEROSO ÉS",
-    "qtd_slides": 4,
+    "qtd_slides": 5,
     "isTextual": true,
     "slidesText": [
       "#TODO-PODEROSO ÉS#\n\nTodo-poderoso és, (3X)\nSenhor, meu Deus.\nTodo-poderoso és, (sim)\nTodo-poderoso és, (sim)\nTodo-poderoso és,\nSenhor, meu Deus.",
       "Hananias, Misael e Azarias,\nDa fornalha os livrou;\nElias quando foi orar,\nFogo do céu desceu\nE ele provou por quê.",
       "Todo-poderoso és, (3X)\nSenhor, meu Deus.\nTodo-poderoso és, (sim)\nTodo-poderoso és, (sim)\nTodo-poderoso és,\nSenhor, meu Deus.",
-      "O paralítico se levantou,\nA filha de Jairo ressuscitou,\nOs milagres aconteceram por quê\n\nTodo-poderoso és, (3X)\nSenhor, meu Deus.\nTodo-poderoso és, (sim)\nTodo-poderoso és, (sim)\nTodo-poderoso és,\nSenhor, meu Deus."
+      "O paralítico se levantou,\nA filha de Jairo ressuscitou,\nOs milagres aconteceram por quê",
+      "Todo-poderoso és, (3X)\nSenhor, meu Deus.\nTodo-poderoso és, (sim)\nTodo-poderoso és, (sim)\nTodo-poderoso és,\nSenhor, meu Deus."
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -343,7 +345,7 @@ const bancoAdd = [
     "pasta": "adicional",
     "formato": "txt"
   },
-    {
+  {
     "id": "025",
     "titulo": "EU ENCONTREI UM DEUS PODEROSO",
     "qtd_slides": 5,
@@ -376,13 +378,16 @@ const bancoAdd = [
   {
     "id": "027",
     "titulo": "DEUS EXCELSO",
-    "qtd_slides": 4,
+    "qtd_slides": 7,
     "isTextual": true,
     "slidesText": [
       "#DEUS EXCELSO#\n\nO meu Deus é dono de todo poder\nAbriu o mar e fez o povo passar\nE no deserto fez cair o maná\nO meu Deus fez o cego voltar a ver\nO paralítico se levantar\nE é o Deus que agora quer operar.",
-      "És o Deus excelso o Deus criador\nSanto, Santo Oleiro Deus de paz e perdão\nEle é o Alfa e o Ômega, Princípio e o Fim\nEsse é o meu Deus que fez a terra existir.\nDeus que me amou primeiro antes de eu nascer\nQue te ama também e quer falar com você\nEle é o grande EU SOU o Deus El Shaddai\nMaravilhoso Deus Excelso é o Senhor.",
-      "O meu Deus cuida da minha família\nAbre porta onde não há saída\nMe ensina a perseverar.\nO meu Deus nunca desampara os seus servos\nNa fornalha Ele está presente\nNa batalha Ele dá vitória\nO meu Deus cumpre as suas promessas\nPorque é Fiel, sim é Fiel.",
-      "(BIS)\nÉs o Deus excelso o Deus criador\nSanto, Santo Oleiro Deus de paz e perdão\nEle é o Alfa e o Ômega, Princípio e o Fim\nEsse é o meu Deus que fez a terra existir.\nDeus que me amou primeiro antes de eu nascer\nQue te ama também e quer falar com você\nEle é o grande EU SOU o Deus El Shaddai\nMaravilhoso Deus Excelso é o Senhor.\n(FINAL)\nA DEUS SEJA O LOUVOR"
+      "És o Deus excelso o Deus criador\nSanto, Santo Oleiro Deus de paz e perdão\nEle é o Alfa e o Ômega, Princípio e o Fim\nEsse é o meu Deus que fez a terra existir.",
+      "Deus que me amou primeiro antes de eu nascer\nQue te ama também e quer falar com você\nEle é o grande EU SOU o Deus El Shaddai\nMaravilhoso Deus Excelso é o Senhor.",
+      "O meu Deus cuida da minha família\nAbre porta onde não há saída\nMe ensina a perseverar.\nO meu Deus nunca desampara os seus servos",
+      "Na fornalha Ele está presente\nNa batalha Ele dá vitória\nO meu Deus cumpre as suas promessas\nPorque é Fiel, sim é Fiel.",
+      "(BIS)\nÉs o Deus excelso o Deus criador\nSanto, Santo Oleiro Deus de paz e perdão\nEle é o Alfa e o Ômega, Princípio e o Fim\nEsse é o meu Deus que fez a terra existir.",
+      "Deus que me amou primeiro antes de eu nascer\nQue te ama também e quer falar com você\nEle é o grande EU SOU o Deus El Shaddai\nMaravilhoso Deus Excelso é o Senhor.\n(FINAL)\nA DEUS SEJA O LOUVOR"
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -462,10 +467,11 @@ const bancoAdd = [
   {
     "id": "033",
     "titulo": "O ESPÍRITO DO SENHOR VEM SOBRE MIM (ISAÍAS 11:2)",
-    "qtd_slides": 3,
+    "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
-      "#O ESPÍRITO DO SENHOR VEM SOBRE MIM (ISAÍAS 11:2)#\n\nO Espírito do Senhor vem sobre mim,\nO Espírito do Senhor vem sobre mim,\nO Espírito de Sabedoria\nE de Inteligência,\nO Espírito de Conselho\nE de Fortaleza,\nO Espírito de Conhecimento\nE de Temor do Senhor,\nO Espírito do Senhor vem sobre mim.",
+      "#O ESPÍRITO DO SENHOR VEM SOBRE MIM (ISAÍAS 11:2)#\n\nO Espírito do Senhor vem sobre mim,\nO Espírito do Senhor vem sobre mim,\nO Espírito de Sabedoria\nE de Inteligência,",
+      "O Espírito de Conselho\nE de Fortaleza,\nO Espírito de Conhecimento\nE de Temor do Senhor,\nO Espírito do Senhor vem sobre mim.",
       "Nada temerei, pronto estarei,\nPois o Espírito do Senhor vem sobre mim.\nMaranata, Jesus vem!\nOra vem, Senhor Jesus!",
       "Com o Espírito do Senhor eu subirei (eu subirei)\nCom o Espírito do Senhor eu subirei (eu subirei)\nCom o Espírito do Senhor eu subirei."
     ],
@@ -637,14 +643,16 @@ const bancoAdd = [
   {
     "id": "045",
     "titulo": "AO DOBRAR OS JOELHOS",
-    "qtd_slides": 7,
+    "qtd_slides": 9,
     "isTextual": true,
     "slidesText": [
       "#AO DOBRAR OS JOELHOS#\n\nAo dobrar os seus joelhos\nPosso ouvir sua oração\nSe sentindo tão pequeno\nDiante da provação",
-      "Se a porta não abriu\n(Se a porta não abriu)\nSe a cura não chegou\n(A cura não chegou)\nSe a fome não cessou\nSeja forte, suporte a dor\nHoje a bênção chegou",
+      "Se a porta não abriu\n(Se a porta não abriu)\nSe a cura não chegou\n(A cura não chegou)",
+      "Se a fome não cessou\nSeja forte, suporte a dor\nHoje a bênção chegou",
       "(CORO)\nHoje é o seu dia, toma posse da sua bênção\nReceba o seu milagre, receba o meu amor\nSinta o calor aquecendo sua alma\nComo um gesto de amor",
       "Ao dobrar os seus joelhos\nPosso ouvir sua oração\nSe sentindo tão pequeno\nDiante da provação",
-      "Se a porta não abriu\n(Se a porta não abriu)\nSe a cura não chegou\n(A cura não chegou)\nSe a fome não cessou\nSeja forte, suporte a dor\nHoje a bênção chegou",
+      "Se a porta não abriu\n(Se a porta não abriu)\nSe a cura não chegou\n(A cura não chegou)",
+      "Se a fome não cessou\nSeja forte, suporte a dor\nHoje a bênção chegou",
       "(CORO) (2X)\nHoje é o seu dia, toma posse da sua bênção\nReceba o seu milagre, receba o meu amor\nSinta o calor aquecendo sua alma\nComo um gesto de amor",
       "(FINAL)\nEu sou Jesus\nEu sou seu Pai\nEu sou o Consolador\n\nEu sou Jesus\nEu sou seu Pai\nEu sou o Consolador"
     ],
