@@ -35,7 +35,7 @@ function aplicarFontesStage(stage) {
     var c = stage.querySelector('.preview-bible'), te = c ? c.querySelector('.verse-text-projector') : null;
     if (c && te) adjustFontSize(c, te, getBaseFontSize(c));
     var w = stage.querySelector('.preview-textual'), ct = w ? w.querySelector('.textual-content') : null;
-    if (w && ct) adjustFontSize(w, ct, w.clientHeight * 0.044);
+    if (w && ct) adjustFontSize(w, ct, w.clientHeight * 0.06);
     var dt = stage.querySelector('.default-msg-text');
     if (dt) dt.style.fontSize = (STAGE_H * 0.08) + 'px';
 }
@@ -113,7 +113,7 @@ async function updateLocalPreview() {
     if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.isTextual && !AppState.isBlank && !AppState.isFrozen) {
         const wrapper = pc.querySelector('.preview-textual'), content = pc.querySelector('.textual-content'), title = pc.querySelector('.textual-title');
         if (title) title.style.fontSize = (pc.clientHeight * 0.068) + 'px';
-        if (wrapper && content) adjustFontSize(wrapper, content, wrapper.clientHeight * 0.044);
+        if (wrapper && content) adjustFontSize(wrapper, content, wrapper.clientHeight * 0.06);
     }
     const dt = pc.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (pc.clientHeight * 0.08) + 'px';
     if (typeof updateMediaControlsUI === 'function') updateMediaControlsUI();
