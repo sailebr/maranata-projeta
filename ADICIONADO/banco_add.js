@@ -431,8 +431,8 @@ const bancoAdd = [
     "slidesText": [
       "#O CLAMOR PELO SANGUE DE JESUS#\n\nÓ meu Senhor, meu Deus prostrado\nEstou em tua presença,\nClamando o poder do sangue de Jesus\nSobre mim.",
       "Suplico ó Deus de todo o coração\nO sangue que Jesus na cruz verteu\nPara salvar e libertar aquele que clama.",
-      "(VARÕES) CLAMO\nCLAMO AGORA POR ESSE SANGUE\nVem limpar as minhas\nVestes vem libertar.",
-      "(VARÕES) AGORA\nÓ MEU SENHOR EM\nCOMUNHÃO ESTOU\nPRONTO PARA TE\nEXALTAR E TE ADORAR SENHOR."
+      "CLAMO (VARÕES)\n\nCLAMO AGORA POR ESSE SANGUE\nVem limpar as minhas\nVestes vem libertar.",
+      "AGORA (VARÕES)\n\nÓ MEU SENHOR EM\nCOMUNHÃO ESTOU\nPRONTO PARA TE\nEXALTAR E TE ADORAR SENHOR."
     ],
     "pasta": "adicional",
     "formato": "txt"
