@@ -533,10 +533,10 @@ const bancoAdd = [
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
-      "#ELE É O SENHOR#\n\nEle é o meu Senhor,\nQue na cruz se entregou,\nQue verteu o seu sangue por mim, pecador;\nCom seu sangue fui comprado,\nCom seu sangue estou selado,\nNão pertenço a mim mesmo,\nMas pertenço ao Salvador,\nJesus, o grande Eu Sou!",
-      "(CORO)\nEle é o Senhor (ele é o Senhor),\nEle é o Senhor (e quem eu sou?);\nSou um servo dependente do Senhor.",
+      "#ELE É O SENHOR#\n\nEle é o Senhor,\nQue na cruz se entregou,\nQue verteu o seu sangue por mim, pecador;\nCom seu sangue fui comprado,\nCom seu sangue estou selado,\nNão pertenço a mim mesmo,\nMas pertenço ao Salvador,\nJesus, o grande Eu Sou!",
+      "(CORO)\nEle é o Senhor\n(ele é o Senhor)\n\nEle é o Senhor\n(e quem eu sou?)\n\nSou um servo dependente do Senhor.",
       "Nada fiz para merecer,\nA sua graça me alcançou,\nNão com prata e nem com ouro,\nMas com o sangue remidor;\nEle me comprou, Ele me lavou,\nJesus, o grande Eu Sou!",
-      "(CORO)\nEle é o Senhor (ele é o Senhor),\nEle é o Senhor (e quem eu sou?);\nSou um servo dependente do Senhor."
+      "(CORO)\nEle é o Senhor\n(ele é o Senhor)\n\nEle é o Senhor\n(e quem eu sou?)\n\nSou um servo dependente do Senhor."
     ],
     "pasta": "adicional",
     "formato": "txt"
