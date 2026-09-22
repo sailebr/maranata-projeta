@@ -189,10 +189,10 @@ const bancoAdd = [
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
-      "(BIS)\nQuem irá? Quem irá?\nLevar a preciosa semente?",
-      "Aquele que leva a preciosa semente\nAndando e chorando,\nVoltará, sim, com alegria\n\\\nTrazendo consigo os seus molhos (BIS)",
+      "#QUEM IRÁ?#\n\n(BIS)\nQuem irá? Quem irá?\nLevar a preciosa semente?",
+      "Aquele que leva a preciosa semente\nAndando e chorando,\nVoltará, sim, com alegria\n\nTrazendo consigo os seus molhos (BIS)",
       "(BIS)\nEu irei, sim, irei\nLevar a Palavra de Deus",
-      "Aquele que leva a preciosa semente\nAndando e chorando,\nVoltará, sim, com alegria\n\\\nTrazendo consigo os seus molhos (3X)"
+      "Aquele que leva a preciosa semente\nAndando e chorando,\nVoltará, sim, com alegria\n\nTrazendo consigo os seus molhos (3X)"
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -334,7 +334,7 @@ const bancoAdd = [
     "qtd_slides": 5,
     "isTextual": true,
     "slidesText": [
-      "(CORO) (2X)\nAndai na minha presença,\nAndai na minha presença\nE vos guiarei",
+      "#ANDAI NA MINHA PRESENÇA#\n\n(CORO) (2X)\nAndai na minha presença,\nAndai na minha presença\nE vos guiarei",
       "E vos levarei a um lugar\nCheio de gozo e de paz.\nFome e sede jamais tereis,\nPois comereis do Pão da Vida",
       "(CORO) (2X)\nAndai na minha presença,\nAndai na minha presença\nE vos guiarei",
       "E o meu Espírito vos conduzirá\nÀ pátria celestial.\nLutas e dores nunca mais tereis,\nPois vivereis com o vosso Rei.",
@@ -438,7 +438,7 @@ const bancoAdd = [
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
-      "(CANTAR 2X)\nA DEUS LOUVAI COM GRATIDÃO!\nLOUVAI POR SUA SALVAÇÃO!\nLOUVAI PORQUE ELE NOS DEU O SEU FILHO JESUS!",
+      "#A DEUS LOUVAI#\n\n(CANTAR 2X)\nA DEUS LOUVAI COM GRATIDÃO!\nLOUVAI POR SUA SALVAÇÃO!\nLOUVAI PORQUE ELE NOS DEU O SEU FILHO JESUS!",
       "(CANTAR 2X)\nE DIGA AO FRACO: \"FORTE SOU!\"\nDIGA AO POBRE: \"RICO ESTOU!\"\nPOR TUDO O QUE, POR MIM JESUS FEZ NA CRUZ.",
       "(CANTAR 2X)\nA DEUS LOUVAI COM GRATIDÃO!\nLOUVAI POR SUA SALVAÇÃO!\nLOUVAI PORQUE ELE NOS DEU O SEU FILHO JESUS!",
       "(CANTAR 2X)\nE DIGA AO FRACO: \"FORTE SOU!\"\nDIGA AO POBRE: \"RICO ESTOU!\"\nPOR TUDO O QUE, POR MIM JESUS FEZ NA CRUZ.\n(FINAL)\nLOUVAI!"
@@ -490,7 +490,7 @@ const bancoAdd = [
     "qtd_slides": 3,
     "isTextual": true,
     "slidesText": [
-      "(BIS)\nMuito em breve o Rei vem,\n(Sim, Jesus vem!)\nMuito em breve o Rei vem,\n(Sim, Jesus vem!)\nMuito em breve o Rei vem,\n(Sim, Jesus vem!)\nMeu Senhor Jesus vem.",
+      "#MUITO EM BREVE O REI VEM!#\n\n(BIS)\nMuito em breve o Rei vem,\n(Sim, Jesus vem!)\nMuito em breve o Rei vem,\n(Sim, Jesus vem!)\nMuito em breve o Rei vem,\n(Sim, Jesus vem!)\nMeu Senhor Jesus vem.",
       "Vem depressa, pois ele te chama\nTe convida a participar da festa,\nTudo já está preparado,\nMeu Senhor Jesus vem.",
       "Vem buscar um povo preparado,\nO Espírito nos tem revelado,\nVigiai, o Rei vem, ele vem."
     ],
@@ -651,21 +651,20 @@ const bancoAdd = [
     "pasta": "adicional",
     "formato": "txt"
   },
-   {
+  {
     "id": "046",
     "titulo": "EU NÃO POSSO IMAGINAR",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
       "#EU NÃO POSSO IMAGINAR#\n\n(CANTAR 2X)\nEu não posso imaginar\nQue sofrer numa cruz por me amar\nE sem nada questionar",
-      "Oh meu Jesus, sofreste tanto\nPor me amar\nPara uma vida eterna eu herdar\n/\nOh meu Jesus, sofreste tanto\nPor amor\nE hoje dependente de ti sou",
+      "Oh meu Jesus, sofreste tanto\nPor me amar\nPara uma vida eterna eu herdar\n\nOh meu Jesus, sofreste tanto\nPor amor\nE hoje dependente de ti sou",
       "Mas hoje estou liberto\nPelo seu imenso amor,\nQue uma vida eterna me proporcionou",
-      "Oh meu Jesus, sofreste tanto\nPor me amar\nPara uma vida eterna eu herdar\n/\nOh meu Jesus, sofreste tanto\nPor amor\nE hoje dependente de ti sou\n\n(FINAL)\nTe amo meu Senhor."
+      "Oh meu Jesus, sofreste tanto\nPor me amar\nPara uma vida eterna eu herdar\n\nOh meu Jesus, sofreste tanto\nPor amor\nE hoje dependente de ti sou\n\n(FINAL)\nTe amo meu Senhor."
     ],
     "pasta": "adicional",
     "formato": "txt"
   },
-  {
     "id": "047",
     "titulo": "DIRIGE MEUS PASSOS",
     "qtd_slides": 5,
