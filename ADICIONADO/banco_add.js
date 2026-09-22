@@ -665,6 +665,7 @@ const bancoAdd = [
     "pasta": "adicional",
     "formato": "txt"
   },
+  {
     "id": "047",
     "titulo": "DIRIGE MEUS PASSOS",
     "qtd_slides": 5,
