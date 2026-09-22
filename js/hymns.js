@@ -68,7 +68,7 @@ function ajustarFontesThumbs(g) {
         let wrapper = thumb.querySelector('.preview-textual');
         let content = thumb.querySelector('.textual-content');
         if(wrapper && content && typeof adjustFontSize === 'function') {
-            adjustFontSize(wrapper, content, wrapper.clientHeight * 0.044);
+            adjustFontSize(wrapper, content, wrapper.clientHeight * 0.06);
         }
     });
 }
