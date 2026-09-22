@@ -136,7 +136,7 @@ const bancoAdd = [
       "Eu irei, contemplar os céus abertos\nOuvirei, Jesus chamar pelo meu nome\nEu terei, o meu corpo transformado\nPara encontrar o salvador",
       "Eu irei, andar nas ruas de ouro\nEu irei, cantar no lindo coral\nEu irei, ver a árvore da vida\nEstarei em meu novo lar (estarei em Jerusalém)",
       "Quero estar contigo meu senhor (vem, meu senhor)\nVem me buscar!\nTira toda dor e o meu sofrer\nTransforma o meu choro, em alegria",
-      "Eu irei, contemplar os céus abertos\nOuvirei, Jesus chamar pelo meu nome\nEu terei, o meu corpo transformado\nPara encontrar o salvador",
+      "Eu irei, contemplar os céus abertos\nOuvirei, Jesus chamar pelo meu nome\nEu terei, o meu corpo transformado\nApresentar o salvador",
       "Eu irei, andar nas ruas de ouro\nEu irei, cantar no lindo coral\nEu irei, ver a árvore da vida\nEstarei em meu novo lar (estarei em Jerusalém)",
       "Eu irei, contemplar os céus abertos\nOuvirei, Jesus chamar pelo meu nome\nEu terei, o meu corpo transformado\nPara encontrar o salvador\n\nEu irei, andar nas ruas de ouro\nEu irei, cantar no lindo coral\nEu irei, ver a árvore da vida\nEstarei em meu novo lar (estarei em Jerusalém)"
     ],
