@@ -33,11 +33,12 @@ const bancoAdd = [
   {
     "id": "003",
     "titulo": "MARANATA É O GRITO",
-    "qtd_slides": 6,
+    "qtd_slides": 7,
     "isTextual": true,
     "slidesText": [
       "#MARANATA É O GRITO#\n\nMaranata é o Grito: o Noivo vem!\nMaranata é renúncia, para a obra trabalharei.\nEntregarei tudo ao Senhor",
-      "(VARÕES) E quando saíres\n(SERVAS) Jesus lhe convida\n(VARÕES) para os becos e valados\n(SERVAS) Jesus lhe convida\n(VARÕES) Dai um grito\n(SERVAS) Jesus lhe convida\n(VARÕES) Aos que encontrarem\n(TODOS) Diz o Senhor:",
+      "(VARÕES) E quando saíres\n(SERVAS) Jesus lhe convida\n(VARÕES) para os becos e valados\n(SERVAS) Jesus lhe convida",
+      "(VARÕES) Dai um grito\n(SERVAS) Jesus lhe convida\n(VARÕES) Aos que encontrarem\n(TODOS) Diz o Senhor:",
       "(CORO)\nO Noivo Vem, e lhe convida\nPara a ceia na eternidade\nO Noivo Vem, e lhe convida\nPara a ceia na eternidade",
       "(VARÕES) Eu sou Jesus, às ordens do Pai\n(VARÕES) Vou lhe buscar para comigo morar\n(VARÕES) Lá no calvário por ti me entreguei\n(VARÕES) E do pecado lhe resgatei\n(TODOS) Expresse assim:",
       "(CORO)\nO Noivo Vem, e lhe convida\nPara a ceia na eternidade\nO Noivo Vem, e lhe convida\nPara a ceia na eternidade",
