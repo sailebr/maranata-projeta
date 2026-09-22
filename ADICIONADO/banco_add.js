@@ -651,18 +651,16 @@ const bancoAdd = [
     "pasta": "adicional",
     "formato": "txt"
   },
-  {
+   {
     "id": "046",
     "titulo": "EU NÃO POSSO IMAGINAR",
-    "qtd_slides": 6,
+    "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
-      "#EU NÃO POSSO IMAGINAR#\n\nIgual ao brilho das estrelas\nComo um rio que corre para o mar\nDesde agora e para sempre\nQuero o teu amor pra mim.",
-      "És aquilo que importa\nA verdade que eu posso ver\nQuando sonho está perdido\nTu estas bem junto a mim.",
-      "Minha benção\nVem de ti. Por isso vou leva-la\nComigo.",
-      "Eu não posso imaginar\nUma vida sem tua luz\nVida sem direção\nSem tua mão\nPra superar a provação\nEu não posso imaginar\nIsso é impossível, Oh! Senhor\nPois só em Ti tudo é real\nE pra recomeçar\nNão posso imaginar-me sozinho.",
-      "Me ergueste em minhas quedas\nTeu amor deu forças pra seguir\nE ao chamar por Teu auxílio\nTu estavas a me ouvir.",
-      "Minha benção\nVem de ti. Por isso vou leva-la\nComigo."
+      "#EU NÃO POSSO IMAGINAR#\n\n(CANTAR 2X)\nEu não posso imaginar\nQue sofrer numa cruz por me amar\nE sem nada questionar",
+      "Oh meu Jesus, sofreste tanto\nPor me amar\nPara uma vida eterna eu herdar\n/\nOh meu Jesus, sofreste tanto\nPor amor\nE hoje dependente de ti sou",
+      "Mas hoje estou liberto\nPelo seu imenso amor,\nQue uma vida eterna me proporcionou",
+      "Oh meu Jesus, sofreste tanto\nPor me amar\nPara uma vida eterna eu herdar\n/\nOh meu Jesus, sofreste tanto\nPor amor\nE hoje dependente de ti sou\n\n(FINAL)\nTe amo meu Senhor."
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -675,7 +673,7 @@ const bancoAdd = [
     "slidesText": [
       "#DIRIGE MEUS PASSOS#\n\nDirige meus passos,\nEnche o meu coração.\nDomina a minha mente,\nSê tu a minha porção.",
       "Governa a minha alma,\nTransforma todo o meu ser.\nDá-me tua paz e calma,\nTransborda-me com o teu poder.",
-      "(CORO) (2X)\nEnche-me, Espírito Santo, Consolador.\nEnche-me, Espírito Santo, com o teu amor.",
+      "(CORO)\nEnche-me, Espírito Santo, Consolador.\nEnche-me, Espírito Santo, com o teu amor.",
       "Em caminhos de fé\nSempre tenho andado.\nNão vacilaram os meus pés,\nPorque tu me tens sustentado.",
       "(CORO) (2X)\nEnche-me, Espírito Santo, Consolador.\nEnche-me, Espírito Santo, com o teu amor."
     ],
