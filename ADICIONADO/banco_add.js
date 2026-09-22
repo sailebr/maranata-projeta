@@ -136,9 +136,9 @@ const bancoAdd = [
       "Eu irei, contemplar os céus abertos\nOuvirei, Jesus chamar pelo meu nome\nEu terei, o meu corpo transformado\nPara encontrar o salvador",
       "Eu irei, andar nas ruas de ouro\nEu irei, cantar no lindo coral\nEu irei, ver a árvore da vida\nEstarei em meu novo lar (estarei em Jerusalém)",
       "Quero estar contigo meu senhor (vem, meu senhor)\nVem me buscar!\nTira toda dor e o meu sofrer\nTransforma o meu choro, em alegria",
-      "Eu irei, contemplar os céus abertos\nOuvirei, Jesus chamar pelo meu nome\nEu terei, o meu corpo transformado\nApresentar o salvador",
+      "Eu irei, contemplar os céus abertos\nOuvirei, Jesus chamar pelo meu nome\nEu terei, o meu corpo transformado\nPara encontrar o salvador",
       "Eu irei, andar nas ruas de ouro\nEu irei, cantar no lindo coral\nEu irei, ver a árvore da vida\nEstarei em meu novo lar (estarei em Jerusalém)",
-      "Eu irei, contemplar os céus abertos\nOuvirei, Jesus chamar pelo meu nome\nEu terei, o meu corpo transformado\nPara encontrar o salvador\n\nEu irei, andar nas ruas de ouro\nEu irei, cantar no lindo coral\nEu irei, ver a árvore da vida\nEstarei em meu novo lar (estarei em Jerusalém)"
+      "(CANTAR 2X)\nEu irei, contemplar os céus abertos\nOuvirei, Jesus chamar pelo meu nome\nEu terei, o meu corpo transformado\nPara encontrar o salvador\n\nEu irei, andar nas ruas de ouro\nEu irei, cantar no lindo coral\nEu irei, ver a árvore da vida\nEstarei em meu novo lar (estarei em Jerusalém)"
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -149,7 +149,7 @@ const bancoAdd = [
     "qtd_slides": 5,
     "isTextual": true,
     "slidesText": [
-      "#PAI, TUA BELEZA ME ADMIRA#\n\nPai, tua beleza me admira,\nNo universo que criaste\nEu posso ver como tu és (como tu és);\nPai, até nas mais pequenas coisas\nExiste tanta harmonia,\nPerfeita é a obra das tuas mãos.",
+      "#PAI, TUA BELEZA ME ADMIRA#\n\nPai, tua beleza me admira,\nNo universo que criaste\nEu posso ver como tu és (como tu és)\nPai, até nas mais pequenas coisas\nExiste tanta harmonia,\nPerfeita é a obra das tuas mãos.",
       "(CORO)\nCom teu poder fundaste a terra,\nLevantaste montes, separaste mares;\nNo céu puseste o sol e a lua,\nSomente ao teu mandar a vida se formou.",
       "E do barro tu fizeste o homem\nÀ tua imagem e semelhança\nPara estar perante ti e te louvar;\nPai, ouve esta minha adoração,\nÉ a mais sincera expressão\nDo amor que há dentro de mim.",
       "(CORO)\nCom teu poder fundaste a terra,\nLevantaste montes, separaste mares;\nNo céu puseste o sol e a lua,\nSomente ao teu mandar a vida se formou.",
@@ -467,7 +467,7 @@ const bancoAdd = [
     "slidesText": [
       "#O ESPÍRITO DO SENHOR VEM SOBRE MIM (ISAÍAS 11:2)#\n\nO Espírito do Senhor vem sobre mim,\nO Espírito do Senhor vem sobre mim,\nO Espírito de Sabedoria\nE de Inteligência,\nO Espírito de Conselho\nE de Fortaleza,\nO Espírito de Conhecimento\nE de Temor do Senhor,\nO Espírito do Senhor vem sobre mim.",
       "Nada temerei, pronto estarei,\nPois o Espírito do Senhor vem sobre mim.\nMaranata, Jesus vem!\nOra vem, Senhor Jesus!",
-      "Com o Espírito do Senhor eu subirei (eu subirei),\nCom o Espírito do Senhor eu subirei (eu subirei),\nCom o Espírito do Senhor eu subirei."
+      "Com o Espírito do Senhor eu subirei (eu subirei)\nCom o Espírito do Senhor eu subirei (eu subirei)\nCom o Espírito do Senhor eu subirei."
     ],
     "pasta": "adicional",
     "formato": "txt"
