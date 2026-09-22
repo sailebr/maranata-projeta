@@ -675,7 +675,7 @@ const bancoAdd = [
     "slidesText": [
       "#DIRIGE MEUS PASSOS#\n\nDirige meus passos,\nEnche o meu coração.\nDomina a minha mente,\nSê tu a minha porção.",
       "Governa a minha alma,\nTransforma todo o meu ser.\nDá-me tua paz e calma,\nTransborda-me com o teu poder.",
-      "(CORO)\nEnche-me, Espírito Santo, Consolador.\nEnche-me, Espírito Santo, com o teu amor.",
+      "(CORO) (2X)\nEnche-me, Espírito Santo, Consolador.\nEnche-me, Espírito Santo, com o teu amor.",
       "Em caminhos de fé\nSempre tenho andado.\nNão vacilaram os meus pés,\nPorque tu me tens sustentado.",
       "(CORO) (2X)\nEnche-me, Espírito Santo, Consolador.\nEnche-me, Espírito Santo, com o teu amor."
     ],
