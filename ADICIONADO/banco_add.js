@@ -778,5 +778,21 @@ const bancoAdd = [
     ],
     "pasta": "adicional",
     "formato": "txt"
+  },
+  {
+    "id": "054",
+    "titulo": "ESTA É A MENSAGEM ETERNA DE DEUS (TEMPO DE RECONSTRUÇÃO)",
+    "qtd_slides": 6,
+    "isTextual": true,
+    "slidesText": [
+      "#ESTA É A MENSAGEM ETERNA DE DEUS (TEMPO DE RECONSTRUÇÃO)#\n\nEsta é a mensagem eterna de Deus:\nQue Jesus Cristo por mim já morreu,\nMas Ele vivo hoje está\nE breve dos céus virá buscar,\nE breve dos céus virá me buscar.",
+      "(CORO)\nMaranata é o grito da igreja,\nQue vitoriosa nos céus entrará\nPara herdar tudo o que Deus nos deu;\nO vencedor, de Deus, tudo herdará,\nO vencedor, de Deus, tudo herdará.\n(INSTRUMENTOS)",
+      "Hoje é tempo de reconstrução,\nDe vigilância e de oração,\nÉ tempo de oportunidade,\nDe nova vida e felicidade,\nDe nova vida e felicidade.",
+      "(CORO)\nMaranata é o grito da igreja,\nQue vitoriosa nos céus entrará\nPara herdar tudo o que Deus nos deu;\nO vencedor, de Deus, tudo herdará,\nO vencedor, de Deus, tudo herdará.",
+      "(CORO)\nMaranata é o grito da igreja,\nQue vitoriosa nos céus entrará\nPara herdar tudo o que Deus nos deu;\nO vencedor, de Deus, tudo herdará,\nO vencedor, de Deus, tudo herdará.",
+      "(FINAL)\nO vencedor, de Deus, tudo herdará."
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
   }
 ];
