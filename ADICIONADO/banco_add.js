@@ -801,7 +801,7 @@ const bancoAdd = [
     "slidesText": [
       "#QUANDO OUVI JESUS ME CHAMAR#\n\nQuando ouvi Jesus me chamar\nPensei que era irreal\nSua voz doce meiga dizer\nVinde pequeninos do Pai",
       "Então pude crer que Jesus\nQuer usar-me também\nAinda pequenino sou\nMas posso levar de Deus a mensagem de amor",
-      "(CORO)\nQuem quer subir para o céu\nPequeno se faça também\nEntrega tua vida a Jesus\nO Pai Celeste\nQue deseja a ti todo bem\n(INSTRUMENTOS)",
+      "(CORO)\nQuem quer subir para o céu\nPequeno se faça também\nEntrega tua vida a Jesus\nO Pai Celeste\nQue deseja a ti todo bem",
       "Se queres ter de Cristo o perdão\nAbre hoje o teu coração\nDeixe Cristo entrar e reinar\nE a paz em tua vida nunca irá faltar",
       "(CORO)\nQuem quer subir para o céu\nPequeno se faça também\nEntrega tua vida a Jesus\nO Pai Celeste\nQue deseja a ti todo bem",
       "(FINAL)\nO Pai Celeste\nQue deseja a ti todo bem"
