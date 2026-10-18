@@ -808,5 +808,18 @@ const bancoAdd = [
     ],
     "pasta": "adicional",
     "formato": "txt"
-  }  
+  },
+  {
+    "id": "056",
+    "titulo": "FUI LAVADO NO SANGUE DO CORDEIRO",
+    "qtd_slides": 3,
+    "isTextual": true,
+    "slidesText": [
+      "#FUI LAVADO NO SANGUE DO CORDEIRO#\n\n(CORO)\nFui lavado no sangue do Cordeiro,\nAleluia, glória e aleluia!\nFui lavado no sangue do Cordeiro,\nAleluia, glória e aleluia!",
+      "Agora estou aqui\nE vou louvar meu Salvador,\nAleluia, glória, aleluia.",
+      "(FINAL)\nA Jesus, honra e louvor, aleluia ao meu Salvador!"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  }
 ];
