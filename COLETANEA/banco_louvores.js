@@ -2015,7 +2015,7 @@ const bancoLouvores = [
     "title": "202 - HÁ UMA FONTE ABERTA NO CALVÁRIO",
     "library": "coletanea",
     "folder": "202 - HÁ UMA FONTE ABERTA NO CALVÁRIO",
-    "qtd_slides": 4,
+    "qtd_slides": 5,
     "format": "jpg",
     "texto": ""
   },
