@@ -8,7 +8,6 @@ window.AppState = {
     dimActive: false, dimOpacity: 0.3, lastSentHtml: "", lastConsoleHtml: "", lastSentMedia: null,
     currentHymnsRenderQueue: [], hymnsRenderIndex: 0, lastPreviewedHymnDbKey: null,
     selectedQueueItem: null, selectedSetlistIndices: [], countdownTarget: null,
-    // NOVO: imagem de transição (projetada ao terminar o louvor em vez da tela preta)
     transitionImageId: (() => { try { return localStorage.getItem('maranata_transition_image') || null; } catch(e) { return null; } })()
 };
 var AppState = window.AppState;
@@ -133,16 +132,8 @@ window.addEventListener('beforeunload', (e) => {
     if (AppState.persistentAlertText || (AppState.projectorWindow && !AppState.projectorWindow.closed) || (AppState.currentProjectedType === 'gallery' && AppState.activeMediaURL)) { e.preventDefault(); e.returnValue = 'Você tem uma projeção ativa. Deseja sair?'; }
 });
 
-// =============================================================================
-// NOVO: Sistema de Imagem de Transição
-// Permite que o operador escolha uma imagem da galeria para ser projetada
-// automaticamente ao terminar o último slide de um louvor (em vez da tela preta).
-// =============================================================================
-
-// Define/remove a imagem de transição (toggle). Chamado pelo botão 🚩 na galeria.
 window.setTransitionImage = function (id) {
     if (AppState.transitionImageId === id) {
-        // Clicou na mesma imagem: remove a transição (volta ao padrão = tela preta)
         AppState.transitionImageId = null;
         try { localStorage.removeItem('maranata_transition_image'); } catch (e) {}
         showToast("Transição removida — volta ao padrão (tela preta)");
@@ -154,72 +145,19 @@ window.setTransitionImage = function (id) {
         showToast("Imagem de transição definida: " + nm);
     }
     if (AppState.isGalleryMode && typeof renderGalleryGrid === 'function') renderGalleryGrid();
-    if (typeof updateTransitionBadge === 'function') updateTransitionBadge();
+    if (typeof updateGalleryTitle === 'function') updateGalleryTitle();
 };
 
-// Cria uma BARRA de status própria ACIMA da grade da galeria (não grudada no título).
-// A barra só existe/fica visível quando a galeria está aberta.
-window.ensureTransitionBadge = function () {
-    // Se a galeria não está aberta, remove a barra se existir e sai.
-    if (!AppState.isGalleryMode) {
-        let bar = document.getElementById('transition-status-bar');
-        if (bar) bar.remove();
-        return;
-    }
-    let grid = document.getElementById('slides-grid');
-    if (!grid) return;
-    // Procura o container pai da grade (geralmente é o painel direito)
-    let container = grid.parentElement;
-    if (!container) return;
-    // Cria a barra uma única vez, inserida ANTES da grade (acima dela)
-    let bar = document.getElementById('transition-status-bar');
-    if (!bar) {
-        bar = document.createElement('div');
-        bar.id = 'transition-status-bar';
-        bar.className = 'flex items-center justify-between gap-2 bg-slate-900/80 border border-slate-700 rounded-lg px-2 py-1 mb-1.5 text-[10px]';
-        container.insertBefore(bar, grid);
-    }
-    // Dentro da barra: badge (esquerda) + dica (direita)
-    let badge = bar.querySelector('#transition-status-badge');
-    if (!badge) {
-        badge = document.createElement('div');
-        badge.id = 'transition-status-badge';
-        badge.className = 'flex items-center gap-1 font-bold';
-        bar.appendChild(badge);
-    }
-    let hint = bar.querySelector('#transition-status-hint');
-    if (!hint) {
-        hint = document.createElement('div');
-        hint.id = 'transition-status-hint';
-        hint.className = 'text-slate-500 text-[9px] font-semibold';
-        hint.innerText = 'Botão 🚩 na imagem = definir transição';
-        bar.appendChild(hint);
-    }
-    if (typeof updateTransitionBadge === 'function') updateTransitionBadge();
-};
-
-// Atualiza o conteúdo visual do badge de status (dentro da barra).
-window.updateTransitionBadge = function () {
-    let badge = document.getElementById('transition-status-badge');
-    if (!badge) return;
+window.updateGalleryTitle = function () {
+    let t = document.getElementById('right-panel-title');
+    if (!t) return;
+    if (!AppState.isGalleryMode) return;
+    let base = '<i class="fa-regular fa-images mr-1 text-indigo-400"></i> Galeria';
     if (AppState.transitionImageId) {
         let img = AppState.galleryImages.find(i => i.id === AppState.transitionImageId);
-        let nm = img ? (img.name || 'imagem') : 'imagem (removida)';
-        let safe = escapeHtml(nm).substring(0, 22);
-        badge.className = 'flex items-center gap-1 bg-amber-900/60 border border-amber-500 px-2 py-0.5 rounded-full text-amber-200 font-bold text-[10px]';
-        badge.innerHTML = '<i class="fa-solid fa-flag text-amber-400"></i> Transição: ' + safe;
-        badge.title = 'Clique para remover a imagem de transição';
-        badge.style.cursor = 'pointer';
-        badge.onclick = function () {
-            if (confirm('Remover a imagem de transição? Voltará ao padrão (tela preta).')) {
-                setTransitionImage(AppState.transitionImageId);
-            }
-        };
-    } else {
-        badge.className = 'flex items-center gap-1 bg-slate-800 border border-slate-700 px-2 py-0.5 rounded-full text-slate-400 font-bold text-[10px]';
-        badge.innerHTML = '<i class="fa-solid fa-flag text-slate-600"></i> Transição: Tela preta (padrão)';
-        badge.title = 'Nenhuma imagem de transição selecionada';
-        badge.style.cursor = 'default';
-        badge.onclick = null;
+        let nm = img ? (img.name || 'imagem') : 'imagem';
+        nm = escapeHtml(nm).substring(0, 20);
+        base += ` <span class="text-amber-400 text-[9px] font-bold ml-1">🚩 ${nm}</span>`;
     }
+    t.innerHTML = base;
 };
