@@ -4,6 +4,8 @@ function toggleGalleryMode(){
     if(AppState.isGalleryMode){
         t.innerHTML='<i class="fa-regular fa-images mr-1 text-indigo-400"></i> Galeria';
         ba.classList.remove('hidden'); if(bo) bo.classList.remove('hidden'); renderGalleryGrid();
+        // NOVO: garante o badge de status da transição ao abrir a galeria
+        if (typeof ensureTransitionBadge === 'function') setTimeout(ensureTransitionBadge, 50);
     }else{
         t.innerHTML='<i class="fa-regular fa-clone mr-1 text-indigo-400"></i> Miniaturas do Slide';
         ba.classList.add('hidden'); if(bo) bo.classList.add('hidden'); renderSlidesGrid(AppState.currentHymn);
@@ -12,18 +14,25 @@ function toggleGalleryMode(){
 
 function renderGalleryGrid(){
     let g=document.getElementById('slides-grid'); g.innerHTML='';
-    if(!AppState.galleryImages.length){ g.innerHTML='<div class="text-center text-slate-600 text-[10px] py-4">Nenhuma imagem. Clique em ADD ou LINK</div>'; return; }
+    if(!AppState.galleryImages.length){ g.innerHTML='<div class="text-center text-slate-600 text-[10px] py-4">Nenhuma imagem. Clique em ADD ou LINK</div>'; if (typeof ensureTransitionBadge === 'function') ensureTransitionBadge(); return; }
     AppState.galleryImages.forEach((img,i)=>{
         let isProj=(AppState.currentProjectedType==='gallery'&&AppState.activeGalleryImageId===img.id), isSel=(AppState.selectedGalleryImageId===img.id);
-        let cls = isProj ? 'active bg-indigo-900/60 border-indigo-500 ring-2 ring-indigo-400' : (isSel ? 'bg-indigo-900/40 border-indigo-500' : 'bg-slate-800/50 border-slate-700 hover:bg-slate-700 hover:border-slate-500');
+        // NOVO: verifica se esta imagem é a de transição
+        let isTransition = (AppState.transitionImageId === img.id);
+        let cls = isProj ? 'active bg-indigo-900/60 border-indigo-500 ring-2 ring-indigo-400' : (isSel ? 'bg-indigo-900/40 border-indigo-500' : (isTransition ? 'bg-amber-900/30 border-amber-500 ring-2 ring-amber-400/70' : 'bg-slate-800/50 border-slate-700 hover:bg-slate-700 hover:border-slate-500'));
         let d=document.createElement('div'); d.className=`slide-thumb p-1.5 rounded-lg border relative group cursor-pointer shadow-sm overflow-hidden shrink-0 ${cls}`;
         let content = `<img src="${img.data}" class="w-full h-full object-contain">`;
         if (typeof SmartMediaSystem !== 'undefined') content = SmartMediaSystem.getHTML(img.data, 'thumb');
-        d.innerHTML=`<div class="w-full h-full aspect-video bg-black rounded flex items-center justify-center overflow-hidden border border-slate-800/50 pointer-events-none">${content}</div><button onclick="removeImageFromGallery('${img.id}');event.stopPropagation();" class="absolute top-0 right-0 bg-red-600 hover:bg-red-500 text-white rounded-bl-lg w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-[10px]"><i class="fa-solid fa-times"></i></button><div class="absolute bottom-2 right-2 bg-black/80 text-white text-[9px] px-1.5 py-0.5 rounded font-black z-20 shadow pointer-events-none">${i+1}</div>`;
+        // NOVO: botão bandeira no canto superior esquerdo + selo TRANSIÇÃO na imagem selecionada
+        let transitionBtnClass = isTransition ? 'bg-amber-500 hover:bg-amber-400 opacity-100' : 'bg-amber-600 hover:bg-amber-500 opacity-0 group-hover:opacity-100';
+        let transitionBadge = isTransition ? '<div class="absolute bottom-2 left-2 bg-amber-500 text-white text-[8px] px-1.5 py-0.5 rounded font-black z-20 shadow pointer-events-none"><i class="fa-solid fa-flag mr-0.5"></i>TRANSIÇÃO</div>' : '';
+        d.innerHTML=`<div class="w-full h-full aspect-video bg-black rounded flex items-center justify-center overflow-hidden border border-slate-800/50 pointer-events-none">${content}</div><button onclick="removeImageFromGallery('${img.id}');event.stopPropagation();" class="absolute top-0 right-0 bg-red-600 hover:bg-red-500 text-white rounded-bl-lg w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-[10px]"><i class="fa-solid fa-times"></i></button><button onclick="setTransitionImage('${img.id}');event.stopPropagation();" class="absolute top-0 left-0 ${transitionBtnClass} text-white rounded-br-lg w-6 h-6 flex items-center justify-center transition-opacity text-[9px]" title="Usar como imagem de transição (aparece ao terminar o louvor)"><i class="fa-solid fa-flag"></i></button>${transitionBadge}<div class="absolute bottom-2 right-2 bg-black/80 text-white text-[9px] px-1.5 py-0.5 rounded font-black z-20 shadow pointer-events-none">${i+1}</div>`;
         d.onclick = () => { AppState.selectedGalleryImageId = img.id; renderGalleryGrid(); };
         d.ondblclick=()=>{ AppState.isBlank=false; projectGalleryImage(img.id); };
         g.appendChild(d);
     });
+    // NOVO: garante o badge de status no topo da galeria
+    if (typeof ensureTransitionBadge === 'function') ensureTransitionBadge();
 }
 
 function projectGalleryImage(id){
@@ -61,6 +70,12 @@ function removeImageFromGallery(id){
     if(!AppState.galleryDB){ showToast("Banco de imagens indisponível"); return; }
     let tx=AppState.galleryDB.transaction("images","readwrite"); tx.onerror=()=>{showToast("Erro ao excluir imagem.");}; tx.objectStore("images").delete(id);
     tx.oncomplete=()=>{ AppState.galleryImages=AppState.galleryImages.filter(i=>i.id!==id); if(AppState.currentProjectedType==='gallery'&&AppState.activeGalleryImageId===id)clearProjectionScreen(); if(AppState.isGalleryMode)renderGalleryGrid(); showToast("Excluída"); };
+    // NOVO: se a imagem excluída era a de transição, remove a referência
+    if (AppState.transitionImageId === id) {
+        AppState.transitionImageId = null;
+        try { localStorage.removeItem('maranata_transition_image'); } catch(e) {}
+        setTimeout(() => { showToast("Imagem de transição também removida — voltou ao padrão (tela preta)"); if (typeof updateTransitionBadge === 'function') updateTransitionBadge(); }, 800);
+    }
 }
 
 function openOnlineMediaModal() { document.getElementById('online-media-modal').classList.remove('hidden'); document.getElementById('online-media-modal').classList.add('flex'); document.getElementById('custom-media-url').focus(); updateCustomUrlPreview(); }
