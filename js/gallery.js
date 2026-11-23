@@ -16,13 +16,12 @@ function renderGalleryGrid(){
     AppState.galleryImages.forEach((img,i)=>{
         let isProj=(AppState.currentProjectedType==='gallery'&&AppState.activeGalleryImageId===img.id), isSel=(AppState.selectedGalleryImageId===img.id);
         let isTransition = (AppState.transitionImageId === img.id);
-        let cls = isProj ? 'active bg-indigo-900/60 border-indigo-500 ring-2 ring-indigo-400' : (isSel ? 'bg-indigo-900/40 border-indigo-500' : (isTransition ? 'bg-amber-900/30 border-amber-500 ring-2 ring-amber-400/70' : 'bg-slate-800/50 border-slate-700 hover:bg-slate-700 hover:border-slate-500'));
+        let cls = isProj ? 'active bg-indigo-900/60 border-indigo-500 ring-2 ring-indigo-400' : (isSel ? 'bg-indigo-900/40 border-indigo-500' : (isTransition ? 'bg-amber-900/20 border-amber-500 ring-2 ring-amber-400' : 'bg-slate-800/50 border-slate-700 hover:bg-slate-700 hover:border-slate-500'));
         let d=document.createElement('div'); d.className=`slide-thumb p-1.5 rounded-lg border relative group cursor-pointer shadow-sm overflow-hidden shrink-0 ${cls}`;
         let content = `<img src="${img.data}" class="w-full h-full object-contain">`;
         if (typeof SmartMediaSystem !== 'undefined') content = SmartMediaSystem.getHTML(img.data, 'thumb');
-        let transitionBtnClass = isTransition ? 'bg-amber-500 hover:bg-amber-400 opacity-100' : 'bg-amber-600 hover:bg-amber-500 opacity-0 group-hover:opacity-100';
-        let transitionBadge = isTransition ? '<div class="absolute bottom-2 left-2 bg-amber-500 text-white text-[8px] px-1.5 py-0.5 rounded font-black z-20 shadow pointer-events-none">🚩</div>' : '';
-        d.innerHTML=`<div class="w-full h-full aspect-video bg-black rounded flex items-center justify-center overflow-hidden border border-slate-800/50 pointer-events-none">${content}</div><button onclick="removeImageFromGallery('${img.id}');event.stopPropagation();" class="absolute top-0 right-0 bg-red-600 hover:bg-red-500 text-white rounded-bl-lg w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-[10px] z-30"><i class="fa-solid fa-times"></i></button><button class="flag-btn absolute top-0 left-0 ${transitionBtnClass} text-white rounded-br-lg w-6 h-6 flex items-center justify-center transition-opacity text-[9px] z-30" title="Usar como imagem de transição"><i class="fa-solid fa-flag"></i></button>${transitionBadge}<div class="absolute bottom-2 right-2 bg-black/80 text-white text-[9px] px-1.5 py-0.5 rounded font-black z-20 shadow pointer-events-none">${i+1}</div>`;
+        let transitionBadge = isTransition ? '<div class="absolute bottom-2 left-2 bg-amber-500 text-white text-[8px] px-1.5 py-0.5 rounded font-black z-50 shadow pointer-events-none">🚩 TRANSIÇÃO</div>' : '';
+        d.innerHTML=`<div class="w-full h-full aspect-video bg-black rounded flex items-center justify-center overflow-hidden border border-slate-800/50 pointer-events-none">${content}</div><button onclick="removeImageFromGallery('${img.id}');event.stopPropagation();" class="absolute top-0 right-0 bg-red-600 hover:bg-red-500 text-white rounded-bl-lg w-6 h-6 flex items-center justify-center transition-opacity text-[10px] z-50 shadow-md" title="Excluir imagem"><i class="fa-solid fa-times"></i></button><button class="flag-btn absolute top-0 left-0 ${isTransition?'bg-amber-500 hover:bg-amber-400':'bg-amber-600 hover:bg-amber-500'} text-white rounded-br-lg w-6 h-6 flex items-center justify-center transition-opacity text-[9px] z-50 shadow-md" title="Usar como imagem de transição"><i class="fa-solid fa-flag"></i></button>${transitionBadge}<div class="absolute bottom-2 right-2 bg-black/80 text-white text-[9px] px-1.5 py-0.5 rounded font-black z-50 shadow pointer-events-none">${i+1}</div>`;
         let flagBtn = d.querySelector('.flag-btn');
         if (flagBtn) flagBtn.addEventListener('click', function(e) {
             e.stopPropagation();
@@ -88,7 +87,7 @@ function clearCustomUrlForm() { document.getElementById('custom-media-url').valu
 function updateCustomUrlPreview() {
     let url = document.getElementById('custom-media-url').value.trim(), previewContainer = document.getElementById('custom-media-preview'), isVideoRadio = document.getElementById('media-type-video').checked;
     if (!url) { previewContainer.innerHTML = '<div class="text-slate-600 text-xs font-semibold">Cole um link acima</div>'; return; }
-    if (typeof SmartMediaSystem !== 'undefined') { let m = SmartMediaSystem.parseMedia(url); if (m && m.type === 'image' && isVideoRadio) { m.type = 'video'; m.src = url; } previewContainer.innerHTML = SmartMediaSystem.getHTML(m.url || m.src, 'thumb'); } 
+    if (typeof SmartMediaSystem !== 'undefined') { let m = SmartMediaSystem.parseMedia(url); if (m && m.type === 'image' && isVideoRadio) { m.type = 'video'; m.src = url; } previewContainer.innerHTML = SmartMediaSystem.getHTML(m.url || m.src, 'thumb'); }
     else previewContainer.innerHTML = `<img src="${url}" class="w-full h-full object-contain">`;
 }
 
