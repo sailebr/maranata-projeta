@@ -368,7 +368,7 @@ const bancoAdd = [
     "qtd_slides": 5,
     "isTextual": true,
     "slidesText": [
-      "Alguém está agora\nÀ porta do teu coração\nE com uma voz tão meiga te diz:\n\"Filho meu, ó quanto eu te amei,\nMeu sangue derramei pra te salvar\"",
+      "#ALGUÉM ESTÁ AGORA (À PORTA DO TEU CORAÇÃO)#\n\nAlguém está agora\nÀ porta do teu coração\nE com uma voz tão meiga te diz:\n\"Filho meu, ó quanto eu te amei,\nMeu sangue derramei pra te salvar\"",
       "Este alguém é Jesus, Ele te ama\nEle te chama e quer te salvar\nJesus está a te esperar, Ele te ama\nEle te chama e quer te salvar",
       "Jesus está agora\nÀ porta do teu coração (deixa-o entrar)\nDeixa-o entrar (deixa-o viver)\nDeixa-o viver e reinar em teu ser",
       "Jesus está a te esperar, Ele te ama\nEle te chama e quer te salvar\nJesus está a te esperar, Ele te ama\nEle te chama e quer te salvar\n(INSTRUMENTOS)",
@@ -816,7 +816,7 @@ const bancoAdd = [
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
-      "(CORO)\nFui lavado no sangue do Cordeiro,\nAleluia, glória e aleluia!\nFui lavado no sangue do Cordeiro,\nAleluia, glória e aleluia!",
+      "#FUI LAVADO NO SANGUE DO CORDEIRO#\n\n(CORO)\nFui lavado no sangue do Cordeiro,\nAleluia, glória e aleluia!\nFui lavado no sangue do Cordeiro,\nAleluia, glória e aleluia!",
       "Agora estou aqui\nE vou louvar meu Salvador,\nAleluia, glória a Deus!",
       "(CORO)\nFui lavado no sangue do Cordeiro,\nAleluia, glória e aleluia!\nFui lavado no sangue do Cordeiro,\nAleluia, glória e aleluia!",
       "(FINAL)\nA Jesus honra e louvor,\nAleluia ao meu Salvador!"
