@@ -64,12 +64,13 @@ const bancoAdd = [
   {
     "id": "005",
     "titulo": "NA AREIA NÃO QUERO CONSTRUIR",
-    "qtd_slides": 3,
+    "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
-      "#NA AREIA NÃO QUERO CONSTRUIR#\n\nNa areia não quero construir\nSei muito bem a casa vai cair\nMinha Bíblia já me diz\nÉ na rocha que devo construir",
-      "Firme, sim! Firme, sim\nMinha casa firme está\nNão na areia, sim na rocha\nE Jesus vai sustentar",
-      "Firme, sim! Firme, sim\nMinha casa firme está\nEm Jesus rocha eterna\nMinha casa firme está\nNem a chuva, vento ou mar\nMinha casa vai derrubar"
+      "#NA AREIA NÃO QUERO CONSTRUIR#\n\nNa areia não quero construir,\nSei muito bem, a casa vai cair;\nMinha Bíblia já me diz:\nÉ na rocha que devo construir.",
+      "(CORO)\nFirme, sim! Firme, sim!\nMinha casa firme está,\nNão na areia, sim na rocha,\nE Jesus vai sustentar;\nFirme, sim! Firme, sim!\nMinha casa firme está.",
+      "Em Jesus, rocha eterna,\nMinha casa firme está;\nNem a chuva, vento ou mar,\nMinha casa vai derrubar.",
+      "(CORO)\nFirme, sim! Firme, sim!\nMinha casa firme está,\nNão na areia, sim na rocha,\nE Jesus vai sustentar;\nFirme, sim! Firme, sim!\nMinha casa firme está."
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -367,7 +368,7 @@ const bancoAdd = [
     "qtd_slides": 5,
     "isTextual": true,
     "slidesText": [
-      "#ALGUÉM ESTÁ AGORA (À PORTA DO TEU CORAÇÃO)#\n\nAlguém está agora\nÀ porta do teu coração\nE com uma voz tão meiga te diz:\n\"Filho meu, ó quanto eu te amei,\nMeu sangue derramei pra te salvar\"",
+      "Alguém está agora\nÀ porta do teu coração\nE com uma voz tão meiga te diz:\n\"Filho meu, ó quanto eu te amei,\nMeu sangue derramei pra te salvar\"",
       "Este alguém é Jesus, Ele te ama\nEle te chama e quer te salvar\nJesus está a te esperar, Ele te ama\nEle te chama e quer te salvar",
       "Jesus está agora\nÀ porta do teu coração (deixa-o entrar)\nDeixa-o entrar (deixa-o viver)\nDeixa-o viver e reinar em teu ser",
       "Jesus está a te esperar, Ele te ama\nEle te chama e quer te salvar\nJesus está a te esperar, Ele te ama\nEle te chama e quer te salvar\n(INSTRUMENTOS)",
@@ -779,7 +780,7 @@ const bancoAdd = [
     "pasta": "adicional",
     "formato": "txt"
   },
-{
+  {
     "id": "054",
     "titulo": "ESTA É A MENSAGEM ETERNA DE DEUS (TEMPO DE RECONSTRUÇÃO)",
     "qtd_slides": 4,
@@ -809,13 +810,13 @@ const bancoAdd = [
     "pasta": "adicional",
     "formato": "txt"
   },
-{
+  {
     "id": "056",
     "titulo": "FUI LAVADO NO SANGUE DO CORDEIRO",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
-      "#FUI LAVADO NO SANGUE DO CORDEIRO#\n\n(CORO)\nFui lavado no sangue do Cordeiro,\nAleluia, glória e aleluia!\nFui lavado no sangue do Cordeiro,\nAleluia, glória e aleluia!",
+      "(CORO)\nFui lavado no sangue do Cordeiro,\nAleluia, glória e aleluia!\nFui lavado no sangue do Cordeiro,\nAleluia, glória e aleluia!",
       "Agora estou aqui\nE vou louvar meu Salvador,\nAleluia, glória a Deus!",
       "(CORO)\nFui lavado no sangue do Cordeiro,\nAleluia, glória e aleluia!\nFui lavado no sangue do Cordeiro,\nAleluia, glória e aleluia!",
       "(FINAL)\nA Jesus honra e louvor,\nAleluia ao meu Salvador!"
@@ -823,7 +824,7 @@ const bancoAdd = [
     "pasta": "adicional",
     "formato": "txt"
   },
-{
+  {
     "id": "057",
     "titulo": "MEU TRIBUTO",
     "qtd_slides": 9,
