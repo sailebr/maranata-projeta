@@ -82,6 +82,12 @@ function projectTransitionImage() {
     AppState.activeMediaURL = img.data;
     AppState.activeGalleryImageId = img.id;
     AppState.isBlank = false;
+    // NOVO: ao cair na transição, a seleção de slides do louvor acompanha o slide
+    // em que ele terminou — assim as setas seguem com o FOCO total no louvor
+    // (selecionar, aguardando para projetar) e nunca na imagem de transição.
+    if (AppState.currentHymn && AppState.currentHymn.qtd_slides) {
+        AppState.awaitingSlideIndex = Math.max(0, Math.min(AppState.currentSlideIndex || 0, AppState.currentHymn.qtd_slides - 1));
+    }
     let t = document.getElementById('active-hymn-title');
     if (t) t.innerText = '→ TRANSIÇÃO';
     updateLocalPreview();
@@ -408,12 +414,27 @@ function getLouvorAguardando() {
     return h;
 }
 
+// NOVO: enquanto o telão mostra a IMAGEM DE TRANSIÇÃO logo após um louvor, o foco
+// das setas é TOTAL do louvor. Se nenhum louvor novo estiver aguardando, o último
+// louvor projetado continua sendo o foco (só seleção de slides, sem projetar).
+function focoLouvorNaTransicao() {
+    if (AppState.isGalleryMode) return null;
+    if (!AppState.transitionImageId || AppState.activeGalleryImageId !== AppState.transitionImageId) return null;
+    if (!AppState.currentHymn || !AppState.currentHymn.qtd_slides) return null;
+    if (!AppState.awaitingHymnKey) {
+        AppState.awaitingHymnKey = AppState.currentHymn.db_key;
+        AppState.awaitingSlideIndex = Math.max(0, Math.min(AppState.currentSlideIndex || 0, AppState.currentHymn.qtd_slides - 1));
+    }
+    return AppState.currentHymn;
+}
+
 // =============================================================================
 // MODIFICADO: ao terminar o último slide do louvor, se houver imagem de transição
 // selecionada, ela é projetada; caso contrário, mantém o comportamento padrão
 // (tela preta). O mesmo vale para a galeria ao avançar além da última imagem.
-// COM LOUVOR AGUARDANDO: a seta não projeta — apenas move a seleção do slide do
-// louvor preparado. Sem louvor aguardando (ou com o modo Galeria ativo), a seta
+// COM LOUVOR AGUARDANDO (ou com o telão na imagem de transição pós-louvor): a
+// seta NÃO projeta e NUNCA move a imagem — apenas move a seleção do slide do
+// louvor em foco. Sem louvor em foco (ou com o modo Galeria ativo), a seta
 // continua navegando as imagens como antes.
 // =============================================================================
 function avancarInterno() {
@@ -436,9 +457,11 @@ function avancarInterno() {
     } else if (AppState.currentProjectedType === 'biblia') {
         if (typeof navBible === 'function') navBible(1);
     } else if (AppState.currentProjectedType === 'gallery') {
-        // NOVO: com um louvor selecionado aguardando, a seta NÃO projeta — apenas
-        // move a seleção do slide desse louvor (o foco é o louvor, não a imagem).
+        // NOVO: com um louvor selecionado aguardando (ou com o telão na imagem de
+        // transição pós-louvor), a seta NÃO projeta — apenas move a seleção do
+        // slide desse louvor (o foco é o louvor, nunca a imagem de transição).
         var ag = (!AppState.isGalleryMode && typeof getLouvorAguardando === 'function') ? getLouvorAguardando() : null;
+        if (!ag && typeof focoLouvorNaTransicao === 'function') ag = focoLouvorNaTransicao();
         if (ag) {
             if (AppState.awaitingSlideIndex < ag.qtd_slides - 1) {
                 AppState.awaitingSlideIndex++;
@@ -446,7 +469,7 @@ function avancarInterno() {
             }
         } else if (AppState.galleryImages && AppState.galleryImages.length > 0) {
             var ci = AppState.galleryImages.findIndex(function (i) { return i.id === AppState.activeGalleryImageId; });
-            if (ci + 1 < AppState.galleryImages.length && typeof projectGalleryImage === 'function') projectGalleryImage(AppState.galleryImages[ci + 1].id);
+            if (ci + 1 < AppState.galleryImages.length && typeof projectGalleryImage === 'function') projectGalleryImage(AppState.galleryImages[ci + 1].id, false);
             else if (!AppState.isBlank) {
                 // NOVO: ao terminar a galeria, também tenta a imagem de transição antes da tela preta
                 if (typeof projectTransitionImage === 'function' && projectTransitionImage()) {
@@ -472,9 +495,11 @@ function voltarInterno() {
     } else if (AppState.currentProjectedType === 'biblia') {
         if (typeof navBible === 'function') navBible(-1);
     } else if (AppState.currentProjectedType === 'gallery') {
-        // NOVO: com um louvor selecionado aguardando, a seta NÃO projeta — apenas
-        // volta a seleção do slide desse louvor.
+        // NOVO: com um louvor selecionado aguardando (ou com o telão na imagem de
+        // transição pós-louvor), a seta NÃO projeta — apenas volta a seleção do
+        // slide desse louvor (o foco é o louvor, nunca a imagem de transição).
         var ag2 = (!AppState.isGalleryMode && typeof getLouvorAguardando === 'function') ? getLouvorAguardando() : null;
+        if (!ag2 && typeof focoLouvorNaTransicao === 'function') ag2 = focoLouvorNaTransicao();
         if (ag2) {
             if (AppState.awaitingSlideIndex > 0) {
                 AppState.awaitingSlideIndex--;
@@ -482,7 +507,7 @@ function voltarInterno() {
             }
         } else if (AppState.galleryImages && AppState.galleryImages.length > 0) {
             var ci2 = AppState.galleryImages.findIndex(function (i) { return i.id === AppState.activeGalleryImageId; });
-            if (ci2 - 1 >= 0 && typeof projectGalleryImage === 'function') projectGalleryImage(AppState.galleryImages[ci2 - 1].id);
+            if (ci2 - 1 >= 0 && typeof projectGalleryImage === 'function') projectGalleryImage(AppState.galleryImages[ci2 - 1].id, false);
         }
     }
 }

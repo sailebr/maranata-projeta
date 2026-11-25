@@ -58,10 +58,14 @@ function atualizarDestaquesGaleria(){
     if(ativo){ let pos=ativo.offsetTop-g.offsetTop-(g.clientHeight/2)+(ativo.clientHeight/2); if(!isFinite(pos)) pos=0; g.scrollTo({top:Math.max(0,pos),behavior:'smooth'}); }
 }
 
-function projectGalleryImage(id){
+function projectGalleryImage(id, registrarHistorico){
     let img=AppState.galleryImages.find(i=>i.id===id); if(!img)return;
     AppState.currentProjectedType='gallery'; AppState.activeMediaURL=img.data; AppState.activeGalleryImageId=img.id; AppState.selectedGalleryImageId=img.id; AppState.isBlank=false;
-    document.getElementById('active-hymn-title').innerText=img.name; addToHistory({type:'gallery',id:img.id,title:img.name});
+    document.getElementById('active-hymn-title').innerText=img.name;
+    // NOVO: o Histórico registra somente a projeção intencional (clique, duplo
+    // clique, Fila). Navegar com as setas (registrarHistorico === false) não cria
+    // registro — o Histórico fica limpo, só com o que foi projetado de verdade.
+    if (registrarHistorico !== false) addToHistory({type:'gallery',id:img.id,title:img.name});
     updateLocalPreview(); sendStateToProjector(true); updateButtonsUI(); if(AppState.isGalleryMode && typeof atualizarDestaquesGaleria === 'function') atualizarDestaquesGaleria();
     // NOVO: projetar uma imagem por escolha direta devolve o foco das setas à galeria
     AppState.awaitingHymnKey = null; AppState.awaitingSlideIndex = 0;
