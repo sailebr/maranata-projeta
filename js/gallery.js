@@ -17,7 +17,7 @@ function renderGalleryGrid(){
         let isProj=(AppState.currentProjectedType==='gallery'&&AppState.activeGalleryImageId===img.id), isSel=(AppState.selectedGalleryImageId===img.id);
         let isTransition = (AppState.transitionImageId === img.id);
         let cls = isProj ? 'active bg-indigo-900/60 border-indigo-500 ring-2 ring-indigo-400' : (isSel ? 'bg-indigo-900/40 border-indigo-500' : (isTransition ? 'bg-amber-900/20 border-amber-500 ring-2 ring-amber-400' : 'bg-slate-800/50 border-slate-700 hover:bg-slate-700 hover:border-slate-500'));
-        let d=document.createElement('div'); d.className=`slide-thumb p-1.5 rounded-lg border relative group cursor-pointer shadow-sm overflow-hidden shrink-0 ${cls}`;
+        let d=document.createElement('div'); d.dataset.imageId=img.id; d.className=`slide-thumb p-1.5 rounded-lg border relative group cursor-pointer shadow-sm overflow-hidden shrink-0 ${cls}`;
         let content = `<img src="${img.data}" class="w-full h-full object-contain">`;
         if (typeof SmartMediaSystem !== 'undefined') content = SmartMediaSystem.getHTML(img.data, 'thumb');
         let transitionBadge = isTransition ? '<div class="absolute bottom-2 left-2 bg-amber-500 text-white text-[8px] px-1.5 py-0.5 rounded font-black z-50 shadow pointer-events-none">🚩 TRANSIÇÃO</div>' : '';
@@ -32,17 +32,39 @@ function renderGalleryGrid(){
                 showToast("Erro: função de transição não carregou");
             }
         });
-        d.onclick = () => { AppState.selectedGalleryImageId = img.id; renderGalleryGrid(); };
+        d.onclick = () => { AppState.selectedGalleryImageId = img.id; if (typeof atualizarDestaquesGaleria === 'function') atualizarDestaquesGaleria(); };
         d.ondblclick=()=>{ AppState.isBlank=false; projectGalleryImage(img.id); };
         g.appendChild(d);
     });
+}
+
+// =============================================================================
+// NOVO: atualiza apenas os destaques das miniaturas da galeria, sem recriar o
+// painel — assim a lista não pula para o topo e as imagens não recarregam a
+// cada toque nas setas ou clique (o painel fica estável durante o culto).
+// =============================================================================
+function atualizarDestaquesGaleria(){
+    let g=document.getElementById('slides-grid'); if(!g) return;
+    let thumbs=g.querySelectorAll('.slide-thumb[data-image-id]');
+    if(!thumbs.length) return;
+    thumbs.forEach(th=>{
+        let id=th.dataset.imageId;
+        let isProj=(AppState.currentProjectedType==='gallery'&&AppState.activeGalleryImageId===id), isSel=(AppState.selectedGalleryImageId===id);
+        let isTransition=(AppState.transitionImageId===id);
+        let cls = isProj ? 'active bg-indigo-900/60 border-indigo-500 ring-2 ring-indigo-400' : (isSel ? 'bg-indigo-900/40 border-indigo-500' : (isTransition ? 'bg-amber-900/20 border-amber-500 ring-2 ring-amber-400' : 'bg-slate-800/50 border-slate-700 hover:bg-slate-700 hover:border-slate-500'));
+        th.className=`slide-thumb p-1.5 rounded-lg border relative group cursor-pointer shadow-sm overflow-hidden shrink-0 ${cls}`;
+    });
+    let ativo=g.querySelector('.slide-thumb.active');
+    if(ativo){ let pos=ativo.offsetTop-g.offsetTop-(g.clientHeight/2)+(ativo.clientHeight/2); if(!isFinite(pos)) pos=0; g.scrollTo({top:Math.max(0,pos),behavior:'smooth'}); }
 }
 
 function projectGalleryImage(id){
     let img=AppState.galleryImages.find(i=>i.id===id); if(!img)return;
     AppState.currentProjectedType='gallery'; AppState.activeMediaURL=img.data; AppState.activeGalleryImageId=img.id; AppState.selectedGalleryImageId=img.id; AppState.isBlank=false;
     document.getElementById('active-hymn-title').innerText=img.name; addToHistory({type:'gallery',id:img.id,title:img.name});
-    updateLocalPreview(); sendStateToProjector(true); updateButtonsUI(); if(AppState.isGalleryMode) renderGalleryGrid();
+    updateLocalPreview(); sendStateToProjector(true); updateButtonsUI(); if(AppState.isGalleryMode && typeof atualizarDestaquesGaleria === 'function') atualizarDestaquesGaleria();
+    // NOVO: projetar uma imagem por escolha direta devolve o foco das setas à galeria
+    AppState.awaitingHymnKey = null; AppState.awaitingSlideIndex = 0;
 }
 
 let requestDB=indexedDB.open("MaranataMediaDB",1);

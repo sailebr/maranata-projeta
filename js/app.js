@@ -8,6 +8,7 @@ window.AppState = {
     dimActive: false, dimOpacity: 0.3, lastSentHtml: "", lastConsoleHtml: "", lastSentMedia: null,
     currentHymnsRenderQueue: [], hymnsRenderIndex: 0, lastPreviewedHymnDbKey: null,
     selectedQueueItem: null, selectedSetlistIndices: [], countdownTarget: null,
+    awaitingHymnKey: null, awaitingSlideIndex: 0,
     transitionImageId: (() => { try { return localStorage.getItem('maranata_transition_image') || null; } catch(e) { return null; } })()
 };
 var AppState = window.AppState;
