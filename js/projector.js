@@ -415,10 +415,10 @@ function getLouvorAguardando() {
 }
 
 // NOVO: enquanto o telão mostra a IMAGEM DE TRANSIÇÃO logo após um louvor, o foco
-// das setas é TOTAL do louvor. Se nenhum louvor novo estiver aguardando, o último
-// louvor projetado continua sendo o foco (só seleção de slides, sem projetar).
+// das setas é TOTAL do louvor — mesmo com o painel da Galeria aberto (F2). Se
+// nenhum louvor novo estiver aguardando, o último louvor projetado continua sendo
+// o foco (só seleção de slides, sem projetar, sem mover a imagem projetada).
 function focoLouvorNaTransicao() {
-    if (AppState.isGalleryMode) return null;
     if (!AppState.transitionImageId || AppState.activeGalleryImageId !== AppState.transitionImageId) return null;
     if (!AppState.currentHymn || !AppState.currentHymn.qtd_slides) return null;
     if (!AppState.awaitingHymnKey) {
@@ -434,8 +434,9 @@ function focoLouvorNaTransicao() {
 // (tela preta). O mesmo vale para a galeria ao avançar além da última imagem.
 // COM LOUVOR AGUARDANDO (ou com o telão na imagem de transição pós-louvor): a
 // seta NÃO projeta e NUNCA move a imagem — apenas move a seleção do slide do
-// louvor em foco. Sem louvor em foco (ou com o modo Galeria ativo), a seta
-// continua navegando as imagens como antes.
+// louvor em foco. O foco é TOTAL: vale também com o painel da Galeria aberto
+// (F2) — durante a transição as setas nunca navegam/movem a imagem projetada.
+// Sem louvor em foco, a seta continua navegando as imagens como antes.
 // =============================================================================
 function avancarInterno() {
     if (!window.AppState || AppState.isFrozen) return;
@@ -460,7 +461,8 @@ function avancarInterno() {
         // NOVO: com um louvor selecionado aguardando (ou com o telão na imagem de
         // transição pós-louvor), a seta NÃO projeta — apenas move a seleção do
         // slide desse louvor (o foco é o louvor, nunca a imagem de transição).
-        var ag = (!AppState.isGalleryMode && typeof getLouvorAguardando === 'function') ? getLouvorAguardando() : null;
+        // Vale TAMBÉM com o painel da Galeria aberto (F2).
+        var ag = (typeof getLouvorAguardando === 'function') ? getLouvorAguardando() : null;
         if (!ag && typeof focoLouvorNaTransicao === 'function') ag = focoLouvorNaTransicao();
         if (ag) {
             if (AppState.awaitingSlideIndex < ag.qtd_slides - 1) {
@@ -498,7 +500,8 @@ function voltarInterno() {
         // NOVO: com um louvor selecionado aguardando (ou com o telão na imagem de
         // transição pós-louvor), a seta NÃO projeta — apenas volta a seleção do
         // slide desse louvor (o foco é o louvor, nunca a imagem de transição).
-        var ag2 = (!AppState.isGalleryMode && typeof getLouvorAguardando === 'function') ? getLouvorAguardando() : null;
+        // Vale TAMBÉM com o painel da Galeria aberto (F2).
+        var ag2 = (typeof getLouvorAguardando === 'function') ? getLouvorAguardando() : null;
         if (!ag2 && typeof focoLouvorNaTransicao === 'function') ag2 = focoLouvorNaTransicao();
         if (ag2) {
             if (AppState.awaitingSlideIndex > 0) {
