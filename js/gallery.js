@@ -7,6 +7,13 @@ function toggleGalleryMode(){
     }else{
         t.innerHTML='<i class="fa-regular fa-clone mr-1 text-indigo-400"></i> Miniaturas do Slide';
         ba.classList.add('hidden'); if(bo) bo.classList.add('hidden'); renderSlidesGrid(AppState.currentHymn);
+        // NOVO: ao voltar do painel da Galeria, restaura o destaque do slide
+        // selecionado do louvor aguardando (seleção feita com as setas durante a
+        // transição, enquanto o painel mostrava a galeria).
+        if (AppState.awaitingHymnKey && typeof destacarSlidePreparacao === 'function') {
+            let ha = AppState.activeHymns.find(x => x.db_key === AppState.awaitingHymnKey);
+            if (ha && !(AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.db_key === ha.db_key)) destacarSlidePreparacao(ha);
+        }
     }
 }
 
