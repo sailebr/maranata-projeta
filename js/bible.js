@@ -307,6 +307,9 @@ function handleVersionChange() {
             if (verses !== null && verses.length > 0) { document.getElementById('bible-verse-select').value = verses[0] + 1; selectBibleVerse(parseInt(bi), parseInt(ci), verses); if (AppState.currentBibleState) projectBibleVerse(parseInt(bi), parseInt(ci), verses, v); }
         }
     } else renderBibleBookList();
+    // NOVO: se havia busca por texto aberta, refaz automaticamente na versão escolhida.
+    let ts = document.getElementById('bible-text-search');
+    if (ts && ts.value.trim()) handleBibleTextSearch();
 }
 
 function scrollToVerse() { let v = document.getElementById('bible-verse-select').value; if (v) { let el = document.getElementById(`verse-${v}`); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
@@ -339,3 +342,156 @@ function navBible(d) {
         else { selectBibleVerse(AppState.currentBibleState.book, AppState.currentBibleState.chapter, [nv]); let t = escapeHtml(c[nv]); let r = `${bk.name} ${AppState.currentBibleState.chapter + 1}:${nv + 1} (${document.getElementById('bible-version').value})`; AppState.activeBibleVerseHtml = gerarHtmlVersiculo(t, r); updateLocalPreview(); }
     }
 }
+
+// =============================================================================
+// NOVO: Busca por texto (palavra ou frase) em toda a Bíblia da versão ativa.
+// - Ignora acentos e maiúsculas/minúsculas (mesma normalização da busca por
+//   referência). Frases entre "aspas" são buscadas literalmente; sem aspas,
+//   cada palavra digitada precisa estar presente no versículo.
+// - Mínimo de 3 letras; exibe no máximo os 100 primeiros resultados, com o
+//   total encontrado no cabeçalho.
+// - Clique: seleciona o versículo (aguardando, sem projetar). Duplo clique:
+//   projeta no telão. Botão +: adiciona à Fila. Enter refaz a busca; limpar
+//   o campo volta à visualização normal (livros / capítulos / versículos).
+// - O trecho encontrado é destacado re-normalizando o versículo com um mapa
+//   de posições, marcando o texto original mesmo com acentos e pontuação.
+// =============================================================================
+const BIBLE_TEXT_INDEX = {};
+const BIBLE_TEXT_LIMIT = 100;
+
+function getBibleByVersion(v) {
+    if (v === 'ARC' && typeof bibliaARC !== 'undefined') return bibliaARC;
+    if (v === 'ARA' && typeof bibliaARA !== 'undefined') return bibliaARA;
+    if (v === 'NVI' && typeof bibliaNVI !== 'undefined') return bibliaNVI;
+    return null;
+}
+
+function getBibleTextIndex() {
+    let v = document.getElementById('bible-version').value;
+    let b = getBibleByVersion(v);
+    if (!b) return null;
+    if (BIBLE_TEXT_INDEX[v]) return BIBLE_TEXT_INDEX[v];
+    let idx = [];
+    b.forEach((bk, bi) => {
+        (bk.chapters || []).forEach((ch, ci) => {
+            ch.forEach((t, vi) => { idx.push({ bi: bi, ci: ci, vi: vi, n: normalizeForSearch(t) }); });
+        });
+    });
+    BIBLE_TEXT_INDEX[v] = idx;
+    return idx;
+}
+
+// Normalização com mapa de posições: devolve o texto normalizado (mesmas
+// regras de normalizeForSearch: NFD, remove acentos, mantém apenas letras,
+// números e espaços, minúsculas) e, para cada caractere mantido, a posição
+// [início, fim] do caractere original correspondente — permite destacar o
+// trecho achado no texto original mesmo com acentos e pontuação.
+function bibleTextBuildNorm(s) {
+    let n = '', map = [];
+    let i = 0;
+    while (i < s.length) {
+        let cp = s.codePointAt(i);
+        let ch = String.fromCodePoint(cp);
+        let w = ch.length;
+        let d = ch.normalize('NFD');
+        for (const c of d) {
+            let lc = c.toLowerCase();
+            for (const cc of Array.from(lc)) {
+                if (/[a-z0-9\s]/.test(cc)) { n += cc; map.push([i, i + w]); }
+            }
+        }
+        i += w;
+    }
+    return { n: n, map: map };
+}
+
+function bibleTextFindRanges(norm, needles) {
+    let ranges = [];
+    needles.forEach(w => {
+        if (!w) return;
+        let pos = 0;
+        while ((pos = norm.indexOf(w, pos)) !== -1) { ranges.push([pos, pos + w.length]); pos += w.length; }
+    });
+    ranges.sort((a, b) => a[0] - b[0]);
+    let merged = [];
+    ranges.forEach(r => {
+        if (merged.length && r[0] <= merged[merged.length - 1][1]) { if (r[1] > merged[merged.length - 1][1]) merged[merged.length - 1][1] = r[1]; }
+        else merged.push([r[0], r[1]]);
+    });
+    return merged;
+}
+
+function bibleTextHighlight(orig, needles) {
+    let m = bibleTextBuildNorm(orig);
+    let ranges = bibleTextFindRanges(m.n, needles);
+    if (ranges.length === 0) return escapeHtml(orig);
+    let out = '', last = 0;
+    ranges.forEach(r => {
+        let s0 = m.map[r[0]][0], e0 = m.map[r[1] - 1][1];
+        if (s0 < last) return;
+        if (s0 > last) out += escapeHtml(orig.slice(last, s0));
+        out += '<span style="background:#fbbf24;color:#0f172a;font-weight:700;border-radius:2px;">' + escapeHtml(orig.slice(s0, e0)) + '</span>';
+        last = e0;
+    });
+    if (last < orig.length) out += escapeHtml(orig.slice(last));
+    return out;
+}
+
+function restoreBibleNormalView() {
+    let bi = document.getElementById('bible-book').value;
+    if (bi === '') { renderBibleBookList(); return; }
+    if (document.getElementById('bible-chapter').value !== '') loadVerses();
+    else loadChapters();
+}
+
+function handleBibleTextSearchEnter(e) { if (e.key === 'Enter') { e.preventDefault(); handleBibleTextSearch(); } }
+
+function handleBibleTextSearch() {
+    let b = getBibleByVersion(document.getElementById('bible-version').value);
+    if (!b) return;
+    let val = document.getElementById('bible-text-search').value.trim();
+    if (!val) { restoreBibleNormalView(); return; }
+    let phrase = null, words = [];
+    if (/^".+"$/.test(val)) phrase = normalizeForSearch(val.slice(1, -1).trim());
+    else words = normalizeForSearch(val).split(/\s+/).filter(Boolean);
+    let needles = (phrase !== null ? [phrase] : words).filter(Boolean);
+    if (needles.join('').replace(/[^a-z0-9]/g, '').length < 3) { showToast("Digite ao menos 3 letras para buscar por texto"); return; }
+    let index = getBibleTextIndex(); if (!index) return;
+    let total = 0, results = [];
+    for (let i = 0; i < index.length; i++) {
+        let it = index[i], ok = true;
+        for (let j = 0; j < needles.length; j++) { if (it.n.indexOf(needles[j]) === -1) { ok = false; break; } }
+        if (!ok) continue;
+        total++;
+        if (results.length < BIBLE_TEXT_LIMIT) results.push(it);
+    }
+    let vd = document.getElementById('verses-list'); if (!vd) return;
+    vd.innerHTML = '';
+    let h = document.createElement('div');
+    h.className = 'text-[9px] font-black uppercase tracking-wide text-emerald-300/90 px-1 py-1';
+    h.innerText = (total === 0 ? `Nenhum versículo encontrado para "${val}"` : (total === 1 ? '1 versículo encontrado' : `${total} versículos encontrados`)) + (total > BIBLE_TEXT_LIMIT ? ` — mostrando os ${BIBLE_TEXT_LIMIT} primeiros` : '');
+    vd.appendChild(h);
+    if (total === 0) return;
+    results.forEach(it => {
+        let bk = b[it.bi]; if (!bk || !bk.chapters || !bk.chapters[it.ci]) return;
+        let ref = `${bk.name} ${it.ci + 1}:${it.vi + 1}`;
+        let d = document.createElement('div');
+        d.className = 'verse-item hover:bg-indigo-900/20 cursor-pointer border border-transparent hover:border-indigo-500/30 transition-colors';
+        d.innerHTML = `<div class="verse-header"><span class="verse-number">${ref}</span><button class="verse-add-btn hover:text-emerald-300" onclick="addBibleVerseToSetlist(${it.bi},${it.ci},${it.vi});event.stopPropagation();" title="Adicionar à fila" tabindex="-1"><i class="fa-solid fa-plus text-sm"></i></button></div><div class="verse-text">${bibleTextHighlight(bk.chapters[it.ci][it.vi], needles)}</div>`;
+        d.onclick = (e) => {
+            if (e.target.closest('button')) return;
+            document.querySelectorAll('#verses-list > div').forEach(el => { el.classList.remove('bg-indigo-900/60', 'border-indigo-500'); el.classList.add('border-transparent'); });
+            d.classList.remove('border-transparent'); d.classList.add('bg-indigo-900/60', 'border-indigo-500');
+            AppState.currentBibleState = { book: it.bi, chapter: it.ci, verse: it.vi, verses: [it.vi] };
+        };
+        d.ondblclick = (e) => {
+            if (e.target.closest('button')) return;
+            if (AppState.isFrozen) { addBibleVerseToSetlist(it.bi, it.ci, it.vi); showToast("Adicionado à fila (Tela congelada)"); return; }
+            AppState.isBlank = false;
+            projectBibleVerse(it.bi, it.ci, it.vi);
+            addBibleVerseToSetlist(it.bi, it.ci, it.vi);
+        };
+        vd.appendChild(d);
+    });
+}
+const handleBibleTextSearchDebounced = debounce(handleBibleTextSearch, 300);
