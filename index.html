@@ -73,6 +73,10 @@
                         <input type="text" id="bible-fast-search" oninput="handleFastBibleSearchDebounced()" onkeydown="handleBibleEnter(event)" placeholder="Busca Rápida (F3/F8). Ex: Jo 3 16 ou Jó 1" class="w-full bg-slate-900 border border-indigo-500/50 rounded p-1 pl-6 text-[10px] text-white font-bold outline-none focus:border-indigo-400 transition">
                         <i class="fa-solid fa-bolt absolute left-1.5 top-1.5 text-indigo-400 text-[9px]"></i>
                     </div>
+                    <div class="relative">
+                        <input type="text" id="bible-text-search" oninput="handleBibleTextSearchDebounced()" onkeydown="handleBibleTextSearchEnter(event)" placeholder="Buscar Palavra ou Frase. Ex: amor" class="w-full bg-slate-900 border border-emerald-500/40 rounded p-1 pl-6 text-[10px] text-white font-bold outline-none focus:border-emerald-400 transition" autocomplete="off">
+                        <i class="fa-solid fa-magnifying-glass absolute left-1.5 top-1.5 text-emerald-400 text-[9px]"></i>
+                    </div>
                     <div class="grid grid-cols-2 gap-1">
                         <div><label class="text-[7px] font-black text-slate-500 uppercase">Versão</label><select id="bible-version" onchange="handleVersionChange()" tabindex="-1" class="w-full bg-slate-900 border border-slate-700 rounded p-1 text-[9px] outline-none cursor-pointer"><option value="ARC">ARC</option><option value="ARA">ARA</option><option value="NVI">NVI</option></select></div>
                         <div><label class="text-[7px] font-black text-slate-500 uppercase">Livro</label><select id="bible-book" onchange="handleBookSelectChange()" tabindex="-1" class="w-full bg-slate-900 border border-slate-700 rounded p-1 text-[9px] outline-none cursor-pointer"></select></div>
@@ -209,7 +213,7 @@
         <input type="time" id="countdown-input" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-center text-lg text-white mb-4" value="19:30">
         <div class="flex gap-2">
             <button onclick="closeCountdownModal()" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-lg text-xs font-bold w-full transition">Cancelar</button>
-            <button onclick="startCountdownFromModal()" class="bg-amber-600 hover:bg-amber-500 text-white px-4 py-2 rounded-lg text-xs font-black w-full transition">INICIAR</button>
+            <button onclick="startCountdownFromModal()" class="bg-amber-600 hover:bg-amber-500 text-white px-6 py-2 rounded-lg text-xs font-black w-full transition">INICIAR</button>
         </div>
     </div>
 </div>
@@ -234,7 +238,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                     <label class="text-xs font-bold text-slate-400 block mb-1">Nome (Opcional)</label>
-                    <input type="text" id="custom-media-title" placeholder="Ex: Fundo Ceia / Vídeo Louvor" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none focus:border-indigo-500 transition">
+                    <input type="text" id="custom-media-title" placeholder="Ex: Fundo Ceia / Vídeo Louvor" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-xs text-white outline-none focus:border-indigo-500 transition">
                 </div>
                 <div>
                     <label class="text-xs font-bold text-slate-400 block mb-1">Modo de Exibição</label>
