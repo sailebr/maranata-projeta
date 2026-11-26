@@ -37,6 +37,10 @@ function handleSearchClear(e, k) {
         let fb = document.getElementById('bible-book');
         if (fs) fs.value = '';
         if (fb) fb.value = '';
+        // NOVO: F3 também limpa o campo de busca por texto (palavra/frase),
+        // para "Busca limpa" realmente limpar tudo da aba Bíblia.
+        let ts = document.getElementById('bible-text-search');
+        if (ts) ts.value = '';
         if (typeof loadChapters === 'function') loadChapters();
         if (fs) fs.focus();
         showToast("Busca limpa");
