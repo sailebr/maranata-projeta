@@ -53,7 +53,41 @@ function loadChapters() {
     let bk = b[bi]; if (!bk || !bk.chapters) return;
     for (let i = 0; i < bk.chapters.length; i++) { let o = document.createElement('option'); o.value = i; o.innerText = `Capítulo ${i + 1}`; cs.appendChild(o); }
     document.getElementById('label-chapter').innerText = `Capítulo (1-${bk.chapters.length})`;
-    document.getElementById('verses-list').innerHTML = '<div class="text-slate-600 text-center text-[9px] py-2">Selecione um capítulo</div>';
+    // MODIFICADO: em vez da mensagem "Selecione um capítulo", mostra a grade de
+    // capítulos clicáveis — o próximo passo (capítulo) já fica pronto na tela
+    // assim que o livro é identificado pela busca ou por clique.
+    renderChapterGrid(parseInt(bi));
+}
+
+// =============================================================================
+// NOVO: grade de capítulos clicáveis. Quando o livro é identificado (busca,
+// select ou clique na grade de livros), os capítulos aparecem prontos. Clicar
+// num capítulo carrega os versículos e deixa o campo de busca preenchido com
+// "Nome Capítulo " para o operador continuar digitando o versículo.
+// Fluxo contínuo: Livro → Capítulo → Versículo, sem reiniciar o processo.
+// =============================================================================
+function renderChapterGrid(bi) {
+    let b = getSelectedBible(); if (!b || !b[bi] || !b[bi].chapters) return;
+    let v = document.getElementById('verses-list'); if (!v) return;
+    v.innerHTML = '';
+    let atual = document.getElementById('bible-chapter').value;
+    let g = document.createElement('div'); g.className = "grid grid-cols-6 gap-1 p-1";
+    b[bi].chapters.forEach((_, i) => {
+        let btn = document.createElement('button');
+        let isAtual = (String(atual) === String(i));
+        btn.className = `${isAtual ? "bg-indigo-900/60 hover:bg-indigo-600 text-indigo-100 border-indigo-500" : "bg-slate-800 hover:bg-indigo-700 text-slate-300 hover:text-white border-slate-700"} text-[9px] font-bold p-1.5 rounded border transition`;
+        btn.innerText = i + 1;
+        btn.onclick = () => {
+            document.getElementById('bible-chapter').value = i;
+            loadVerses();
+            let fs = document.getElementById('bible-fast-search');
+            fs.value = b[bi].name + ' ' + (i + 1) + ' ';
+            fs.focus();
+            fs.setSelectionRange(fs.value.length, fs.value.length);
+        };
+        g.appendChild(btn);
+    });
+    v.appendChild(g);
 }
 
 function loadVerses() {
@@ -88,9 +122,8 @@ function loadVerses() {
 
 function selectBibleVerse(bi, ci, versesArray) {
     let verses = Array.isArray(versesArray) ? versesArray : [versesArray];
-    if (AppState.currentProjectedType !== 'biblia') {
-        document.querySelectorAll('#verses-list > div').forEach(el => { el.classList.remove('bg-indigo-900/60', 'border-indigo-500'); el.classList.add('border-transparent'); });
-    }
+    // MODIFICADO: removido o primeiro bloco de limpeza duplicado (rodava duas
+    // vezes seguidas — o segundo faz a mesma limpeza de forma incondicional).
     document.querySelectorAll('#verses-list > div').forEach(el => { el.classList.remove('bg-indigo-900/60', 'border-indigo-500'); el.classList.add('border-transparent'); });
     verses.forEach(vi => { let el = document.getElementById(`verse-${vi + 1}`); if (el) { el.classList.remove('border-transparent'); el.classList.add('bg-indigo-900/60', 'border-indigo-500'); } });
     if (verses.length > 0) { let firstEl = document.getElementById(`verse-${verses[0] + 1}`); if (firstEl) firstEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
@@ -208,25 +241,47 @@ function projectMixedBibleItems(itemsArray) {
 
 function gerarHtmlVersiculo(t, r) { return `<div class="preview-bible w-full h-full flex flex-col items-center justify-center" style="padding: 5%;"><div class="verse-text-projector" style="text-align:center;font-size:clamp(28px,7vh,96px);">${t}</div><div class="verse-ref-projector" style="text-align:center;margin-top:2vh;font-size:clamp(14px,3.2vh,44px);">${r}</div></div>`; }
 
+// =============================================================================
+// NOVO: resolução do livro em cascata REAL. Cada nível só roda se os anteriores
+// NÃO encontraram nada — antes, quando a busca pelo nome exato falhava, ela
+// gravava -1 e CANCELAVA os níveis de prefixo/contém (o teste usava
+// "idx === undefined", e -1 não é undefined), o que fazia a busca parar sem
+// resolver o livro e, consequentemente, nunca chegar ao capítulo/versículo.
+// Ordem: abreviação (com acento) → abreviação (sem acento) → nome exato →
+// começo do nome (2+ letras) → nome contém (3+ letras).
+// =============================================================================
+function resolverLivro(b, bqn, bql) {
+    let idx = BIBLE_ABBREV_MAP[bql];
+    if (idx === undefined) idx = BIBLE_ABBREV_MAP[bqn];
+    if (idx === undefined || idx === -1) { let t = b.findIndex(bk => normalizeForSearch(bk.name).replace(/\s/g, "") === bqn); if (t !== -1) idx = t; }
+    if (idx === undefined || idx === -1) { if (bqn.length >= 2) { let t = b.findIndex(bk => normalizeForSearch(bk.name).replace(/\s/g, "").startsWith(bqn)); if (t !== -1) idx = t; } }
+    if (idx === undefined || idx === -1) { if (bqn.length >= 3) { let t = b.findIndex(bk => normalizeForSearch(bk.name).replace(/\s/g, "").includes(bqn)); if (t !== -1) idx = t; } }
+    return (idx === undefined || idx === -1) ? null : idx;
+}
+
+// =============================================================================
+// MODIFICADO: busca mais precisa e progressiva. Ao encontrar o livro, os
+// capítulos já ficam prontos (grade clicável) e a busca continua aceitando o
+// capítulo e depois o versículo conforme são digitados — sem "parar no livro"
+// e sem precisar reiniciar o processo. O destaque do versículo agora é
+// imediato (loadVerses é síncrono, o setTimeout não era necessário). Quando o
+// capítulo ou versículo não existe, o aviso mostra os limites válidos.
+// =============================================================================
 function handleFastBibleSearch() {
     let b = getSelectedBible(); if (!b) return; let val = document.getElementById('bible-fast-search').value.trim().replace(/[\s:.-]+$/, ''); if (!val) return;
     let bookQuery = val, chap = null, verse = null, m = val.match(/^(.*?)(\d+)(?:[\s:.-]+(\d+))?$/);
     if (m) { let pb = m[1].trim(); if (pb) { bookQuery = pb; chap = parseInt(m[2]); if (m[3]) verse = parseInt(m[3]); } }
     if (!bookQuery) return;
-    let bqn = normalizeForSearch(bookQuery).replace(/\s/g, ""), bql = bookQuery.toLowerCase().replace(/\s/g, ""), idx = BIBLE_ABBREV_MAP[bql];
-    if (idx === undefined) idx = BIBLE_ABBREV_MAP[bqn];
-    if (idx === undefined && bqn.length > 0) idx = b.findIndex(bk => normalizeForSearch(bk.name).replace(/\s/g, "") === bqn);
-    if (idx === undefined && bqn.length >= 2) idx = b.findIndex(bk => normalizeForSearch(bk.name).replace(/\s/g, "").startsWith(bqn));
-    if (idx === undefined && bqn.length >= 3) idx = b.findIndex(bk => normalizeForSearch(bk.name).replace(/\s/g, "").includes(bqn));
-    if (idx !== -1 && idx !== undefined) {
-        if (String(document.getElementById('bible-book').value) !== String(idx)) { document.getElementById('bible-book').value = idx; loadChapters(); }
-        if (chap !== null && chap > 0) {
-            let cI = chap - 1;
-            if (cI < b[idx].chapters.length) {
-                if (String(document.getElementById('bible-chapter').value) !== String(cI)) { document.getElementById('bible-chapter').value = cI; loadVerses(); }
-                if (verse && verse > 0) { let vI = verse - 1; if (vI < b[idx].chapters[cI].length) { document.getElementById('bible-verse-select').value = verse; setTimeout(() => selectBibleVerse(idx, cI, vI), 100); } }
-            } else showToast(`Capítulo ${chap} não existe`);
-        }
+    let bqn = normalizeForSearch(bookQuery).replace(/\s/g, ""), bql = bookQuery.toLowerCase().replace(/\s/g, "");
+    let idx = resolverLivro(b, bqn, bql);
+    if (idx === null) return; // livro ainda não reconhecido: não mexe em nada (não desmonta o que já está na tela)
+    if (String(document.getElementById('bible-book').value) !== String(idx)) { document.getElementById('bible-book').value = idx; loadChapters(); }
+    if (chap !== null && chap > 0) {
+        let cI = chap - 1;
+        if (cI < b[idx].chapters.length) {
+            if (String(document.getElementById('bible-chapter').value) !== String(cI)) { document.getElementById('bible-chapter').value = cI; loadVerses(); }
+            if (verse && verse > 0) { let vI = verse - 1; if (vI < b[idx].chapters[cI].length) { document.getElementById('bible-verse-select').value = verse; selectBibleVerse(idx, cI, vI); } else showToast(`Versículo ${verse} não existe em ${b[idx].name} ${chap} (1-${b[idx].chapters[cI].length})`); }
+        } else showToast(`Capítulo ${chap} não existe em ${b[idx].name} (1-${b[idx].chapters.length})`);
     }
 }
 const handleFastBibleSearchDebounced = debounce(handleFastBibleSearch, 200);
