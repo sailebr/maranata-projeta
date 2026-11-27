@@ -212,7 +212,7 @@ const bancoCias = [
   {
     "db_key": "cias_022",
     "id": "022",
-    "title": "É TEU SANGUE",
+    "title": "07 - É teu sangue meu Senhor Jesus",
     "library": "cia",
     "folder": "É teu sangue",
     "qtd_slides": 2,
@@ -442,7 +442,7 @@ const bancoCias = [
   {
     "db_key": "cias_045",
     "id": "045",
-    "title": "MARAVILHA",
+    "title": "67 - Maravilha é o amor de Deus",
     "library": "cia",
     "folder": "Maravilha",
     "qtd_slides": 2,
@@ -572,7 +572,7 @@ const bancoCias = [
   {
     "db_key": "cias_058",
     "id": "058",
-    "title": "EU TUDO POSSO",
+    "title": "110 - Eu tudo posso naquele que me fortalece",
     "library": "cia",
     "folder": "Eu tudo posso",
     "qtd_slides": 2,
@@ -702,7 +702,7 @@ const bancoCias = [
   {
     "db_key": "cias_071",
     "id": "071",
-    "title": "O SENHOR É MINHA LUZ",
+    "title": "78 - O Senhor é a minha luz e a minha salvação",
     "library": "cia",
     "folder": "O Senhor é minha luz",
     "qtd_slides": 2,
@@ -792,7 +792,7 @@ const bancoCias = [
   {
     "db_key": "cias_080",
     "id": "080",
-    "title": "DIANTE DO TEU ALTAR",
+    "title": "08 - Diante do teu altar Senhor",
     "library": "cia",
     "folder": "Diante do teu altar",
     "qtd_slides": 4,
@@ -952,7 +952,7 @@ const bancoCias = [
   {
     "db_key": "cias_096",
     "id": "096",
-    "title": "VOU CONTAR PARA VOCÊ",
+    "title": "88 - Vou contar para você uma história especial",
     "library": "cia",
     "folder": "Vou contar para você",
     "qtd_slides": 6,
@@ -1172,7 +1172,7 @@ const bancoCias = [
   {
     "db_key": "cias_118",
     "id": "118",
-    "title": "ELE VIRÁ NO MEIO",
+    "title": "219 - Ele virá no meio da noite",
     "library": "cia",
     "folder": "ELE VIRÁ NO MEIO",
     "qtd_slides": 13,
