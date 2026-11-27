@@ -8,26 +8,26 @@ function closeTempHymnModal() { document.getElementById('temp-hymn-modal').class
 function saveTempHymn() { let t = document.getElementById('temp-hymn-title').value.trim(), l = document.getElementById('temp-hymn-lyrics').value.trim(); if (!t || !l) { alert("Preencha título e letra."); return; } let p = l.split(/\n\s*\n/), s = []; if (p.length) { s.push(`#${t}#\n\n${p[0].trim()}`); for(let i=1;i<p.length;i++) if(p[i].trim()) s.push(p[i].trim()); } else s.push(`#${t}#\n\n${l.trim()}`); let ek = document.getElementById('temp-hymn-modal').getAttribute('data-editing'); if (ek) { let th = getTempHymns(), idx = th.findIndex(h => h.db_key === ek); if (idx !== -1) { th[idx].title = t; th[idx].slidesText = s; th[idx].qtd_slides = s.length; saveTempHymns(th); loadHymnsFromLocalStorage(); switchLibrary(); if (AppState.currentHymn && AppState.currentHymn.db_key === ek) { AppState.currentHymn = AppState.activeHymns.find(h => h.db_key === ek); if (AppState.currentHymn && AppState.currentSlideIndex >= AppState.currentHymn.qtd_slides) AppState.currentSlideIndex = 0; renderSlidesGrid(AppState.currentHymn); updateLocalPreview(); sendStateToProjector(); } showToast(`"${t}" atualizado`); } } else { let ex = getTempHymns(), mid = ex.reduce((mx,h) => Math.max(mx, parseInt(h.id)||0), 0), nid = String(mid+1).padStart(3,'0'); addTempHymn({db_key: `temp_${nid}`, id: nid, title: t, library: 'adicionado', isTextual: true, slidesText: s, qtd_slides: s.length, temporary: true}); showToast("Adicionado"); } closeTempHymnModal(); }
 function getImageURL(h, i) { let s = i+1, f = `slide_${String(s).padStart(2, '0')}.${h.format||'jpg'}`, fo = (h.folder||'').replace(/–/g,'-').trim(); return toAbsoluteURL(`${libraryPaths[h.library]||''}${fo}/${f}`.replace(/([^h])\/{2,}/g, '$1/').replace(/^\/+/, '')); }
 
-function formatHymnText(t) { 
-    if (!t) return ''; 
-    let e = escapeHtml(t); 
-    e = e.replace(/\((.*?)\)/g, (m, i) => { 
-        let w = i.trim().toUpperCase(); 
-        if (['CORO', 'INSTRUMENTOS', 'INTRO', 'FINAL'].includes(w)) return `<div class="hymn-tag">${w}</div>`; 
-        return `<span class="text-[#fbbf24] font-black">(${w})</span>`; 
-    }); 
-    e = e.replace(/\n\n/g, '<div style="height: 0.4em;"></div>'); 
-    e = e.replace(/\s*\\\s*/g, '<div style="height: 0.4em;"></div>'); 
-    return e.replace(/\n/g, '<br>'); 
+function formatHymnText(t) {
+    if (!t) return '';
+    let e = escapeHtml(t);
+    e = e.replace(/\((.*?)\)/g, (m, i) => {
+        let w = i.trim().toUpperCase();
+        if (['CORO', 'INSTRUMENTOS', 'INTRO', 'FINAL'].includes(w)) return `<div class="hymn-tag">${w}</div>`;
+        return `<span class="text-[#fbbf24] font-black">(${w})</span>`;
+    });
+    e = e.replace(/\n\n/g, '<div style="height: 0.4em;"></div>');
+    e = e.replace(/\s*\\\s*/g, '<div style="height: 0.4em;"></div>');
+    return e.replace(/\n/g, '<br>');
 }
 
 function getSortedHymns(h) { const o = {coletanea:1, cia:2, avulsos:3, adicionado:4}; return h.sort((a,b) => { if(a.library !== b.library) return (o[a.library]||999) - (o[b.library]||999); return (parseInt(a.id)||0) - (parseInt(b.id)||0); }); }
-function loadHymnsFromLocalStorage() { let all = [], sv = localStorage.getItem('maranata_hymns_v2'); if(sv) all.push(...JSON.parse(sv).filter(h => h.library === 'adicionado')); if(typeof bancoLouvores !== 'undefined') all.push(...bancoLouvores); if(typeof bancoAvulsos !== 'undefined') all.push(...bancoAvulsos); if(typeof bancoCias !== 'undefined') all.push(...bancoCias); if(typeof bancoCiasAdd !== 'undefined') all.push(...bancoCiasAdd); if(typeof bancoAdd !== 'undefined') { bancoAdd.forEach(i => { let id = i.id ? String(i.id) : null, t = i.titulo || i.title; if(id && t) all.push({db_key: `adicionado_${id}`, id, title: t, library: 'adicionado', folder: i.pasta || i.folder || '', qtd_slides: i.qtd_slides, format: i.formato || i.format || 'jpg', isTextual: i.isTextual || false, slidesText: i.slidesText || []}); }); } all.push(...getTempHymns()); let m = new Map(); for(let h of all) if(!m.has(h.db_key)) m.set(h.db_key, h); AppState.activeHymns = Array.from(m.values()); saveHymnsToLocalStorage(); switchLibrary(); }
-function saveHymnsToLocalStorage() { let p = AppState.activeHymns.filter(h => h.library === 'adicionado' && !h.temporary); try { localStorage.setItem('maranata_hymns_v2', JSON.stringify(p)); } catch(e) {} }
+function loadHymnsFromLocalStorage() { let all = [], sv = localStorage.getItem('maranata_hymns_v3'); if(sv) all.push(...JSON.parse(sv).filter(h => h.library === 'adicionado')); if(typeof bancoLouvores !== 'undefined') all.push(...bancoLouvores); if(typeof bancoAvulsos !== 'undefined') all.push(...bancoAvulsos); if(typeof bancoCias !== 'undefined') all.push(...bancoCias); if(typeof bancoCiasAdd !== 'undefined') all.push(...bancoCiasAdd); if(typeof bancoAdd !== 'undefined') { bancoAdd.forEach(i => { let id = i.id ? String(i.id) : null, t = i.titulo || i.title; if(id && t) all.push({db_key: `adicionado_${id}`, id, title: t, library: 'adicionado', folder: i.pasta || i.folder || '', qtd_slides: i.qtd_slides, format: i.formato || i.format || 'jpg', isTextual: i.isTextual || false, slidesText: i.slidesText || []}); }); } all.push(...getTempHymns()); let m = new Map(); for(let h of all) if(!m.has(h.db_key)) m.set(h.db_key, h); AppState.activeHymns = Array.from(m.values()); saveHymnsToLocalStorage(); switchLibrary(); }
+function saveHymnsToLocalStorage() { let p = AppState.activeHymns.filter(h => h.library === 'adicionado' && !h.temporary); try { localStorage.setItem('maranata_hymns_v3', JSON.stringify(p)); } catch(e) {} }
 function switchLibrary() { let l = document.getElementById('library-selector').value, f = l === 'all' ? AppState.activeHymns : AppState.activeHymns.filter(h => h.library === l); renderHymnsList(getSortedHymns(f)); }
 
-function filterHymns() { 
-    let term = normalizeForSearch(document.getElementById('search-input').value), l = document.getElementById('library-selector').value, b = l === 'all' ? AppState.activeHymns : AppState.activeHymns.filter(h => h.library === l); 
+function filterHymns() {
+    let term = normalizeForSearch(document.getElementById('search-input').value), l = document.getElementById('library-selector').value, b = l === 'all' ? AppState.activeHymns : AppState.activeHymns.filter(h => h.library === l);
     if (!term) { renderHymnsList(getSortedHymns(b)); return; }
     let score = h => { let t = normalizeForSearch(h.title), idRaw = normalizeForSearch(String(h.id || '')), idClean = idRaw.replace(/^0+/, ''), termClean = term.replace(/^0+/, ''); if (idRaw === term || (idClean && idClean === termClean)) return 5; if (idRaw.startsWith(term) || (idClean && idClean.startsWith(termClean)) || t.startsWith(term)) return 3; if (t.split(' ').some(w => w.startsWith(term))) return 2; if (t.includes(term) || idRaw.includes(term)) return 1; if (h.isTextual && h.slidesText && h.slidesText.some(s => normalizeForSearch(s).includes(term))) return 1; return 0; };
     const libOrder = { coletanea: 1, cia: 2, avulsos: 3, adicionado: 4 }, sortTie = (h1, h2) => { if (h1.library !== h2.library) return (libOrder[h1.library] || 999) - (libOrder[h2.library] || 999); return (parseInt(h1.id) || 0) - (parseInt(h2.id) || 0); };
@@ -42,9 +42,9 @@ function previewHymn(k) { let h = AppState.activeHymns.find(x => x.db_key === k)
 async function selectHymnFromSetlist(k) { let h = AppState.activeHymns.find(x => x.db_key === k); if(!h) return; if(AppState.isGalleryMode) toggleGalleryMode(); AppState.isBlank = false; AppState.currentProjectedType = 'louvor'; AppState.currentHymn = h; let startIdx = 0; if (AppState.awaitingHymnKey === k && typeof AppState.awaitingSlideIndex === 'number') startIdx = Math.max(0, Math.min(AppState.awaitingSlideIndex, (h.qtd_slides || 1) - 1)); AppState.currentSlideIndex = startIdx; /* NOVO: o FOCO das setas passa a seguir o louvor PROJETADO (awaitingHymnKey = k). Assim, quando o louvor termina e cai na imagem de transição, as setas continuam com o FOCO total nesse louvor (seleção de slides, aguardando para projetar) em vez de mover a imagem projetada — inclusive quando ele foi projetado pelo Histórico, sem preview anterior. */ addToHistory({type:'hymn', db_key: h.db_key, id: h.id, title: h.title, library: h.library, isTextual: h.isTextual||false, slidesText: h.slidesText}); document.getElementById('active-hymn-title').innerText = h.title; await renderSlidesGrid(AppState.currentHymn); await updateLocalPreview(); await sendStateToProjector(); scrollToActiveSlide(); updateButtonsUI(); atualizarDestaqueSetlist(k); AppState.awaitingHymnKey = k; AppState.awaitingSlideIndex = AppState.currentSlideIndex; }
 
 function construirThumb(h, i) {
-    let th = ''; 
-    if(h.isTextual){ 
-        let t = h.slidesText[i], c = t.replace(/^#.*#\n\n/,'').trim(), s = formatHymnText(c); 
+    let th = '';
+    if(h.isTextual){
+        let t = h.slidesText[i], c = t.replace(/^#.*#\n\n/,'').trim(), s = formatHymnText(c);
         th = `
         <div class="w-full h-full bg-black relative overflow-hidden pointer-events-none">
             <div class="preview-textual w-full h-full relative flex flex-col justify-center items-center" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%); padding: 10% 4% 6% 4%;">
@@ -54,11 +54,11 @@ function construirThumb(h, i) {
                     </div>
                 </div>
             </div>
-        </div>`; 
-    }else{ 
-        let u = typeof getImageURL === 'function' ? getImageURL(h,i) : ''; 
-        th = `<div class="w-full h-full bg-black flex items-center justify-center overflow-hidden pointer-events-none"><img src="${u}" data-original-src="${u}" class="w-full h-full object-contain" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20fill%3D%22%23ef4444%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3Eimagem%20n%C3%A3o%20encontrada%3C%2Ftext%3E%3C%2Fsvg%3E';"></div>`; 
-    } 
+        </div>`;
+    }else{
+        let u = typeof getImageURL === 'function' ? getImageURL(h,i) : '';
+        th = `<div class="w-full h-full bg-black flex items-center justify-center overflow-hidden pointer-events-none"><img src="${u}" data-original-src="${u}" class="w-full h-full object-contain" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20fill%3D%22%23ef4444%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3Eimagem%20n%C3%A3o%20encontrada%3C%2Ftext%3E%3C%2Fsvg%3E';"></div>`;
+    }
     return th;
 }
 
@@ -73,10 +73,10 @@ function ajustarFontesThumbs(g) {
     });
 }
 
-async function renderSlidesGrid(h) { 
-    let g = document.getElementById('slides-grid'); 
+async function renderSlidesGrid(h) {
+    let g = document.getElementById('slides-grid');
     g.dataset.hymnKey = h ? (h.db_key || '') : '';
-    if(!h){ g.innerHTML=''; updateRightPanelTitle(); return; } 
+    if(!h){ g.innerHTML=''; updateRightPanelTitle(); return; }
 
     if (AppState.currentHymn === h && g.querySelectorAll('.slide-thumb').length === h.qtd_slides) {
         let thumbs = g.querySelectorAll('.slide-thumb');
@@ -93,20 +93,20 @@ async function renderSlidesGrid(h) {
         return;
     }
 
-    g.innerHTML=''; updateRightPanelTitle(h); 
-    
-    for(let i=1;i<=h.qtd_slides;i++){ 
+    g.innerHTML=''; updateRightPanelTitle(h);
+
+    for(let i=1;i<=h.qtd_slides;i++){
         let a = (h === AppState.currentHymn && i-1 === AppState.currentSlideIndex && AppState.currentProjectedType === 'louvor');
-        let d = document.createElement('div'); 
-        d.className = `slide-thumb rounded-md overflow-hidden relative cursor-pointer transition-all ${a?'active ring-2 ring-indigo-400 z-10':'border border-slate-800 hover:border-slate-500'}`; 
+        let d = document.createElement('div');
+        d.className = `slide-thumb rounded-md overflow-hidden relative cursor-pointer transition-all ${a?'active ring-2 ring-indigo-400 z-10':'border border-slate-800 hover:border-slate-500'}`;
         d.style.aspectRatio = "16/9";
-        
-        d.onclick = async() => { if(h === AppState.currentHymn){ AppState.currentProjectedType='louvor'; AppState.currentSlideIndex = i-1; AppState.awaitingSlideIndex = i-1; await renderSlidesGrid(AppState.currentHymn); await updateLocalPreview(); await sendStateToProjector(); scrollToActiveSlide(); } else { if (AppState.awaitingHymnKey !== h.db_key) { AppState.awaitingHymnKey = h.db_key; } AppState.awaitingSlideIndex = i-1; if (typeof destacarSlidePreparacao === 'function') destacarSlidePreparacao(h); } }; 
-        
-        d.innerHTML = `${construirThumb(h, i-1)}<div class="absolute bottom-1 right-1 bg-black/80 text-white text-[10px] px-1.5 py-0.5 rounded font-black z-20 shadow pointer-events-none">${i}</div>`; 
-        g.appendChild(d); 
-    } 
-    
+
+        d.onclick = async() => { if(h === AppState.currentHymn){ AppState.currentProjectedType='louvor'; AppState.currentSlideIndex = i-1; AppState.awaitingSlideIndex = i-1; await renderSlidesGrid(AppState.currentHymn); await updateLocalPreview(); await sendStateToProjector(); scrollToActiveSlide(); } else { if (AppState.awaitingHymnKey !== h.db_key) { AppState.awaitingHymnKey = h.db_key; } AppState.awaitingSlideIndex = i-1; if (typeof destacarSlidePreparacao === 'function') destacarSlidePreparacao(h); } };
+
+        d.innerHTML = `${construirThumb(h, i-1)}<div class="absolute bottom-1 right-1 bg-black/80 text-white text-[10px] px-1.5 py-0.5 rounded font-black z-20 shadow pointer-events-none">${i}</div>`;
+        g.appendChild(d);
+    }
+
     if(h.isTextual) {
         setTimeout(() => ajustarFontesThumbs(g), 50);
     }
@@ -144,20 +144,20 @@ function destacarSlidePreparacao(h) {
 
 function scrollToActiveSlide() { setTimeout(() => { let container = document.getElementById('slides-grid'); let activeEl = document.querySelector('#slides-grid .slide-thumb.active'); if(container && activeEl) { let scrollPos = activeEl.offsetTop - container.offsetTop - (container.clientHeight / 2) + (activeEl.clientHeight / 2); container.scrollTo({ top: scrollPos, behavior: 'smooth' }); } }, 100); }
 
-function atualizarDestaqueSetlist(r) { 
-    document.querySelectorAll('#setlist-container .setlist-item').forEach(el => el.classList.remove('projetando', 'border-indigo-500', 'bg-indigo-950/60')); 
-    if(!r) return; 
-    let it = document.querySelectorAll('#setlist-container .setlist-item'); 
+function atualizarDestaqueSetlist(r) {
+    document.querySelectorAll('#setlist-container .setlist-item').forEach(el => el.classList.remove('projetando', 'border-indigo-500', 'bg-indigo-950/60'));
+    if(!r) return;
+    let it = document.querySelectorAll('#setlist-container .setlist-item');
     let refs = Array.isArray(r) ? r : [r];
-    for(let i=0;i<it.length;i++){ 
+    for(let i=0;i<it.length;i++){
         let dbkey = it[i].dataset.dbkey || "";
         let reference = it[i].dataset.reference || "";
         let baseReference = reference.split(' (')[0];
 
-        if(refs.includes(dbkey) || refs.includes(reference) || refs.includes(baseReference)){ 
-            it[i].classList.add('projetando', 'border-indigo-500', 'bg-indigo-950/60'); 
-        } 
-    } 
+        if(refs.includes(dbkey) || refs.includes(reference) || refs.includes(baseReference)){
+            it[i].classList.add('projetando', 'border-indigo-500', 'bg-indigo-950/60');
+        }
+    }
 }
 
 function addToSetlist(k) { let h = AppState.activeHymns.find(x => x.db_key === k); if(h && !AppState.setlist.some(i => i.db_key === k)){ AppState.setlist.push({type:'hymn', db_key: h.db_key, id: h.id, title: h.title, library: h.library, isTextual: h.isTextual||false, slidesText: h.slidesText}); saveSetlist(); renderSetlist(); showToast(`"${h.title}" adicionado`); } else showToast("Já está na fila"); }
