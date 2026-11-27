@@ -49,7 +49,7 @@ const bancoAdd = [
   },
   {
     "id": "004",
-    "titulo": "NOSSAS VIDAS SÃO MUDADAS",
+    "titulo": "186 - Nossas vidas são mudadas",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -63,7 +63,7 @@ const bancoAdd = [
   },
   {
     "id": "005",
-    "titulo": "NA AREIA NÃO QUERO CONSTRUIR",
+    "titulo": "39 - Na areia não quero construir (Firme, Sim!)",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -77,7 +77,7 @@ const bancoAdd = [
   },
   {
     "id": "006",
-    "titulo": "NAS BATALHAS SOU UM VENCEDOR",
+    "titulo": "152 - Nas batalhas sou um vencedor (Armadura de Deus)",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -91,7 +91,7 @@ const bancoAdd = [
   },
   {
     "id": "007",
-    "titulo": "NASCEU UM NOVO DIA",
+    "titulo": "66 - Nasceu um novo dia",
     "qtd_slides": 2,
     "isTextual": true,
     "slidesText": [
@@ -103,7 +103,7 @@ const bancoAdd = [
   },
   {
     "id": "008",
-    "titulo": "O DIA DO SENHOR VIRÁ (O SOL DA JUSTIÇA)",
+    "titulo": "70 - O dia do Senhor virá (O Sol da Justiça)",
     "qtd_slides": 3,
     "isTextual": true,
     "slidesText": [
@@ -116,7 +116,7 @@ const bancoAdd = [
   },
   {
     "id": "009",
-    "titulo": "O SENHOR É O BOM PASTOR",
+    "titulo": "87 - O Senhor é o bom Pastor",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -130,7 +130,7 @@ const bancoAdd = [
   },
   {
     "id": "010",
-    "titulo": "OS DIAS ESTÃO PASSANDO",
+    "titulo": "211 - Os dias estão passando",
     "qtd_slides": 7,
     "isTextual": true,
     "slidesText": [
@@ -147,7 +147,7 @@ const bancoAdd = [
   },
   {
     "id": "011",
-    "titulo": "PAI, TUA BELEZA ME ADMIRA",
+    "titulo": "223 - Pai, tua beleza me admira",
     "qtd_slides": 5,
     "isTextual": true,
     "slidesText": [
@@ -175,7 +175,7 @@ const bancoAdd = [
   },
   {
     "id": "013",
-    "titulo": "QUANDO FALO COM DEUS",
+    "titulo": "17 - Quando falo com Deus",
     "qtd_slides": 2,
     "isTextual": true,
     "slidesText": [
@@ -187,7 +187,7 @@ const bancoAdd = [
   },
   {
     "id": "014",
-    "titulo": "QUEM IRÁ?",
+    "titulo": "141 - Quem irá? (Preciosa Semente)",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -216,7 +216,7 @@ const bancoAdd = [
   },
   {
     "id": "016",
-    "titulo": "QUERO SER FIEL",
+    "titulo": "180 - Quero ser fiel (Jesus está vivo)",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -230,7 +230,7 @@ const bancoAdd = [
   },
   {
     "id": "017",
-    "titulo": "SOU O SANTO",
+    "titulo": "171 - Sou o santo",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -259,7 +259,7 @@ const bancoAdd = [
   },
   {
     "id": "019",
-    "titulo": "JESUS CRISTO É O AMADO",
+    "titulo": "48 - Jesus Cristo é o amado",
     "qtd_slides": 5,
     "isTextual": true,
     "slidesText": [
@@ -288,7 +288,7 @@ const bancoAdd = [
   },
   {
     "id": "021",
-    "titulo": "QUERO OUVIR (MEU QUERER)",
+    "titulo": "40 - Quero ouvir (Meu querer)",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -302,7 +302,7 @@ const bancoAdd = [
   },
   {
     "id": "022",
-    "titulo": "MARANATA (JESUS BREVE VIRÁ)",
+    "titulo": "218 - Maranata",
     "qtd_slides": 6,
     "isTextual": true,
     "slidesText": [
@@ -334,7 +334,7 @@ const bancoAdd = [
   },
   {
     "id": "024",
-    "titulo": "ANDAI NA MINHA PRESENÇA",
+    "titulo": "162 - Andai na minha presença",
     "qtd_slides": 5,
     "isTextual": true,
     "slidesText": [
@@ -572,7 +572,7 @@ const bancoAdd = [
   },
   {
     "id": "040",
-    "titulo": "DEITADA NA RELVA",
+    "titulo": "117 - Deitada na relva uma feliz ovelha",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -586,7 +586,7 @@ const bancoAdd = [
   },
   {
     "id": "041",
-    "titulo": "DO PÃO DO CÉU",
+    "titulo": "95 - Do pão do céu",
     "qtd_slides": 3,
     "isTextual": true,
     "slidesText": [
@@ -613,7 +613,7 @@ const bancoAdd = [
   },
   {
     "id": "043",
-    "titulo": "JESUS CURA E SALVA",
+    "titulo": "92 - Jesus cura e salva",
     "qtd_slides": 3,
     "isTextual": true,
     "slidesText": [
@@ -769,7 +769,7 @@ const bancoAdd = [
   },
   {
     "id": "053",
-    "titulo": "163 - DÁ-ME UM CORAÇÃO CHEIO DO TEU AMOR",
+    "titulo": "163 - Dá-me um coração cheio do teu amor",
     "qtd_slides": 3,
     "isTextual": true,
     "slidesText": [
@@ -796,7 +796,7 @@ const bancoAdd = [
   },
   {
     "id": "055",
-    "titulo": "QUANDO OUVI JESUS ME CHAMAR",
+    "titulo": "81 - Quando ouvi Jesus me chamar",
     "qtd_slides": 6,
     "isTextual": true,
     "slidesText": [
