@@ -369,7 +369,7 @@ const bancoAdd = [
       "(CORO)\nComo não entoar Teu louvor?\nComo deixar de proclamar\nTeu amor tão singular?\nComo não Te exaltar, meu Senhor?\nSe existe no meu coração\nA canção de eterna gratidão",
       "Cantarei quando a dor chegar, quando sorrir\nCantarei quando eu vacilar, cantarei ao cair\nCantarei pois me erguerás com Tua mão\nCantarei pois me escutarás indo a Ti em oração",
       "Cantarei lá na glória minha canção\nAo redor do teu trono em perfeita adoração",
-      "(CORO)\nComo não entoar Teu louvor?\nComo deixar de proclamar\nTeu amor tão singular?\nComo não Te exaltar, meu Senhor?\nSe existe no meu coração\nA canção de eterna gratidão",
+      "(CORO)\nComo não entoar Teu louvor?\nComo deixar de proclamar\nTeu amor tão singular?\nComo não Te exaltar, meu Senhor?",
       "Se existe no meu coração a canção eterna\nSe há no meu coração a canção eterna\nSe há no meu coração a canção de eterna gratidão\nCantarei, cantarei, cantarei!"
     ],
     "pasta": "adicional",
