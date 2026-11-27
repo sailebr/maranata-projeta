@@ -102,7 +102,7 @@
             </div>
             <div class="grid grid-cols-2 gap-2 w-full max-w-md">
                 <button onclick="shareWhatsApp()" class="bg-green-600 text-white font-bold py-3 rounded-lg text-xs uppercase btn-icon"><i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp</button>
-                <button onclick="downloadPreview()" class="bg-red-700 text-white font-bold py-3 rounded-lg text-xs uppercase btn-icon"><i class="fa-solid fa-download mr-1"></i>Baixar</button>
+                <button onclick="downloadPreview()" class="bg-red-700 text-white font-bold py-3 rounded-lg text-xs uppercase btn-icon"><i class="fa-solid fa-download mr-2"></i>Baixar</button>
             </div>
             <button onclick="closePreview()" class="mt-8 text-slate-400 text-sm font-bold uppercase btn-icon">← Voltar</button>
         </div>
@@ -128,6 +128,7 @@
     <script src="COLETANEA/banco_louvores.js"></script>
     <script src="AVULSOS/banco_avulsos.js"></script>
     <script src="CIA/banco_cias.js"></script>
+    <script src="CIA/banco_cias_add.js"></script>
     <script src="ADICIONADO/banco_add.js"></script>
 
     <script>
@@ -140,6 +141,7 @@
             { name: 'bancoLouvores', lib: 'coletanea', path: 'COLETANEA/banco_louvores.js' },
             { name: 'bancoAvulsos', lib: 'avulsos', path: 'AVULSOS/banco_avulsos.js' },
             { name: 'bancoCias', lib: 'cia', path: 'CIA/banco_cias.js' },
+            { name: 'bancoCiasAdd', lib: 'cia', kp: 'cia_add', path: 'CIA/banco_cias_add.js' },
             { name: 'bancoAdd', lib: 'adicionado', path: 'ADICIONADO/banco_add.js' }
         ];
 
@@ -150,7 +152,7 @@
         const fmt = t => esc(t||'').replace(/\((.*?)\)/g, (m,i) => `<span class="text-[#fbbf24] font-black block my-2">${['CORO','INSTRUMENTOS','INTRO','FINAL'].includes(i.trim().toUpperCase()) ? i.trim().toUpperCase() : `(${i.trim().toUpperCase()})`}</span>`).replace(/\\|\n/g, '<br>');
         const imgUrl = (h, i) => new URL(`${libs[h.lib]||''}${(h.pasta||'').replace(/–/g,'-')}/slide_${String(i+1).padStart(2,'0')}.${h.fmt||'jpg'}`.replace(/\/\/+/g,'/'), location.origin + location.pathname).href;
         const today = () => { let d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
-        
+
         const debounce = (fn, delay) => { let timer; return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), delay); }; };
         const showToast = msg => { let t = $('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2000); };
 
@@ -163,7 +165,7 @@
 
         async function loadBank(cfg) {
             if (window[cfg.name]?.length) return window[cfg.name];
-            let cKey = `m_c_${cfg.lib}`, cache = JSON.parse(localStorage.getItem(cKey) || 'null');
+            let cKey = `m_c_${cfg.name}`, cache = JSON.parse(localStorage.getItem(cKey) || 'null');
             if (cache && Date.now() - cache.ts < 1800000) return cache.data;
             try {
                 let res = await fetch(cfg.path, { cache: 'no-store' });
@@ -182,17 +184,17 @@
                     if(!item || typeof item !== 'object') return;
                     let id = item.id ?? '', title = String(item.titulo ?? item.title ?? '').trim();
                     if(!title && !id) return;
-                    let key = `${banks[i].lib}_${id}`;
+                    let key = `${banks[i].kp || banks[i].lib}_${id}`;
                     map.set(key, { key, id, title: title||`Louvor ${id}`, lib: banks[i].lib, pasta: item.pasta ?? item.folder ?? '', qtd: Number(item.qtd_slides ?? item.qtdSlides)||0, fmt: item.formato ?? item.format ?? 'jpg', txt: Boolean(item.isTextual), slides: Array.isArray(item.slidesText) ? item.slidesText : [] });
                 });
             });
             hymns = Array.from(map.values()).concat(JSON.parse(localStorage.getItem('m_temp')||'[]'));
             $('hymn-count').textContent = `${hymns.length} louvores`;
-            
+
             let sCulto = JSON.parse(localStorage.getItem('m_culto') || 'null');
             culto = (sCulto?.date === today() && Array.isArray(sCulto.items)) ? sCulto.items.map(k => hymns.find(h => h.key === k)).filter(Boolean) : [];
             favs = JSON.parse(localStorage.getItem('m_favs') || '[]');
-            
+
             updateCount(); renderList(sortHymns([...hymns]));
             let param = new URLSearchParams(location.search).get('louvor');
             if(param) setTimeout(() => viewLyric(param), 300);
@@ -225,7 +227,7 @@
         window.showView = v => {
             $('view-lyric').classList.add('hidden');
             $('view-preview').classList.add('hidden');
-            
+
             ['search','culto'].forEach(id => $(`view-${id}`).classList.toggle('hidden', id !== v));
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
             if($(`nav-${v}`)) $(`nav-${v}`).classList.add('active');
@@ -237,13 +239,13 @@
         window.debouncedSearch = debounce(() => {
             let term = norm($('search').value);
             if (!term) return renderList(sortHymns([...hymns]));
-            
+
             let score = h => {
                 let t = norm(h.title), id = norm(String(h.id));
-                if(t.startsWith(term) || id.startsWith(term)) return 3; 
-                if(t.split(' ').some(w => w.startsWith(term))) return 2; 
-                if(t.includes(term) || id.includes(term)) return 1; 
-                return 0; 
+                if(t.startsWith(term) || id.startsWith(term)) return 3;
+                if(t.split(' ').some(w => w.startsWith(term))) return 2;
+                if(t.includes(term) || id.includes(term)) return 1;
+                return 0;
             };
 
             let filtered = hymns.map(h => ({h, s: score(h)})).filter(x => x.s > 0).sort((a,b) => (b.s - a.s) || sortFn(a.h, b.h)).map(x => x.h);
@@ -256,12 +258,12 @@
             $('lyric-sub').innerText = `${lbls[selected.lib]} #${selected.id||''}`;
             $('btn-fav').innerHTML = favs.includes(key) ? '<i class="fa-solid fa-star text-yellow-400"></i>' : '<i class="fa-regular fa-star"></i>';
             $('btn-add-culto').innerHTML = culto.some(x => x.key === key) ? '<i class="fa-solid fa-check"></i> Já adicionado' : '<i class="fa-solid fa-plus"></i> Adicionar';
-            
-            let html = selected.txt && selected.slides.length ? fmt(selected.slides.map(s => String(s||'').replace(/^#.*#\n\n/,'')).join('\n\n')) : 
-                       selected.qtd > 0 ? Array.from({length: selected.qtd}, (_,i) => `<img src="${imgUrl(selected,i)}" loading="lazy" class="w-full rounded-lg shadow-md mb-3 border border-slate-800 object-contain max-h-[40vh]" onerror="this.style.display='none'">`).join('') : 
+
+            let html = selected.txt && selected.slides.length ? fmt(selected.slides.map(s => String(s||'').replace(/^#.*#\n\n/,'')).join('\n\n')) :
+                       selected.qtd > 0 ? Array.from({length: selected.qtd}, (_,i) => `<img src="${imgUrl(selected,i)}" loading="lazy" class="w-full rounded-lg shadow-md mb-3 border border-slate-800 object-contain max-h-[40vh]" onerror="this.style.display='none'">`).join('') :
                        '<div class="text-slate-500 text-xs italic py-8">Letra indisponível.</div>';
-            
-            $('lyric-content').innerHTML = html; 
+
+            $('lyric-content').innerHTML = html;
             $('view-lyric').classList.remove('hidden');
         };
 
@@ -300,7 +302,7 @@
 
         window.removeCulto = key => { culto = culto.filter(x => x.key !== key); saveCulto(); renderCultoList(); updateCount(); };
         window.moveItem = (f, t) => { if(t<0 || t>=culto.length) return; culto.splice(t, 0, culto.splice(f,1)[0]); saveCulto(); renderCultoList(); };
-        
+
         window.reorderCulto = () => {
             if(culto.length < 2) return showToast("Adicione pelo menos 2 hinos para ordenar.");
             isReordering = !isReordering; renderCultoList();
@@ -335,13 +337,13 @@
             rect(0, 0, w, h, '#ffffff');
             text('IGREJA CRISTÃ MARANATA', 70, 72, '700 42px Inter', '#9e1b32');
             text('LOUVORES', 70, 148, '900 54px Inter', '#222222');
-            
+
             let d = new Date(), ds = `${['DOMINGO','SEGUNDA-FEIRA','TERÇA-FEIRA','QUARTA-FEIRA','QUINTA-FEIRA','SEXTA-FEIRA','SÁBADO'][d.getDay()]} - ${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
             text(ds, w-70, 148, '900 34px Inter', '#222222', 'right');
             ctx.strokeStyle='#222'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(70,180); ctx.lineTo(w-70,180); ctx.stroke();
 
             let x = 70, tw = w - 140, nw = 110, cy = th;
-            
+
             rect(x, cy, tw, hh, '#a9a9a9', '#202020');
             text('Nº', x + nw/2, cy + 53, '900 34px Inter', '#111111', 'center');
             text('Nome do Louvor', x + nw + 24, cy + 53, '900 34px Inter', '#111111', 'left');
