@@ -1,7 +1,7 @@
 const bancoAdd = [
   {
     "id": "001",
-    "titulo": "TUDO O QUE PRECISAMOS",
+    "titulo": "001 - TUDO O QUE PRECISAMOS",
     "qtd_slides": 5,
     "isTextual": true,
     "slidesText": [
@@ -16,7 +16,7 @@ const bancoAdd = [
   },
   {
     "id": "002",
-    "titulo": "A LUZ QUE BRILHA MAIS QUE O SOL",
+    "titulo": "002 - A LUZ QUE BRILHA MAIS QUE O SOL",
     "qtd_slides": 6,
     "isTextual": true,
     "slidesText": [
@@ -32,7 +32,7 @@ const bancoAdd = [
   },
   {
     "id": "003",
-    "titulo": "MARANATA É O GRITO",
+    "titulo": "003 - MARANATA É O GRITO",
     "qtd_slides": 7,
     "isTextual": true,
     "slidesText": [
@@ -49,7 +49,7 @@ const bancoAdd = [
   },
   {
     "id": "004",
-    "titulo": "PREPARAI-VOS, Ó IGREJA AMADA",
+    "titulo": "004 - PREPARAI-VOS, Ó IGREJA AMADA",
     "qtd_slides": 3,
     "isTextual": true,
     "slidesText": [
@@ -62,7 +62,7 @@ const bancoAdd = [
   },
   {
     "id": "005",
-    "titulo": "QUEM TEM OUVIDOS",
+    "titulo": "005 - QUEM TEM OUVIDOS",
     "qtd_slides": 5,
     "isTextual": true,
     "slidesText": [
@@ -77,7 +77,7 @@ const bancoAdd = [
   },
   {
     "id": "006",
-    "titulo": "TODO-PODEROSO ÉS",
+    "titulo": "006 - TODO-PODEROSO ÉS",
     "qtd_slides": 5,
     "isTextual": true,
     "slidesText": [
@@ -92,7 +92,7 @@ const bancoAdd = [
   },
   {
     "id": "007",
-    "titulo": "DIA DE CHUVA",
+    "titulo": "007 - DIA DE CHUVA",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -106,7 +106,7 @@ const bancoAdd = [
   },
   {
     "id": "008",
-    "titulo": "VIM PARA ADORAR-TE",
+    "titulo": "008 - VIM PARA ADORAR-TE",
     "qtd_slides": 6,
     "isTextual": true,
     "slidesText": [
@@ -122,7 +122,7 @@ const bancoAdd = [
   },
   {
     "id": "009",
-    "titulo": "EU ENCONTREI UM DEUS PODEROSO",
+    "titulo": "009 - EU ENCONTREI UM DEUS PODEROSO",
     "qtd_slides": 5,
     "isTextual": true,
     "slidesText": [
@@ -137,7 +137,7 @@ const bancoAdd = [
   },
   {
     "id": "010",
-    "titulo": "ALGUÉM ESTÁ AGORA (À PORTA DO TEU CORAÇÃO)",
+    "titulo": "010 - ALGUÉM ESTÁ AGORA (À PORTA DO TEU CORAÇÃO)",
     "qtd_slides": 5,
     "isTextual": true,
     "slidesText": [
@@ -152,7 +152,7 @@ const bancoAdd = [
   },
   {
     "id": "011",
-    "titulo": "DEUS EXCELSO",
+    "titulo": "011 - DEUS EXCELSO",
     "qtd_slides": 7,
     "isTextual": true,
     "slidesText": [
@@ -169,7 +169,7 @@ const bancoAdd = [
   },
   {
     "id": "012",
-    "titulo": "AOS TEUS PÉS SENHOR",
+    "titulo": "012 - AOS TEUS PÉS SENHOR",
     "qtd_slides": 3,
     "isTextual": true,
     "slidesText": [
@@ -182,7 +182,7 @@ const bancoAdd = [
   },
   {
     "id": "013",
-    "titulo": "VIVO POR FÉ",
+    "titulo": "013 - VIVO POR FÉ",
     "qtd_slides": 8,
     "isTextual": true,
     "slidesText": [
@@ -200,7 +200,7 @@ const bancoAdd = [
   },
   {
     "id": "014",
-    "titulo": "O CLAMOR PELO SANGUE DE JESUS",
+    "titulo": "014 - O CLAMOR PELO SANGUE DE JESUS",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -214,7 +214,7 @@ const bancoAdd = [
   },
   {
     "id": "015",
-    "titulo": "A DEUS LOUVAI",
+    "titulo": "015 - A DEUS LOUVAI",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -228,7 +228,7 @@ const bancoAdd = [
   },
   {
     "id": "016",
-    "titulo": "EU CLAMO, EU ORO",
+    "titulo": "016 - EU CLAMO, EU ORO",
     "qtd_slides": 3,
     "isTextual": true,
     "slidesText": [
@@ -241,7 +241,7 @@ const bancoAdd = [
   },
   {
     "id": "017",
-    "titulo": "O ESPÍRITO DO SENHOR VEM SOBRE MIM (ISAÍAS 11:2)",
+    "titulo": "017 - O ESPÍRITO DO SENHOR VEM SOBRE MIM (ISAÍAS 11:2)",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -255,7 +255,7 @@ const bancoAdd = [
   },
   {
     "id": "018",
-    "titulo": "A VITÓRIA DA IGREJA",
+    "titulo": "018 - A VITÓRIA DA IGREJA",
     "qtd_slides": 2,
     "isTextual": true,
     "slidesText": [
@@ -267,7 +267,7 @@ const bancoAdd = [
   },
   {
     "id": "019",
-    "titulo": "MUITO EM BREVE O REI VEM!",
+    "titulo": "019 - MUITO EM BREVE O REI VEM!",
     "qtd_slides": 3,
     "isTextual": true,
     "slidesText": [
@@ -280,7 +280,7 @@ const bancoAdd = [
   },
   {
     "id": "020",
-    "titulo": "A SALVAÇÃO",
+    "titulo": "020 - A SALVAÇÃO",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -294,7 +294,7 @@ const bancoAdd = [
   },
   {
     "id": "021",
-    "titulo": "AQUELE QUE HÁ DE VIR, VIRÁ (VIVEREMOS PELA FÉ)",
+    "titulo": "021 - AQUELE QUE HÁ DE VIR, VIRÁ (VIVEREMOS PELA FÉ)",
     "qtd_slides": 6,
     "isTextual": true,
     "slidesText": [
@@ -310,7 +310,7 @@ const bancoAdd = [
   },
   {
     "id": "022",
-    "titulo": "ELE É O SENHOR",
+    "titulo": "022 - ELE É O SENHOR",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -324,7 +324,7 @@ const bancoAdd = [
   },
   {
     "id": "023",
-    "titulo": "EM CAMINHOS DE DOR (QUANDO O REINO DE DEUS)",
+    "titulo": "023 - EM CAMINHOS DE DOR (QUANDO O REINO DE DEUS)",
     "qtd_slides": 11,
     "isTextual": true,
     "slidesText": [
@@ -345,7 +345,7 @@ const bancoAdd = [
   },
   {
     "id": "024",
-    "titulo": "DEUS ESCOLHEU TE AMAR",
+    "titulo": "024 - DEUS ESCOLHEU TE AMAR",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -359,7 +359,7 @@ const bancoAdd = [
   },
   {
     "id": "025",
-    "titulo": "COMO NÃO ENTOAR TEU LOUVOR",
+    "titulo": "025 - COMO NÃO ENTOAR TEU LOUVOR",
     "qtd_slides": 8,
     "isTextual": true,
     "slidesText": [
@@ -369,7 +369,7 @@ const bancoAdd = [
       "(CORO)\nComo não entoar Teu louvor?\nComo deixar de proclamar\nTeu amor tão singular?\nComo não Te exaltar, meu Senhor?\nSe existe no meu coração\nA canção de eterna gratidão",
       "Cantarei quando a dor chegar, quando sorrir\nCantarei quando eu vacilar, cantarei ao cair\nCantarei pois me erguerás com Tua mão\nCantarei pois me escutarás indo a Ti em oração",
       "Cantarei lá na glória minha canção\nAo redor do teu trono em perfeita adoração",
-      "(CORO)\nComo não entoar Teu louvor?\nComo deixar de proclamar\nTeu amor tão singular?\nComo não Te exaltar, meu Senhor?",
+      "(CORO)\nComo não entoar Teu louvor?\nComo deixar de proclamar\nTeu amor tão singular?\nComo não Te exaltar, meu Senhor?\nSe existe no meu coração\nA canção de eterna gratidão",
       "Se existe no meu coração a canção eterna\nSe há no meu coração a canção eterna\nSe há no meu coração a canção de eterna gratidão\nCantarei, cantarei, cantarei!"
     ],
     "pasta": "adicional",
@@ -377,7 +377,7 @@ const bancoAdd = [
   },
   {
     "id": "026",
-    "titulo": "AO DOBRAR OS JOELHOS",
+    "titulo": "026 - AO DOBRAR OS JOELHOS",
     "qtd_slides": 9,
     "isTextual": true,
     "slidesText": [
@@ -396,7 +396,7 @@ const bancoAdd = [
   },
   {
     "id": "027",
-    "titulo": "EU NÃO POSSO IMAGINAR",
+    "titulo": "027 - EU NÃO POSSO IMAGINAR",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -410,7 +410,7 @@ const bancoAdd = [
   },
   {
     "id": "028",
-    "titulo": "DIRIGE MEUS PASSOS",
+    "titulo": "028 - DIRIGE MEUS PASSOS",
     "qtd_slides": 5,
     "isTextual": true,
     "slidesText": [
@@ -425,7 +425,7 @@ const bancoAdd = [
   },
   {
     "id": "029",
-    "titulo": "EU SOU A FONTE DA VIDA",
+    "titulo": "029 - EU SOU A FONTE DA VIDA",
     "qtd_slides": 5,
     "isTextual": true,
     "slidesText": [
@@ -440,7 +440,7 @@ const bancoAdd = [
   },
   {
     "id": "030",
-    "titulo": "QUAL SUSPIRA A CORÇA INQUIETA",
+    "titulo": "030 - QUAL SUSPIRA A CORÇA INQUIETA",
     "qtd_slides": 8,
     "isTextual": true,
     "slidesText": [
@@ -458,7 +458,7 @@ const bancoAdd = [
   },
   {
     "id": "031",
-    "titulo": "CHUVA DE BÊNÇÃOS",
+    "titulo": "031 - CHUVA DE BÊNÇÃOS",
     "qtd_slides": 6,
     "isTextual": true,
     "slidesText": [
@@ -474,7 +474,7 @@ const bancoAdd = [
   },
   {
     "id": "032",
-    "titulo": "O AMOR DO NOSSO PAI",
+    "titulo": "032 - O AMOR DO NOSSO PAI",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -488,7 +488,7 @@ const bancoAdd = [
   },
   {
     "id": "033",
-    "titulo": "FALA, SENHOR",
+    "titulo": "033 - FALA, SENHOR",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -502,7 +502,7 @@ const bancoAdd = [
   },
   {
     "id": "034",
-    "titulo": "ESTA É A MENSAGEM ETERNA DE DEUS (TEMPO DE RECONSTRUÇÃO)",
+    "titulo": "034 - ESTA É A MENSAGEM ETERNA DE DEUS (TEMPO DE RECONSTRUÇÃO)",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -516,7 +516,7 @@ const bancoAdd = [
   },
   {
     "id": "035",
-    "titulo": "FUI LAVADO NO SANGUE DO CORDEIRO",
+    "titulo": "035 - FUI LAVADO NO SANGUE DO CORDEIRO",
     "qtd_slides": 4,
     "isTextual": true,
     "slidesText": [
@@ -530,7 +530,7 @@ const bancoAdd = [
   },
   {
     "id": "036",
-    "titulo": "MEU TRIBUTO",
+    "titulo": "036 - MEU TRIBUTO",
     "qtd_slides": 9,
     "isTextual": true,
     "slidesText": [
