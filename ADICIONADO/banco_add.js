@@ -48,7 +48,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "012",
+    "id": "004",
     "titulo": "PREPARAI-VOS, Ó IGREJA AMADA",
     "qtd_slides": 3,
     "isTextual": true,
@@ -61,7 +61,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "015",
+    "id": "005",
     "titulo": "QUEM TEM OUVIDOS",
     "qtd_slides": 5,
     "isTextual": true,
@@ -76,7 +76,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "018",
+    "id": "006",
     "titulo": "TODO-PODEROSO ÉS",
     "qtd_slides": 5,
     "isTextual": true,
@@ -91,7 +91,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "020",
+    "id": "007",
     "titulo": "DIA DE CHUVA",
     "qtd_slides": 4,
     "isTextual": true,
@@ -105,7 +105,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "023",
+    "id": "008",
     "titulo": "VIM PARA ADORAR-TE",
     "qtd_slides": 6,
     "isTextual": true,
@@ -121,7 +121,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "025",
+    "id": "009",
     "titulo": "EU ENCONTREI UM DEUS PODEROSO",
     "qtd_slides": 5,
     "isTextual": true,
@@ -136,7 +136,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "026",
+    "id": "010",
     "titulo": "ALGUÉM ESTÁ AGORA (À PORTA DO TEU CORAÇÃO)",
     "qtd_slides": 5,
     "isTextual": true,
@@ -151,7 +151,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "027",
+    "id": "011",
     "titulo": "DEUS EXCELSO",
     "qtd_slides": 7,
     "isTextual": true,
@@ -168,7 +168,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "028",
+    "id": "012",
     "titulo": "AOS TEUS PÉS SENHOR",
     "qtd_slides": 3,
     "isTextual": true,
@@ -181,7 +181,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "029",
+    "id": "013",
     "titulo": "VIVO POR FÉ",
     "qtd_slides": 8,
     "isTextual": true,
@@ -199,7 +199,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "030",
+    "id": "014",
     "titulo": "O CLAMOR PELO SANGUE DE JESUS",
     "qtd_slides": 4,
     "isTextual": true,
@@ -213,7 +213,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "031",
+    "id": "015",
     "titulo": "A DEUS LOUVAI",
     "qtd_slides": 4,
     "isTextual": true,
@@ -227,7 +227,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "032",
+    "id": "016",
     "titulo": "EU CLAMO, EU ORO",
     "qtd_slides": 3,
     "isTextual": true,
@@ -240,7 +240,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "033",
+    "id": "017",
     "titulo": "O ESPÍRITO DO SENHOR VEM SOBRE MIM (ISAÍAS 11:2)",
     "qtd_slides": 4,
     "isTextual": true,
@@ -254,7 +254,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "034",
+    "id": "018",
     "titulo": "A VITÓRIA DA IGREJA",
     "qtd_slides": 2,
     "isTextual": true,
@@ -266,7 +266,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "035",
+    "id": "019",
     "titulo": "MUITO EM BREVE O REI VEM!",
     "qtd_slides": 3,
     "isTextual": true,
@@ -279,7 +279,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "036",
+    "id": "020",
     "titulo": "A SALVAÇÃO",
     "qtd_slides": 4,
     "isTextual": true,
@@ -293,7 +293,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "037",
+    "id": "021",
     "titulo": "AQUELE QUE HÁ DE VIR, VIRÁ (VIVEREMOS PELA FÉ)",
     "qtd_slides": 6,
     "isTextual": true,
@@ -309,7 +309,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "038",
+    "id": "022",
     "titulo": "ELE É O SENHOR",
     "qtd_slides": 4,
     "isTextual": true,
@@ -323,7 +323,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "039",
+    "id": "023",
     "titulo": "EM CAMINHOS DE DOR (QUANDO O REINO DE DEUS)",
     "qtd_slides": 11,
     "isTextual": true,
@@ -344,7 +344,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "042",
+    "id": "024",
     "titulo": "DEUS ESCOLHEU TE AMAR",
     "qtd_slides": 4,
     "isTextual": true,
@@ -358,7 +358,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "044",
+    "id": "025",
     "titulo": "COMO NÃO ENTOAR TEU LOUVOR",
     "qtd_slides": 8,
     "isTextual": true,
@@ -376,7 +376,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "045",
+    "id": "026",
     "titulo": "AO DOBRAR OS JOELHOS",
     "qtd_slides": 9,
     "isTextual": true,
@@ -395,7 +395,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "046",
+    "id": "027",
     "titulo": "EU NÃO POSSO IMAGINAR",
     "qtd_slides": 4,
     "isTextual": true,
@@ -409,7 +409,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "047",
+    "id": "028",
     "titulo": "DIRIGE MEUS PASSOS",
     "qtd_slides": 5,
     "isTextual": true,
@@ -424,7 +424,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "048",
+    "id": "029",
     "titulo": "EU SOU A FONTE DA VIDA",
     "qtd_slides": 5,
     "isTextual": true,
@@ -439,7 +439,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "049",
+    "id": "030",
     "titulo": "QUAL SUSPIRA A CORÇA INQUIETA",
     "qtd_slides": 8,
     "isTextual": true,
@@ -457,7 +457,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "050",
+    "id": "031",
     "titulo": "CHUVA DE BÊNÇÃOS",
     "qtd_slides": 6,
     "isTextual": true,
@@ -473,7 +473,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "051",
+    "id": "032",
     "titulo": "O AMOR DO NOSSO PAI",
     "qtd_slides": 4,
     "isTextual": true,
@@ -487,7 +487,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "052",
+    "id": "033",
     "titulo": "FALA, SENHOR",
     "qtd_slides": 4,
     "isTextual": true,
@@ -501,7 +501,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "054",
+    "id": "034",
     "titulo": "ESTA É A MENSAGEM ETERNA DE DEUS (TEMPO DE RECONSTRUÇÃO)",
     "qtd_slides": 4,
     "isTextual": true,
@@ -515,7 +515,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "056",
+    "id": "035",
     "titulo": "FUI LAVADO NO SANGUE DO CORDEIRO",
     "qtd_slides": 4,
     "isTextual": true,
@@ -529,7 +529,7 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "057",
+    "id": "036",
     "titulo": "MEU TRIBUTO",
     "qtd_slides": 9,
     "isTextual": true,
