@@ -48,119 +48,6 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "004",
-    "titulo": "186 - Nossas vidas são mudadas",
-    "qtd_slides": 4,
-    "isTextual": true,
-    "slidesText": [
-      "#NOSSAS VIDAS SÃO MUDADAS#\n\nNossas vidas são mudadas\nPara andarmos mui felizes,\nQuando ouvimos a palavra,\nDo nosso amigo e juiz.",
-      "Ele julga a nossa causa\nE apaga a transgressão,\nDe todo mal somos guardados,\nCaminhamos em sua luz.",
-      "Luz que brilha a cada instante\nPara sermos identificados,\nNaquele grande dia,\nE por Jesus arrebatados.",
-      "(CORO) (2X)\nMaranata! É o nosso grito,\nMaranata! Vem, Jesus!\nEm breve a trombeta soará,\nNo céu com ele quero estar.\n(FINAL) No céu com ele quero estar."
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
-    "id": "005",
-    "titulo": "39 - Na areia não quero construir (Firme, Sim!)",
-    "qtd_slides": 4,
-    "isTextual": true,
-    "slidesText": [
-      "#NA AREIA NÃO QUERO CONSTRUIR#\n\nNa areia não quero construir,\nSei muito bem, a casa vai cair;\nMinha Bíblia já me diz:\nÉ na rocha que devo construir.",
-      "(CORO)\nFirme, sim! Firme, sim!\nMinha casa firme está,\nNão na areia, sim na rocha,\nE Jesus vai sustentar;\nFirme, sim! Firme, sim!\nMinha casa firme está.",
-      "Em Jesus, rocha eterna,\nMinha casa firme está;\nNem a chuva, vento ou mar,\nMinha casa vai derrubar.",
-      "(CORO)\nFirme, sim! Firme, sim!\nMinha casa firme está,\nNão na areia, sim na rocha,\nE Jesus vai sustentar;\nFirme, sim! Firme, sim!\nMinha casa firme está."
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
-    "id": "006",
-    "titulo": "152 - Nas batalhas sou um vencedor (Armadura de Deus)",
-    "qtd_slides": 4,
-    "isTextual": true,
-    "slidesText": [
-      "#NAS BATALHAS SOU UM VENCEDOR#\n\nNas batalhas sou um vencedor\nUso as armas espirituais\nRevestido de toda armadura\nde Deus\nSerei fortalecido no Senhor",
-      "Tenho cingido os lombos\ncom a verdade\nE vestida a couraça da justiça\nE calçado os pés\nNa preparação\nDo evangelho da paz",
-      "Tenho sobretudo o escudo da fé\nE também o capacete da salvação\nE a espada do espírito\nQue é a palavra\nde Deus",
-      "Nas batalhas sou um vencedor\nUso as armas espirituais\nRevestido de toda armadura de Deus\nSerei fortalecido no Senhor\nE na força do seu poder"
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
-    "id": "007",
-    "titulo": "66 - Nasceu um novo dia",
-    "qtd_slides": 2,
-    "isTextual": true,
-    "slidesText": [
-      "#NASCEU UM NOVO DIA#\n\nNasceu um novo dia\nBrilhou a luz do Teu amor\nA paz veio então reinar\nQuando Jesus em mim, habitou!",
-      "Nasceu um novo dia\nBrilhou a luz do Teu amor\nA paz veio então reinar\nQuando Jesus em mim, habitou!"
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
-    "id": "008",
-    "titulo": "70 - O dia do Senhor virá (O Sol da Justiça)",
-    "qtd_slides": 3,
-    "isTextual": true,
-    "slidesText": [
-      "#O DIA DO SENHOR VIRÁ (O SOL DA JUSTIÇA)#\n\nO dia do Senhor virá\nCom juízo sobre todo mal;\nVem depressa, vem depressa,\nGrande bênção está a te esperar.",
-      "O Sol da justiça nascerá,\nSalvação trará em suas asas;\nVem depressa, vem depressa,\nEm suas asas te abrigar.",
-      "O Sol da justiça nascerá,\nSalvação e libertação;\nSaireis e anunciareis,\nEm suas asas inda há lugar.\nVem depressa, vem depressa,\nEm suas asas te abrigar."
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
-    "id": "009",
-    "titulo": "87 - O Senhor é o bom Pastor",
-    "qtd_slides": 4,
-    "isTextual": true,
-    "slidesText": [
-      "#O SENHOR É O BOM PASTOR#\n\nO Senhor é o bom pastor,\nEle é o Salvador,\nO Deus de paz e de alegria,\nO Deus de amor.",
-      "(CORO)\nEle vem me buscar e vai me levar\nPara a cidade celestial.\nVocê também pode ir,\nÉ só andar no caminho de Cristo Jesus.",
-      "Ele cura e salva,\nFala aos corações,\nCuida dos seus filhos\nCom muito amor.",
-      "(CORO) (2X)\nEle vem me buscar e vai me levar\nPara a cidade celestial.\nVocê também pode ir,\nÉ só andar no caminho de Cristo Jesus.\n(FINAL) No caminho de Cristo Jesus."
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
-    "id": "010",
-    "titulo": "211 - Os dias estão passando",
-    "qtd_slides": 7,
-    "isTextual": true,
-    "slidesText": [
-      "#OS DIAS ESTÃO PASSANDO#\n\nOs dias estão passando, o momento se aproxima\nDo encontro triunfal, a trombeta vai tocar\nA palavra me dirige, aponta o caminho\nOlho para o alto e vejo a redenção",
-      "Eu irei, contemplar os céus abertos\nOuvirei, Jesus chamar pelo meu nome\nEu terei, o meu corpo transformado\nPara encontrar o salvador",
-      "Eu irei, andar nas ruas de ouro\nEu irei, cantar no lindo coral\nEu irei, ver a árvore da vida\nEstarei em meu novo lar (estarei em Jerusalém)",
-      "Quero estar contigo meu senhor (vem, meu senhor)\nVem me buscar!\nTira toda dor e o meu sofrer\nTransforma o meu choro, em alegria",
-      "Eu irei, contemplar os céus abertos\nOuvirei, Jesus chamar pelo meu nome\nEu terei, o meu corpo transformado\nPara encontrar o salvador",
-      "Eu irei, andar nas ruas de ouro\nEu irei, cantar no lindo coral\nEu irei, ver a árvore da vida\nEstarei em meu novo lar (estarei em Jerusalém)",
-      "(CANTAR 2X)\nEu irei, contemplar os céus abertos\nOuvirei, Jesus chamar pelo meu nome\nEu terei, o meu corpo transformado\nPara encontrar o salvador\n\nEu irei, andar nas ruas de ouro\nEu irei, cantar no lindo coral\nEu irei, ver a árvore da vida\nEstarei em meu novo lar (estarei em Jerusalém)"
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
-    "id": "011",
-    "titulo": "223 - Pai, tua beleza me admira",
-    "qtd_slides": 5,
-    "isTextual": true,
-    "slidesText": [
-      "#PAI, TUA BELEZA ME ADMIRA#\n\nPai, tua beleza me admira,\nNo universo que criaste\nEu posso ver como tu és (como tu és)\nPai, até nas mais pequenas coisas\nExiste tanta harmonia,\nPerfeita é a obra das tuas mãos.",
-      "(CORO)\nCom teu poder fundaste a terra,\nLevantaste montes, separaste mares;\nNo céu puseste o sol e a lua,\nSomente ao teu mandar a vida se formou.",
-      "E do barro tu fizeste o homem\nÀ tua imagem e semelhança\nPara estar perante ti e te louvar;\nPai, ouve esta minha adoração,\nÉ a mais sincera expressão\nDo amor que há dentro de mim.",
-      "(CORO)\nCom teu poder fundaste a terra,\nLevantaste montes, separaste mares;\nNo céu puseste o sol e a lua,\nSomente ao teu mandar a vida se formou.",
-      "E do barro tu fizeste o homem\nÀ tua imagem e semelhança\nPara estar perante ti e te louvar;\nPai, ouve esta minha adoração,\nÉ a mais sincera expressão\nDo amor que há dentro de mim."
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
     "id": "012",
     "titulo": "PREPARAI-VOS, Ó IGREJA AMADA",
     "qtd_slides": 3,
@@ -169,32 +56,6 @@ const bancoAdd = [
       "#PREPARAI-VOS, Ó IGREJA AMADA#\n\nPreparai-vos, ó igreja amada,\nPois o noivo em breve virá!\nÓ, noiva amada, ataviada,\nPreparada para o noivo está!",
       "Com alegria, a proclamar:\nOh! Jesus, meu Senhor, vem nos buscar!\nA noiva pronta e preparada\nAnseia estar logo em seu novo lar!",
       "Candeia acesa e revestida,\nAguarda pronta o noivo a vir buscar!\nCom fé sabemos e vigiamos,\nAnsiando este dia chegar!"
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
-    "id": "013",
-    "titulo": "17 - Quando falo com Deus",
-    "qtd_slides": 2,
-    "isTextual": true,
-    "slidesText": [
-      "#QUANDO FALO COM DEUS#\n\nQuando falo com Deus as lágrimas correm,\nA sua presença me envolve tão forte,\nEm paz me deito, pego no sono,\nPois em seus braços eu descanso;\nBem cedo acordo e me levanto,\nPois sei que Jesus me sustentou.",
-      "Quando falo com Deus a luz me envolve,\nTransporto para a eternidade,\nEstou no plano de Deus;\nPeço todo dia ao meu Senhor\nQue salve a minha família\nPra juntos louvarmos ao bom Pastor\nQue cuida de nós com amor."
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
-    "id": "014",
-    "titulo": "141 - Quem irá? (Preciosa Semente)",
-    "qtd_slides": 4,
-    "isTextual": true,
-    "slidesText": [
-      "#QUEM IRÁ?#\n\n(BIS)\nQuem irá? Quem irá?\nLevar a preciosa semente?",
-      "Aquele que leva a preciosa semente\nAndando e chorando,\nVoltará, sim, com alegria\n\nTrazendo consigo os seus molhos (BIS)",
-      "(BIS)\nEu irei, sim, irei\nLevar a Palavra de Deus",
-      "Aquele que leva a preciosa semente\nAndando e chorando,\nVoltará, sim, com alegria\n\nTrazendo consigo os seus molhos (3X)"
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -215,34 +76,6 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "016",
-    "titulo": "180 - Quero ser fiel (Jesus está vivo)",
-    "qtd_slides": 4,
-    "isTextual": true,
-    "slidesText": [
-      "#QUERO SER FIEL#\n\nQuero ser fiel a ti, Jesus.\nFazer sempre a tua vontade.\nGuardar a tua palavra,\nQue é luz e vida para o meu caminho.",
-      "(CORO) (BIS)\nSer fiel, ser fiel, ser fiel até o fim.\nSer fiel, ser fiel até meu Jesus voltar!",
-      "Quero andar na tua luz, Senhor,\nSó assim estou seguro;\nQuero proclamar em alta voz:\n“Jesus ressuscitou ao terceiro dia,\nEstá vivo e reina em meu viver”.",
-      "(CORO)\nSer fiel, ser fiel, ser fiel até o fim.\nSer fiel, ser fiel até meu Jesus voltar!\n(FINAL) Jesus está vivo, reina em meu viver,\nE em breve voltará"
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
-    "id": "017",
-    "titulo": "171 - Sou o santo",
-    "qtd_slides": 4,
-    "isTextual": true,
-    "slidesText": [
-      "#SOU O SANTO#\n\nSou o Santo, o Verdadeiro,\nTenho a chave de Davi;\nA porta aberta está, pra que possas me adorar!",
-      "Sou o Santo, o Verdadeiro,\nTenho a chave de Davi;\nA porta aberta está, pra que possas me adorar!",
-      "Guardaste as minhas palavras,\nNão negaste o meu nome;\nTambém eu te guardarei,\nEis que venho sem demora.",
-      "Então, guarda o que tens,\nPara que ninguém tome a tua coroa.\nEntão, guarda o que tens,\nPara que ninguém tome a tua coroa."
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
     "id": "018",
     "titulo": "TODO-PODEROSO ÉS",
     "qtd_slides": 5,
@@ -253,21 +86,6 @@ const bancoAdd = [
       "Todo-poderoso és, (3X)\nSenhor, meu Deus.\nTodo-poderoso és, (sim)\nTodo-poderoso és, (sim)\nTodo-poderoso és,\nSenhor, meu Deus.",
       "O paralítico se levantou,\nA filha de Jairo ressuscitou,\nOs milagres aconteceram por quê",
       "Todo-poderoso és, (3X)\nSenhor, meu Deus.\nTodo-poderoso és, (sim)\nTodo-poderoso és, (sim)\nTodo-poderoso és,\nSenhor, meu Deus."
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
-    "id": "019",
-    "titulo": "48 - Jesus Cristo é o amado",
-    "qtd_slides": 5,
-    "isTextual": true,
-    "slidesText": [
-      "#JESUS CRISTO É O AMADO#\n\nJesus Cristo é o amado\nQue morreu pelo pecador\nO seu sangue clama ao Pai\nPara redenção\nPara obtermos perdão\nSegundo as riquezas de sua graça",
-      "Por esse motivo escolhemos\nFicar contigo, Jesus\nE honrar o teu sacrifício\nFeito no altar da cruz\nEscolhemos a vida e a bênção\nPara nós e a nossa herança\nVivermos sob a tua proteção",
-      "Jesus Cristo é o amado\nQue morreu pelo pecador\nO seu sangue clama ao Pai\nPara redenção\nPara obtermos perdão\nSegundo as riquezas de sua graça",
-      "Por esse motivo escolhemos\nFicar contigo, Jesus\nE honrar o teu sacrifício\nFeito no altar da cruz\nEscolhemos a vida e a bênção\nPara nós e a nossa herança\nVivermos sob a tua proteção",
-      "Por esse motivo escolhemos\nFicar contigo, Jesus\nE honrar o teu sacrifício\nFeito no altar da cruz\nEscolhemos a vida e a bênção\nPara nós e a nossa herança\nVivermos sob a tua proteção"
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -287,36 +105,6 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "021",
-    "titulo": "40 - Quero ouvir (Meu querer)",
-    "qtd_slides": 4,
-    "isTextual": true,
-    "slidesText": [
-      "#QUERO OUVIR (MEU QUERER)#\n\nQuero ouvir a tua voz, ó meu Senhor,\nA falar tão pura e meiga ao coração\nE sentir o toque do teu Santo Espírito\nPara que eu possa renovar a comunhão.",
-      "(CORO) (BIS)\nQuero louvar, com alegria em meu viver\nRenovar a minha fé, entregar todo o meu ser.\n(INSTRUMENTOS)",
-      "Quero falar deste seu imenso amor.\nE dizer a todo o mundo que Jesus é o Salvador.\nQue lá na cruz ele morreu para nos salvar\nDerramou seu sangue puro e a vida eterna dá.",
-      "(CORO) (BIS)\nQuero louvar, com alegria em meu viver\nRenovar a minha fé, entregar todo o meu ser."
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
-    "id": "022",
-    "titulo": "218 - Maranata",
-    "qtd_slides": 6,
-    "isTextual": true,
-    "slidesText": [
-      "#MARANATA (JESUS BREVE VIRÁ)#\n\nMaranata\nMaranata\nJesus breve virá\n\nMaranata\nMaranata\nJesus breve virá",
-      "Eu vou subir, pois a trombeta escutarei\nE lá nas nuvens com Jesus me encontrarei\nDesperta Igreja, vamos subir\nO teu lugar não é aqui\nPorque em breve Jesus virá",
-      "Maranata\nMaranata\nJesus breve virá\n\nMaranata\nMaranata\nJesus breve virá",
-      "Eu vou subir, pois a trombeta escutarei\nE lá nas nuvens com Jesus me encontrarei\nDesperta Igreja, vamos subir\nO teu lugar não é aqui\nPorque em breve Jesus virá",
-      "Desperta Igreja, vamos subir\nO teu lugar não é aqui\nPorque em breve Jesus virá",
-      "(FINAL)\nDesperta Igreja, vamos subir\nO teu lugar não é aqui\nPorque em breve Jesus virá"
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
     "id": "023",
     "titulo": "VIM PARA ADORAR-TE",
     "qtd_slides": 6,
@@ -328,21 +116,6 @@ const bancoAdd = [
       "(CORO) (2X)\nVim para adorar-Te\nVim para prostrar-me\nVim para dizer que és meu Deus\nÉs totalmente amável\nTotalmente digno\nTão maravilhoso para mim",
       "Eu nunca saberei o preço\nDos meus pecados lá na cruz\n(CANTAR 6X)",
       "(CORO) (5X)\nVim para adorar-Te\nVim para prostrar-me\nVim para dizer que és meu Deus\nÉs totalmente amável\nTotalmente digno\nTão maravilhoso para mim"
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
-    "id": "024",
-    "titulo": "162 - Andai na minha presença",
-    "qtd_slides": 5,
-    "isTextual": true,
-    "slidesText": [
-      "#ANDAI NA MINHA PRESENÇA#\n\n(CORO) (2X)\nAndai na minha presença,\nAndai na minha presença\nE vos guiarei",
-      "E vos levarei a um lugar\nCheio de gozo e de paz.\nFome e sede jamais tereis,\nPois comereis do Pão da Vida",
-      "(CORO) (2X)\nAndai na minha presença,\nAndai na minha presença\nE vos guiarei",
-      "E o meu Espírito vos conduzirá\nÀ pátria celestial.\nLutas e dores nunca mais tereis,\nPois vivereis com o vosso Rei.",
-      "(CORO) (2X)\nAndai na minha presença,\nAndai na minha presença\nE vos guiarei"
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -571,33 +344,6 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "040",
-    "titulo": "117 - Deitada na relva uma feliz ovelha",
-    "qtd_slides": 4,
-    "isTextual": true,
-    "slidesText": [
-      "#DEITADA NA RELVA#\n\nDeitada na relva uma feliz ovelha\nJunto ao pastor está a descansar,\nNas águas tranquilas sacia sua sede,\nDa relva bem verde pode se alimentar.",
-      "(CORO)\nOvelha, jamais deixe este aprisco,\nTens o Bom Pastor para de ti cuidar,\nNo mundo lá fora há tristeza e guerra,\nJesus é a alegria, verdade e paz.",
-      "E quando as trevas caem sobre o mundo,\nO tentador vem disposto a tragar,\nJesus em seus braços, ovelha, te acolhe\nPara que tu possas a vida herdar.",
-      "(CORO)\nOvelha, jamais deixe este aprisco,\nTens o Bom Pastor para de ti cuidar,\nNo mundo lá fora há tristeza e guerra,\nJesus é a alegria, verdade e paz."
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
-    "id": "041",
-    "titulo": "95 - Do pão do céu",
-    "qtd_slides": 3,
-    "isTextual": true,
-    "slidesText": [
-      "#DO PÃO DO CÉU#\n\nDO PÃO DO CÉU ME NUTRIREI,\nDA FONTE ETERNA BEBEREI;\n“E QUEM BEBER”,\nNOS DIZ JESUS,\n“JAMAIS DE SEDE SOFRERÁ.”",
-      "(BIS)\nNÃO MAIS SEDE?\nQUE DIZEIS?\nNÃO MAIS SEDE\nASSIM SERÁS!",
-      "“E QUEM BEBER,”\nNOS DIZ JESUS\n“JAMAIS DE SEDE SOFRERÁ.”\nSEDE NÃO TERÁ!"
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
     "id": "042",
     "titulo": "DEUS ESCOLHEU TE AMAR",
     "qtd_slides": 4,
@@ -607,19 +353,6 @@ const bancoAdd = [
       "(CORO)\nUma solução permanente Ele te dará.\nO Seu amor dura pra sempre.\nCreia N´Ele, é vitória certa pra você.\nEntão olhe pra Jesus,\nEle escolheu te amar.",
       "Quando os sonhos não se realizam,\nQuando a realidade é tristeza e vazio,\nSaiba que Ele tem o melhor.\nEle te ama.",
       "Quando os sonhos não se realizam,\nQuando a realidade é tristeza e vazio,\nSaiba que Ele tem o melhor.\nEle te ama.\nEle te ama."
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
-    "id": "043",
-    "titulo": "92 - Jesus cura e salva",
-    "qtd_slides": 3,
-    "isTextual": true,
-    "slidesText": [
-      "#JESUS CURA E SALVA#\n\nJesus cura e salva\nJesus é o meu salvador\nJesus é meu amigo\nE ele é o meu Redentor",
-      "Quando estou doente, cura ele dá\nQuando estou triste, a paz vem reinar\nQuando estou doente, cura ele dá\nQuando estou triste, a paz vem reinar",
-      "Jesus é força e esperança\nJesus é o Príncipe da Paz\nJesus é força e esperança\nJesus é o Príncipe da Paz"
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -768,19 +501,6 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "053",
-    "titulo": "163 - Dá-me um coração cheio do teu amor",
-    "qtd_slides": 3,
-    "isTextual": true,
-    "slidesText": [
-      "#163 - DÁ-ME UM CORAÇÃO CHEIO DO TEU AMOR#\n\nDÁ-ME UM CORAÇÃO\nCHEIO DO TEU AMOR,\nQUE SEMPRE RECONHEÇA\nTUA BONDADE, Ó MEU SENHOR.",
-      "UM CORAÇÃO QUE ESTREMEÇA\nAO OUVIR TUA VOZ ASSIM\nE QUE NUNCA SE ESQUEÇA\nO QUE TU FAZES POR MIM.",
-      "(CANTAR 2X)\nUM CORAÇÃO OBEDIENTE\nÀ TUA REVELAÇÃO,\nPURO E RENOVADO\nPELA TUA SALVAÇÃO.\n\n(FINAL)\nÓ SENHOR, AMÉM."
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
     "id": "054",
     "titulo": "ESTA É A MENSAGEM ETERNA DE DEUS (TEMPO DE RECONSTRUÇÃO)",
     "qtd_slides": 4,
@@ -790,22 +510,6 @@ const bancoAdd = [
       "(CORO)\nMaranata é o grito da igreja,\nQue vitoriosa nos céus entrará\nPara herdar tudo o que Deus nos deu;\nO vencedor, de Deus, tudo herdará,\nO vencedor, de Deus, tudo herdará.\n(INSTRUMENTOS)",
       "Hoje é tempo de reconstrução,\nDe vigilância e de oração,\nÉ tempo de oportunidade,\nDe nova vida e felicidade,\nDe nova vida e felicidade.",
       "(CORO)\nMaranata é o grito da igreja,\nQue vitoriosa nos céus entrará\nPara herdar tudo o que Deus nos deu;\nO vencedor, de Deus, tudo herdará,\nO vencedor, de Deus, tudo herdará."
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
-    "id": "055",
-    "titulo": "81 - Quando ouvi Jesus me chamar",
-    "qtd_slides": 6,
-    "isTextual": true,
-    "slidesText": [
-      "#QUANDO OUVI JESUS ME CHAMAR#\n\nQuando ouvi Jesus me chamar\nPensei que era irreal\nSua voz doce meiga dizer\nVinde pequeninos do Pai",
-      "Então pude crer que Jesus\nQuer usar-me também\nAinda pequenino sou\nMas posso levar de Deus a mensagem de amor",
-      "(CORO)\nQuem quer subir para o céu\nPequeno se faça também\nEntrega tua vida a Jesus\nO Pai Celeste\nQue deseja a ti todo bem",
-      "Se queres ter de Cristo o perdão\nAbre hoje o teu coração\nDeixe Cristo entrar e reinar\nE a paz em tua vida nunca irá faltar",
-      "(CORO) (2x)\nQuem quer subir para o céu\nPequeno se faça também\nEntrega tua vida a Jesus\nO Pai Celeste\nQue deseja a ti todo bem",
-      "(FINAL)\nO Pai Celeste\nQue deseja a ti todo bem"
     ],
     "pasta": "adicional",
     "formato": "txt"
