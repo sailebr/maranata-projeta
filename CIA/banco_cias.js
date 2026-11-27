@@ -12,7 +12,7 @@ const bancoCias = [
   {
     "db_key": "cias_002",
     "id": "002",
-    "title": "ELE MORREU, MAS RESURGIU",
+    "title": "090 - Ele morreu, mas ressurgiu",
     "library": "cia",
     "folder": "ELE MORREU, MAS RESURGIU",
     "qtd_slides": 8,
@@ -752,7 +752,7 @@ const bancoCias = [
   {
     "db_key": "cias_076",
     "id": "076",
-    "title": "ELE MORREU, MAS RESSURGIU",
+    "title": "090 - Ele morreu, mas ressurgiu",
     "library": "cia",
     "folder": "Ele morreu, mas ressurgiu",
     "qtd_slides": 4,
