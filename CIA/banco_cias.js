@@ -2,7 +2,7 @@ const bancoCias = [
   {
     "db_key": "cias_032",
     "id": "001",
-    "title": "01 - Meu Deus, meu Pai",
+    "title": "001 - Meu Deus, meu Pai",
     "library": "cia",
     "folder": "Meu Deus, meu Pai",
     "qtd_slides": 1,
@@ -12,7 +12,7 @@ const bancoCias = [
   {
     "db_key": "cias_011",
     "id": "002",
-    "title": "02 - Pai, estou a te clamar",
+    "title": "002 - Pai, estou a te clamar",
     "library": "cia",
     "folder": "Pai, estou a te clamar",
     "qtd_slides": 3,
@@ -22,7 +22,7 @@ const bancoCias = [
   {
     "db_key": "cias_142",
     "id": "003",
-    "title": "03 - Clamo, ó Senhor, por teu sangue",
+    "title": "003 - Clamo, ó Senhor, por teu sangue",
     "library": "cia",
     "folder": "Clamo, ó Senhor, por teu sangue",
     "qtd_slides": 2,
@@ -32,7 +32,7 @@ const bancoCias = [
   {
     "db_key": "cias_133",
     "id": "004",
-    "title": "04 - Clamo, ó Senhor",
+    "title": "004 - Clamo, ó Senhor",
     "library": "cia",
     "folder": "Clamo, ó Senhor, pelo sangue de Jesus",
     "qtd_slides": 3,
@@ -42,7 +42,7 @@ const bancoCias = [
   {
     "db_key": "cias_065",
     "id": "005",
-    "title": "05 - Estou aqui pra confessar",
+    "title": "005 - Estou aqui pra confessar",
     "library": "cia",
     "folder": "Estou aqui pra confessar",
     "qtd_slides": 2,
@@ -52,7 +52,7 @@ const bancoCias = [
   {
     "db_key": "cias_007",
     "id": "006",
-    "title": "06 - Perdoa-me, Senhor",
+    "title": "006 - Perdoa-me, Senhor",
     "library": "cia",
     "folder": "Perdoa-me Senhor",
     "qtd_slides": 2,
@@ -62,7 +62,7 @@ const bancoCias = [
   {
     "db_key": "cias_022",
     "id": "007",
-    "title": "07 - É teu sangue meu Senhor Jesus",
+    "title": "007 - É teu sangue meu Senhor Jesus",
     "library": "cia",
     "folder": "É teu sangue",
     "qtd_slides": 2,
@@ -72,7 +72,7 @@ const bancoCias = [
   {
     "db_key": "cias_080",
     "id": "008",
-    "title": "08 - Diante do teu altar Senhor",
+    "title": "008 - Diante do teu altar Senhor",
     "library": "cia",
     "folder": "Diante do teu altar",
     "qtd_slides": 4,
@@ -82,7 +82,7 @@ const bancoCias = [
   {
     "db_key": "cias_078",
     "id": "009",
-    "title": "09 - Dobro os meus joelhos",
+    "title": "009 - Dobro os meus joelhos",
     "library": "cia",
     "folder": "Dobro os meus joelhos",
     "qtd_slides": 4,
@@ -92,7 +92,7 @@ const bancoCias = [
   {
     "db_key": "cias_130",
     "id": "010",
-    "title": "10 - Clama ó igreja",
+    "title": "010 - Clama ó igreja",
     "library": "cia",
     "folder": "Clama ó igreja",
     "qtd_slides": 6,
@@ -102,7 +102,7 @@ const bancoCias = [
   {
     "db_key": "cias_081",
     "id": "011",
-    "title": "11 - Clamo a Ti, meu Senhor e Pai (Uma nova canção)",
+    "title": "011 - Clamo a Ti, meu Senhor e Pai (Uma nova canção)",
     "library": "cia",
     "folder": "Clamo a ti, meu Senhor e Pai",
     "qtd_slides": 6,
@@ -112,7 +112,7 @@ const bancoCias = [
   {
     "db_key": "cias_019",
     "id": "012",
-    "title": "12 - Perdoa-me, Senhor, segundo o seu amor",
+    "title": "012 - Perdoa-me, Senhor, segundo o seu amor",
     "library": "cia",
     "folder": "Perdoa-me Senhor, segundo o seu amor",
     "qtd_slides": 3,
@@ -122,7 +122,7 @@ const bancoCias = [
   {
     "db_key": "cias_031",
     "id": "013",
-    "title": "13 - Purificado com sangue estou",
+    "title": "013 - Purificado com sangue estou",
     "library": "cia",
     "folder": "Purificado com sangue estou",
     "qtd_slides": 6,
@@ -132,7 +132,7 @@ const bancoCias = [
   {
     "db_key": "cias_060",
     "id": "015",
-    "title": "15 - Jesus vem me abençoar",
+    "title": "015 - Jesus vem me abençoar",
     "library": "cia",
     "folder": "Jesus vem me abençoar",
     "qtd_slides": 4,
@@ -142,7 +142,7 @@ const bancoCias = [
   {
     "db_key": "cias_122",
     "id": "018",
-    "title": "18 - Buscai ao Senhor",
+    "title": "018 - Buscai ao Senhor",
     "library": "cia",
     "folder": "Buscai ao Senhor",
     "qtd_slides": 6,
@@ -152,7 +152,7 @@ const bancoCias = [
   {
     "db_key": "cias_015",
     "id": "019",
-    "title": "19 - Quando Davi ao Senhor orava",
+    "title": "019 - Quando Davi ao Senhor orava",
     "library": "cia",
     "folder": "Quando Davi ao Senhor orava",
     "qtd_slides": 5,
@@ -162,7 +162,7 @@ const bancoCias = [
   {
     "db_key": "cias_021",
     "id": "021",
-    "title": "21 - Santo, Justo, Príncipe da Vida",
+    "title": "021 - Santo, Justo, Príncipe da Vida",
     "library": "cia",
     "folder": "Santo, Justo, Príncipe da vida",
     "qtd_slides": 2,
@@ -172,7 +172,7 @@ const bancoCias = [
   {
     "db_key": "cias_004",
     "id": "024",
-    "title": "24 - Uma ovelhinha de Jesus eu sou",
+    "title": "024 - Uma ovelhinha de Jesus eu sou",
     "library": "cia",
     "folder": "Uma ovelhinha de Jesus eu sou",
     "qtd_slides": 1,
@@ -182,7 +182,7 @@ const bancoCias = [
   {
     "db_key": "cias_055",
     "id": "026",
-    "title": "26 - Eu sou uma ovelhinha",
+    "title": "026 - Eu sou uma ovelhinha",
     "library": "cia",
     "folder": "Eu sou uma ovelhinha",
     "qtd_slides": 2,
@@ -192,7 +192,7 @@ const bancoCias = [
   {
     "db_key": "cias_084",
     "id": "027",
-    "title": "27 - Ele é a Raiz",
+    "title": "027 - Ele é a Raiz",
     "library": "cia",
     "folder": "Ele é a raiz",
     "qtd_slides": 2,
@@ -202,7 +202,7 @@ const bancoCias = [
   {
     "db_key": "cias_016",
     "id": "028",
-    "title": "28 - Sou uma criança feliz",
+    "title": "028 - Sou uma criança feliz",
     "library": "cia",
     "folder": "Sou uma criança feliz",
     "qtd_slides": 4,
@@ -212,7 +212,7 @@ const bancoCias = [
   {
     "db_key": "cias_052",
     "id": "029",
-    "title": "29 - Jesus, quando me lembro",
+    "title": "029 - Jesus, quando me lembro",
     "library": "cia",
     "folder": "Jesus, quando eu me lembro",
     "qtd_slides": 2,
@@ -222,7 +222,7 @@ const bancoCias = [
   {
     "db_key": "cias_110",
     "id": "030",
-    "title": "30 - Ele vive em mim",
+    "title": "030 - Ele vive em mim",
     "library": "cia",
     "folder": "Ele vive em mim",
     "qtd_slides": 3,
@@ -232,7 +232,7 @@ const bancoCias = [
   {
     "db_key": "cias_100",
     "id": "034",
-    "title": "34 - Tenho um Senhor muito forte",
+    "title": "034 - Tenho um Senhor muito forte",
     "library": "cia",
     "folder": "Tenho um Senhor muito forte",
     "qtd_slides": 3,
@@ -242,7 +242,7 @@ const bancoCias = [
   {
     "db_key": "cias_012",
     "id": "035",
-    "title": "35 - Quero ser como Davi",
+    "title": "035 - Quero ser como Davi",
     "library": "cia",
     "folder": "Quero ser como Davi",
     "qtd_slides": 4,
@@ -252,7 +252,7 @@ const bancoCias = [
   {
     "db_key": "cias_063",
     "id": "036",
-    "title": "36 - Eu quero andar sempre com Jesus",
+    "title": "036 - Eu quero andar sempre com Jesus",
     "library": "cia",
     "folder": "Eu quero andar sempre com Jesus",
     "qtd_slides": 2,
@@ -262,7 +262,7 @@ const bancoCias = [
   {
     "db_key": "cias_044",
     "id": "037",
-    "title": "37 - No meu coração há um tesouro (Príncipe da vida)",
+    "title": "037 - No meu coração há um tesouro (Príncipe da vida)",
     "library": "cia",
     "folder": "No meu coração há um tesouro",
     "qtd_slides": 2,
@@ -272,7 +272,7 @@ const bancoCias = [
   {
     "db_key": "cias_099",
     "id": "038",
-    "title": "38 - Tenho um coração alegre",
+    "title": "038 - Tenho um coração alegre",
     "library": "cia",
     "folder": "Tenho um coração alegre",
     "qtd_slides": 4,
@@ -282,7 +282,7 @@ const bancoCias = [
   {
     "db_key": "cias_140",
     "id": "041",
-    "title": "41 - A minha casa firme está",
+    "title": "041 - A minha casa firme está",
     "library": "cia",
     "folder": "A minha casa firme está",
     "qtd_slides": 8,
@@ -292,7 +292,7 @@ const bancoCias = [
   {
     "db_key": "cias_047",
     "id": "042",
-    "title": "42 - Minha vida e meu coração",
+    "title": "042 - Minha vida e meu coração",
     "library": "cia",
     "folder": "Minha vida e meu coração",
     "qtd_slides": 3,
@@ -302,7 +302,7 @@ const bancoCias = [
   {
     "db_key": "cias_085",
     "id": "045",
-    "title": "45 - Jesus ressuscitou! (Meu amigo Jesus)",
+    "title": "045 - Jesus ressuscitou! (Meu amigo Jesus)",
     "library": "cia",
     "folder": "Meu amigo Jesus",
     "qtd_slides": 4,
@@ -312,7 +312,7 @@ const bancoCias = [
   {
     "db_key": "cias_115",
     "id": "046",
-    "title": "46 - Como é bom servir a Deus",
+    "title": "046 - Como é bom servir a Deus",
     "library": "cia",
     "folder": "Como é bom servir a Deus",
     "qtd_slides": 4,
@@ -322,7 +322,7 @@ const bancoCias = [
   {
     "db_key": "cias_108",
     "id": "047",
-    "title": "47 - Tenho no meu coração",
+    "title": "047 - Tenho no meu coração",
     "library": "cia",
     "folder": "Tenho no meu coração",
     "qtd_slides": 5,
@@ -332,7 +332,7 @@ const bancoCias = [
   {
     "db_key": "cias_138",
     "id": "049",
-    "title": "49 - A minha alegria é crescer com o meu Senhor!",
+    "title": "049 - A minha alegria é crescer com o meu Senhor!",
     "library": "cia",
     "folder": "A minha alegria é crescer com meu Senhor",
     "qtd_slides": 5,
@@ -342,7 +342,7 @@ const bancoCias = [
   {
     "db_key": "cias_121",
     "id": "050",
-    "title": "50 - Do alto céu",
+    "title": "050 - Do alto céu",
     "library": "cia",
     "folder": "Do alto céu",
     "qtd_slides": 4,
@@ -352,7 +352,7 @@ const bancoCias = [
   {
     "db_key": "cias_024",
     "id": "052",
-    "title": "52 - Seu nome é maravilhoso",
+    "title": "052 - Seu nome é maravilhoso",
     "library": "cia",
     "folder": "Seu nome é Maravilhoso",
     "qtd_slides": 3,
@@ -362,7 +362,7 @@ const bancoCias = [
   {
     "db_key": "cias_009",
     "id": "053",
-    "title": "53 - É bom, é bom demais",
+    "title": "053 - É bom, é bom demais",
     "library": "cia",
     "folder": "É bom, é bom de mais",
     "qtd_slides": 2,
@@ -372,7 +372,7 @@ const bancoCias = [
   {
     "db_key": "cias_069",
     "id": "060",
-    "title": "60 - Deus falou comigo",
+    "title": "060 - Deus falou comigo",
     "library": "cia",
     "folder": "Deus falou comigo",
     "qtd_slides": 1,
@@ -382,7 +382,7 @@ const bancoCias = [
   {
     "db_key": "cias_035",
     "id": "062",
-    "title": "62 - É tão triste não ver a luz (O cego Bartimeu)",
+    "title": "062 - É tão triste não ver a luz (O cego Bartimeu)",
     "library": "cia",
     "folder": "É tão triste não ver a luz",
     "qtd_slides": 4,
@@ -392,7 +392,7 @@ const bancoCias = [
   {
     "db_key": "cias_106",
     "id": "063",
-    "title": "63 - Tem bom ânimo pobre pecador",
+    "title": "063 - Tem bom ânimo pobre pecador",
     "library": "cia",
     "folder": "Tem bom ânimo, pobre pecador",
     "qtd_slides": 4,
@@ -402,7 +402,7 @@ const bancoCias = [
   {
     "db_key": "cias_113",
     "id": "064",
-    "title": "64 - Eu vou contar uma história (Zaqueu)",
+    "title": "064 - Eu vou contar uma história (Zaqueu)",
     "library": "cia",
     "folder": "Eu vou contar uma história (Zaqueu)",
     "qtd_slides": 5,
@@ -412,7 +412,7 @@ const bancoCias = [
   {
     "db_key": "cias_045",
     "id": "067",
-    "title": "67 - Maravilha é o amor de Deus",
+    "title": "067 - Maravilha é o amor de Deus",
     "library": "cia",
     "folder": "Maravilha",
     "qtd_slides": 2,
@@ -422,7 +422,7 @@ const bancoCias = [
   {
     "db_key": "cias_105",
     "id": "068",
-    "title": "68 - Vem para o meio (Águas da Salvação)",
+    "title": "068 - Vem para o meio (Águas da Salvação)",
     "library": "cia",
     "folder": "Vem para o meio",
     "qtd_slides": 7,
@@ -432,7 +432,7 @@ const bancoCias = [
   {
     "db_key": "cias_093",
     "id": "069",
-    "title": "69 - Você sabe o que é salvação?",
+    "title": "069 - Você sabe o que é salvação?",
     "library": "cia",
     "folder": "Você sabe o que é salvação",
     "qtd_slides": 3,
@@ -442,7 +442,7 @@ const bancoCias = [
   {
     "db_key": "cias_006",
     "id": "072",
-    "title": "72 - Tu és o Cristo, o Filho do Deus Vivo",
+    "title": "072 - Tu és o Cristo, o Filho do Deus Vivo",
     "library": "cia",
     "folder": "Tu és o Cristo, o Filho do Deus vivo",
     "qtd_slides": 2,
@@ -452,7 +452,7 @@ const bancoCias = [
   {
     "db_key": "cias_117",
     "id": "073",
-    "title": "73 - De eternidade a eternidade",
+    "title": "073 - De eternidade a eternidade",
     "library": "cia",
     "folder": "De eternidade a eternidade",
     "qtd_slides": 6,
@@ -462,7 +462,7 @@ const bancoCias = [
   {
     "db_key": "cias_125",
     "id": "074",
-    "title": "74 - Aquilo que melhor existe",
+    "title": "074 - Aquilo que melhor existe",
     "library": "cia",
     "folder": "Aquilo que melhor existe",
     "qtd_slides": 7,
@@ -472,7 +472,7 @@ const bancoCias = [
   {
     "db_key": "cias_144",
     "id": "075",
-    "title": "75 - Você sabe quem foi João Batista?",
+    "title": "075 - Você sabe quem foi João Batista?",
     "library": "cia",
     "folder": "Você sabe quem foi João Batista",
     "qtd_slides": 4,
@@ -482,7 +482,7 @@ const bancoCias = [
   {
     "db_key": "cias_104",
     "id": "077",
-    "title": "77 - Vou contar-vos de Jesus",
+    "title": "077 - Vou contar-vos de Jesus",
     "library": "cia",
     "folder": "Vou contar-vos de Jesus",
     "qtd_slides": 3,
@@ -492,7 +492,7 @@ const bancoCias = [
   {
     "db_key": "cias_071",
     "id": "078",
-    "title": "78 - O Senhor é a minha luz e a minha salvação",
+    "title": "078 - O Senhor é a minha luz e a minha salvação",
     "library": "cia",
     "folder": "O Senhor é minha luz",
     "qtd_slides": 2,
@@ -502,7 +502,7 @@ const bancoCias = [
   {
     "db_key": "cias_083",
     "id": "079",
-    "title": "79 - Deus ama você",
+    "title": "079 - Deus ama você",
     "library": "cia",
     "folder": "Deus ama você",
     "qtd_slides": 4,
@@ -512,7 +512,7 @@ const bancoCias = [
   {
     "db_key": "cias_097",
     "id": "080",
-    "title": "80 - Existe um lugar",
+    "title": "080 - Existe um lugar",
     "library": "cia",
     "folder": "Existe um lugar",
     "qtd_slides": 3,
@@ -522,7 +522,7 @@ const bancoCias = [
   {
     "db_key": "cias_103",
     "id": "083",
-    "title": "83 - Foi no caminho para Damasco",
+    "title": "083 - Foi no caminho para Damasco",
     "library": "cia",
     "folder": "Foi no caminho para Damasco",
     "qtd_slides": 4,
@@ -532,7 +532,7 @@ const bancoCias = [
   {
     "db_key": "cias_096",
     "id": "088",
-    "title": "88 - Vou contar para você uma história especial",
+    "title": "088 - Vou contar para você uma história especial",
     "library": "cia",
     "folder": "Vou contar para você",
     "qtd_slides": 6,
@@ -542,7 +542,7 @@ const bancoCias = [
   {
     "db_key": "cias_134",
     "id": "089",
-    "title": "89 - Certo homem, príncipe dos judeus (Nicodemos)",
+    "title": "089 - Certo homem, príncipe dos judeus (Nicodemos)",
     "library": "cia",
     "folder": "Certo homem príncipe dos judeus",
     "qtd_slides": 2,
@@ -572,7 +572,7 @@ const bancoCias = [
   {
     "db_key": "cias_107",
     "id": "091",
-    "title": "91 - Tenho algo pra você",
+    "title": "091 - Tenho algo pra você",
     "library": "cia",
     "folder": "Tenho algo pra você",
     "qtd_slides": 6,
@@ -582,7 +582,7 @@ const bancoCias = [
   {
     "db_key": "cias_139",
     "id": "094",
-    "title": "94 - Aquele que tem sede",
+    "title": "094 - Aquele que tem sede",
     "library": "cia",
     "folder": "Aquele que tem sede",
     "qtd_slides": 5,
@@ -592,7 +592,7 @@ const bancoCias = [
   {
     "db_key": "cias_066",
     "id": "098",
-    "title": "98 - Eu abri meu coração",
+    "title": "098 - Eu abri meu coração",
     "library": "cia",
     "folder": "Eu abri meu coração",
     "qtd_slides": 4,
