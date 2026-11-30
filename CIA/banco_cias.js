@@ -362,7 +362,7 @@ const bancoCias = [
   {
     "db_key": "cias_009",
     "id": "053",
-    "title": "053 - É bom, é bom demais",
+    "title": "É bom, é bom demais",
     "library": "cia",
     "folder": "É bom, é bom de mais",
     "qtd_slides": 2,
