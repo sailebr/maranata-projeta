@@ -2,14 +2,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_014",
     "id": "014",
-    "title": "14 - Te suplico, ó Deus ,em oração",
+    "title": "014 - Te suplico, ó Deus ,em oração",
     "library": "cia",
     "folder": "",
     "qtd_slides": 2,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#14 - Te suplico, ó Deus ,em oração#\n\nTE SUPLICO, Ó DEUS, EM ORAÇÃO.\nPOIS DESEJO DE TODO O CORAÇÃO\nENTENDER A TUA PALAVRA,\nTER SABEDORIA E TEMOR\nPARA PRESERVAR-ME\nNO TEU CAMINHO, SENHOR.",
+      "#014 - Te suplico, ó Deus ,em oração#\n\nTE SUPLICO, Ó DEUS, EM ORAÇÃO.\nPOIS DESEJO DE TODO O CORAÇÃO\nENTENDER A TUA PALAVRA,\nTER SABEDORIA E TEMOR\nPARA PRESERVAR-ME\nNO TEU CAMINHO, SENHOR.",
       "COMO PRATA E COMO O OURO BUSCAREI,\nCOMO UM TESOURO ESCONDIDO, PROCURAREI;\nA TUA PALAVRA ENTRARÁ EM MEU CORAÇÃO\nDANDO-ME A LEVEZA DO PERDÃO, (BIS)\nOS TEUS MANDAMENTOS SUAVES\nSERÃO E UM LOUVOR DE GRATIDÃO\nENTOAREI A TI, SENHOR."
     ],
     "texto": ""
@@ -17,14 +17,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_016",
     "id": "016",
-    "title": "16 - Pai celeste",
+    "title": "016 - Pai celeste",
     "library": "cia",
     "folder": "",
     "qtd_slides": 3,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#16 - Pai celeste#\n\nPAI CELESTE, PAI CELESTE,\nVEM FICAR COMIGO,\nPAI CELESTE.",
+      "#016 - Pai celeste#\n\nPAI CELESTE, PAI CELESTE,\nVEM FICAR COMIGO,\nPAI CELESTE.",
       "JESUS CRISTO, JESUS CRISTO,\nVEM FICAR COMIGO,\nJESUS CRISTO.",
       "SANTO ESPÍRITO, SANTO ESPÍRITO,\nVEM FICAR COMIGO, SANTO ESPÍRITO."
     ],
@@ -33,7 +33,7 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_017",
     "id": "017",
-    "title": "17 - Quando falo com Deus",
+    "title": "017 - Quando falo com Deus",
     "library": "cia",
     "folder": "",
     "qtd_slides": 2,
@@ -48,14 +48,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_020",
     "id": "020",
-    "title": "20 - Quando oro ao Senhor",
+    "title": "020 - Quando oro ao Senhor",
     "library": "cia",
     "folder": "",
     "qtd_slides": 4,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#20 - Quando oro ao Senhor#\n\nQUANDO ORO AO SENHOR\nSINTO PAZ EM MEU CORAÇÃO.\nSUA PRESENÇA É TÃO REAL,\nSUA GRAÇA ME SATISFAZ.",
+      "#020 - Quando oro ao Senhor#\n\nQUANDO ORO AO SENHOR\nSINTO PAZ EM MEU CORAÇÃO.\nSUA PRESENÇA É TÃO REAL,\nSUA GRAÇA ME SATISFAZ.",
       "PORQUE JESUS POR MIM MORREU\nE VIVO ESTÁ A INTERCEDER AO PAI POR MIM.\nPOSSO ENTÃO DESCANSAR,\nPORQUE EU SEI QUE O SENHOR (BIS)",
       "TODO BEM FARÁ PRA MIM.",
       "FINAL: TODO BEM FARÁ PRA MIM."
@@ -65,14 +65,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_022",
     "id": "022",
-    "title": "22 - Faze oração",
+    "title": "022 - Faze oração",
     "library": "cia",
     "folder": "",
     "qtd_slides": 3,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#22 - Faze oração#\n\nFAZE ORAÇÃO BEM CEDINHO,\nAO MEIO DIA, SIM, TAMBÉM;\nFAZE ORAÇÃO À NOITINHA,\nQUE É DEUS QUE TE SUSTÉM.",
+      "#022 - Faze oração#\n\nFAZE ORAÇÃO BEM CEDINHO,\nAO MEIO DIA, SIM, TAMBÉM;\nFAZE ORAÇÃO À NOITINHA,\nQUE É DEUS QUE TE SUSTÉM.",
       "JÁ DE MANHÃ DEUS ESCUTA,\nAO MEIO DIA, SIM, TAMBÉM;\nMESMO TE VÊ A NOITINHA,\nDE TUDO TE SUSTÉM.",
       "JÁ DE MANHÃ DEUS RESPONDE,\nAO MEIO DIA, SIM, TAMBÉM;\nFAZE ORAÇÃO À NOITINHA,\nPOIS ELE LOGO VEM."
     ],
@@ -81,14 +81,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_023",
     "id": "023",
-    "title": "23 - Quando Israel saiu do Egito",
+    "title": "023 - Quando Israel saiu do Egito",
     "library": "cia",
     "folder": "",
     "qtd_slides": 7,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#23 - Quando Israel saiu do Egito#\n\nQUANDO ISRAEL SAIU DO EGITO,\nISRAEL CANTOU, CANTOU:\nO SENHOR É A MINHA FORÇA.",
+      "#023 - Quando Israel saiu do Egito#\n\nQUANDO ISRAEL SAIU DO EGITO,\nISRAEL CANTOU, CANTOU:\nO SENHOR É A MINHA FORÇA.",
       "ELE ME FOI POR SALVAÇÃO,\nESTE É O MEU DEUS,\nLHE FAREI UMA HABITAÇÃO.",
       "AO SENHOR TAMBÉM LOUVAREI\nPORQUE É A MINHA SALVAÇÃO,\nMEU REFÚGIO, MINHA FORTALEZA,\nLHE FAREI UMA HABITAÇÃO\nNO MEU CORAÇÃO.",
       "(INSTRUMENTOS)\nQUANDO ISRAEL SAIU DO EGITO,\nISRAEL CANTOU, CANTOU:\nO SENHOR É A MINHA FORÇA.",
@@ -101,14 +101,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_025",
     "id": "025",
-    "title": "25 - Onde quer que tu fores irei, Jesus",
+    "title": "025 - Onde quer que tu fores irei, Jesus",
     "library": "cia",
     "folder": "",
     "qtd_slides": 4,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#25 - Onde quer que tu fores irei, Jesus#\n\nONDE QUER QUE TU FORES IREI, JESUS,\nA TI MINHA ALMA JÁ DEI;\nSOU PARTE DO TEU CORPO,\nPERTENÇO AO TEU POVO,\nTU ÉS MEU REMIDOR.",
+      "#025 - Onde quer que tu fores irei, Jesus#\n\nONDE QUER QUE TU FORES IREI, JESUS,\nA TI MINHA ALMA JÁ DEI;\nSOU PARTE DO TEU CORPO,\nPERTENÇO AO TEU POVO,\nTU ÉS MEU REMIDOR.",
       "(CORO)\nA TUA PALAVRA ALIMENTA A ALMA DO PECADOR,\nCOLHEMOS EM TEU CAMPO, TRIGO, Ó SENHOR,\nDELÍCIAS EM TUA MESA E CÂNTICOS DE LOUVOR;\nALEGRO-ME CONTIGO, TU ÉS MEU REMIDOR.",
       "AJOELHO-ME A TEUS PÉS, AGRADEÇO A SALVAÇÃO\nQUE DE GRAÇA RECEBI, MEU SENHOR;\nTUA VOZ É PODEROSA,\nORDENAS BÊNÇÃOS PARA MIM\nE ME CONFORTAS NOS TEUS BRAÇOS DE AMOR.",
       "(CORO)\nA TUA PALAVRA ALIMENTA A ALMA DO PECADOR,\nCOLHEMOS EM TEU CAMPO, TRIGO, Ó SENHOR,\nDELÍCIAS EM TUA MESA E CÂNTICOS DE LOUVOR;\nALEGRO-ME CONTIGO, TU ÉS MEU REMIDOR."
@@ -118,14 +118,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_031",
     "id": "031",
-    "title": "31 - Eu quero ser o sal da terra",
+    "title": "031 - Eu quero ser o sal da terra",
     "library": "cia",
     "folder": "",
     "qtd_slides": 2,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#31 - Eu quero ser o sal da terra#\n\nEU QUERO SER O SAL DA TERRA,\nEU QUERO SER A LUZ DO MUNDO,\nEU QUERO SER O SAL DA TERRA,\nEU QUERO SER A LUZ DO MUNDO.",
+      "#031 - Eu quero ser o sal da terra#\n\nEU QUERO SER O SAL DA TERRA,\nEU QUERO SER A LUZ DO MUNDO,\nEU QUERO SER O SAL DA TERRA,\nEU QUERO SER A LUZ DO MUNDO.",
       "EU QUERO BRILHAR,\nEU QUERO BRILHAR,\n(BIS)\nEU QUERO BRILHAR ATÉ JESUS\nVOLTAR."
     ],
     "texto": ""
@@ -133,14 +133,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_032",
     "id": "032",
-    "title": "32 - Príncipe da Paz",
+    "title": "032 - Príncipe da Paz",
     "library": "cia",
     "folder": "",
     "qtd_slides": 2,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#32 - Príncipe da Paz#\n\nPRÍNCIPE DA PAZ, QUERO TE AMAR,\nTEUS MANDAMENTOS, SIM,\nTODOS GUARDAR;\nÓ DEUS, VEM AJUDAR-ME\nA FAZER TUA VONTADE\nE EM TUDO TEU NOME LOUVAR.",
+      "#032 - Príncipe da Paz#\n\nPRÍNCIPE DA PAZ, QUERO TE AMAR,\nTEUS MANDAMENTOS, SIM,\nTODOS GUARDAR;\nÓ DEUS, VEM AJUDAR-ME\nA FAZER TUA VONTADE\nE EM TUDO TEU NOME LOUVAR.",
       "JESUS REDENTOR,\nQUERO TE ADORAR\nEM ESPÍRITO E EM VERDADE;\nÓ DEUS, VEM ENSINAR-ME\nA LOUVAR TUA GRANDEZA\nE BENDIZER TEU NOME,\nÓ SENHOR!"
     ],
     "texto": ""
@@ -148,14 +148,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_033",
     "id": "033",
-    "title": "33 - Cristo, meu bom Mestre",
+    "title": "033 - Cristo, meu bom Mestre",
     "library": "cia",
     "folder": "",
     "qtd_slides": 3,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#33 - Cristo, meu bom Mestre#\n\nCRISTO, MEU BOM MESTRE,\nEU TE AMO E TE QUERO; (BIS)\nEU TE ADORO, MEU SENHOR E REI.",
+      "#033 - Cristo, meu bom Mestre#\n\nCRISTO, MEU BOM MESTRE,\nEU TE AMO E TE QUERO; (BIS)\nEU TE ADORO, MEU SENHOR E REI.",
       "SENHOR (SENHOR), MEU REI,\nSENHOR (SENHOR), MEU REI.",
       "(REPETIR O HINO)"
     ],
@@ -164,7 +164,7 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_039",
     "id": "039",
-    "title": "39 - Na areia não quero construir (Firme, Sim!)",
+    "title": "039 - Na areia não quero construir (Firme, Sim!)",
     "library": "cia",
     "folder": "",
     "qtd_slides": 4,
@@ -181,7 +181,7 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_040",
     "id": "040",
-    "title": "40 - Quero ouvir (Meu querer)",
+    "title": "040 - Quero ouvir (Meu querer)",
     "library": "cia",
     "folder": "",
     "qtd_slides": 4,
@@ -198,14 +198,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_043",
     "id": "043",
-    "title": "43 - Sou feliz!",
+    "title": "043 - Sou feliz!",
     "library": "cia",
     "folder": "",
     "qtd_slides": 3,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#43 - Sou feliz!#\n\nSOU FELIZ\nTENHO JESUS EM MEU CORAÇÃO",
+      "#043 - Sou feliz!#\n\nSOU FELIZ\nTENHO JESUS EM MEU CORAÇÃO",
       "SOU FELIZ, ANDO EM SUA LUZ,\n(BIS)",
       "NÃO ESTAREI NA ESCURIDÃO."
     ],
@@ -214,14 +214,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_044",
     "id": "044",
-    "title": "44 - Sou servo do Senhor",
+    "title": "044 - Sou servo do Senhor",
     "library": "cia",
     "folder": "",
     "qtd_slides": 6,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#44 - Sou servo do Senhor#\n\nSOU SERVO DO SENHOR, SERVI-LO É MEU PRAZER\nPOIS SALVO EM SUA GRAÇA POR SEU FILHO JESUS,\nTORNOU-ME LIVRE.",
+      "#044 - Sou servo do Senhor#\n\nSOU SERVO DO SENHOR, SERVI-LO É MEU PRAZER\nPOIS SALVO EM SUA GRAÇA POR SEU FILHO JESUS,\nTORNOU-ME LIVRE.",
       "EM JESUS POSSO IR DIRETO AO PAI,\nCOM OUSADIA ENTRAR NO SANTO DOS SANTOS COMO\nREI E SACERDOTE O SENHOR ME COLOCOU",
       "POSSO GOVERNAR, POSSO MINISTRAR,\nAO SENHOR SEMPRE ADORAR, EM ESPÍRITO\nE VERDADE HOJE E ETERNAMENTE.",
       "SOU SERVO DO SENHOR, SERVI-LO É MEU PRAZER\nPOIS SALVO EM SUA GRAÇA POR SEU FILHO JESUS,\nTORNOU-ME LIVRE.",
@@ -233,7 +233,7 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_048",
     "id": "048",
-    "title": "48 - Jesus Cristo é o amado",
+    "title": "048 - Jesus Cristo é o amado",
     "library": "cia",
     "folder": "",
     "qtd_slides": 5,
@@ -251,14 +251,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_051",
     "id": "051",
-    "title": "51 - Eis-me aqui, Senhor em teu altar",
+    "title": "051 - Eis-me aqui, Senhor em teu altar",
     "library": "cia",
     "folder": "",
     "qtd_slides": 5,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#51 - Eis-me aqui, Senhor em teu altar#\n\nEIS-ME AQUI, SENHOR,\nEM TEU ALTAR,\nEIS-ME AQUI, SENHOR, (BIS)",
+      "#051 - Eis-me aqui, Senhor em teu altar#\n\nEIS-ME AQUI, SENHOR,\nEM TEU ALTAR,\nEIS-ME AQUI, SENHOR, (BIS)",
       "PRONTO A TE ADORAR.",
       "SEI QUE A PRESENÇA\nDO SENHOR JESUS\nNÃO FALHARÁ, (BIS)\nSEI QUE TU ESTÁS AQUI,\nPRONTO A ABENÇOAR.",
       "(INSTRUMENTOS)\nSANTO E GLORIOSO ÉS, CONOSCO ESTÁS,\nSANTO E GLORIOSO, VIMOS TE ADORAR,\nSANTO E GLORIOSO ÉS, Ó NOSSO AMADO,\nDO TEU ESPÍRITO TENS DERRAMADO,\nDANDO RENOVO E TRANSFORMANDO;\nSANTO E GLORIOSO ÉS,\nVEM EM NÓS TRANSBORDAR,\nÓ SANTO ESPÍRITO, TOMA O TEU LUGAR.",
@@ -269,14 +269,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_054",
     "id": "054",
-    "title": "54 - Como é bom saber",
+    "title": "054 - Como é bom saber",
     "library": "cia",
     "folder": "",
     "qtd_slides": 4,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#54 - Como é bom saber#\n\nCOMO É BOM SABER QUE JESUS CRISTO\nFOI MENINO ASSIM COMO EU,\nQUE BRINCAVA E TRABALHAVA\nCOMO UM JOVEM GALILEU.",
+      "#054 - Como é bom saber#\n\nCOMO É BOM SABER QUE JESUS CRISTO\nFOI MENINO ASSIM COMO EU,\nQUE BRINCAVA E TRABALHAVA\nCOMO UM JOVEM GALILEU.",
       "(CORO)\nQUE PRAZER CONHECER CRISTO\nQUE TAMBÉM FOI MENINO AQUI\nE SABER QUE NO CÉU LINDO,\nQUER TER-ME JUNTO A SI!",
       "E É MELHOR SABER QUE JESUS CRISTO\nJÁ SUBIU LÁ PARA O CÉU\nE PREPARA UM LUGARZINHO\nDE UM MENINO, ASSIM, COMO EU.",
       "(CORO)\nQUE PRAZER CONHECER CRISTO\nQUE TAMBÉM FOI MENINO AQUI\nE SABER QUE NO CÉU LINDO,\nQUER TER-ME JUNTO A SI!"
@@ -286,14 +286,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_055",
     "id": "055",
-    "title": "55 - É somente teu meu coração Senhor",
+    "title": "055 - É somente teu meu coração Senhor",
     "library": "cia",
     "folder": "",
     "qtd_slides": 2,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#55 - É somente teu meu coração Senhor#\n\nÉ SOMENTE TEU MEU CORAÇÃO, SENHOR,\nÉ SOMENTE TEU MEU CORPO E MEU LOUVOR;\nÉ SOMENTE TEU, MEU PAI, O MEU AMOR,\nSOU SOMENTE TEU, MEU REDENTOR.",
+      "#055 - É somente teu meu coração Senhor#\n\nÉ SOMENTE TEU MEU CORAÇÃO, SENHOR,\nÉ SOMENTE TEU MEU CORPO E MEU LOUVOR;\nÉ SOMENTE TEU, MEU PAI, O MEU AMOR,\nSOU SOMENTE TEU, MEU REDENTOR.",
       "QUERO TE AMAR, MEU DEUS, Ó MEU SENHOR,\nQUERO TE ADORAR, PRA SEMPRE, COM ARDOR,\nQUERO A TI ORAR COM FÉ E COM FERVOR,\nSOU SOMENTE TEU, MEU REDENTOR."
     ],
     "texto": ""
@@ -301,14 +301,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_056",
     "id": "056",
-    "title": "56 - Cristo é o Senhor",
+    "title": "056 - Cristo é o Senhor",
     "library": "cia",
     "folder": "",
     "qtd_slides": 2,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#56 - Cristo é o Senhor#\n\nCRISTO É O SENHOR,DONO DO MEU VIVER,\nELE ME SALVOU, COM SEU SANGUE ME LAVOU;",
+      "#056 - Cristo é o Senhor#\n\nCRISTO É O SENHOR,DONO DO MEU VIVER,\nELE ME SALVOU, COM SEU SANGUE ME LAVOU;",
       "(REPETIR O HINO)\nFINAL: PRA SEMPRE COM ELE VOU ESTAR."
     ],
     "texto": ""
@@ -316,28 +316,28 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_057",
     "id": "057",
-    "title": "57 - Há uma linda canção de amor",
+    "title": "057 - Há uma linda canção de amor",
     "library": "cia",
     "folder": "",
     "qtd_slides": 1,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#57 - Há uma linda canção de amor#\n\nHÁ UMA LINDA CANÇÃO DE AMOR\nDENTRO DO MEU CORAÇÃO,\nCRISTO ME DEU PLENA PAZ E PERDÃO,\nOH! EU SOU FELIZ!\nOH! EU SOU FELIZ, FELIZ (2X)\nCRISTO ME DEU PLENA PAZ E PERDÃO,\nOH! EU SOU FELIZ!"
+      "#057 - Há uma linda canção de amor#\n\nHÁ UMA LINDA CANÇÃO DE AMOR\nDENTRO DO MEU CORAÇÃO,\nCRISTO ME DEU PLENA PAZ E PERDÃO,\nOH! EU SOU FELIZ!\nOH! EU SOU FELIZ, FELIZ (2X)\nCRISTO ME DEU PLENA PAZ E PERDÃO,\nOH! EU SOU FELIZ!"
     ],
     "texto": ""
   },
   {
     "db_key": "cias_add_058",
     "id": "058",
-    "title": "58 - Viver é tão lindo",
+    "title": "058 - Viver é tão lindo",
     "library": "cia",
     "folder": "",
     "qtd_slides": 2,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#58 - Viver é tão lindo#\n\nVIVER É TÃO LINDO QUANDO SE TEM JESUS,\nO MUNDO É TÃO PEQUENO\nPARA O QUE EU TENHO EM MIM;\nE O QUE TENHO\nÉ BEM MAIOR QUE TUDO NA VIDA\nEU TENHO É JESUS",
+      "#058 - Viver é tão lindo#\n\nVIVER É TÃO LINDO QUANDO SE TEM JESUS,\nO MUNDO É TÃO PEQUENO\nPARA O QUE EU TENHO EM MIM;\nE O QUE TENHO\nÉ BEM MAIOR QUE TUDO NA VIDA\nEU TENHO É JESUS",
       "VIVO A CANTAR, VIVO A SORRIR\nTUDO O QUE EU TENHO\nJAMAIS SE ACABARÁ."
     ],
     "texto": ""
@@ -345,14 +345,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_059",
     "id": "059",
-    "title": "59 - O nome do meu Senhor",
+    "title": "059 - O nome do meu Senhor",
     "library": "cia",
     "folder": "",
     "qtd_slides": 6,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#59 - O nome do meu Senhor#\n\nO NOME DO MEU SENHOR,\nO QUE VENCEU A MORTE E A CRUZ,\nO ÚNICO QUE É DIGNO DE LOUVOR,\nO SEU NOME É JESUS!",
+      "#059 - O nome do meu Senhor#\n\nO NOME DO MEU SENHOR,\nO QUE VENCEU A MORTE E A CRUZ,\nO ÚNICO QUE É DIGNO DE LOUVOR,\nO SEU NOME É JESUS!",
       "(CORO)\nÉ FIEL, É A PAZ, É AMOR,\nÉ O SALVADOR!\nÉ A ESPERANÇA ETERNA.",
       "O MEU SENHOR DERRAMOU\nO SEU PRECIOSO SANGUE NA CRUZ,\nPERDOOU MEUS PECADOS,\nLAVOU-ME, O SEU NOME É JESUS!",
       "(CORO)\nÉ FIEL, É A PAZ, É AMOR,\nÉ O SALVADOR!\nÉ A ESPERANÇA ETERNA.",
@@ -364,14 +364,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_061",
     "id": "061",
-    "title": "61 - Sei que na cruz seu sangue verteu",
+    "title": "061 - Sei que na cruz seu sangue verteu",
     "library": "cia",
     "folder": "",
     "qtd_slides": 4,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#61 - Sei que na cruz seu sangue verteu#\n\nSEI QUE NA CRUZ SEU SANGUE VERTEU,\nMORREU ALI MEU SENHOR,\nMAS NO TERCEIRO DIA RESSUCITOU\nPRA ME DAR O CÉU DE AMOR.",
+      "#061 - Sei que na cruz seu sangue verteu#\n\nSEI QUE NA CRUZ SEU SANGUE VERTEU,\nMORREU ALI MEU SENHOR,\nMAS NO TERCEIRO DIA RESSUCITOU\nPRA ME DAR O CÉU DE AMOR.",
       "EU QUERO JESUS QUE ME SALVA, (3X)\nCOM ELE QUERO IR AO CÉU.\nLÁ NO CÉU, (3X)\nQUERO MORAR COM MEU JESUS.\nLÁ NO CÉU, (3X)\nQUERO MORAR COM MEU JESUS.",
       "SEI QUE NA CRUZ SEU SANGUE VERTEU,\nMORREU ALI MEU SENHOR,\nMAS NO TERCEIRO DIA RESSUCITOU\nPRA ME DAR O CÉU DE AMOR.",
       "EU QUERO JESUS QUE ME SALVA, (3X)\nCOM ELE QUERO IR AO CÉU.\nLÁ NO CÉU, (3X)\nQUERO MORAR COM MEU JESUS.\nLÁ NO CÉU, (3X)\nQUERO MORAR COM MEU JESUS."
@@ -381,14 +381,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_065",
     "id": "065",
-    "title": "65 - Onde nasceu Jesus?",
+    "title": "065 - Onde nasceu Jesus?",
     "library": "cia",
     "folder": "",
     "qtd_slides": 5,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#65 - Onde nasceu Jesus?#\n\nONDE NASCEU JESUS?\nEU LOGO TE RESPONDO:\nEM BELÉM O MEU JESUS NASCEU.",
+      "#065 - Onde nasceu Jesus?#\n\nONDE NASCEU JESUS?\nEU LOGO TE RESPONDO:\nEM BELÉM O MEU JESUS NASCEU.",
       "QUEM É SEU PAI?\nEU LOGO TE RESPONDO:\nDE DEUS É FILHO\nE ELE TAMBÉM É DEUS.",
       "EM QUE CIDADE CRESCEU?\nEU LOGO TE RESPONDO:\nEM NAZARÉ\nO MEU JESUS CRESCEU.",
       "QUEM O BATIZOU?\nEU LOGO TE RESPONDO:\nFOI JOÃO BATISTA\nNO RIO JORDÃO.",
@@ -399,7 +399,7 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_066",
     "id": "066",
-    "title": "66 - Nasceu um novo dia",
+    "title": "066 - Nasceu um novo dia",
     "library": "cia",
     "folder": "",
     "qtd_slides": 2,
@@ -414,7 +414,7 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_070",
     "id": "070",
-    "title": "70 - O dia do Senhor virá (O Sol da Justiça)",
+    "title": "070 - O dia do Senhor virá (O Sol da Justiça)",
     "library": "cia",
     "folder": "",
     "qtd_slides": 3,
@@ -430,14 +430,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_071",
     "id": "071",
-    "title": "71 - Jesus viu a multidão (A multiplicação)",
+    "title": "071 - Jesus viu a multidão (A multiplicação)",
     "library": "cia",
     "folder": "",
     "qtd_slides": 4,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#71 - Jesus viu a multidão (A multiplicação)#\n\nJESUS VIU A MULTIDÃO\nE NÃO OS DEIXOU IR,\nESTAVAM TÃO FAMINTOS,\nCOMO PODIAM PARTIR?",
+      "#071 - Jesus viu a multidão (A multiplicação)#\n\nJESUS VIU A MULTIDÃO\nE NÃO OS DEIXOU IR,\nESTAVAM TÃO FAMINTOS,\nCOMO PODIAM PARTIR?",
       "ENTÃO ELE ORDENOU:\n“DAI-LHES DE COMER”,\nOS DISCÍPULOS PERGUNTARAM:\nSENHOR, O QUE VAMOS FAZER?",
       "(INSTRUMENTOS)\nCINCO PÃES E DOIS PEIXINHOS\nCINCO MIL ALIMENTOU,\nASSENTADOS SOBRE A RELVA,\nTODO O POVO SE FARTOU.",
       "JESUS É A SOLUÇÃO,\nELE É A PROVISÃO,\n(BIS)\nO FILHO DO DEUS VIVO\nFAZ A MULTIPLICAÇÃO."
@@ -447,14 +447,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_076",
     "id": "076",
-    "title": "76 - Jesus falou que o céu é pra mim",
+    "title": "076 - Jesus falou que o céu é pra mim",
     "library": "cia",
     "folder": "",
     "qtd_slides": 4,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#76 - Jesus falou que o céu é pra mim#\n\nJESUS FALOU QUE\nO CÉU É PRA MIM (3X)\nJESUS FALOU QUE\nO CÉU É PRA MIM,\nO CÉU É PRA MIM,\nEU VOU COM ELE SIM.",
+      "#076 - Jesus falou que o céu é pra mim#\n\nJESUS FALOU QUE\nO CÉU É PRA MIM (3X)\nJESUS FALOU QUE\nO CÉU É PRA MIM,\nO CÉU É PRA MIM,\nEU VOU COM ELE SIM.",
       "(CORO)\nE SE VOCÊ QUISER O CÉU TAMBÉM\nPRECISA ACEITAR\nJESUS EM SEU CORAÇÃO,\nPARA PODER LHE TRANSFORMAR\nE O CÉU LHE DAR\nE LÁ VOCÊ MORAR.",
       "EU SOU FIEL E\nJESUS ME QUER BEM, (3X)\nPOR ISSO EU SEI QUE\nO CÉU É PRA MIM,\nO CÉU É PRA MIM.\nEU VOU PRA GLÓRIA, SIM.",
       "(CORO)\nE SE VOCÊ QUISER O CÉU TAMBÉM\nPRECISA ACEITAR\nJESUS EM SEU CORAÇÃO,\nPARA PODER LHE TRANSFORMAR\nE O CÉU LHE DAR\nE LÁ VOCÊ MORAR."
@@ -464,7 +464,7 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_081",
     "id": "081",
-    "title": "81 - Quando ouvi Jesus me chamar",
+    "title": "081 - Quando ouvi Jesus me chamar",
     "library": "cia",
     "folder": "",
     "qtd_slides": 6,
@@ -483,14 +483,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_082",
     "id": "082",
-    "title": "82 - Jesus vem nos buscar",
+    "title": "082 - Jesus vem nos buscar",
     "library": "cia",
     "folder": "",
     "qtd_slides": 5,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#82 - Jesus vem nos buscar#\n\nJESUS VEM NOS BUSCAR,\nPROMETEU E NÃO FALHARÁ,\nPORÉM ELE NOS DISSE:\nDOIS CAMINHOS HAVERÁ.",
+      "#082 - Jesus vem nos buscar#\n\nJESUS VEM NOS BUSCAR,\nPROMETEU E NÃO FALHARÁ,\nPORÉM ELE NOS DISSE:\nDOIS CAMINHOS HAVERÁ.",
       "UM CAMINHO É CERTO,\nÉ ESTREITO E APERTADO,\nÉ O CAMINHO DE JESUS,\nFIRMADO NELE QUERO ESTAR.",
       "OUTRO CAMINHO TAMBÉM HÁ,\nÉ LARGO, ESPAÇOSO\nE CONDUZ À PERDIÇÃO,\nPOR ELE MUITOS VÃO,\nPOIS REJEITAM DE JESUS A SALVAÇÃO.",
       "JESUS A TODOS CONVIDA:\n“EU SOU O CAMINHO\nA VERDADE E A VIDA”.",
@@ -501,14 +501,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_084",
     "id": "084",
-    "title": "84 - Queres ser feliz?",
+    "title": "084 - Queres ser feliz?",
     "library": "cia",
     "folder": "",
     "qtd_slides": 4,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#84 - Queres ser feliz?#\n\nQUERES SER FELIZ, CONHECER JESUS?\nELE VAI TE DAR ALEGRIA, VIDA E PAZ.",
+      "#084 - Queres ser feliz?#\n\nQUERES SER FELIZ, CONHECER JESUS?\nELE VAI TE DAR ALEGRIA, VIDA E PAZ.",
       "EU JÁ SOU FELIZ,\nDEI MEU CORAÇÃO\nE JESUS EM MIM\nVEIO HABITAR.",
       "QUERES SER FELIZ, CONHECER JESUS?\nELE VAI TE DAR ALEGRIA, VIDA E PAZ.",
       "EU JÁ SOU FELIZ, DEI MEU CORAÇÃO\nE JESUS EM MIM VEIO HABITAR."
@@ -518,14 +518,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_085",
     "id": "085",
-    "title": "85 - Neste dia especial",
+    "title": "085 - Neste dia especial",
     "library": "cia",
     "folder": "",
     "qtd_slides": 5,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#85 - Neste dia especial#\n\nNESTE DIA ESPECIAL,\nVOU LHE APRESENTAR JESUS,\nQUE DISSIPA TODO O MAL E FAZ\nRAIAR EM NÓS SUA LUZ.",
+      "#085 - Neste dia especial#\n\nNESTE DIA ESPECIAL,\nVOU LHE APRESENTAR JESUS,\nQUE DISSIPA TODO O MAL E FAZ\nRAIAR EM NÓS SUA LUZ.",
       "(CORO)\nJESUS É BOM AMIGO,\nABRIGO NO TEMPORAL,\nQUE NOS LIVRA DO PERIGO\nE POR NÓS VENCEU O MAL.",
       "ABRA O SEU CORAÇÃO E\nVENHA CONHECER JESUS,\nCOM AMOR E SEGURANÇA À\nVIDA ETERNA O CONDUZ",
       "(CORO)\nJESUS É BOM AMIGO,\nABRIGO NO TEMPORAL,\nQUE NOS LIVRA DO PERIGO\nE POR NÓS VENCEU O MAL.",
@@ -536,14 +536,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_086",
     "id": "086",
-    "title": "86 - Um dia morreu o meu Jesus",
+    "title": "086 - Um dia morreu o meu Jesus",
     "library": "cia",
     "folder": "",
     "qtd_slides": 4,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#86 - Um dia morreu o meu Jesus#\n\nUM DIA MORREU O MEU JESUS\nNAQUELA CRUZ POR MIM,\nO SANGUE DERRAMADO\nLIMPOU OS MEUS PECADOS.\nEU VOU CANTAR,\nPORQUE JESUS ESTÁ AQUI.",
+      "#086 - Um dia morreu o meu Jesus#\n\nUM DIA MORREU O MEU JESUS\nNAQUELA CRUZ POR MIM,\nO SANGUE DERRAMADO\nLIMPOU OS MEUS PECADOS.\nEU VOU CANTAR,\nPORQUE JESUS ESTÁ AQUI.",
       "(CORO)\nAGORA MEU JESUS VOU\nADORAR, EU VOU CANTAR.\nEU VOU LOUVAR COMO DAVI,\nAO DERROTAR\nOS QUE QUERIAM O ATINGIR.",
       "(INSTRUMENTOS)\nJESUS, EU QUERO\nMINHA VIDA TE ENTREGAR\nE QUERO MAIS\nA TUA OBRA REALIZAR,\nSERVI-LO SEMPRE\nDE TODO O CORAÇÃO\nE SEMPRE EU CANTAREI\nESTA CANÇÃO.",
       "(CORO) (2X)\nAGORA MEU JESUS VOU\nADORAR, EU VOU CANTAR.\nEU VOU LOUVAR COMO DAVI,\nAO DERROTAR OS QUE\nQUERIAM O ATINGIR."
@@ -553,7 +553,7 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_087",
     "id": "087",
-    "title": "87 - O Senhor é o bom Pastor",
+    "title": "087 - O Senhor é o bom Pastor",
     "library": "cia",
     "folder": "",
     "qtd_slides": 4,
@@ -570,7 +570,7 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_092",
     "id": "092",
-    "title": "92 - Jesus cura e salva",
+    "title": "092 - Jesus cura e salva",
     "library": "cia",
     "folder": "",
     "qtd_slides": 3,
@@ -586,14 +586,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_093",
     "id": "093",
-    "title": "93 - Jesus te ama",
+    "title": "093 - Jesus te ama",
     "library": "cia",
     "folder": "",
     "qtd_slides": 7,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#93 - Jesus te ama#\n\nJESUS TE AMA,\nELE QUER TE SALVAR,\nDEIXA A LUZ ENTRAR\n(BIS)",
+      "#093 - Jesus te ama#\n\nJESUS TE AMA,\nELE QUER TE SALVAR,\nDEIXA A LUZ ENTRAR\n(BIS)",
       "EM TEU CORAÇÃO.",
       "ELE QUER TRANSFORMAR\nTEU CHORO EM ALEGRIA,\nELE QUER TE DAR PAZ,\nGOZO E ESPERANÇA.",
       "JESUS TE AMA\n(JESUS TE AMA),\nELE QUER TE SALVAR\n(ELE QUER TE SALVAR),\nDEIXA A LUZ\n(DEIXA A LUZ)\nENTRAR EM TEU CORAÇÃO.",
@@ -606,7 +606,7 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_095",
     "id": "095",
-    "title": "95 - Do pão do céu",
+    "title": "095 - Do pão do céu",
     "library": "cia",
     "folder": "",
     "qtd_slides": 3,
@@ -622,14 +622,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_096",
     "id": "096",
-    "title": "96 - Sonhei com Jesus esta noite",
+    "title": "096 - Sonhei com Jesus esta noite",
     "library": "cia",
     "folder": "",
     "qtd_slides": 5,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#96 - Sonhei com Jesus esta noite#\n\nSONHEI COM JESUS ESTA NOITE\nUM CONSELHO ELE ME DEU:\n“NÃO SIGAS POR OUTRO CAMINHO\nQUE A PORTA DO CÉU SOU EU”\n“NÃO SIGAS POR OUTRO CAMINHO\nQUE A PORTA DO CÉU SOU EU”",
+      "#096 - Sonhei com Jesus esta noite#\n\nSONHEI COM JESUS ESTA NOITE\nUM CONSELHO ELE ME DEU:\n“NÃO SIGAS POR OUTRO CAMINHO\nQUE A PORTA DO CÉU SOU EU”\n“NÃO SIGAS POR OUTRO CAMINHO\nQUE A PORTA DO CÉU SOU EU”",
       "EU IMPLOREI A JESUS:\n“SENHOR TEM DE MIM COMPAIXÃO\nEU VIVO VAGANDO NO MUNDO\nSEM PAZ SEM CONSOLAÇÃO”\n“EU VIVO VAGANDO NO MUNDO\nSEM PAZ SEM CONSOLAÇÃO”",
       "SONHEI COM JESUS ESTA NOITE\nUM CONSELHO ELE ME DEU:\n“NÃO SIGAS POR OUTRO CAMINHO\nQUE A PORTA DO CÉU SOU EU”\n“NÃO SIGAS POR OUTRO CAMINHO\nQUE A PORTA DO CÉU SOU EU”",
       "UMA VOZ ME FALOU BAIXINHO\nNO FUNDO DO CORAÇÃO\n“OH PECADOR VEM DE PRESSA\nCRISTO TE DÁ SALVAÇÃO”\n“OH PECADOR VEM DE PRESSA\nCRISTO TE DÁ SALVAÇÃO”",
@@ -640,14 +640,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_097",
     "id": "097",
-    "title": "97 - Jesus é o caminho",
+    "title": "097 - Jesus é o caminho",
     "library": "cia",
     "folder": "",
     "qtd_slides": 6,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#97 - Jesus é o caminho#\n\nJESUS É O CAMINHO\n(BIS)\nEU VOU AO CÉU COM ELE",
+      "#097 - Jesus é o caminho#\n\nJESUS É O CAMINHO\n(BIS)\nEU VOU AO CÉU COM ELE",
       "EU VOU, EU VOU\n(BIS)\nEU VOU AO CÉU COM ELE.",
       "JESUS É A VERDADE\n(BIS)\nEU VOU AO CÉU COM ELE",
       "EU VOU, EU VOU\n(BIS)\nEU VOU AO CÉU COM ELE.",
@@ -659,14 +659,14 @@ const bancoCiasAdd = [
   {
     "db_key": "cias_add_099",
     "id": "099",
-    "title": "99 - No meu coração",
+    "title": "099 - No meu coração",
     "library": "cia",
     "folder": "",
     "qtd_slides": 1,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#99 - No meu coração#\n\nNO MEU CORAÇÃO\nNO MEU CORAÇÃO\nVEM HOJE ENTRAR, Ó CRISTO!\nVEM HOJE ENTRAR,\nSIM, VEM MORAR\nNO MEU CORAÇÃO, Ó CRISTO."
+      "#099 - No meu coração#\n\nNO MEU CORAÇÃO\nNO MEU CORAÇÃO\nVEM HOJE ENTRAR, Ó CRISTO!\nVEM HOJE ENTRAR,\nSIM, VEM MORAR\nNO MEU CORAÇÃO, Ó CRISTO."
     ],
     "texto": ""
   },
