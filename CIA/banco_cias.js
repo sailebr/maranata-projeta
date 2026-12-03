@@ -1479,4 +1479,14 @@ const bancoCias = [
     "format": "jpg",
     "texto": ""
   }
+  {
+    "db_key": "cias_252",
+    "id": "252",
+    "title": "252 - Tu és Santo",
+    "library": "cia",
+    "folder": "Tu és Santo",
+    "qtd_slides": 4,
+    "format": "jpg",
+    "texto": ""
+  },
 ];
