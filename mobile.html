@@ -165,7 +165,7 @@
 
         async function loadBank(cfg) {
             if (window[cfg.name]?.length) return window[cfg.name];
-            let cKey = `m_c6_${cfg.name}`, cache = JSON.parse(localStorage.getItem(cKey) || 'null');
+            let cKey = `m_c7_${cfg.name}`, cache = JSON.parse(localStorage.getItem(cKey) || 'null');
             if (cache && Date.now() - cache.ts < 1800000) return cache.data;
             try {
                 let res = await fetch(cfg.path, { cache: 'no-store' });
