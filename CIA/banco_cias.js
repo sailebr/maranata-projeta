@@ -1478,7 +1478,7 @@ const bancoCias = [
     "qtd_slides": 2,
     "format": "jpg",
     "texto": ""
-  }
+  },
   {
     "db_key": "cias_252",
     "id": "252",
