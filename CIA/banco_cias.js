@@ -1485,7 +1485,7 @@ const bancoCias = [
     "title": "252 - Tu és Santo",
     "library": "cia",
     "folder": "Tu és Santo",
-    "qtd_slides": 20,
+    "qtd_slides": 18,
     "format": "jpg",
     "texto": ""
   },
