@@ -248,20 +248,19 @@ const bancoCiasAdd = [
     ],
     "texto": ""
   },
-  {
+    {
     "db_key": "cias_add_051",
     "id": "051",
     "title": "051 - Eis-me aqui, Senhor em teu altar",
     "library": "cia",
     "folder": "",
-    "qtd_slides": 5,
+    "qtd_slides": 4,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#051 - Eis-me aqui, Senhor em teu altar#\n\nEIS-ME AQUI, SENHOR,\nEM TEU ALTAR,\nEIS-ME AQUI, SENHOR, (BIS)",
-      "PRONTO A TE ADORAR.",
-      "SEI QUE A PRESENÇA\nDO SENHOR JESUS\nNÃO FALHARÁ, (BIS)\nSEI QUE TU ESTÁS AQUI,\nPRONTO A ABENÇOAR.",
-      "(INSTRUMENTOS)\nSANTO E GLORIOSO ÉS, CONOSCO ESTÁS,\nSANTO E GLORIOSO, VIMOS TE ADORAR,\nSANTO E GLORIOSO ÉS, Ó NOSSO AMADO,\nDO TEU ESPÍRITO TENS DERRAMADO,\nDANDO RENOVO E TRANSFORMANDO;\nSANTO E GLORIOSO ÉS,\nVEM EM NÓS TRANSBORDAR,\nÓ SANTO ESPÍRITO, TOMA O TEU LUGAR.",
+      "#051 - Eis-me aqui, Senhor em teu altar#\n\nEIS-ME AQUI, SENHOR,\nEM TEU ALTAR,\nEIS-ME AQUI, SENHOR, (BIS)\nPRONTO A TE ADORAR.",
+      "SEI QUE A PRESENÇA\nDO SENHOR JESUS\nNÃO FALHARÁ, (BIS)\nSEI QUE TU ESTÁS AQUI,\nPRONTO A ABENÇOAR.\n(INSTRUMENTOS)",
+      "SANTO E GLORIOSO ÉS, CONOSCO ESTÁS,\nSANTO E GLORIOSO, VIMOS TE ADORAR,\nSANTO E GLORIOSO ÉS, Ó NOSSO AMADO,\nDO TEU ESPÍRITO TENS DERRAMADO,\nDANDO RENOVO E TRANSFORMANDO;\nSANTO E GLORIOSO ÉS,\nVEM EM NÓS TRANSBORDAR,\nÓ SANTO ESPÍRITO, TOMA O TEU LUGAR.",
       "SEI QUE A PRESENÇA\nDO SENHOR JESUS\nNÃO FALHARÁ, (BIS)\nSEI QUE TU ESTÁS AQUI,\nPRONTO A ABENÇOAR."
     ],
     "texto": ""
