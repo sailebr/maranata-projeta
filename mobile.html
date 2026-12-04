@@ -354,7 +354,7 @@
                 ctx.beginPath(); ctx.moveTo(x+nw, cy); ctx.lineTo(x+nw, cy+rh); ctx.stroke();
                 if (i < culto.length) {
                     text(siglas[culto[i].lib]||'', x + nw/2, cy + 58, '700 31px Inter', '#111111', 'center');
-                    let tit = String(culto[i].title||'').toUpperCase().replace(/^\s*\d+\s*[-–—]\s*/, ''), maxW = tw-nw-48, base = tit;
+                    let tit = String(culto[i].title||'').toUpperCase(), maxW = tw-nw-48, base = tit;
                     while(ctx.measureText(tit+'…').width > maxW && tit.length > 4) tit = tit.slice(0,-1);
                     text(tit === base ? tit : tit+'…', x+nw+24, cy+58, '600 31px Inter', '#111111', 'left');
                 }
