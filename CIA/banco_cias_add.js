@@ -5,12 +5,13 @@ const bancoCiasAdd = [
     "title": "014 - Te suplico, ó Deus, em oração",
     "library": "cia",
     "folder": "",
-    "qtd_slides": 2,
+    "qtd_slides": 3,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
       "#014 - Te suplico, ó Deus, em oração#\n\nTE SUPLICO, Ó DEUS, EM ORAÇÃO.\nPOIS DESEJO DE TODO O CORAÇÃO\nENTENDER A TUA PALAVRA,\nTER SABEDORIA E TEMOR\nPARA PRESERVAR-ME\nNO TEU CAMINHO, SENHOR.",
-      "COMO PRATA E COMO O OURO BUSCAREI,\nCOMO UM TESOURO ESCONDIDO, PROCURAREI;\nA TUA PALAVRA ENTRARÁ EM MEU CORAÇÃO\nDANDO-ME A LEVEZA DO PERDÃO, (BIS)\nOS TEUS MANDAMENTOS SUAVES\nSERÃO E UM LOUVOR DE GRATIDÃO\nENTOAREI A TI, SENHOR."
+      "COMO PRATA E COMO O OURO BUSCAREI,\nCOMO UM TESOURO ESCONDIDO, PROCURAREI;\nA TUA PALAVRA ENTRARÁ EM MEU CORAÇÃO\nDANDO-ME A LEVEZA DO PERDÃO, (BIS)",
+      "OS TEUS MANDAMENTOS SUAVES\nSERÃO E UM LOUVOR DE GRATIDÃO\nENTOAREI A TI, SENHOR."
     ],
     "texto": ""
   },
