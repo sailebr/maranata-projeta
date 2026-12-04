@@ -137,7 +137,6 @@
         const PER_PAGE = 40;
         const libs = { coletanea: "COLETANEA/", cia: "CIA/", avulsos: "AVULSOS/", adicionado: "ADICIONADO/" };
         const lbls = { coletanea: 'Coletânea', cia: 'CIA', avulsos: 'Avulso', adicionado: 'Adicionado' };
-        const siglas = { coletanea: 'COL', cia: 'CIA', avulsos: 'AVU', adicionado: 'ADC' };
         const banks = [
             { name: 'bancoLouvores', lib: 'coletanea', path: 'COLETANEA/banco_louvores.js' },
             { name: 'bancoAvulsos', lib: 'avulsos', path: 'AVULSOS/banco_avulsos.js' },
@@ -343,21 +342,18 @@
             text(ds, w-70, 148, '900 34px Inter', '#222222', 'right');
             ctx.strokeStyle='#222'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(70,180); ctx.lineTo(w-70,180); ctx.stroke();
 
-            let x = 70, tw = w - 140, nw = 110, cy = th;
+            let x = 70, tw = w - 140, cy = th;
 
             rect(x, cy, tw, hh, '#a9a9a9', '#202020');
-            text('Livro', x + nw/2, cy + 53, '900 32px Inter', '#111111', 'center');
-            text('Nome do Louvor', x + nw + 24, cy + 53, '900 34px Inter', '#111111', 'left');
+            text('Nome do Louvor', x + 24, cy + 53, '900 34px Inter', '#111111', 'left');
             cy += hh;
 
             for (let i = 0; i < rows; i++, cy += rh) {
                 rect(x, cy, tw, rh, '#ffffff', '#202020');
-                ctx.beginPath(); ctx.moveTo(x+nw, cy); ctx.lineTo(x+nw, cy+rh); ctx.stroke();
                 if (i < culto.length) {
-                    text(siglas[culto[i].lib]||'', x + nw/2, cy + 58, '700 31px Inter', '#111111', 'center');
-                    let tit = String(culto[i].title||'').toUpperCase().replace(/^\s*\d+\s*[-–—]\s*/, ''), maxW = tw-nw-48, base = tit;
+                    let tit = String(culto[i].title||'').toUpperCase().replace(/^\s*\d+\s*[-–—]\s*/, ''), maxW = tw-48, base = tit;
                     while(ctx.measureText(tit+'…').width > maxW && tit.length > 4) tit = tit.slice(0,-1);
-                    text(tit === base ? tit : tit+'…', x+nw+24, cy+58, '600 31px Inter', '#111111', 'left');
+                    text(tit === base ? tit : tit+'…', x+24, cy+58, '600 31px Inter', '#111111', 'left');
                 }
             }
             text(`Lista do dia • ${culto.length} louvor${culto.length===1?'':'es'}`, w/2, cy+55, '600 24px Inter', '#555555', 'center');
