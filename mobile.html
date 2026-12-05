@@ -137,6 +137,7 @@
         const PER_PAGE = 40;
         const libs = { coletanea: "COLETANEA/", cia: "CIA/", avulsos: "AVULSOS/", adicionado: "ADICIONADO/" };
         const lbls = { coletanea: 'Coletânea', cia: 'CIA', avulsos: 'Avulso', adicionado: 'Adicionado' };
+const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulsos: '#4ade80', adicionado: '#fbbf24' };
         const siglas = { coletanea: 'COL', cia: 'CIA', avulsos: 'AVU', adicionado: 'ADC' };
         const banks = [
             { name: 'bancoLouvores', lib: 'coletanea', path: 'COLETANEA/banco_louvores.js' },
@@ -166,7 +167,7 @@
 
         async function loadBank(cfg) {
             if (window[cfg.name]?.length) return window[cfg.name];
-            let cKey = `m_c18_${cfg.name}`, cache = JSON.parse(localStorage.getItem(cKey) || 'null');
+            let cKey = `m_c19_${cfg.name}`, cache = JSON.parse(localStorage.getItem(cKey) || 'null');
             if (cache && Date.now() - cache.ts < 1800000) return cache.data;
             try {
                 let res = await fetch(cfg.path, { cache: 'no-store' });
@@ -218,7 +219,7 @@
                 let h = renderQueue[i], added = culto.some(x => x.key === h.key);
                 let div = document.createElement('div');
                 div.className = "p-3 bg-slate-900/80 rounded-xl border border-slate-800/60 flex justify-between hymn-card fade-in";
-                div.innerHTML = `<div class="min-w-0 flex-1" onclick="viewLyric('${h.key}')"><div class="text-xs font-bold text-slate-200 uppercase truncate">${esc(h.title).toUpperCase()}</div><div class="text-[9px] text-slate-500 font-semibold uppercase mt-1">${lbls[h.lib]} #${h.id||''}</div></div>
+                div.innerHTML = `<div class="min-w-0 flex-1" onclick="viewLyric('${h.key}')"><div class="text-xs font-bold text-slate-200 uppercase truncate">${esc(h.title).toUpperCase()}</div><div class="text-[9px] font-semibold uppercase mt-1" style="color:${libCor[h.lib]||'#94a3b8'}">${lbls[h.lib]} #${h.id||''}</div></div>
                 <button onclick="event.stopPropagation(); addToCulto('${h.key}', this)" class="${added?'badge-added':'bg-slate-800'} p-2.5 rounded-full ml-2 btn-icon"><i class="fa-solid fa-${added?'check text-emerald-400':'plus text-slate-400'} text-sm"></i></button>`;
                 frag.appendChild(div);
             }
