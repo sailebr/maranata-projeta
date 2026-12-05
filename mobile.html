@@ -239,7 +239,10 @@ const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulsos: '#4ade80', adici
             if(v === 'culto') renderCultoList();
         };
 
-        window.goToSearch = () => { showView('search'); let s = $('search'); s.value = ''; renderList(sortHymns([...hymns])); setTimeout(()=>s.focus(), 100); };
+        window.goToSearch = () => { showView('search'); let s = $('search'); s.value = ''; renderList(sortHymns([...hymns])); s.focus(); /* iOS: foco SÍNCRONO no gesto — com setTimeout o cursor vem, mas o teclado não sobe */ };
+        { /* iOS: touchend + preventDefault é o caminho que SEMPRE abre o teclado
+             (o clique sintético do iOS não conta como gesto direto); sem dupla execução */
+          let nb = document.getElementById('nav-search'); if (nb) nb.addEventListener('touchend', (e) => { e.preventDefault(); window.goToSearch(); }, { passive: false }); }
 
         window.debouncedSearch = debounce(() => {
             let term = norm($('search').value);
