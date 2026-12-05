@@ -165,9 +165,12 @@ const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulsos: '#4ade80', adici
             $('modal-cancel').onclick = close;
         }
 
+        /* prefixo do cache dos bancos - USAR O MESMO no atualizador automatico abaixo */
+        const UPD_CACHE_P = 'm_c19_';
+
         async function loadBank(cfg) {
             if (window[cfg.name]?.length) return window[cfg.name];
-            let cKey = `m_c19_${cfg.name}`, cache = JSON.parse(localStorage.getItem(cKey) || 'null');
+            let cKey = UPD_CACHE_P + cfg.name, cache = JSON.parse(localStorage.getItem(cKey) || 'null');
             if (cache && Date.now() - cache.ts < 1800000) return cache.data;
             try {
                 let res = await fetch(cfg.path, { cache: 'no-store' });
@@ -199,7 +202,7 @@ const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulsos: '#4ade80', adici
 
             updateCount(); renderList(sortHymns([...hymns]));
             let param = new URLSearchParams(location.search).get('louvor');
-            if(param) setTimeout(() => viewLyric(param), 300);
+            if(param && !window.__lvrParam) { window.__lvrParam = 1; setTimeout(() => viewLyric(param), 300); }
         }
 
         const saveCulto = () => localStorage.setItem('m_culto', JSON.stringify({ date: today(), items: culto.map(h => h.key) }));
@@ -379,7 +382,57 @@ const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulsos: '#4ade80', adici
             window.downloadPreview(); window.open(`https://wa.me/?text=${encodeURIComponent(`🎵 *LISTA DE LOUVORES*\n${culto.map((h,i)=>`${i+1}. ${h.title.toUpperCase()} (${h.id||''})`).join('\n')}`)}`, '_blank');
         };
 
-        window.addEventListener('DOMContentLoaded', () => loadHymns().finally(() => updateCount()));
+        /* ===== ATUALIZAÇÃO AUTOMÁTICA DOS BANCOS =====
+           Detecta arquivo novo publicado no repo (ETag/Last-Modified via HEAD)
+           e recarrega os bancos sozinho — mesmo com o app já aberto. */
+        async function updTag(cfg) {
+            const r = await fetch(cfg.path, { method: 'HEAD', cache: 'no-store' });
+            return r.headers.get('ETag') || r.headers.get('Last-Modified') || null;
+        }
+        async function checkBancoUpdates(force) {
+            try {
+                if (!navigator.onLine) return;
+                let st = JSON.parse(localStorage.getItem('m_upd') || '{}'), now = Date.now();
+                if (!force && st.ts && now - st.ts < 600000) return;   // no máx. 1x a cada 10 min
+                st.ts = now;
+                try { localStorage.setItem('m_upd', JSON.stringify(st)); } catch {}
+                let changed = [], tags = {}, applied = 0;
+                for (const cfg of banks) {
+                    try { let tg = await updTag(cfg); if (tg) { tags[cfg.name] = tg; if (st[cfg.name] && st[cfg.name] !== tg) changed.push(cfg); } } catch {}
+                }
+                if (!changed.length) {   // nada mudou: só guarda as tags atuais
+                    Object.assign(st, tags);
+                    try { localStorage.setItem('m_upd', JSON.stringify(st)); } catch {}
+                    return;
+                }
+                for (const cfg of changed) {
+                    try {
+                        const cKey = UPD_CACHE_P + cfg.name;
+                        let old = JSON.parse(localStorage.getItem(cKey) || 'null');
+                        let res = await fetch(`${cfg.path}?t=${now}`, { cache: 'no-store' });
+                        if (!res.ok) continue;
+                        let src = (await res.text()).replace(/^(?:const|let|var|window\.).*?=\s*/m, '').replace(/;\s*$/, '').trim();
+                        let data = new Function(`return (${src});`)();
+                        let same = old && JSON.stringify(old.data) === JSON.stringify(data);
+                        localStorage.setItem(cKey, JSON.stringify({ data, ts: now }));
+                        if (!same) { st[cfg.name] = tags[cfg.name]; applied++; }   // se veio igual (CDN velho), tenta de novo no próximo ciclo
+                    } catch {}
+                }
+                try { localStorage.setItem('m_upd', JSON.stringify(st)); } catch {}
+                if (!applied) return;   // nada mudou de verdade ainda
+                await loadHymns();
+                showToast('🔄 Bancos atualizados!');
+                if ($('search').value) window.debouncedSearch();
+            } catch (e) { console.warn('Atualização automática:', e); }
+        }
+        window.checkBancoUpdates = checkBancoUpdates;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadHymns().finally(() => updateCount());
+            checkBancoUpdates();
+            setInterval(checkBancoUpdates, 300000);   // checa a cada 5 min (limite interno: 10 min)
+        });
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) checkBancoUpdates(); });
     })();
     </script>
 </body>
