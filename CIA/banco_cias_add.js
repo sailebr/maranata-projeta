@@ -304,12 +304,13 @@ const bancoCiasAdd = [
     "title": "056 - Cristo é o Senhor",
     "library": "cia",
     "folder": "",
-    "qtd_slides": 2,
+    "qtd_slides": 3,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#056 - Cristo é o Senhor#\n\nCRISTO É O SENHOR,DONO DO MEU VIVER,\nELE ME SALVOU, COM SEU SANGUE ME LAVOU;",
-      "(REPETIR O HINO)\nFINAL: PRA SEMPRE COM ELE VOU ESTAR."
+      "#056 - Cristo é o Senhor#\n\nCRISTO É O SENHOR, DONO DO MEU VIVER,\nELE ME SALVOU, COM SEU SANGUE ME LAVOU;",
+      "CRISTO É O SENHOR, DONO DO MEU VIVER,\nELE ME SALVOU, COM SEU SANGUE ME LAVOU;",
+      "FINAL: PRA SEMPRE COM ELE VOU ESTAR."
     ],
     "texto": ""
   },
@@ -767,7 +768,7 @@ const bancoCiasAdd = [
     "isTextual": true,
     "slidesText": [
       "#107 - Eu quero cantar#\n\nEU QUERO CANTAR,\nEU QUERO FALAR\nQUE JESUS SALVA E CURA,\nQUE JESUS DEU-ME PAZ.",
-      "(REPETIR O HINO)"
+      "EU QUERO CANTAR,\nEU QUERO FALAR\nQUE JESUS SALVA E CURA,\nQUE JESUS DEU-ME PAZ."
     ],
     "texto": ""
   },
@@ -1006,14 +1007,16 @@ const bancoCiasAdd = [
     "title": "128 - Cristo é meu amigo, é meu amigo",
     "library": "cia",
     "folder": "",
-    "qtd_slides": 4,
+    "qtd_slides": 6,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
       "#128 - Cristo é meu amigo, é meu amigo#\n\nCRISTO É MEU AMIGO,\nÉ MEU AMIGO,\nSEGURA FIRME\nA MINHA MÃO!",
       "QUANDO EU ANDO BEM,\nQUANDO ESTOU DOENTE,\nQUANDO ESTOU CONTENTE,\nOU TRISTE ESTOU: ALELUIA!",
       "CRISTO É MEU AMIGO,\nÉ MEU AMIGO,\nSEGURA FIRME A MINHA MÃO!",
-      "(REPETIR O HINO)"
+      "CRISTO É MEU AMIGO,\nÉ MEU AMIGO,\nSEGURA FIRME\nA MINHA MÃO!",
+      "QUANDO EU ANDO BEM,\nQUANDO ESTOU DOENTE,\nQUANDO ESTOU CONTENTE,\nOU TRISTE ESTOU: ALELUIA!",
+      "CRISTO É MEU AMIGO,\nÉ MEU AMIGO,\nSEGURA FIRME A MINHA MÃO!"
     ],
     "texto": ""
   },
