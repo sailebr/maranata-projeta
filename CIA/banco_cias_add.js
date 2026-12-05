@@ -590,16 +590,15 @@ const bancoCiasAdd = [
     "title": "093 - Jesus te ama",
     "library": "cia",
     "folder": "",
-    "qtd_slides": 7,
+    "qtd_slides": 6,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
-      "#093 - Jesus te ama#\n\nJESUS TE AMA,\nELE QUER TE SALVAR,\nDEIXA A LUZ ENTRAR\n(BIS)",
-      "EM TEU CORAÇÃO.",
+      "#093 - Jesus te ama#\n\nJESUS TE AMA,\nELE QUER TE SALVAR,\nDEIXA A LUZ ENTRAR\n(BIS)\nEM TEU CORAÇÃO.",
       "ELE QUER TRANSFORMAR\nTEU CHORO EM ALEGRIA,\nELE QUER TE DAR PAZ,\nGOZO E ESPERANÇA.",
-      "JESUS TE AMA\n(JESUS TE AMA),\nELE QUER TE SALVAR\n(ELE QUER TE SALVAR),\nDEIXA A LUZ\n(DEIXA A LUZ)\nENTRAR EM TEU CORAÇÃO.",
+      "JESUS TE AMA\n(JESUS TE AMA)\nELE QUER TE SALVAR\n(ELE QUER TE SALVAR)\nDEIXA A LUZ\n(DEIXA A LUZ)\nENTRAR EM TEU CORAÇÃO.",
       "ELE QUER TRANSFORMAR\nTEU CHORO EM ALEGRIA,\nELE QUER TE DAR PAZ,\nGOZO E ESPERANÇA.",
-      "SE TU QUISERES\n(SE TU QUISERES)\nACEITAR A CRISTO\n(ACEITAR A CRISTO),\nABRE HOJE MESMO\n(ABRE HOJE MESMO)\nO SEU CORAÇÃO!",
+      "SE TU QUISERES\n(SE TU QUISERES)\nACEITAR A CRISTO\n(ACEITAR A CRISTO)\nABRE HOJE MESMO\n(ABRE HOJE MESMO)\nO SEU CORAÇÃO!",
       "JESUS TE CHAMA!\nJESUS TE AMA!\nJESUS TE AMA!"
     ],
     "texto": ""
