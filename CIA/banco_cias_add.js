@@ -52,13 +52,12 @@ const bancoCiasAdd = [
     "title": "020 - Quando oro ao Senhor",
     "library": "cia",
     "folder": "",
-    "qtd_slides": 4,
+    "qtd_slides": 3,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
       "#020 - Quando oro ao Senhor#\n\nQUANDO ORO AO SENHOR\nSINTO PAZ EM MEU CORAÇÃO.\nSUA PRESENÇA É TÃO REAL,\nSUA GRAÇA ME SATISFAZ.",
-      "PORQUE JESUS POR MIM MORREU\nE VIVO ESTÁ A INTERCEDER AO PAI POR MIM.\nPOSSO ENTÃO DESCANSAR,\nPORQUE EU SEI QUE O SENHOR (BIS)",
-      "TODO BEM FARÁ PRA MIM.",
+      "PORQUE JESUS POR MIM MORREU\nE VIVO ESTÁ A INTERCEDER AO PAI POR MIM.\nPOSSO ENTÃO DESCANSAR,\nPORQUE EU SEI QUE O SENHOR\nTODO BEM FARÁ PRA MIM. (BIS)",
       "FINAL: TODO BEM FARÁ PRA MIM."
     ],
     "texto": ""
