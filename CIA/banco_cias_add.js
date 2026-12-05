@@ -151,13 +151,12 @@ const bancoCiasAdd = [
     "title": "033 - Cristo, meu bom Mestre",
     "library": "cia",
     "folder": "",
-    "qtd_slides": 3,
+    "qtd_slides": 2,
     "format": "txt",
     "isTextual": true,
     "slidesText": [
       "#033 - Cristo, meu bom Mestre#\n\nCRISTO, MEU BOM MESTRE,\nEU TE AMO E TE QUERO; (BIS)\nEU TE ADORO, MEU SENHOR E REI.",
-      "SENHOR (SENHOR), MEU REI,\nSENHOR (SENHOR), MEU REI.",
-      "(REPETIR O HINO)"
+      "SENHOR (SENHOR), MEU REI,\nSENHOR (SENHOR), MEU REI."
     ],
     "texto": ""
   },
