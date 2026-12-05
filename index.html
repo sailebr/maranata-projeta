@@ -314,5 +314,80 @@
 <script src="js/gallery.js"></script>
 <script src="js/keyboard.js"></script>
 
+<script>
+    /* ===== ATUALIZAÇÃO AUTOMÁTICA DOS BANCOS (desktop) =====
+       Detecta arquivo novo no repo (ETag via HEAD, quase sem banda) e mostra
+       uma barra com "Atualizar agora" — NUNCA recarrega sozinho (protege a
+       projeção). Quando muda o banco_add, renova também o cache
+       maranata_hymns_v4 (senão o dado velho do localStorage sombreia o novo). */
+    (function () {
+        const BANCOS = ['COLETANEA/banco_louvores.js', 'AVULSOS/banco_avulsos.js', 'CIA/banco_cias.js', 'CIA/banco_cias_add.js', 'ADICIONADO/banco_add.js'];
+        async function tagDe(arquivo) {
+            const r = await fetch(arquivo, { method: 'HEAD', cache: 'no-store' });
+            return r.headers.get('ETag') || r.headers.get('Last-Modified') || null;
+        }
+        /* mesmo mapeamento que o js/hymns.js faz do bancoAdd */
+        function mapearBancoAdd(texto) {
+            const src = texto.replace(/^(?:const|let|var|window\.).*?=\s*/m, '').replace(/;\s*$/, '').trim();
+            return new Function(`return (${src});`)().filter(i => i && i.id && (i.titulo || i.title)).map(i => ({ db_key: `adicionado_${String(i.id)}`, id: String(i.id), title: (i.titulo || i.title), library: 'adicionado', folder: i.pasta || i.folder || '', qtd_slides: i.qtd_slides, format: i.formato || i.format || 'jpg', isTextual: i.isTextual || false, slidesText: i.slidesText || [] }));
+        }
+        function mostrarBarra() {
+            if (document.getElementById('barra-atualizacao')) return;
+            const b = document.createElement('div');
+            b.id = 'barra-atualizacao';
+            b.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:99999;display:flex;align-items:center;gap:10px;background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:10px;padding:10px 14px;font:13px/1.3 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5)';
+            b.innerHTML = '<span>🔄 Nova versão dos louvores disponível</span>';
+            const bt = document.createElement('button');
+            bt.textContent = 'Atualizar agora';
+            bt.style.cssText = 'background:#4f46e5;color:#fff;border:0;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer';
+            bt.onclick = () => location.reload();
+            const dp = document.createElement('button');
+            dp.textContent = 'Depois';
+            dp.style.cssText = 'background:transparent;color:#94a3b8;border:0;cursor:pointer;font-size:12px';
+            dp.onclick = () => b.remove();
+            b.appendChild(bt); b.appendChild(dp);
+            document.body.appendChild(b);
+        }
+        async function checarBancos(forcar) {
+            try {
+                if (!navigator.onLine) return;
+                let st = JSON.parse(localStorage.getItem('d_upd') || '{}'), agora = Date.now();
+                if (!forcar && st.ts && agora - st.ts < 600000) return;   // no máx. 1x a cada 10 min
+                st.ts = agora;
+                try { localStorage.setItem('d_upd', JSON.stringify(st)); } catch {}
+                let mudaram = [], tags = {};
+                for (const arq of BANCOS) {
+                    try { let t = await tagDe(arq); if (t) { tags[arq] = t; if (st[arq] && st[arq] !== t) mudaram.push(arq); } } catch {}
+                }
+                if (!mudaram.length) {   // nada mudou: só guarda as tags atuais
+                    Object.assign(st, tags);
+                    try { localStorage.setItem('d_upd', JSON.stringify(st)); } catch {}
+                    return;
+                }
+                let aplicadas = 0;
+                for (const arq of mudaram) {
+                    try {
+                        const res = await fetch(`${arq}?t=${agora}`, { cache: 'no-store' });
+                        if (!res.ok) continue;
+                        const txt = await res.text();
+                        if (arq === 'ADICIONADO/banco_add.js') {
+                            /* se o arquivo vier quebrado, o erro cai no catch de FORA
+                               (tag não grava, cache não mexe, retry no próximo ciclo) */
+                            const novos = mapearBancoAdd(txt);
+                            try { localStorage.setItem('maranata_hymns_v4', JSON.stringify(novos)); } catch {}
+                        }
+                        st[arq] = tags[arq];
+                        aplicadas++;
+                    } catch {}
+                }
+                try { localStorage.setItem('d_upd', JSON.stringify(st)); } catch {}
+                if (aplicadas > 0) mostrarBarra();
+            } catch (e) { console.warn('Atualização automática (desktop):', e); }
+        }
+        window.checarBancos = checarBancos;
+        window.addEventListener('load', () => { checarBancos(); setInterval(checarBancos, 300000); });
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) checarBancos(); });
+    })();
+    </script>
 </body>
 </html>
