@@ -1092,9 +1092,9 @@ const bancoCiasAdd = [
     "isTextual": true,
     "slidesText": [
       "#QUEM IRÁ?#\n\n(BIS)\nQuem irá? Quem irá?\nLevar a preciosa semente?",
-      "Aquele que leva a preciosa semente\nAndando e chorando,\nVoltará, sim, com alegria\n\nTrazendo consigo os seus molhos (BIS)",
+      "Aquele que leva a preciosa semente\nAndando e chorando,\nVoltará, sim, com alegria\n\nTrazendo consigo os seus molhos\n(BIS)",
       "(BIS)\nEu irei, sim, irei\nLevar a Palavra de Deus",
-      "Aquele que leva a preciosa semente\nAndando e chorando,\nVoltará, sim, com alegria\n\nTrazendo consigo os seus molhos (3X)"
+      "Aquele que leva a preciosa semente\nAndando e chorando,\nVoltará, sim, com alegria\n\nTrazendo consigo os seus molhos\n(3X)"
     ],
     "texto": ""
   },
