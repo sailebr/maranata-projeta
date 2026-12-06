@@ -156,9 +156,9 @@ const bancoCiasAdd = [
     "isTextual": true,
     "slidesText": [
       "#033 - Cristo, meu bom Mestre#\n\nCRISTO, MEU BOM MESTRE,\nEU TE AMO E TE QUERO; (BIS)\nEU TE ADORO, MEU SENHOR E REI.",
-      "SENHOR (SENHOR), MEU REI,\nSENHOR (SENHOR), MEU REI.",
+      "SENHOR (SENHOR) MEU REI,\nSENHOR (SENHOR) MEU REI.",
       "CRISTO, MEU BOM MESTRE,\nEU TE AMO E TE QUERO; (BIS)\nEU TE ADORO, MEU SENHOR E REI.",
-      "SENHOR (SENHOR), MEU REI,\nSENHOR (SENHOR), MEU REI."
+      "SENHOR (SENHOR) MEU REI,\nSENHOR (SENHOR) MEU REI."
     ],
     "texto": ""
   },
