@@ -132,9 +132,18 @@ function handleItemProjection(item) {
         AppState.isBlank = false;
         let img = AppState.galleryImages.find(g => g.id === item.id);
         if (img) projectGalleryImage(item.id);
+        else if (item.data) { AppState.currentProjectedType = 'gallery'; AppState.activeMediaURL = item.data; AppState.activeGalleryImageId = item.id; AppState.selectedGalleryImageId = item.id; document.getElementById('active-hymn-title').innerText = (item.title || 'MÍDIA').toUpperCase(); updateLocalPreview(); sendStateToProjector(true); updateButtonsUI(); showToast('Projetando'); }
         else if (String(item.id).includes('lema')) projectLema();
         else showToast("Mídia não encontrada na galeria");
     }
+}
+
+function addGalleryToSetlist(item) {
+    if (!item || !item.id) return;
+    let data = (item.data && !String(item.data).startsWith('data:')) ? item.data : '';
+    if (AppState.setlist.some(i => i.type === 'gallery' && (i.id === item.id || (data && i.data === data)))) { showToast("Já está na fila"); return; }
+    AppState.setlist.push({ type: 'gallery', id: item.id, title: item.title || 'MÍDIA', data: data });
+    saveSetlist(); window._queueScrollTarget = AppState.setlist.length - 1; renderSetlist(); showToast(`"${item.title || 'Mídia'}" na fila`);
 }
 
 function removeSetlistItem(index) {
@@ -218,6 +227,7 @@ function reAddFromHistory(jsonStr) {
         let item = JSON.parse(jsonStr.replace(/&quot;/g, '"'));
         if (item.type === 'hymn') addToSetlist(item.db_key);
         else if (item.type === 'bible') addBibleVerseToSetlist(item.bookIndex, item.chapterIndex, item.verseIndex);
+        else if (item.type === 'gallery') addGalleryToSetlist(item);
     } catch(e) {}
 }
 
