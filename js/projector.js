@@ -182,6 +182,7 @@ function updateMediaControlsUI() {
 
 function handleMediaHeartbeat(data) {
     window._lastMediaHB = data;
+    if (AppState.currentProjectedType === 'gallery' && AppState.activeMediaURL && typeof data.time === 'number' && data.time > 0) window._mediaResume = { url: AppState.activeMediaURL, time: data.time, paused: data.state === 'paused' };
     let progressbar = document.getElementById('media-progress-bar');
     let timeDisplay = document.getElementById('media-time-display');
     if (!progressbar || !timeDisplay || !data || !data.duration) return;
@@ -235,9 +236,10 @@ async function sendStateToProjector(force) {
         }
     }
     let mediaUrlToSend = (!AppState.isBlank && AppState.currentProjectedType === 'gallery' && AppState.activeMediaURL) ? AppState.activeMediaURL : null;
+    let resumeTime = (mediaUrlToSend && window._mediaResume && window._mediaResume.url === mediaUrlToSend && typeof window._mediaResume.time === 'number' && window._mediaResume.time > 0) ? Math.floor(window._mediaResume.time) : null;
     if (nh !== AppState.lastSentHtml || mediaUrlToSend !== AppState.lastSentMedia || force || countdownData.active || AppState.showClock) {
         AppState.lastSentHtml = nh; AppState.lastSentMedia = mediaUrlToSend;
-        AppState.broadcastChannel.postMessage({ type: 'update', html: nh, mediaURL: mediaUrlToSend, alert: AppState.persistentAlertText, showClock: AppState.showClock, countdown: countdownData });
+        AppState.broadcastChannel.postMessage({ type: 'update', html: nh, mediaURL: mediaUrlToSend, resumeTime: resumeTime, resumePaused: !!(resumeTime && window._mediaResume && window._mediaResume.paused), alert: AppState.persistentAlertText, showClock: AppState.showClock, countdown: countdownData });
     }
 }
 
@@ -263,9 +265,9 @@ function initBroadcastChannel() {
                     if (lastProjMedia && typeof SmartMediaSystem !== 'undefined') SmartMediaSystem.destroy(stage);
                     if (typeof SmartMediaSystem !== 'undefined') {
                         stage.innerHTML = SmartMediaSystem.getHTML(e.data.mediaURL, 'player');
-                        let m = SmartMediaSystem.parseMedia(e.data.mediaURL);
-                        if (m && m.type === 'youtube') { let pd = stage.querySelector(`#yt-player-${m.ytId}`); if (pd) SmartMediaSystem.initYouTubeAPI(pd.id, m.ytId, m.startTime, (data) => { AppState.broadcastChannel.postMessage({type: 'media_heartbeat', data: data}); }); }
-                        if (m && m.type === 'video') { let pv = stage.querySelector('video'); if (pv) pv.addEventListener('timeupdate', () => { AppState.broadcastChannel.postMessage({type: 'media_heartbeat', data: { time: pv.currentTime, duration: pv.duration, state: pv.paused ? 'paused' : 'playing' } }); }); }
+                        let m = SmartMediaSystem.parseMedia(e.data.mediaURL); let rt = (typeof e.data.resumeTime === 'number' && e.data.resumeTime > 0) ? Math.floor(e.data.resumeTime) : null, rp = !!(rt && e.data.resumePaused);
+                        if (m && m.type === 'youtube') { let pd = stage.querySelector(`#yt-player-${m.ytId}`); if (pd) SmartMediaSystem.initYouTubeAPI(pd.id, m.ytId, rt || m.startTime, (data) => { AppState.broadcastChannel.postMessage({type: 'media_heartbeat', data: data}); }); }
+                        if (m && m.type === 'video') { let pv = stage.querySelector('video'); if (pv) { if (rt) pv.addEventListener('loadedmetadata', () => { try { pv.currentTime = rt; if (rp) pv.pause(); } catch(err) {} }); pv.addEventListener('timeupdate', () => { AppState.broadcastChannel.postMessage({type: 'media_heartbeat', data: { time: pv.currentTime, duration: pv.duration, state: pv.paused ? 'paused' : 'playing' } }); }); } }
                     } else stage.innerHTML = `<img src="${e.data.mediaURL}" class="w-full h-full object-cover">`;
                     lastProjMedia = e.data.mediaURL; lastProjHtml = "";
                 } else if (!e.data.mediaURL && e.data.html !== lastProjHtml) {
