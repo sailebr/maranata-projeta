@@ -268,7 +268,7 @@ function initBroadcastChannel() {
                         let m = SmartMediaSystem.parseMedia(e.data.mediaURL); let rt = null, rp = false;
                         if (window._projMediaPos && window._projMediaPos.url === e.data.mediaURL && typeof window._projMediaPos.time === 'number' && window._projMediaPos.time > 0) { rt = Math.floor(window._projMediaPos.time); rp = !!window._projMediaPos.paused; } else if (typeof e.data.resumeTime === 'number' && e.data.resumeTime > 0) { rt = Math.floor(e.data.resumeTime); rp = !!e.data.resumePaused; }
                         if (m && m.type === 'youtube') { let pd = stage.querySelector(`#yt-player-${m.ytId}`); if (pd) SmartMediaSystem.initYouTubeAPI(pd.id, m.ytId, rt || m.startTime, (data) => { AppState.broadcastChannel.postMessage({type: 'media_heartbeat', data: data}); }); }
-                        let pv = stage.querySelector('video'); if (pv) { if (rt) pv.addEventListener('loadedmetadata', () => { try { pv.currentTime = rt; if (rp) pv.pause(); } catch(err) {} }); pv.addEventListener('timeupdate', () => { AppState.broadcastChannel.postMessage({type: 'media_heartbeat', data: { time: pv.currentTime, duration: pv.duration, state: pv.paused ? 'paused' : 'playing' } }); }); }
+                        let pv = stage.querySelector('video'); if (pv) { if (rt) { try { if (pv.src && pv.src.indexOf('#') !== -1) pv.src = pv.src.split('#')[0]; } catch(e) {} pv.addEventListener('loadedmetadata', () => { try { pv.currentTime = rt; if (rp) pv.pause(); } catch(err) {} }); } pv.addEventListener('timeupdate', () => { AppState.broadcastChannel.postMessage({type: 'media_heartbeat', data: { time: pv.currentTime, duration: pv.duration, state: pv.paused ? 'paused' : 'playing' } }); }); }
                     } else stage.innerHTML = `<img src="${e.data.mediaURL}" class="w-full h-full object-cover">`;
                     lastProjMedia = e.data.mediaURL; lastProjHtml = "";
                 } else if (!e.data.mediaURL && e.data.html !== lastProjHtml) {
@@ -563,3 +563,8 @@ window.toggleBlank = function () {
     ultimoTB = a;
     toggleBlankAnterior();
 };
+
+
+// Selo de versão: se este selo não aparecer (ou mostrar data antiga), a janela
+// está com código em cache. Vale para o painel e para o telão (projetor).
+(function () { let mk = () => { try { if (document.getElementById('versao-sistema-badge')) return; let b = document.createElement('div'); b.id = 'versao-sistema-badge'; b.textContent = 'versão 07/12-3'; b.style.cssText = 'position:fixed;bottom:4px;right:8px;z-index:10001;font:600 9px/1.2 system-ui,sans-serif;color:#94a3b8;background:rgba(2,6,23,.45);padding:2px 7px;border-radius:9999px;pointer-events:none;'; document.body.appendChild(b); } catch (e) {} }; if (document.body) mk(); else document.addEventListener('DOMContentLoaded', mk); })();
