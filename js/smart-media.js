@@ -28,19 +28,19 @@ const SmartMediaSystem = {
         return `<img src="${safeUrl}" class="w-full h-full object-contain">`;
     },
 
-    initYouTubeAPI: function(playerDivId, ytId, startTime, onTimeUpdate) {
-        if (!window.YT) { let tag = document.createElement('script'); tag.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(tag); window.onYouTubeIframeAPIReady = () => { this.ytAPIReady = true; this.createPlayer(playerDivId, ytId, startTime, onTimeUpdate); }; } 
-        else this.createPlayer(playerDivId, ytId, startTime, onTimeUpdate);
+    initYouTubeAPI: function(playerDivId, ytId, startTime, onTimeUpdate, resumePaused) {
+        if (!window.YT) { let tag = document.createElement('script'); tag.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(tag); window.onYouTubeIframeAPIReady = () => { this.ytAPIReady = true; this.createPlayer(playerDivId, ytId, startTime, onTimeUpdate, resumePaused); }; } 
+        else this.createPlayer(playerDivId, ytId, startTime, onTimeUpdate, resumePaused);
     },
 
-    createPlayer: function(playerDivId, ytId, startTime, onTimeUpdate) {
+    createPlayer: function(playerDivId, ytId, startTime, onTimeUpdate, resumePaused) {
         if (!window.YT || !window.YT.Player) return;
-        if (this.activeYTPlayer) { this.activeYTPlayer.loadVideoById({ videoId: ytId, startSeconds: startTime || 0 }); return; }
+        if (this.activeYTPlayer) { this.activeYTPlayer.loadVideoById({ videoId: ytId, startSeconds: startTime || 0 }); if (resumePaused) try { this.activeYTPlayer.pauseVideo(); } catch(e) {} return; }
         this.activeYTPlayer = new YT.Player(playerDivId, {
             videoId: ytId,
             playerVars: { autoplay: 1, controls: 0, start: startTime || 0, rel: 0, modestbranding: 1, iv_load_policy: 3, cc_load_policy: 0, fs: 0, disablekb: 1 },
             events: {
-                'onReady': (e) => { e.target.playVideo(); try { e.target.unloadModule('captions'); } catch(err) {} try { e.target.unloadModule('cc'); } catch(err) {} },
+                'onReady': (e) => { if (resumePaused) { try { e.target.seekTo(startTime || 0, true); } catch(err) {} e.target.pauseVideo(); } else e.target.playVideo(); try { e.target.unloadModule('captions'); } catch(err) {} try { e.target.unloadModule('cc'); } catch(err) {} },
                 'onStateChange': (e) => { if (e.data === YT.PlayerState.PLAYING) try { e.target.unloadModule('captions'); } catch(err) {} if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(0); e.target.playVideo(); } }
             }
         });
