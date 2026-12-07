@@ -215,7 +215,7 @@ function renderHistory() {
         } else if (item.type === 'bible') { tagHtml = `<span class="ml-1.5 text-[8px] font-black px-1 py-0.5 rounded border text-purple-400 border-purple-800/50 bg-slate-950 shrink-0 whitespace-nowrap">BÍBLIA</span>`; } 
         else if (item.type === 'gallery') { tagHtml = `<span class="ml-1.5 text-[8px] font-black px-1 py-0.5 rounded border text-cyan-400 border-cyan-800/50 bg-slate-950 shrink-0 whitespace-nowrap">MÍDIA</span>`; }
 
-        d.innerHTML = `<div class="flex items-center min-w-0 flex-1 overflow-hidden pointer-events-none"><span class="text-[10px] font-bold text-slate-200 uppercase truncate leading-tight">${escapeHtml(item.title)}</span>${tagHtml}</div><button onclick="event.stopPropagation(); reAddFromHistory('${escapeHtml(JSON.stringify(item).replace(/"/g, '&quot;'))}')" class="text-slate-500 hover:text-indigo-400 p-1 text-[11px] transition" title="Adicionar à fila"><i class="fa-solid fa-plus"></i></button>`;
+        d.innerHTML = `<div class="flex items-center min-w-0 flex-1 overflow-hidden pointer-events-none"><span class="text-[10px] font-bold text-slate-200 uppercase truncate leading-tight">${escapeHtml(item.title)}</span>${tagHtml}</div><button onclick="event.stopPropagation(); reAddFromHistory('${encodeURIComponent(JSON.stringify(item)).replace(/'/g, '%27')}')" class="text-slate-500 hover:text-indigo-400 p-1 text-[11px] transition" title="Adicionar à fila"><i class="fa-solid fa-plus"></i></button>`;
         d.onclick = () => { if (item.type === 'hymn') previewHymn(item.db_key); };
         d.ondblclick = () => handleItemProjection(item);
         c.appendChild(d);
@@ -224,7 +224,7 @@ function renderHistory() {
 
 function reAddFromHistory(jsonStr) {
     try {
-        let item = JSON.parse(jsonStr.replace(/&quot;/g, '"'));
+        let item = JSON.parse(decodeURIComponent(jsonStr));
         if (item.type === 'hymn') addToSetlist(item.db_key);
         else if (item.type === 'bible') addBibleVerseToSetlist(item.bookIndex, item.chapterIndex, item.verseIndex);
         else if (item.type === 'gallery') addGalleryToSetlist(item);
