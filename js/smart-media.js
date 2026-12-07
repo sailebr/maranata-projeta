@@ -36,12 +36,13 @@ const SmartMediaSystem = {
     createPlayer: function(playerDivId, ytId, startTime, onTimeUpdate, resumePaused) {
         if (!window.YT || !window.YT.Player) return;
         if (this.activeYTPlayer) { this.activeYTPlayer.loadVideoById({ videoId: ytId, startSeconds: startTime || 0 }); if (resumePaused) try { this.activeYTPlayer.pauseVideo(); } catch(e) {} return; }
+        let jaTocou = false;
         this.activeYTPlayer = new YT.Player(playerDivId, {
             videoId: ytId,
             playerVars: { autoplay: 1, controls: 0, start: startTime || 0, rel: 0, modestbranding: 1, iv_load_policy: 3, cc_load_policy: 0, fs: 0, disablekb: 1 },
             events: {
                 'onReady': (e) => { if (resumePaused) { try { e.target.seekTo(startTime || 0, true); } catch(err) {} e.target.pauseVideo(); } else e.target.playVideo(); try { e.target.unloadModule('captions'); } catch(err) {} try { e.target.unloadModule('cc'); } catch(err) {} },
-                'onStateChange': (e) => { if (e.data === YT.PlayerState.PLAYING) try { e.target.unloadModule('captions'); } catch(err) {} if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(0); e.target.playVideo(); } }
+                'onStateChange': (e) => { if (e.data === YT.PlayerState.PLAYING) { jaTocou = true; try { e.target.unloadModule('captions'); } catch(err) {} } if (e.data === YT.PlayerState.ENDED && jaTocou) { let dd = 0, tt = 0; try { dd = +e.target.getDuration() || 0; tt = +e.target.getCurrentTime() || 0; } catch(err) {} if (dd && tt < dd - 2) return; e.target.seekTo(0); e.target.playVideo(); } }
             }
         });
         if (onTimeUpdate) {
