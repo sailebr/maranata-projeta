@@ -157,7 +157,6 @@ function updateMediaControlsUI() {
     let slideControls = document.getElementById('slide-controls');
     let mediaControls = document.getElementById('media-controls');
     let mediaProgress = document.getElementById('media-progress-container');
-    let seekControls = document.getElementById('media-seek-controls');
     if (!slideControls || !mediaControls) return;
 
     let isVideo = false;
@@ -173,12 +172,10 @@ function updateMediaControlsUI() {
     if (isVideo) {
         slideControls.classList.add('hidden'); slideControls.classList.remove('flex');
         mediaControls.classList.remove('hidden'); mediaControls.classList.add('flex');
-        if (seekControls) { seekControls.classList.remove('hidden'); seekControls.classList.add('flex'); }
         if (mediaProgress) mediaProgress.classList.remove('hidden');
     } else {
         slideControls.classList.remove('hidden'); slideControls.classList.add('flex');
         mediaControls.classList.add('hidden'); mediaControls.classList.remove('flex');
-        if (seekControls) { seekControls.classList.add('hidden'); seekControls.classList.remove('flex'); }
         if (mediaProgress) mediaProgress.classList.add('hidden');
     }
 }
@@ -190,17 +187,29 @@ function handleMediaHeartbeat(data) {
     if (!progressbar || !timeDisplay || !data || !data.duration) return;
     let percent = (data.time / data.duration) * 100;
     progressbar.style.width = `${percent}%`;
+    let knob = document.getElementById('media-progress-knob');
+    if (knob && !window._mediaSeekDrag) knob.style.left = `${percent}%`;
     let formatTime = (s) => { s = Math.floor(s); let m = Math.floor(s / 60), sec = s % 60; return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`; };
     timeDisplay.innerText = `${formatTime(data.time)} / ${formatTime(data.duration)}`;
 }
 
-function seekMediaFromClick(e) {
+function mediaSeekAt(e) {
     let c = document.getElementById('media-progress-container');
-    if (!c || !window._lastMediaHB || !window._lastMediaHB.duration) return;
+    if (!c || !window._lastMediaHB || !window._lastMediaHB.duration) return false;
     let r = c.getBoundingClientRect();
     let frac = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
     sendMediaCommand('seek', Math.floor(frac * window._lastMediaHB.duration));
+    let knob = document.getElementById('media-progress-knob');
+    if (knob) { knob.style.transition = 'none'; knob.style.left = (frac * 100) + '%'; }
+    return true;
 }
+
+(function () {
+    let arrastando = false, ultimoEnvio = 0;
+    document.addEventListener('mousedown', (e) => { if (e.target && e.target.closest && e.target.closest('#media-progress-container') && mediaSeekAt(e)) { arrastando = true; window._mediaSeekDrag = true; ultimoEnvio = Date.now(); } });
+    document.addEventListener('mousemove', (e) => { if (!arrastando) return; let agora = Date.now(); if (agora - ultimoEnvio > 300) { ultimoEnvio = agora; mediaSeekAt(e); } });
+    document.addEventListener('mouseup', (e) => { if (!arrastando) return; arrastando = false; mediaSeekAt(e); setTimeout(() => { window._mediaSeekDrag = false; let knob = document.getElementById('media-progress-knob'); if (knob) knob.style.transition = 'left 1000ms linear'; }, 1200); });
+})();
 
 function updateStatusBadge() {
     let b = document.getElementById('status-badge'); if (!b) return;
