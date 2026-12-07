@@ -93,6 +93,16 @@ function renderSetlist() {
         d.innerHTML = `<div class="flex items-center min-w-0 flex-1 overflow-hidden pointer-events-none"><i class="fa-solid fa-grip-vertical text-slate-600 text-[10px] mr-1.5 shrink-0"></i><span class="text-[9px] font-black text-slate-500 w-4 shrink-0">${index + 1}.</span><span class="text-[10px] font-bold text-slate-200 uppercase truncate leading-tight">${escapeHtml(item.title)}</span>${tagHtml}</div><div class="flex items-center gap-0.5 shrink-0 ml-1"><button onclick="event.stopPropagation(); moveSetlistItem(${index}, ${index - 1})" class="text-slate-500 hover:text-indigo-300 p-1 text-[9px] transition ${index === 0 ? 'opacity-20 pointer-events-none' : ''}" title="Subir posição"><i class="fa-solid fa-chevron-up"></i></button><button onclick="event.stopPropagation(); moveSetlistItem(${index}, ${index + 1})" class="text-slate-500 hover:text-indigo-300 p-1 text-[9px] transition ${index === AppState.setlist.length - 1 ? 'opacity-20 pointer-events-none' : ''}" title="Descer posição"><i class="fa-solid fa-chevron-down"></i></button><button onclick="event.stopPropagation(); removeSetlistItem(${index})" class="text-slate-500 hover:text-red-400 p-1 text-[11px] transition ml-1" title="Remover da fila"><i class="fa-solid fa-times"></i></button></div>`;
         c.appendChild(d);
     });
+    if (window._queueScrollTarget !== null && window._queueScrollTarget !== undefined) {
+        let idx = window._queueScrollTarget, el = c.querySelectorAll('.setlist-item')[idx];
+        if (!el) window._queueScrollTarget = null;
+        else if (c.offsetParent !== null) {
+            window._queueScrollTarget = null;
+            el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            el.style.boxShadow = '0 0 0 2px #6366f1';
+            setTimeout(() => { el.style.boxShadow = ''; }, 1500);
+        }
+    }
 }
 
 function projectSelectedSetlistItems() {
