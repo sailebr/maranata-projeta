@@ -153,7 +153,7 @@ function addBibleVerseToSetlist(bi, ci, vi_param) {
 
     if (!AppState.setlist.some(i => i.type === 'bible' && i.reference === r && i.version === v_version)) {
         AppState.setlist.push({ type: 'bible', id: r, title: r, bookIndex: bin, chapterIndex: cin, verseIndex: versesArray[0], verses: versesArray, version: v_version, text: combinedText, reference: r });
-        saveSetlist(); renderSetlist(); showToast(`"${r}" na fila`);
+        saveSetlist(); window._queueScrollTarget = AppState.setlist.length - 1; renderSetlist(); showToast(`"${r}" na fila`);
     } else showToast("Já está na fila");
 }
 
@@ -167,7 +167,7 @@ function projectBibleVerse(bi, ci, vi_param, v) {
     AppState.isBlank = false; AppState.currentProjectedType = 'biblia'; AppState.currentBibleState = { book: bin, chapter: cin, verse: versesArray[0], verses: versesArray };
 
     let b = getSelectedBible(); if (!b) return; let bk = b[bin]; if (!bk || !bk.chapters || !bk.chapters[cin]) return;
-    let t = versesArray.map(idx => { let numPrefix = versesArray.length > 1 ? `<sup style="font-size:0.55em; color:#fbbf24; opacity:0.9; margin-right:4px;">${idx + 1}</sup>` : ''; return numPrefix + escapeHtml(bk.chapters[cin][idx]); }).join(' ');
+    let t = versesArray.map(idx => { let numPrefix = versesArray.length > 1 ? `<sup style="font-size:0.55em; color:#fbbf24; opacity:0.9; margin-right:4px;">${idx + 1}</sup>` : ''; return numPrefix + escapeHtml(bk.chapters[cin][idx]).join(' '); }).join(' ');
     let isContiguous = versesArray.every((val, i, arr) => i === 0 || val === arr[i - 1] + 1);
     let refStr = (isContiguous && versesArray.length > 1) ? `${versesArray[0] + 1}-${versesArray[versesArray.length - 1] + 1}` : versesArray.map(n => n + 1).join(', ');
 
