@@ -126,7 +126,7 @@ function selectBibleVerse(bi, ci, versesArray) {
     // vezes seguidas — o segundo faz a mesma limpeza de forma incondicional).
     document.querySelectorAll('#verses-list > div').forEach(el => { el.classList.remove('bg-indigo-900/60', 'border-indigo-500'); el.classList.add('border-transparent'); });
     verses.forEach(vi => { let el = document.getElementById(`verse-${vi + 1}`); if (el) { el.classList.remove('border-transparent'); el.classList.add('bg-indigo-900/60', 'border-indigo-500'); } });
-    if (verses.length > 0) { let firstEl = document.getElementById(`verse-${verses[0] + 1}`); if (firstEl) firstEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+    if (verses.length > 0) { let firstEl = document.getElementById(`verse-${verses[0] + 1}`); if (firstEl) firstEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
 }
 
 function syncBiblePanel(bi, ci, versesArray, v) {
