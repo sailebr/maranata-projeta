@@ -182,7 +182,7 @@ function updateMediaControlsUI() {
 
 function handleMediaHeartbeat(data) {
     window._lastMediaHB = data;
-    if (AppState.currentProjectedType === 'gallery' && AppState.activeMediaURL && typeof data.time === 'number' && data.time > 0) window._mediaResume = { url: AppState.activeMediaURL, time: data.time, paused: data.state === 'paused' };
+    if (AppState.currentProjectedType === 'gallery' && AppState.activeMediaURL && typeof data.time === 'number' && data.time > 0) { window._mediaResume = { url: AppState.activeMediaURL, time: data.time, paused: data.state === 'paused' }; try { window._mediaResumeByUrl = window._mediaResumeByUrl || {}; window._mediaResumeByUrl[AppState.activeMediaURL] = { time: data.time, paused: data.state === 'paused' }; } catch (e) {} }
     let progressbar = document.getElementById('media-progress-bar');
     let timeDisplay = document.getElementById('media-time-display');
     if (!progressbar || !timeDisplay || !data || !data.duration) return;
@@ -236,10 +236,12 @@ async function sendStateToProjector(force) {
         }
     }
     let mediaUrlToSend = (!AppState.isBlank && AppState.currentProjectedType === 'gallery' && AppState.activeMediaURL) ? AppState.activeMediaURL : null;
-    let resumeTime = (mediaUrlToSend && window._mediaResume && window._mediaResume.url === mediaUrlToSend && typeof window._mediaResume.time === 'number' && window._mediaResume.time > 0) ? Math.floor(window._mediaResume.time) : null;
+    // UNIFICADO: memória por URL — mapa vivo do console (heartbeats) com fallback no slot único antigo.
+    let resumeInfo = null; if (mediaUrlToSend) { let mm = (window._mediaResumeByUrl && window._mediaResumeByUrl[mediaUrlToSend]) || (window._mediaResume && window._mediaResume.url === mediaUrlToSend ? window._mediaResume : null); if (mm && typeof mm.time === 'number' && mm.time > 0) resumeInfo = mm; }
+    let resumeTime = resumeInfo ? Math.floor(resumeInfo.time) : null;
     if (nh !== AppState.lastSentHtml || mediaUrlToSend !== AppState.lastSentMedia || force || countdownData.active || AppState.showClock) {
         AppState.lastSentHtml = nh; AppState.lastSentMedia = mediaUrlToSend;
-        AppState.broadcastChannel.postMessage({ type: 'update', html: nh, mediaURL: mediaUrlToSend, resumeTime: resumeTime, resumePaused: !!(resumeTime && window._mediaResume && window._mediaResume.paused), alert: AppState.persistentAlertText, showClock: AppState.showClock, countdown: countdownData });
+        AppState.broadcastChannel.postMessage({ type: 'update', html: nh, mediaURL: mediaUrlToSend, resumeTime: resumeTime, resumePaused: !!(resumeTime && resumeInfo && resumeInfo.paused), alert: AppState.persistentAlertText, showClock: AppState.showClock, countdown: countdownData });
     }
 }
 
@@ -266,7 +268,8 @@ function initBroadcastChannel() {
                     if (typeof SmartMediaSystem !== 'undefined') {
                         stage.innerHTML = SmartMediaSystem.getHTML(e.data.mediaURL, 'player');
                         let m = SmartMediaSystem.parseMedia(e.data.mediaURL); let rt = null, rp = false;
-                        if (window._projMediaPos && window._projMediaPos.url === e.data.mediaURL && typeof window._projMediaPos.time === 'number' && window._projMediaPos.time > 0) { rt = Math.floor(window._projMediaPos.time); rp = !!window._projMediaPos.paused; } else if (typeof e.data.resumeTime === 'number' && e.data.resumeTime > 0) { rt = Math.floor(e.data.resumeTime); rp = !!e.data.resumePaused; }
+                        // UNIFICADO: estado ao vivo do console primeiro; fallback = mapa local por URL (sobrevive a reload do console). Vai-e-volta X->Y->X nao reinicia mais.
+                        if (typeof e.data.resumeTime === 'number' && e.data.resumeTime > 0) { rt = Math.floor(e.data.resumeTime); rp = !!e.data.resumePaused; } else if (window._projMediaPosMap && window._projMediaPosMap[e.data.mediaURL] && typeof window._projMediaPosMap[e.data.mediaURL].time === 'number' && window._projMediaPosMap[e.data.mediaURL].time > 0) { rt = Math.floor(window._projMediaPosMap[e.data.mediaURL].time); rp = !!window._projMediaPosMap[e.data.mediaURL].paused; }
                         if (m && m.type === 'youtube') { let pd = stage.querySelector(`#yt-player-${m.ytId}`); if (pd) SmartMediaSystem.initYouTubeAPI(pd.id, m.ytId, rt || m.startTime, (data) => { AppState.broadcastChannel.postMessage({type: 'media_heartbeat', data: data}); }); }
                         let pv = stage.querySelector('video'); if (pv) { if (rt) { try { if (pv.src && pv.src.indexOf('#') !== -1) pv.src = pv.src.split('#')[0]; } catch(e) {} pv.addEventListener('loadedmetadata', () => { try { pv.currentTime = rt; if (rp) pv.pause(); } catch(err) {} }); } pv.addEventListener('timeupdate', () => { AppState.broadcastChannel.postMessage({type: 'media_heartbeat', data: { time: pv.currentTime, duration: pv.duration, state: pv.paused ? 'paused' : 'playing' } }); }); }
                     } else stage.innerHTML = `<img src="${e.data.mediaURL}" class="w-full h-full object-cover">`;
@@ -384,7 +387,7 @@ function _saveProjMediaPos(url) {
     let pos = null, paused = false;
     if (typeof SmartMediaSystem !== 'undefined' && SmartMediaSystem.activeYTPlayer) { try { let yt = SmartMediaSystem.activeYTPlayer; pos = yt.getCurrentTime(); paused = yt.getPlayerState() === 2; } catch(e) {} }
     if (pos === null) { let pv = document.querySelector('#proj-stage video'); if (pv) { pos = pv.currentTime; paused = pv.paused; } }
-    if (pos !== null && pos > 0) window._projMediaPos = { url: url, time: pos, paused: paused };
+    if (pos !== null && pos > 0) { window._projMediaPos = { url: url, time: pos, paused: paused }; try { window._projMediaPosMap = window._projMediaPosMap || {}; window._projMediaPosMap[url] = { time: pos, paused: paused }; } catch (e) {} }
 }
 
 function sendMediaCommand(action, time) {
@@ -567,4 +570,4 @@ window.toggleBlank = function () {
 
 // Selo de versão: se este selo não aparecer (ou mostrar data antiga), a janela
 // está com código em cache. Vale para o painel e para o telão (projetor).
-(function () { let mk = () => { try { if (document.getElementById('versao-sistema-badge')) return; let b = document.createElement('div'); b.id = 'versao-sistema-badge'; b.textContent = 'versão 08/12-1'; b.style.cssText = 'position:fixed;bottom:4px;right:8px;z-index:10001;font:600 9px/1.2 system-ui,sans-serif;color:#94a3b8;background:rgba(2,6,23,.45);padding:2px 7px;border-radius:9999px;pointer-events:none;'; document.body.appendChild(b); } catch (e) {} }; if (document.body) mk(); else document.addEventListener('DOMContentLoaded', mk); })();
+(function () { let mk = () => { try { if (document.getElementById('versao-sistema-badge')) return; let b = document.createElement('div'); b.id = 'versao-sistema-badge'; b.textContent = 'versão 08/12-2'; b.style.cssText = 'position:fixed;bottom:4px;right:8px;z-index:10001;font:600 9px/1.2 system-ui,sans-serif;color:#94a3b8;background:rgba(2,6,23,.45);padding:2px 7px;border-radius:9999px;pointer-events:none;'; document.body.appendChild(b); } catch (e) {} }; if (document.body) mk(); else document.addEventListener('DOMContentLoaded', mk); })();
