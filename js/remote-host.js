@@ -57,6 +57,7 @@
                 type: AppState.currentProjectedType || '',
                 blank: !!AppState.isBlank,
                 frozen: !!AppState.isFrozen,
+                warn: !!AppState.persistentAlertText,
                 playing: hb ? (hb.state === 'playing') : null,
                 time: hb ? Math.floor(hb.time || 0) : null,
                 dur: hb ? Math.floor(hb.duration || 0) : null,
@@ -110,6 +111,7 @@
                         var a = String(m.a || '');
                         if (a === 'toggle') { var st = (window._lastMediaHB && window._lastMediaHB.state) || 'paused'; a = (st === 'playing') ? 'pause' : 'play'; }
                         if (['play', 'pause', 'restart', 'back10', 'fwd10'].indexOf(a) !== -1) sendMediaCommand(a);
+                        else if (a === 'seek' && typeof m.sec === 'number' && isFinite(m.sec) && m.sec >= 0) sendMediaCommand('seek', Math.floor(m.sec));
                     }
                     publicarEstado(); break;
                 case 'blank':
