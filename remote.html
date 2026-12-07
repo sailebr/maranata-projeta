@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f172a">
+<title>Controle Remoto — Maranata Projeta</title>
+<style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; background: #0f172a; color: #e2e8f0; font: 15px/1.45 system-ui, -apple-system, sans-serif; padding-bottom: 26px; }
+    .wrap { max-width: 520px; margin: 0 auto; padding: 12px; }
+    h1 { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: #818cf8; margin: 4px 0 12px; font-weight: 800; }
+    h1 span { color: #64748b; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+    .card h2 { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: #94a3b8; margin: 0 0 8px; font-weight: 800; }
+    button { border: 0; border-radius: 12px; background: #334155; color: #f1f5f9; font: 700 16px system-ui, -apple-system, sans-serif; padding: 14px 10px; width: 100%; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+    button:active { background: #475569; }
+    button:disabled { opacity: .35; }
+    .linha { display: flex; gap: 8px; }
+    .linha button { flex: 1; }
+    .grande { font-size: 19px; padding: 20px 10px; background: #4f46e5; }
+    .grande:active { background: #6366f1; }
+    .perigo { background: #7f1d1d; }
+    .perigo:active { background: #991b1b; }
+    input[type=text] { width: 100%; background: #0f172a; border: 1px solid #475569; color: #fff; border-radius: 12px; padding: 14px; font: 700 24px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .3em; text-align: center; }
+    input[type=text]::placeholder { color: #475569; }
+    #aviso-text { letter-spacing: normal; text-align: left; font-size: 15px; font-weight: 500; padding: 12px; }
+    #fila-lista button { text-align: left; font: 600 13px system-ui, -apple-system, sans-serif; padding: 12px; margin-bottom: 6px; background: #0f172a; border: 1px solid #334155; border-radius: 10px; }
+    #fila-lista button.sel { border-color: #6366f1; background: #312e81; }
+    #fila-lista .vazio { font-size: 12px; color: #64748b; padding: 4px 2px; }
+    #st-title { font-weight: 700; font-size: 15px; min-height: 20px; }
+    .chip { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .08em; padding: 3px 9px; border-radius: 9999px; margin: 6px 6px 0 0; background: #7f1d1d; color: #fecaca; }
+    #chip-congelado { background: #78350f; color: #fde68a; }
+    #chip-aviso { background: #1e40af; color: #bfdbfe; }
+    .oculto { display: none; }
+    #seek { width: 100%; margin: 12px 0 6px; accent-color: #6366f1; }
+    .st-bar { font-size: 11px; color: #94a3b8; text-align: center; margin-top: 6px; }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 999px; background: #f59e0b; margin-right: 6px; vertical-align: middle; }
+    #st-erro { color: #f87171; }
+</style>
+</head>
+<body>
+
+<div class="wrap" id="scr-conectar">
+    <h1>Maranata Projeta · Controle</h1>
+    <div class="card">
+        <h2>Digite o código mostrado no PC</h2>
+        <input id="codigo" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="000000">
+        <div style="height:10px"></div>
+        <button id="b-conectar" class="grande">CONECTAR</button>
+        <div class="st-bar" id="st-erro"></div>
+    </div>
+    <div class="st-bar">No PC, o código aparece no selo «CELULAR» no canto inferior esquerdo da tela de controle. O celular e o PC precisam de internet.</div>
+</div>
+
+<div class="wrap oculto" id="scr-controle">
+    <h1><span class="dot" id="dot"></span>Controle <span id="hdr-codigo"></span></h1>
+
+    <div class="card">
+        <div id="st-title">—</div>
+        <span class="chip oculto" id="chip-preto">TELA PRETA</span>
+        <span class="chip oculto" id="chip-congelado">CONGELADA</span>
+        <span class="chip oculto" id="chip-aviso">AVISO ATIVO</span>
+    </div>
+
+    <div class="card">
+        <h2>Fila</h2>
+        <div class="linha">
+            <button id="b-prev" type="button">‹ Anterior</button>
+            <button id="b-next" type="button">Próximo ›</button>
+        </div>
+        <div id="fila-lista" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+        <h2>Estrofes / Versículos</h2>
+        <div class="linha">
+            <button id="b-back" type="button" class="grande">‹ Voltar</button>
+            <button id="b-adv" type="button" class="grande">Avançar ›</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Vídeo</h2>
+        <div class="linha">
+            <button id="b-back10" type="button">-10s</button>
+            <button id="b-toggle" type="button">Pausar</button>
+            <button id="b-fwd10" type="button">+10s</button>
+        </div>
+        <div class="linha" style="margin-top:8px"><button id="b-restart" type="button">Reiniciar do zero</button></div>
+        <input id="seek" type="range" min="0" max="1000" value="0">
+        <div class="st-bar" id="seek-lbl">Sem vídeo projetado no telão</div>
+    </div>
+
+    <div class="card">
+        <h2>Tela</h2>
+        <div class="linha">
+            <button id="b-blank" type="button">Preto / Restaurar</button>
+            <button id="b-clear" type="button" class="perigo">Fechar projeção</button>
+        </div>
+        <h2 style="margin-top:14px">Aviso fixo (rodapé)</h2>
+        <input id="aviso-text" type="text" placeholder="Texto do aviso" maxlength="120">
+        <div class="linha" style="margin-top:8px">
+            <button id="b-alert-on" type="button">Exibir aviso</button>
+            <button id="b-alert-off" type="button">Remover</button>
+        </div>
+    </div>
+
+    <button id="b-sair" type="button">Desconectar</button>
+    <div class="st-bar" id="st-conexao">Conectando…</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5/dist/mqtt.min.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://unpkg.com/mqtt@5/dist/mqtt.min.js';document.head.appendChild(s);"></script>
+<script src="js/remote.js"></script>
+</body>
+</html>
