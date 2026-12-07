@@ -160,4 +160,4 @@ function atualizarDestaqueSetlist(r) {
     }
 }
 
-function addToSetlist(k) { let h = AppState.activeHymns.find(x => x.db_key === k); if(h && !AppState.setlist.some(i => i.db_key === k)){ AppState.setlist.push({type:'hymn', db_key: h.db_key, id: h.id, title: h.title, library: h.library, isTextual: h.isTextual||false, slidesText: h.slidesText}); saveSetlist(); renderSetlist(); showToast(`"${h.title}" adicionado`); } else showToast("Já está na fila"); }
+function addToSetlist(k) { let h = AppState.activeHymns.find(x => x.db_key === k); if(h && !AppState.setlist.some(i => i.db_key === k)){ AppState.setlist.push({type:'hymn', db_key: h.db_key, id: h.id, title: h.title, library: h.library, isTextual: h.isTextual||false, slidesText: h.slidesText}); saveSetlist(); window._queueScrollTarget = AppState.setlist.length - 1; renderSetlist(); showToast(`"${h.title}" adicionado`); } else showToast("Já está na fila"); }
