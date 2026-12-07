@@ -57,6 +57,9 @@
         if (!fila.length) lista.innerHTML = '<div class="vazio">A fila está vazia no PC.</div>';
 
         var temVideo = st.type === 'gallery' && typeof st.dur === 'number' && st.dur > 0;
+        /* NOVO: cartão do vídeo só aparece quando há vídeo projetado (some em louvor/bíblia/imagens).
+           Guard p/ null: nunca quebra se o celular pegar html novo com js antigo em cache. */
+        var cv = $('card-video'); if (cv) cv.classList.toggle('oculto', !temVideo);
         ['b-toggle', 'b-restart', 'b-back10', 'b-fwd10', 'seek'].forEach(function (id) { $(id).disabled = !temVideo; });
         $('b-toggle').textContent = (st.playing === false) ? 'Play' : 'Pausar';
         if (temVideo) {
