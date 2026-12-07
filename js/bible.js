@@ -167,7 +167,7 @@ function projectBibleVerse(bi, ci, vi_param, v) {
     AppState.isBlank = false; AppState.currentProjectedType = 'biblia'; AppState.currentBibleState = { book: bin, chapter: cin, verse: versesArray[0], verses: versesArray };
 
     let b = getSelectedBible(); if (!b) return; let bk = b[bin]; if (!bk || !bk.chapters || !bk.chapters[cin]) return;
-    let t = versesArray.map(idx => { let numPrefix = versesArray.length > 1 ? `<sup style="font-size:0.55em; color:#fbbf24; opacity:0.9; margin-right:4px;">${idx + 1}</sup>` : ''; return numPrefix + escapeHtml(bk.chapters[cin][idx]).join(' '); }).join(' ');
+    let t = versesArray.map(idx => { let numPrefix = versesArray.length > 1 ? `<sup style="font-size:0.55em; color:#fbbf24; opacity:0.9; margin-right:4px;">${idx + 1}</sup>` : ''; return numPrefix + escapeHtml(bk.chapters[cin][idx]); }).join(' ');
     let isContiguous = versesArray.every((val, i, arr) => i === 0 || val === arr[i - 1] + 1);
     let refStr = (isContiguous && versesArray.length > 1) ? `${versesArray[0] + 1}-${versesArray[versesArray.length - 1] + 1}` : versesArray.map(n => n + 1).join(', ');
 
