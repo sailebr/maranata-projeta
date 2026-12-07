@@ -50,9 +50,9 @@ const SmartMediaSystem = {
         }
     },
 
-    control: function(action) {
-        if (this.activeYTPlayer) { try { if (action === 'play') this.activeYTPlayer.playVideo(); else if (action === 'pause') this.activeYTPlayer.pauseVideo(); else if (action === 'restart') { this.activeYTPlayer.seekTo(0, true); this.activeYTPlayer.playVideo(); } } catch(e) {} }
-        document.querySelectorAll('video').forEach(vid => { if (action === 'play') vid.play().catch(()=>{}); else if (action === 'pause') vid.pause(); else if (action === 'restart') { vid.currentTime = 0; vid.play().catch(()=>{}); } });
+    control: function(action, time) {
+        if (this.activeYTPlayer) { try { if (action === 'play') this.activeYTPlayer.playVideo(); else if (action === 'pause') this.activeYTPlayer.pauseVideo(); else if (action === 'restart') { this.activeYTPlayer.seekTo(0, true); this.activeYTPlayer.playVideo(); } else if (action === 'seek') this.activeYTPlayer.seekTo(time || 0, true); else if (action === 'back10') this.activeYTPlayer.seekTo(Math.max(0, this.activeYTPlayer.getCurrentTime() - 10), true); else if (action === 'fwd10') this.activeYTPlayer.seekTo(this.activeYTPlayer.getCurrentTime() + 10, true); } catch(e) {} }
+        document.querySelectorAll('video').forEach(vid => { if (action === 'play') vid.play().catch(()=>{}); else if (action === 'pause') vid.pause(); else if (action === 'restart') { vid.currentTime = 0; vid.play().catch(()=>{}); } else if (action === 'seek') vid.currentTime = time || 0; else if (action === 'back10') vid.currentTime = Math.max(0, vid.currentTime - 10); else if (action === 'fwd10') vid.currentTime = vid.currentTime + 10; });
     },
 
     destroy: function(container) {
