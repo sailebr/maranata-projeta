@@ -157,6 +157,7 @@ function updateMediaControlsUI() {
     let slideControls = document.getElementById('slide-controls');
     let mediaControls = document.getElementById('media-controls');
     let mediaProgress = document.getElementById('media-progress-container');
+    let seekControls = document.getElementById('media-seek-controls');
     if (!slideControls || !mediaControls) return;
 
     let isVideo = false;
@@ -172,15 +173,18 @@ function updateMediaControlsUI() {
     if (isVideo) {
         slideControls.classList.add('hidden'); slideControls.classList.remove('flex');
         mediaControls.classList.remove('hidden'); mediaControls.classList.add('flex');
+        if (seekControls) { seekControls.classList.remove('hidden'); seekControls.classList.add('flex'); }
         if (mediaProgress) mediaProgress.classList.remove('hidden');
     } else {
         slideControls.classList.remove('hidden'); slideControls.classList.add('flex');
         mediaControls.classList.add('hidden'); mediaControls.classList.remove('flex');
+        if (seekControls) { seekControls.classList.add('hidden'); seekControls.classList.remove('flex'); }
         if (mediaProgress) mediaProgress.classList.add('hidden');
     }
 }
 
 function handleMediaHeartbeat(data) {
+    window._lastMediaHB = data;
     let progressbar = document.getElementById('media-progress-bar');
     let timeDisplay = document.getElementById('media-time-display');
     if (!progressbar || !timeDisplay || !data || !data.duration) return;
@@ -188,6 +192,14 @@ function handleMediaHeartbeat(data) {
     progressbar.style.width = `${percent}%`;
     let formatTime = (s) => { s = Math.floor(s); let m = Math.floor(s / 60), sec = s % 60; return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`; };
     timeDisplay.innerText = `${formatTime(data.time)} / ${formatTime(data.duration)}`;
+}
+
+function seekMediaFromClick(e) {
+    let c = document.getElementById('media-progress-container');
+    if (!c || !window._lastMediaHB || !window._lastMediaHB.duration) return;
+    let r = c.getBoundingClientRect();
+    let frac = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    sendMediaCommand('seek', Math.floor(frac * window._lastMediaHB.duration));
 }
 
 function updateStatusBadge() {
@@ -244,6 +256,7 @@ function initBroadcastChannel() {
                         stage.innerHTML = SmartMediaSystem.getHTML(e.data.mediaURL, 'player');
                         let m = SmartMediaSystem.parseMedia(e.data.mediaURL);
                         if (m && m.type === 'youtube') { let pd = stage.querySelector(`#yt-player-${m.ytId}`); if (pd) SmartMediaSystem.initYouTubeAPI(pd.id, m.ytId, m.startTime, (data) => { AppState.broadcastChannel.postMessage({type: 'media_heartbeat', data: data}); }); }
+                        if (m && m.type === 'video') { let pv = stage.querySelector('video'); if (pv) pv.addEventListener('timeupdate', () => { AppState.broadcastChannel.postMessage({type: 'media_heartbeat', data: { time: pv.currentTime, duration: pv.duration, state: pv.paused ? 'paused' : 'playing' } }); }); }
                     } else stage.innerHTML = `<img src="${e.data.mediaURL}" class="w-full h-full object-cover">`;
                     lastProjMedia = e.data.mediaURL; lastProjHtml = "";
                 } else if (!e.data.mediaURL && e.data.html !== lastProjHtml) {
@@ -259,7 +272,7 @@ function initBroadcastChannel() {
                 if (e.data.countdown && e.data.countdown.active) { if (!cdo) { cdo = document.createElement('div'); cdo.id = 'proj-countdown-elem'; cdo.className = 'projector-clock fade-in'; cdo.style.color = '#fbbf24'; cdo.style.right = 'auto'; cdo.style.left = '3%'; cdo.style.borderColor = 'rgba(251, 191, 36, 0.3)'; cdo.style.textShadow = '0 0 10px rgba(251, 191, 36, 0.5)'; document.getElementById('proj-clock-ph').appendChild(cdo); } if (cdo.innerText !== e.data.countdown.text) cdo.innerText = e.data.countdown.text; } else if (cdo) cdo.remove();
                 ajustarEscalaProj();
             }
-        } else if (e.data.type === 'media_control') { if (typeof SmartMediaSystem !== 'undefined') SmartMediaSystem.control(e.data.action); }
+        } else if (e.data.type === 'media_control') { if (typeof SmartMediaSystem !== 'undefined') SmartMediaSystem.control(e.data.action, e.data.time); }
         else if (e.data.type === 'media_heartbeat') { if (typeof handleMediaHeartbeat === 'function') handleMediaHeartbeat(e.data.data); }
         else if (e.data.type === 'requestState') sendStateToProjector(true);
         else if (e.data.type === 'projector-ready') sendStateToProjector(true);
@@ -355,13 +368,16 @@ function startCountdownFromModal() {
 function updateDimOpacity() { let s = document.getElementById('dim-slider'); if (s) { AppState.dimOpacity = parseFloat(s.value); if (AppState.dimActive) { updateLocalPreview(); sendStateToProjector(); updateStatusBadge(); } } }
 function toggleDim() { AppState.dimActive = !AppState.dimActive; updateLocalPreview(); sendStateToProjector(); updateButtonsUI(); updateStatusBadge(); showToast(AppState.dimActive ? "Escurecimento ativado" : "Escurecimento desativado"); }
 
-function sendMediaCommand(action) {
-    if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({ type: 'media_control', action: action });
+function sendMediaCommand(action, time) {
+    if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({ type: 'media_control', action: action, time: time });
     let vids = document.querySelectorAll('#preview-slide-content video');
     vids.forEach(vid => {
         if (action === 'play') vid.play().catch(() => {});
         else if (action === 'pause') vid.pause();
         else if (action === 'restart') { vid.currentTime = 0; vid.play().catch(() => {}); }
+        else if (action === 'seek') vid.currentTime = time || 0;
+        else if (action === 'back10') vid.currentTime = Math.max(0, vid.currentTime - 10);
+        else if (action === 'fwd10') vid.currentTime = vid.currentTime + 10;
     });
 }
 
