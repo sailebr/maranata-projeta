@@ -24,7 +24,7 @@
 
     var code = '', client = null, cmdId = 0, brokerIdx = 0;
     var pareado = false, ultimaSt = 0, inicioTentativa = 0, girando = false, helloAgendado = null;
-    var filaPC = [], mhKey = null, painelAberto = false;
+    var filaPC = [], mhKey = null, painelAberto = false, ackPendente = null;
 
     function $(id) { return document.getElementById(id); }
     function topicoAdd() { return 'maranata-r/' + code + '/add'; }
@@ -37,6 +37,18 @@
     }
 
     function vibrar() { try { if (navigator.vibrate) navigator.vibrate(30); } catch (e) {} }
+
+    /* Se o PC não responder ao envio (add_queue / add_bible) em 6s — ex.: a
+       página do console foi aberta ANTES desta atualização e não conhece o
+       comando novo — avisa em vez de ficar em silêncio. */
+    function aguardarAck() {
+        if (ackPendente) clearTimeout(ackPendente);
+        ackPendente = setTimeout(function () {
+            ackPendente = null;
+            toast('O PC não respondeu — atualize a página do PC (F5) e tente de novo');
+            try { if (navigator.vibrate) navigator.vibrate([80, 60, 80]); } catch (e) {}
+        }, 6000);
+    }
 
     /* Marca de remetente: com VÁRIOS celulares da equipe no mesmo culto, cada
        um tem o seu contador de id; o "s" evita que dois ids iguais (ex.: dois
@@ -161,6 +173,7 @@
         var t = ($('lyric-title') && $('lyric-title').innerText || '').trim();
         if (!t) { toast('Louvor não identificado'); return; }
         enviar({ t: 'add_queue', key: mhKey, title: t, lib: libDoKey(mhKey) });
+        aguardarAck();
         toast('Enviando ao operador…');
     }
 
@@ -173,6 +186,7 @@
         var v = (campo.value || '').trim().slice(0, 40);
         if (!v) { toast('Digite a referência (ex.: Jo 3 16)'); return; }
         enviar({ t: 'add_bible', ref: v });
+        aguardarAck();
         campo.value = '';
         toast('Enviando versículo ao operador…');
     }
@@ -205,6 +219,7 @@
                 if (!m || typeof m !== 'object') return;
                 if (m.k === 'add_ack') {
                     achou = true; girando = false; pareado = true; ultimaSt = Date.now();
+                    if (ackPendente) { clearTimeout(ackPendente); ackPendente = null; }
                     if (helloAgendado) { clearTimeout(helloAgendado); helloAgendado = null; }
                     toast(m.msg || (m.ok ? 'Adicionado à fila do PC' : 'O PC não aceitou')); vibrar(); setUI(); return;
                 }
@@ -280,7 +295,7 @@
         injetarUI();
         ganchoLetra();
         setUI(); /* FAB "Conectar ao culto" visível desde o início (descoberta manual) */
-        var h = (location.hash || '').match(/(\d{6})/);
+        var h = (location.hash || '').match(/(\d{6})/;
         if (h) setTimeout(function () { iniciar(h[1]); }, 600); /* QR da aba Equipe: conecta sozinho */
     }
     pronto();
