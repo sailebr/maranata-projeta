@@ -5,10 +5,15 @@
    celular GANHA poderes novos sem perder os de hoje:
      - botão "Enviar ao operador" na tela da letra -> adiciona o louvor na
        FILA DO PC (append-only; o operador projeta quando quiser);
-     - painel "Fila do PC" na aba Lista para ver o que o operador tem na fila.
+     - painel "Fila do PC" na aba Lista para ver o que o operador tem na fila;
+     - NOVO: campo "Adicionar versículo" (painel Fila do PC e cartão da aba
+       Lista) -> envia SÓ a referência digitada (ex.: "Jo 3 16" = João 3:16).
+       O TEXTO do versículo nunca passa pelo celular: quem resolve é o PC,
+       com a mesma Bíblia do operador, e o item entra na fila COMPLETO para
+       o operador projetar.
    SEGURANÇA: este script publica APENAS no tópico maranata-r/<CÓDIGO>/add,
-   que no PC (remote-host.js) só aceita hello_add / add_queue / state_req /
-   bye_add. Comandos de controle (blank/clear/proj/mídia) continuam
+   que no PC (remote-host.js) só aceita hello_add / add_queue / add_bible /
+   state_req / bye_add. Comandos de controle (blank/clear/proj/mídia) continuam
    exclusivos do tópico /cmd do controle do operador. O celular não interfere
    no que está sendo projetado.
    Sem conexão, nada muda no mobile.html (este script só injeta a UI).
@@ -33,9 +38,13 @@
 
     function vibrar() { try { if (navigator.vibrate) navigator.vibrate(30); } catch (e) {} }
 
+    /* Marca de remetente: com VÁRIOS celulares da equipe no mesmo culto, cada
+       um tem o seu contador de id; o "s" evita que dois ids iguais (ex.: dois
+       celulares no 5º envio) sejam confundidos com reenvio lá no PC. */
+    var MEU_ID = Math.random().toString(36).slice(2, 8);
     function enviar(obj) {
         if (!client || !client.connected) return;
-        obj.id = ++cmdId;
+        obj.id = ++cmdId; obj.s = MEU_ID;
         try { client.publish(topicoAdd(), JSON.stringify(obj), { qos: 0 }); } catch (e) {}
     }
 
@@ -54,7 +63,7 @@
         /* Painel "Fila do PC" (visível só quando conectado) */
         var p = el('div', 'position:fixed;right:12px;bottom:calc(126px + env(safe-area-inset-bottom));z-index:115;width:min(88vw,320px);max-height:45vh;overflow-y:auto;background:#0f172a;border:1px solid #334155;border-radius:14px;padding:12px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5);');
         p.id = 'mh-panel';
-        p.innerHTML = '<div style="font:800 10px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#94a3b8;margin-bottom:8px">Fila do PC <span id="mh-fila-qtd" style="color:#34d399"></span></div><div id="mh-fila-lista" style="font:600 12px Inter,sans-serif;color:#e2e8f0"></div><div style="margin-top:10px;padding-top:8px;border-top:1px solid #1e293b;font:600 10px Inter,sans-serif;color:#64748b;display:flex;justify-content:space-between;align-items:center"><span id="mh-st-code"></span><button id="mh-desconectar" type="button" style="background:none;border:0;color:#f87171;font:700 10px Inter,sans-serif;cursor:pointer;padding:0">DESCONECTAR</button></div>';
+        p.innerHTML = '<div style="font:800 10px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#94a3b8;margin-bottom:8px">Fila do PC <span id="mh-fila-qtd" style="color:#34d399"></span></div><div id="mh-fila-lista" style="font:600 12px Inter,sans-serif;color:#e2e8f0"></div><div style="margin-top:10px;padding-top:8px;border-top:1px solid #1e293b"><div style="font:800 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fbbf24;margin-bottom:6px"><i class="fa-solid fa-book-bible" style="margin-right:4px"></i>Adicionar versículo</div><div style="display:flex;gap:6px"><input id="mh-v-ref" placeholder="Ex.: Jo 3 16" autocomplete="off" style="flex:1;min-width:0;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:8px;padding:8px 10px;font:700 12px Inter,sans-serif;outline:none"><button id="mh-v-send" type="button" style="background:#4f46e5;color:#fff;border:0;border-radius:8px;padding:8px 12px;font:700 11px Inter,sans-serif;cursor:pointer"><i class="fa-solid fa-paper-plane"></i></button></div></div><div style="margin-top:10px;padding-top:8px;border-top:1px solid #1e293b;font:600 10px Inter,sans-serif;color:#64748b;display:flex;justify-content:space-between;align-items:center"><span id="mh-st-code"></span><button id="mh-desconectar" type="button" style="background:none;border:0;color:#f87171;font:700 10px Inter,sans-serif;cursor:pointer;padding:0">DESCONECTAR</button></div>';
         document.body.appendChild(p);
         $('mh-desconectar').addEventListener('click', sair);
 
@@ -63,7 +72,7 @@
         if (cl && cl.parentNode) {
             var card = el('div', 'display:none;margin-bottom:12px;background:#0f172a;border:1px solid #334155;border-radius:12px;padding:10px;');
             card.id = 'mh-fila-card';
-            card.innerHTML = '<div style="font:800 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#94a3b8;margin-bottom:6px"><i class="fa-solid fa-tv" style="color:#34d399;margin-right:4px"></i>Fila do PC (operador projeta)</div><div id="mh-fila-lista2" style="font:600 11px Inter,sans-serif;color:#cbd5e1"></div>';
+            card.innerHTML = '<div style="font:800 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#94a3b8;margin-bottom:6px"><i class="fa-solid fa-tv" style="color:#34d399;margin-right:4px"></i>Fila do PC (operador projeta)</div><div id="mh-fila-lista2" style="font:600 11px Inter,sans-serif;color:#cbd5e1"></div><div style="margin-top:8px;padding-top:8px;border-top:1px solid #1e293b"><div style="font:800 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fbbf24;margin-bottom:6px"><i class="fa-solid fa-book-bible" style="margin-right:4px"></i>Adicionar versículo</div><div style="display:flex;gap:6px"><input id="mh-v-ref2" placeholder="Ex.: Jo 3 16" autocomplete="off" style="flex:1;min-width:0;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:8px;padding:8px 10px;font:700 12px Inter,sans-serif;outline:none"><button id="mh-v-send2" type="button" style="background:#4f46e5;color:#fff;border:0;border-radius:8px;padding:8px 12px;font:700 11px Inter,sans-serif;cursor:pointer"><i class="fa-solid fa-paper-plane"></i></button></div></div>';
             cl.parentNode.insertBefore(card, cl);
         }
 
@@ -91,6 +100,14 @@
         });
         $('mh-cancel').addEventListener('click', function () { ov.style.display = 'none'; $('mh-erro').textContent = ''; });
         $('mh-codigo').addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 6); });
+
+        /* NOVO: versículo — botão e Enter no painel "Fila do PC" e no cartão da aba Lista */
+        var vB1 = $('mh-v-send'); if (vB1) vB1.addEventListener('click', function () { enviarVersiculo('mh-v-ref'); });
+        var vB2 = $('mh-v-send2'); if (vB2) vB2.addEventListener('click', function () { enviarVersiculo('mh-v-ref2'); });
+        ['mh-v-ref', 'mh-v-ref2'].forEach(function (idC) {
+            var c = $(idC); if (!c) return;
+            c.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); enviarVersiculo(idC); } });
+        });
     }
 
     function pedirCodigo() {
@@ -145,6 +162,19 @@
         if (!t) { toast('Louvor não identificado'); return; }
         enviar({ t: 'add_queue', key: mhKey, title: t, lib: libDoKey(mhKey) });
         toast('Enviando ao operador…');
+    }
+
+    /* NOVO: envia ao PC SÓ a referência digitada (ex.: "Jo 3 16" -> João 3:16).
+       O texto do versículo NUNCA passa pelo celular: o PC resolve com a mesma
+       Bíblia do operador e o item entra na fila completo para projeção. */
+    function enviarVersiculo(idCampo) {
+        if (!pareado) { toast('Conecte ao culto primeiro'); return; }
+        var campo = $(idCampo); if (!campo) return;
+        var v = (campo.value || '').trim().slice(0, 40);
+        if (!v) { toast('Digite a referência (ex.: Jo 3 16)'); return; }
+        enviar({ t: 'add_bible', ref: v });
+        campo.value = '';
+        toast('Enviando versículo ao operador…');
     }
 
     /* ------------------------------ CONEXÃO ------------------------------ */
