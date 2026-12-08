@@ -15,6 +15,10 @@
        sobe a lista dos livros que batem (com os MESMOS nomes da Bíblia do
        PC, BIBLIA/ARC.js) para escolher com um toque e completar capítulo e
        versículo sem errar o nome do livro.
+     - NOVO 3: botão "Enviar Lista ao Operador" na aba Lista -> envia a LISTA
+       DO DIA inteira para a fila do PC, NA ORDEM, um louvor por vez (300ms
+       entre envios), sem abrir cada louvor. O PC deduplica sozinho ("já está
+       na fila"), então reenviar a lista é seguro. Continua add-only.
    SEGURANÇA: este script publica APENAS no tópico maranata-r/<CÓDIGO>/add,
    que no PC (remote-host.js) só aceita hello_add / add_queue / add_bible /
    state_req / bye_add. Comandos de controle (blank/clear/proj/mídia) continuam
@@ -182,6 +186,8 @@
         fab.style.color = cor; fab.style.borderColor = pareado ? 'rgba(52,211,153,.4)' : '#475569';
         fab.innerHTML = pareado ? '<i class="fa-solid fa-tv"></i><span id="mh-fab-txt">Fila PC (' + filaPC.length + ')</span>' : '<i class="fa-solid fa-link"></i><span id="mh-fab-txt">Conectar ao culto</span>';
         var s = $('mh-send'); if (s) s.style.display = (pareado && mhKey) ? '' : 'none';
+        /* NOVO 3: botão "Enviar Lista ao Operador" da aba Lista só aparece conectado */
+        var be = $('btn-enviar-lista'); if (be) be.style.display = pareado ? '' : 'none';
         var c1 = $('mh-fila-card'); if (c1) c1.style.display = pareado ? 'block' : 'none';
         var c2 = $('mh-st-code'); if (c2) c2.textContent = pareado ? 'conectado · ' + code : '';
         renderFila();
@@ -286,6 +292,45 @@
         toast('Enviando versículo ao operador…');
     }
 
+    /* NOVO 3: envia a LISTA DO DIA inteira (aba Lista) para a fila do PC, NA
+       ORDEM, um louvor por vez com 300ms entre envios (o broker público
+       processa sem perder mensagens). O PC deduplica sozinho ("já está na
+       fila"), então reenviar a lista é seguro. Continua add-only: nada projeta
+       no telão — o operador mantém o controle total do que sai. */
+    var lote = null; /* envio da lista em andamento: { total, ok, dup, erros } */
+    function enviarListaCulto() {
+        if (!pareado) { toast('Conecte ao culto primeiro'); return; }
+        if (lote) { toast('Envio da lista já em andamento…'); return; }
+        var itens = (typeof window.getCultoList === 'function') ? (window.getCultoList() || []) : [];
+        itens = itens.filter(function (h) { return h && h.key; });
+        if (!itens.length) { toast('A lista do dia está vazia'); return; }
+        lote = { total: itens.length, ok: 0, dup: 0, erros: 0 };
+        toast('Enviando ' + itens.length + ' louvor' + (itens.length > 1 ? 'es' : '') + ' ao operador…');
+        vibrar();
+        var i = 0;
+        var passo = function () {
+            if (i >= itens.length) { setTimeout(finalizarLote, 3500); return; }
+            var h = itens[i++];
+            enviar({ t: 'add_queue', key: h.key, title: h.title, lib: h.lib });
+            setTimeout(passo, 300);
+        };
+        passo();
+    }
+    function finalizarLote() {
+        if (!lote) return;
+        var r = lote; lote = null;
+        var partes = [];
+        if (r.ok) partes.push(r.ok + ' entraram na fila');
+        if (r.dup) partes.push(r.dup + ' já estavam na fila');
+        if (r.erros) partes.push(r.erros + ' não entraram');
+        var faltam = r.total - (r.ok + r.dup + r.erros);
+        if (faltam > 0) partes.push(faltam + ' sem resposta');
+        toast(partes.length ? 'Lista enviada: ' + partes.join(' · ') : 'O PC não respondeu — atualize a página do PC (F5) e tente de novo');
+        try { if (navigator.vibrate) navigator.vibrate((r.erros || faltam > 0) ? [80, 60, 80] : 30); } catch (e) {}
+    }
+    /* O botão da aba Lista (mobile.html) chama por aqui */
+    window.mhEnviarListaCulto = enviarListaCulto;
+
     /* ------------------------------ CONEXÃO ------------------------------ */
     function mandarHello() {
         enviar({ t: 'hello_add' });
@@ -316,6 +361,12 @@
                     achou = true; girando = false; pareado = true; ultimaSt = Date.now();
                     if (ackPendente) { clearTimeout(ackPendente); ackPendente = null; }
                     if (helloAgendado) { clearTimeout(helloAgendado); helloAgendado = null; }
+                    /* NOVO 3: durante o envio da lista inteira, cada ack conta para o resumo */
+                    if (lote) {
+                        if (m.ok) lote.ok++;
+                        else if (String(m.msg || '').indexOf('já está na fila') >= 0) lote.dup++;
+                        else lote.erros++;
+                    }
                     toast(m.msg || (m.ok ? 'Adicionado à fila do PC' : 'O PC não aceitou')); vibrar(); setUI(); return;
                 }
                 if (m.k !== 'state') return;
