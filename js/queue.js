@@ -112,7 +112,7 @@ function projectSelectedSetlistItems() {
     let isAllBible = itemsToProject.every(it => it.type === 'bible');
     
     if (isAllBible && itemsToProject.length > 1) {
-        if (typeof switchMainTab === 'function') switchMainTab('biblia');
+        if (typeof switchMainTab === 'function') switchMainTab('biblia', false);
         if (typeof projectMixedBibleItems === 'function') {
             projectMixedBibleItems(itemsToProject);
         } else {
@@ -128,8 +128,8 @@ function projectSelectedSetlistItems() {
 function handleItemProjection(item) {
     if (!item) return;
     /* NOVO: ao projetar da Fila/Histórico (clique duplo ou Espaço), abre a aba correspondente no painel */
-    if (item.type === 'hymn') { if (typeof switchMainTab === 'function') switchMainTab('louvor'); selectHymnFromSetlist(item.db_key); }
-    else if (item.type === 'bible') { if (typeof switchMainTab === 'function') switchMainTab('biblia'); AppState.isBlank = false; projectBibleVerse(item.bookIndex, item.chapterIndex, [item.verseIndex], item.version); } 
+    if (item.type === 'hymn') { if (typeof switchMainTab === 'function') switchMainTab('louvor', false); selectHymnFromSetlist(item.db_key); }
+    else if (item.type === 'bible') { if (typeof switchMainTab === 'function') switchMainTab('biblia', false); AppState.isBlank = false; projectBibleVerse(item.bookIndex, item.chapterIndex, [item.verseIndex], item.version); } 
     else if (item.type === 'gallery') {
         AppState.isBlank = false;
         let img = AppState.galleryImages.find(g => g.id === item.id);
