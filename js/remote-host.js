@@ -5,8 +5,8 @@
 // O código de 6 dígitos aparece no selo "CELULAR" (canto inferior esquerdo).
 // No celular, abrir remote.html e digitar o código.
 // NOVO: o MOBILE DA EQUIPE (mobile.html) publica em ".../add" — tópico com
-// poder limitado (só adicionar louvor à fila; ver executarAdd abaixo). O
-// controle de projeção continua exclusivo do tópico /cmd.
+// poder limitado (só adicionar louvor OU VERSÍCULO à fila; ver executarAdd
+// abaixo). O controle de projeção continua exclusivo do tópico /cmd.
 // - Não roda na janela do telão (projetor).
 // - Se o broker ou o CDN do MQTT falhar, o sistema continua normal.
 // - Fallback automático entre 3 brokers públicos.
@@ -83,21 +83,27 @@
 
     /* ===================================================================
        NOVO: MOBILE DA EQUIPE (mobile.html) — tópico /add com PODER LIMITADO.
-       Aceita APENAS hello_add / state_req / bye_add / add_queue. Comandos de
-       projeção (blank/clear/proj/mídia) continuam exclusivos do /cmd, que só
-       o controle do operador usa: o grupo adiciona louvor na fila sem
-       interferir no que está projetado.
+       Aceita APENAS hello_add / state_req / bye_add / add_queue / add_bible.
+       Comandos de projeção (blank/clear/proj/mídia) continuam exclusivos do
+       /cmd, que só o controle do operador usa: o grupo adiciona louvor ou
+       versículo na fila sem interferir no que está projetado.
        Matching do louvor: 1) db_key direto (coletânea/avulsos/adicionados);
        2) fallback por TÍTULO normalizado (sem acento/caixa/pontuação) dentro
        da mesma biblioteca — cobre a CIA (celular monta cia_<nº>, o banco do
        PC guarda cias_<nº> interno, ex.: cia_001 -> cias_032).
+       NOVO add_bible: o celular envia SÓ a referência ("Jo 3 16" = João 3:16)
+       — nunca o texto. Aqui resolve com a MESMA cascata da busca rápida
+       (js/bible.js: resolverLivro + BIBLE_ABBREV_MAP), valida capítulo e
+       versículo reais e entra na fila pela própria addBibleVerseToSetlist —
+       item idêntico ao do operador, com o TEXTO COMPLETO resolvido no PC
+       (projeta igual). A versão é a selecionada no PC no momento (ARC/ARA/NVI).
        =================================================================== */
     function _mhNorm(s) { return (s || '').toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9\s]/g, '').toLowerCase().trim().replace(/\s+/g, ' '); }
     function ackAdd(ok, msg) { try { if (client && client.connected) client.publish(T_FB, JSON.stringify({ k: 'add_ack', ok: !!ok, msg: msg }), { qos: 0 }); } catch (e) {} if (!ok) toast(msg); }
     function executarAdd(txt) {
         var m; try { m = JSON.parse(txt); } catch (e) { return; }
         if (!m || typeof m !== 'object' || typeof m.t !== 'string') return;
-        if (m.id) { if (m.id === lastAddId) return; lastAddId = m.id; }
+        if (m.id) { var idK = (m.s ? String(m.s) + ':' : '') + m.id; if (idK === lastAddId) return; lastAddId = idK; }
         try {
             switch (m.t) {
                 case 'hello_add': if (!mobilePaired) { mobilePaired = true; toast('Equipe conectada (mobile)'); } publicarEstado(true); break;
@@ -113,6 +119,34 @@
                     if (typeof addToSetlist === 'function') { try { addToSetlist(h.db_key); } catch (e2) {} }
                     if ((AppState.setlist || []).length > antes) { ackAdd(true, '“' + h.title + '” entrou na fila do PC ✓'); publicarEstado(true); }
                     else ackAdd(false, 'Não foi possível adicionar agora');
+                    break;
+
+                /* NOVO: versículo do mobile da equipe — recebe SÓ a referência
+                   (ex.: "Jo 3 16"); o TEXTO completo é resolvido aqui no PC,
+                   nunca passa pelo celular. Continua add-only: nada projeta. */
+                case 'add_bible':
+                    var refV = String(m.ref || '').trim().slice(0, 40);
+                    if (!refV) { ackAdd(false, 'Digite a referência (ex.: João 3:16)'); break; }
+                    if (typeof addBibleVerseToSetlist !== 'function' || typeof getSelectedBible !== 'function' || typeof resolverLivro !== 'function' || typeof normalizeForSearch !== 'function') { ackAdd(false, 'Módulo da Bíblia ainda não carregou no PC'); break; }
+                    if (/\d\s*[-–]\s*\d/.test(refV)) { ackAdd(false, 'Por enquanto, 1 versículo por vez (ex.: João 3:16)'); break; }
+                    var mB = refV.match(/^(.*?)(\d+)(?:[\s:.-]+(\d+))?$/);
+                    if (!mB || !mB[1].trim()) { ackAdd(false, 'Formato: Livro Cap. Versículo (ex.: Jo 3 16)'); break; }
+                    var bib = getSelectedBible();
+                    if (!bib) { ackAdd(false, 'Versão da Bíblia não disponível no PC'); break; }
+                    var biV = resolverLivro(bib, normalizeForSearch(mB[1]).replace(/\s/g, ''), mB[1].toLowerCase().replace(/\s/g, ''));
+                    if (biV === null) { ackAdd(false, 'Livro não encontrado: ' + mB[1].trim()); break; }
+                    var ciV = parseInt(mB[2], 10) - 1, nCap = (bib[biV].chapters || []).length;
+                    if (!(ciV >= 0) || ciV >= nCap) { ackAdd(false, 'Capítulo ' + mB[2] + ' não existe em ' + bib[biV].name + (nCap ? ' (1-' + nCap + ')' : '')); break; }
+                    if (mB[3] === undefined) { ackAdd(false, 'Faltou o versículo: ' + bib[biV].name + ' ' + mB[2] + ':1'); break; }
+                    var viV = parseInt(mB[3], 10) - 1, nVer = (bib[biV].chapters[ciV] || []).length;
+                    if (!(viV >= 0) || viV >= nVer) { ackAdd(false, 'Versículo ' + mB[3] + ' não existe em ' + bib[biV].name + ' ' + (ciV + 1) + ' (1-' + nVer + ')'); break; }
+                    var versaoV = (document.getElementById('bible-version') || {}).value || 'ARC';
+                    var refOk = bib[biV].name + ' ' + (ciV + 1) + ':' + (viV + 1);
+                    if ((AppState.setlist || []).some(function (it) { return it.type === 'bible' && it.reference === refOk && it.version === versaoV; })) { ackAdd(false, refOk + ' já está na fila'); break; }
+                    var antesV = (AppState.setlist || []).length;
+                    try { addBibleVerseToSetlist(biV, ciV, viV); } catch (eV) {}
+                    if ((AppState.setlist || []).length > antesV) { ackAdd(true, refOk + ' entrou na fila do PC ✓'); publicarEstado(true); }
+                    else ackAdd(false, 'Não foi possível adicionar ' + refOk);
                     break;
             }
         } catch (e) {}
