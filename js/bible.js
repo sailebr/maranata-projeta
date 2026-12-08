@@ -105,7 +105,7 @@ function loadVerses() {
         d.innerHTML = `<div class="verse-header"><span class="verse-number">${i + 1}</span><button class="verse-add-btn hover:text-emerald-300" onclick="addBibleVerseToSetlist(${bi},${ci},${i});event.stopPropagation();" title="Adicionar à fila" tabindex="-1"><i class="fa-solid fa-plus text-sm"></i></button></div><div class="verse-text">${escapeHtml(t)}</div>`;
         d.onclick = (e) => {
             if (e.target.closest('button')) return;
-            selectBibleVerse(parseInt(bi), parseInt(ci), i);
+            selectBibleVerse(parseInt(bi), parseInt(ci), i, false);
             AppState.currentBibleState = { book: parseInt(bi), chapter: parseInt(ci), verse: i, verses: [i] };
         };
         d.ondblclick = (e) => {
@@ -120,13 +120,27 @@ function loadVerses() {
     document.getElementById('label-verse').innerText = `Versículo (1-${v.length})`;
 }
 
-function selectBibleVerse(bi, ci, versesArray) {
+function selectBibleVerse(bi, ci, versesArray, rolar = true) {
     let verses = Array.isArray(versesArray) ? versesArray : [versesArray];
     // MODIFICADO: removido o primeiro bloco de limpeza duplicado (rodava duas
     // vezes seguidas — o segundo faz a mesma limpeza de forma incondicional).
     document.querySelectorAll('#verses-list > div').forEach(el => { el.classList.remove('bg-indigo-900/60', 'border-indigo-500'); el.classList.add('border-transparent'); });
     verses.forEach(vi => { let el = document.getElementById(`verse-${vi + 1}`); if (el) { el.classList.remove('border-transparent'); el.classList.add('bg-indigo-900/60', 'border-indigo-500'); } });
-    if (verses.length > 0) { let firstEl = document.getElementById(`verse-${verses[0] + 1}`); if (firstEl) firstEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    // CORREÇÃO (erro no 2º clique): o scrollIntoView 'smooth' rodava em TODO
+    // clique e movia a lista sob o cursor — no duplo clique, o 2º clique caía no
+    // versículo errado (ou fora da linha), o evento dblclick não disparava e
+    // nada era projetado. Agora: clique direto NUNCA rola (rolar=false) e, nos
+    // demais fluxos (busca rápida, fila, setas), só rola se o versículo ainda
+    // não estiver visível na lista.
+    if (verses.length > 0) {
+        let firstEl = document.getElementById(`verse-${verses[0] + 1}`);
+        if (firstEl && rolar !== false) {
+            let lr = document.getElementById('verses-list').getBoundingClientRect();
+            let er = firstEl.getBoundingClientRect();
+            let margem = 24;
+            if (er.top < lr.top + margem || er.bottom > lr.bottom - margem) firstEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    }
 }
 
 function syncBiblePanel(bi, ci, versesArray, v) {
