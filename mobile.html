@@ -226,7 +226,7 @@ const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulsos: '#4ade80', adici
                 let div = document.createElement('div');
                 div.className = "p-3 bg-slate-900/80 rounded-xl border border-slate-800/60 flex justify-between hymn-card fade-in";
                 div.innerHTML = `<div class="min-w-0 flex-1" onclick="viewLyric('${h.key}')"><div class="text-xs font-bold text-slate-200 uppercase truncate">${esc(h.title).toUpperCase()}</div><div class="text-[9px] font-semibold uppercase mt-1" style="color:${libCor[h.lib]||'#94a3b8'}">${lbls[h.lib]} #${h.id||''}</div></div>
-                <button onclick="event.stopPropagation(); addToCulto('${h.key}', this)" class="${added?'badge-added':'bg-slate-800'} p-2.5 rounded-full ml-2 btn-icon"><i class="fa-solid fa-${added?'check text-emerald-400':'plus text-slate-400'} text-sm"></i></button>`;
+                <button data-add="${h.key}" onclick="event.stopPropagation(); addToCulto('${h.key}', this)" class="${added?'badge-added':'bg-slate-800'} p-2.5 rounded-full ml-2 btn-icon"><i class="fa-solid fa-${added?'check text-emerald-400':'plus text-slate-400'} text-sm"></i></button>`;
                 frag.appendChild(div);
             }
             $('hymns-list').appendChild(frag); renderIdx = end;
@@ -297,11 +297,36 @@ const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulsos: '#4ade80', adici
 
         window.addToCulto = (key, btn) => {
             let h = hymns.find(x => x.key === key);
-            if(!h || culto.some(x => x.key === key)) return;
+            if(!h) { showToast("Louvor não encontrado — recarregue a página e tente de novo"); if(navigator.vibrate) navigator.vibrate([80,60,80]); return; }
+            if(culto.some(x => x.key === key)) { /* já está: corrige o visual em vez de falhar em silêncio */
+                if(btn){ btn.className = 'badge-added p-2.5 rounded-full ml-2 btn-icon'; btn.innerHTML = '<i class="fa-solid fa-check text-sm text-emerald-400"></i>'; }
+                showToast("Este louvor já está na Lista do Dia");
+                return;
+            }
             culto.push(h); saveCulto(); updateCount();
             if(btn){ btn.className = 'badge-added p-2.5 rounded-full ml-2 btn-icon'; btn.innerHTML = '<i class="fa-solid fa-check text-sm text-emerald-400"></i>'; }
             if(navigator.vibrate) navigator.vibrate(30);
         };
+
+        /* Toque CONFIÁVEL no "+" da busca — no celular o clique às vezes é
+           CANCELADO pelo navegador (o dedo desliza 1px e ele trata como
+           rolagem): fica só o "apertado" do :active e o louvor não entra na
+           lista. Aqui o touchend com menos de 10px de movimento conta como
+           toque e adiciona na hora; o preventDefault evita o clique fantasma
+           duplicado. No desktop o onclick normal continua funcionando. */
+        (function(){
+            let hx = 0, hy = 0;
+            let lst = $('hymns-list');
+            lst.addEventListener('touchstart', e => { let t = e.touches[0]; if (t) { hx = t.clientX; hy = t.clientY; } }, { passive: true });
+            lst.addEventListener('touchend', e => {
+                let t = (e.changedTouches && e.changedTouches[0]) || null;
+                if (!t || Math.abs(t.clientX - hx) > 10 || Math.abs(t.clientY - hy) > 10) return; /* foi rolagem, não toque */
+                let b = (e.target && e.target.closest) ? e.target.closest('button[data-add]') : null;
+                if (!b) return;
+                e.preventDefault();
+                window.addToCulto(b.getAttribute('data-add'), b);
+            }, { passive: false });
+        })();
 
         window.addCurrentToCulto = () => {
             if(!selected) return;
