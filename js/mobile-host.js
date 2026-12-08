@@ -11,6 +11,10 @@
        O TEXTO do versículo nunca passa pelo celular: quem resolve é o PC,
        com a mesma Bíblia do operador, e o item entra na fila COMPLETO para
        o operador projetar.
+     - NOVO 2: AUTOCOMPLETE dos livros — enquanto digita (ex.: "jo" ou "sl"),
+       sobe a lista dos livros que batem (com os MESMOS nomes da Bíblia do
+       PC, BIBLIA/ARC.js) para escolher com um toque e completar capítulo e
+       versículo sem errar o nome do livro.
    SEGURANÇA: este script publica APENAS no tópico maranata-r/<CÓDIGO>/add,
    que no PC (remote-host.js) só aceita hello_add / add_queue / add_bible /
    state_req / bye_add. Comandos de controle (blank/clear/proj/mídia) continuam
@@ -75,7 +79,7 @@
         /* Painel "Fila do PC" (visível só quando conectado) */
         var p = el('div', 'position:fixed;right:12px;bottom:calc(126px + env(safe-area-inset-bottom));z-index:115;width:min(88vw,320px);max-height:45vh;overflow-y:auto;background:#0f172a;border:1px solid #334155;border-radius:14px;padding:12px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5);');
         p.id = 'mh-panel';
-        p.innerHTML = '<div style="font:800 10px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#94a3b8;margin-bottom:8px">Fila do PC <span id="mh-fila-qtd" style="color:#34d399"></span></div><div id="mh-fila-lista" style="font:600 12px Inter,sans-serif;color:#e2e8f0"></div><div style="margin-top:10px;padding-top:8px;border-top:1px solid #1e293b"><div style="font:800 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fbbf24;margin-bottom:6px"><i class="fa-solid fa-book-bible" style="margin-right:4px"></i>Adicionar versículo</div><div style="display:flex;gap:6px"><input id="mh-v-ref" placeholder="Ex.: Jo 3 16" autocomplete="off" style="flex:1;min-width:0;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:8px;padding:8px 10px;font:700 12px Inter,sans-serif;outline:none"><button id="mh-v-send" type="button" style="background:#4f46e5;color:#fff;border:0;border-radius:8px;padding:8px 12px;font:700 11px Inter,sans-serif;cursor:pointer"><i class="fa-solid fa-paper-plane"></i></button></div></div><div style="margin-top:10px;padding-top:8px;border-top:1px solid #1e293b;font:600 10px Inter,sans-serif;color:#64748b;display:flex;justify-content:space-between;align-items:center"><span id="mh-st-code"></span><button id="mh-desconectar" type="button" style="background:none;border:0;color:#f87171;font:700 10px Inter,sans-serif;cursor:pointer;padding:0">DESCONECTAR</button></div>';
+        p.innerHTML = '<div style="font:800 10px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#94a3b8;margin-bottom:8px">Fila do PC <span id="mh-fila-qtd" style="color:#34d399"></span></div><div id="mh-fila-lista" style="font:600 12px Inter,sans-serif;color:#e2e8f0"></div><div style="margin-top:10px;padding-top:8px;border-top:1px solid #1e293b"><div style="font:800 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fbbf24;margin-bottom:6px"><i class="fa-solid fa-book-bible" style="margin-right:4px"></i>Adicionar versículo</div><div style="display:flex;gap:6px"><input id="mh-v-ref" placeholder="Ex.: Jo 3 16" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="flex:1;min-width:0;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:8px;padding:8px 10px;font:700 12px Inter,sans-serif;outline:none"><button id="mh-v-send" type="button" style="background:#4f46e5;color:#fff;border:0;border-radius:8px;padding:8px 12px;font:700 11px Inter,sans-serif;cursor:pointer"><i class="fa-solid fa-paper-plane"></i></button></div></div><div style="margin-top:10px;padding-top:8px;border-top:1px solid #1e293b;font:600 10px Inter,sans-serif;color:#64748b;display:flex;justify-content:space-between;align-items:center"><span id="mh-st-code"></span><button id="mh-desconectar" type="button" style="background:none;border:0;color:#f87171;font:700 10px Inter,sans-serif;cursor:pointer;padding:0">DESCONECTAR</button></div>';
         document.body.appendChild(p);
         $('mh-desconectar').addEventListener('click', sair);
 
@@ -84,7 +88,7 @@
         if (cl && cl.parentNode) {
             var card = el('div', 'display:none;margin-bottom:12px;background:#0f172a;border:1px solid #334155;border-radius:12px;padding:10px;');
             card.id = 'mh-fila-card';
-            card.innerHTML = '<div style="font:800 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#94a3b8;margin-bottom:6px"><i class="fa-solid fa-tv" style="color:#34d399;margin-right:4px"></i>Fila do PC (operador projeta)</div><div id="mh-fila-lista2" style="font:600 11px Inter,sans-serif;color:#cbd5e1"></div><div style="margin-top:8px;padding-top:8px;border-top:1px solid #1e293b"><div style="font:800 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fbbf24;margin-bottom:6px"><i class="fa-solid fa-book-bible" style="margin-right:4px"></i>Adicionar versículo</div><div style="display:flex;gap:6px"><input id="mh-v-ref2" placeholder="Ex.: Jo 3 16" autocomplete="off" style="flex:1;min-width:0;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:8px;padding:8px 10px;font:700 12px Inter,sans-serif;outline:none"><button id="mh-v-send2" type="button" style="background:#4f46e5;color:#fff;border:0;border-radius:8px;padding:8px 12px;font:700 11px Inter,sans-serif;cursor:pointer"><i class="fa-solid fa-paper-plane"></i></button></div></div>';
+            card.innerHTML = '<div style="font:800 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#94a3b8;margin-bottom:6px"><i class="fa-solid fa-tv" style="color:#34d399;margin-right:4px"></i>Fila do PC (operador projeta)</div><div id="mh-fila-lista2" style="font:600 11px Inter,sans-serif;color:#cbd5e1"></div><div style="margin-top:8px;padding-top:8px;border-top:1px solid #1e293b"><div style="font:800 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fbbf24;margin-bottom:6px"><i class="fa-solid fa-book-bible" style="margin-right:4px"></i>Adicionar versículo</div><div style="display:flex;gap:6px"><input id="mh-v-ref2" placeholder="Ex.: Jo 3 16" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="flex:1;min-width:0;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:8px;padding:8px 10px;font:700 12px Inter,sans-serif;outline:none"><button id="mh-v-send2" type="button" style="background:#4f46e5;color:#fff;border:0;border-radius:8px;padding:8px 12px;font:700 11px Inter,sans-serif;cursor:pointer"><i class="fa-solid fa-paper-plane"></i></button></div></div>';
             cl.parentNode.insertBefore(card, cl);
         }
 
@@ -119,6 +123,32 @@
         ['mh-v-ref', 'mh-v-ref2'].forEach(function (idC) {
             var c = $(idC); if (!c) return;
             c.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); enviarVersiculo(idC); } });
+
+            /* NOVO 2: AUTOCOMPLETE — lista dos livros filtrada enquanto digita,
+               inserida ACIMA do campo (no painel fixo ela cresce para cima e
+               não fica escondida atrás do teclado do iPhone). Seleção por
+               touchend com preventDefault: o iOS não desfoca o campo nem
+               fecha o teclado ao escolher um livro. */
+            var lista = el('div', 'display:none;margin:4px 0 6px;background:#020617;border:1px solid #334155;border-radius:8px;overflow-y:auto;max-height:150px;-webkit-overflow-scrolling:touch;');
+            lista.id = idC.replace('mh-v-ref', 'mh-v-sug');
+            c.parentNode.parentNode.insertBefore(lista, c.parentNode);
+            var toqueX = 0, toqueY = 0;
+            lista.addEventListener('touchstart', function (e) { try { toqueX = e.touches[0].clientX; toqueY = e.touches[0].clientY; } catch (e2) {} }, { passive: true });
+            lista.addEventListener('touchend', function (e) {
+                var t = (e.changedTouches && e.changedTouches[0]) || null;
+                if (!t || Math.abs(t.clientX - toqueX) > 10 || Math.abs(t.clientY - toqueY) > 10) return; /* foi rolagem, não toque */
+                var alvo = e.target;
+                while (alvo && alvo !== lista && !(alvo.getAttribute && alvo.getAttribute('data-liv'))) alvo = alvo.parentNode;
+                if (alvo && alvo !== lista && alvo.getAttribute && alvo.getAttribute('data-liv')) { e.preventDefault(); escolherLivro(alvo); }
+            }, { passive: false });
+            lista.addEventListener('click', function (e) {
+                var alvo = e.target;
+                while (alvo && alvo !== lista && !(alvo.getAttribute && alvo.getAttribute('data-liv'))) alvo = alvo.parentNode;
+                if (alvo && alvo !== lista && alvo.getAttribute && alvo.getAttribute('data-liv')) escolherLivro(alvo);
+            });
+            c.addEventListener('input', function () { mostrarSugestoes(idC); });
+            c.addEventListener('focus', function () { mostrarSugestoes(idC); });
+            c.addEventListener('blur', function () { setTimeout(function () { var l = $(idC.replace('mh-v-ref', 'mh-v-sug')); if (l) l.style.display = 'none'; }, 250); });
         });
     }
 
@@ -155,6 +185,71 @@
         var c1 = $('mh-fila-card'); if (c1) c1.style.display = pareado ? 'block' : 'none';
         var c2 = $('mh-st-code'); if (c2) c2.textContent = pareado ? 'conectado · ' + code : '';
         renderFila();
+    }
+
+    /* ===================== AUTOCOMPLETE DOS LIVROS =====================
+       Enquanto digita (ex.: "jo" ou "sl"), mostra os livros que batem para
+       escolher com um toque. Os nomes são EXATAMENTE os da Bíblia do PC
+       (BIBLIA/ARC.js), então o que sai daqui o remote-host.js sempre
+       reconhece (resolverLivro acha pelo nome completo). Tudo ES5, sem
+       normalize('NFD') (Safari velho), e toque por touchend. */
+    var LIVROS = [['Gênesis','Gn'],['Êxodo','Êx'],['Levítico','Lv'],['Números','Nm'],['Deuteronômio','Dt'],['Josué','Js'],['Juízes','Jz'],['Rute','Rt'],['1 Samuel','1Sm'],['2 Samuel','2Sm'],['1 Reis','1Rs'],['2 Reis','2Rs'],['1 Crônicas','1Cr'],['2 Crônicas','2Cr'],['Esdras','Ed'],['Neemias','Ne'],['Ester','Et'],['Jó','Jó','job'],['Salmos','Sl'],['Provérbios','Pv'],['Eclesiastes','Ec'],['Cânticos','Ct'],['Isaías','Is'],['Jeremias','Jr'],['Lamentações de Jeremias','Lm'],['Ezequiel','Ez'],['Daniel','Dn'],['Oséias','Os'],['Joel','Jl'],['Amós','Am'],['Obadias','Ob'],['Jonas','Jn'],['Miquéias','Mq'],['Naum','Na'],['Habacuque','Hc'],['Sofonias','Sf'],['Ageu','Ag'],['Zacarias','Zc'],['Malaquias','Ml'],['Mateus','Mt'],['Marcos','Mc'],['Lucas','Lc'],['João','Jo'],['Atos','At'],['Romanos','Rm'],['1 Coríntios','1Co'],['2 Coríntios','2Co'],['Gálatas','Gl'],['Efésios','Ef'],['Filipenses','Fp'],['Colossenses','Cl'],['1 Tessalonicenses','1Ts'],['2 Tessalonicenses','2Ts'],['1 Timóteo','1Tm'],['2 Timóteo','2Tm'],['Tito','Tt'],['Filemom','Fm'],['Hebreus','Hb'],['Tiago','Tg'],['1 Pedro','1Pe'],['2 Pedro','2Pe'],['1 João','1Jo'],['2 João','2Jo'],['3 João','3Jo'],['Judas','Jd'],['Apocalipse','Ap']];
+
+    /* Sem acento, sem espaço, só a-z0-9 (à la normalizeForSearch do PC). */
+    function mhNorm(s) {
+        s = String(s || '').toLowerCase();
+        var de = 'áàâãäéèêëíìîïóòôõöúùûüçñ', para = 'aaaaaeeeeiiiiooooouuuucn', r = '';
+        for (var i = 0; i < s.length; i++) {
+            var p = de.indexOf(s.charAt(i));
+            r += (p >= 0 ? para.charAt(p) : s.charAt(i));
+        }
+        return r.replace(/[^a-z0-9]/g, '');
+    }
+
+    /* Parte do texto que é o LIVRO (tira o que já é capítulo/versículo:
+       "jo 3 16" -> "jo", "1 sam 3" -> "1 sam", "apoca" -> "apoca"). */
+    function parteLivro(v) { return String(v || '').replace(/\s*\d[\d\s:.,-]*$/, ''); }
+
+    /* Ordem: começa com o nome > começa com a abreviação > contém (>=3),
+       igual à cascata do resolverLivro lá no PC. Máximo de 8 na lista. */
+    function filtrarLivros(q) {
+        var n = mhNorm(q), pref = [], ab = [], inc = [];
+        if (!n) return [];
+        for (var i = 0; i < LIVROS.length; i++) {
+            var nm = mhNorm(LIVROS[i][0]), a = mhNorm(LIVROS[i][1]), al = LIVROS[i][2] ? mhNorm(LIVROS[i][2]) : '';
+            if (nm.indexOf(n) === 0) pref.push(i);
+            else if (a.indexOf(n) === 0 || (al && al.indexOf(n) === 0)) ab.push(i);
+            else if (n.length >= 3 && nm.indexOf(n) > 0) inc.push(i);
+        }
+        return pref.concat(ab, inc).slice(0, 8);
+    }
+
+    function mostrarSugestoes(idC) {
+        var campo = $(idC), lista = $(idC.replace('mh-v-ref', 'mh-v-sug'));
+        if (!campo || !lista) return;
+        var liv = parteLivro(campo.value), n = mhNorm(liv), idxs = filtrarLivros(liv);
+        var fechar = function () { lista.style.display = 'none'; lista.innerHTML = ''; };
+        if (!n || !idxs.length) { fechar(); return; }
+        /* Livro já completo e já digitando o capítulo? Não atrapalha. */
+        if (/\d/.test((campo.value || '').slice(liv.length)) && idxs.length === 1 && mhNorm(LIVROS[idxs[0]][0]) === n) { fechar(); return; }
+        var html = '';
+        for (var i = 0; i < idxs.length; i++) {
+            html += '<div data-liv="' + idxs[i] + '" data-alvo="' + idC + '" style="padding:8px 10px;border-bottom:1px solid #1e293b;cursor:pointer"><span style="font:700 12px Inter,sans-serif;color:#e2e8f0">' + LIVROS[idxs[i]][0] + '</span><span style="font:600 10px Inter,sans-serif;color:#64748b;margin-left:8px">' + LIVROS[idxs[i]][1] + '</span></div>';
+        }
+        lista.innerHTML = html;
+        lista.style.display = 'block';
+        var p = $('mh-panel'); if (p) p.scrollTop = p.scrollHeight;
+        if (idC === 'mh-v-ref2') setTimeout(function () { try { campo.scrollIntoView({ block: 'nearest' }); } catch (e) { try { campo.scrollIntoView(); } catch (e2) {} } }, 60);
+    }
+
+    function escolherLivro(div) {
+        var i = parseInt(div.getAttribute('data-liv'), 10), idC = div.getAttribute('data-alvo');
+        var campo = $(idC);
+        if (!campo || isNaN(i) || !LIVROS[i]) return;
+        var atual = campo.value || '', liv = parteLivro(atual), resto = atual.slice(liv.length).replace(/^[\s:.,-]+/, '');
+        campo.value = LIVROS[i][0] + (resto ? ' ' + resto : ' ');
+        mostrarSugestoes(idC);
+        try { campo.focus(); } catch (e) {}
     }
 
     /* ------------------------------ ENVIO ------------------------------ */
