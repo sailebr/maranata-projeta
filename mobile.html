@@ -73,6 +73,7 @@
             </header>
             <div class="flex-1 overflow-y-auto p-3"><div id="culto-list" class="space-y-2 mb-4"></div></div>
             <div class="p-3 bg-slate-950 border-t border-slate-800 shrink-0 space-y-2">
+                <button id="btn-enviar-lista" onclick="enviarListaPC()" style="display:none" class="w-full bg-indigo-600 text-white font-bold py-3.5 rounded-lg text-sm uppercase btn-icon"><i class="fa-solid fa-paper-plane mr-2"></i>Enviar Lista ao Operador</button>
                 <button onclick="generatePreview()" class="w-full bg-emerald-600 text-white font-bold py-3.5 rounded-lg text-sm uppercase btn-icon"><i class="fa-solid fa-image mr-2"></i>Gerar Imagem</button>
                 <button onclick="copyList()" class="w-full bg-slate-800 text-slate-300 font-bold py-2.5 rounded-lg text-xs uppercase border border-slate-700 btn-icon"><i class="fa-solid fa-copy mr-2"></i>Copiar Texto</button>
             </div>
@@ -332,6 +333,13 @@ const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulsos: '#4ade80', adici
         const updateCount = () => { $('culto-count').textContent = `${culto.length} hinos`; let b = $('nav-badge'); if(culto.length){ b.classList.remove('hidden'); b.textContent = culto.length; } else b.classList.add('hidden'); };
         window.clearCulto = () => { if(!culto.length) return; showConfirm("Limpar toda a lista do dia?", () => { culto = []; saveCulto(); if(isReordering) reorderCulto(); renderCultoList(); updateCount(); }); };
         window.copyList = () => { if(!culto.length) return showToast("A lista está vazia!"); let t = `📋 LISTA DE LOUVORES - ICM\n${"═".repeat(40)}\n\n${culto.map((h,i)=>`${i+1}. ${h.title.toUpperCase()}\n   ${lbls[h.lib]} #${h.id||''}\n`).join('\n')}\n${"═".repeat(40)}\nTotal: ${culto.length} louvores\nData: ${new Date().toLocaleDateString('pt-BR')}`; navigator.clipboard.writeText(t).then(()=>showToast("Lista copiada!")).catch(()=>{ let ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();showToast("Lista copiada!"); }); };
+
+        /* NOVO: expõe a Lista do Dia para o js/mobile-host.js — botão "Enviar Lista
+           ao Operador" da aba Lista. O botão fica OCULTO até conectar (quem mostra
+           é o setUI() do mobile-host.js quando pareado); sem conexão o app continua
+           exatamente como era. */
+        window.getCultoList = () => culto.slice();
+        window.enviarListaPC = () => { if (typeof window.mhEnviarListaCulto === 'function') window.mhEnviarListaCulto(); else showToast("Módulo de conexão antigo — atualize a página e tente de novo"); };
 
         window.generatePreview = () => {
             if (!culto.length) return showToast("Adicione louvores primeiro.");
