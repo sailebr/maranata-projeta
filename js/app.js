@@ -51,7 +51,7 @@ function getActiveTab() {
     return null;
 }
 
-function switchMainTab(tab) {
+function switchMainTab(tab, focar = true) {
     let tabLouvorBtn = document.getElementById('tab-louvor-btn');
     let tabBibliaBtn = document.getElementById('tab-biblia-btn');
     let contentLouvor = document.getElementById('tab-content-louvor');
@@ -64,17 +64,19 @@ function switchMainTab(tab) {
         tabBibliaBtn.className = "flex-1 py-1.5 text-[10px] font-black uppercase text-slate-500 border-b-2 border-transparent";
         contentLouvor.classList.remove('hidden'); contentLouvor.classList.add('flex');
         contentBiblia.classList.add('hidden'); contentBiblia.classList.remove('flex');
-        let searchInput = document.getElementById('search-input');
-        if (searchInput) searchInput.focus();
+        // focar=false (projeção da Fila/Histórico): troca a aba sem roubar o foco — setas/Espaço seguem funcionando
+        if (focar) { let searchInput = document.getElementById('search-input'); if (searchInput) searchInput.focus(); }
     } else if (tab === 'biblia') {
         tabBibliaBtn.className = "flex-1 py-1.5 text-[10px] font-black uppercase text-indigo-400 border-b-2 border-indigo-500 bg-slate-800/40";
         tabLouvorBtn.className = "flex-1 py-1.5 text-[10px] font-black uppercase text-slate-500 border-b-2 border-transparent";
         contentBiblia.classList.remove('hidden'); contentBiblia.classList.add('flex');
         contentLouvor.classList.add('hidden'); contentLouvor.classList.remove('flex');
-        let bibleSearch = document.getElementById('bible-fast-search');
-        if (bibleSearch) {
-            bibleSearch.focus();
-            bibleSearch.dispatchEvent(new Event('input', { bubbles: true }));
+        if (focar) {
+            let bibleSearch = document.getElementById('bible-fast-search');
+            if (bibleSearch) {
+                bibleSearch.focus();
+                bibleSearch.dispatchEvent(new Event('input', { bubbles: true }));
+            }
         }
     }
 }
