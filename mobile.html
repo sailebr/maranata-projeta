@@ -72,10 +72,12 @@
                 </div>
             </header>
             <div class="flex-1 overflow-y-auto p-3"><div id="culto-list" class="space-y-2 mb-4"></div></div>
-            <div class="p-3 bg-slate-950 border-t border-slate-800 shrink-0 space-y-2">
-                <button id="btn-enviar-lista" onclick="enviarListaPC()" style="display:none" class="w-full bg-indigo-600 text-white font-bold py-3.5 rounded-lg text-sm uppercase btn-icon"><i class="fa-solid fa-paper-plane mr-2"></i>Enviar Lista ao Operador</button>
-                <button onclick="generatePreview()" class="w-full bg-emerald-600 text-white font-bold py-3.5 rounded-lg text-sm uppercase btn-icon"><i class="fa-solid fa-image mr-2"></i>Gerar Imagem</button>
-                <button onclick="copyList()" class="w-full bg-slate-800 text-slate-300 font-bold py-2.5 rounded-lg text-xs uppercase border border-slate-700 btn-icon"><i class="fa-solid fa-copy mr-2"></i>Copiar Texto</button>
+            <div class="p-2 bg-slate-950 border-t border-slate-800 shrink-0">
+                <div class="flex gap-2">
+                    <button id="btn-enviar-lista" onclick="enviarListaPC()" style="display:none" title="Enviar toda a Lista do Dia para a fila do PC" class="flex-1 min-w-0 bg-indigo-600 text-white font-bold py-2 rounded-lg text-[10px] uppercase btn-icon whitespace-nowrap"><i class="fa-solid fa-paper-plane mr-1"></i>ENVIAR</button>
+                    <button onclick="generatePreview()" title="Gerar imagem da lista" class="flex-1 min-w-0 bg-emerald-600 text-white font-bold py-2 rounded-lg text-[10px] uppercase btn-icon whitespace-nowrap"><i class="fa-solid fa-image mr-1"></i>IMAGEM</button>
+                    <button onclick="copyList()" title="Copiar texto da lista" class="flex-1 min-w-0 bg-slate-800 text-slate-300 font-bold py-2 rounded-lg text-[10px] uppercase border border-slate-700 btn-icon whitespace-nowrap"><i class="fa-solid fa-copy mr-1"></i>COPIAR</button>
+                </div>
             </div>
         </div>
 
