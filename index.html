@@ -35,6 +35,7 @@
             <div id="status-tag" class="flex items-center gap-1 bg-slate-900 px-2 py-0.5 rounded-full text-[9px] border border-slate-800"><span class="h-1.5 w-1.5 rounded-full bg-slate-600" id="status-dot"></span><span id="projector-status-text" class="text-slate-400 font-bold">Desconectado</span></div>
             <button id="btn-modo-leitura" onclick="toggleModoLeitura()" tabindex="-1" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md text-[9px] font-bold transition"><i class="fa-solid fa-text-height"></i> Leitura</button>
             <button onclick="openHelpModal()" tabindex="-1" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md text-[9px] font-bold transition"><i class="fa-solid fa-keyboard"></i> Atalhos</button>
+            <button onclick="openRemoteQrModal()" tabindex="-1" title="Chamar o controle remoto pelo celular (QR)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md text-[9px] font-bold transition"><i class="fa-solid fa-qrcode"></i> Celular</button>
             <div class="flex items-center gap-1">
                 <button onclick="launchProjectorWindow()" tabindex="-1" class="bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded-md text-[9px] font-black flex items-center gap-1 shadow"><i class="fa-solid fa-external-link"></i> INICIAR PROJEÇÃO</button>
                 <span title="Após abrir o telão, dê um duplo clique na janela preta para ativar a tela cheia" class="text-slate-500 hover:text-slate-300 cursor-help text-[11px]">&#9432;</span>
@@ -42,251 +43,154 @@
         </div>
     </header>
 
-    <main class="flex-1 flex flex-row overflow-hidden p-1.5 gap-1.5">
-        <section class="left-col bg-slate-950/80 border border-slate-800 rounded-xl flex flex-col overflow-hidden h-full">
-            <div class="flex border-b border-slate-800 bg-slate-900/40 shrink-0">
-                <button id="tab-louvor-btn" onclick="switchMainTab('louvor')" tabindex="-1" class="flex-1 py-1.5 text-[10px] font-black uppercase text-indigo-400 border-b-2 border-indigo-500 bg-slate-800/40"><i class="fa-solid fa-music mr-1"></i> Louvor</button>
-                <button id="tab-biblia-btn" onclick="switchMainTab('biblia')" tabindex="-1" class="flex-1 py-1.5 text-[10px] font-black uppercase text-slate-500 border-b-2 border-transparent"><i class="fa-solid fa-book-bible mr-1"></i> Bíblia</button>
-            </div>
-
-            <div id="tab-content-louvor" class="flex flex-col flex-1 overflow-hidden">
-                <div class="p-1.5 border-b border-slate-800 shrink-0">
-                    <div class="flex justify-between items-center gap-1 mb-1">
-                        <label class="text-[8px] font-black text-slate-500 uppercase">Biblioteca</label>
-                        <button onclick="openTempHymnModal()" tabindex="-1" class="text-[8px] font-black bg-emerald-600 hover:bg-emerald-500 text-white px-2 py-0.5 rounded shadow-sm"><i class="fa-solid fa-plus-circle"></i> Add Temporário</button>
-                    </div>
-                    <select id="library-selector" onchange="switchLibrary()" tabindex="-1" class="w-full bg-slate-900 border border-slate-700 rounded p-1 text-[9px] text-indigo-300 font-bold uppercase outline-none cursor-pointer">
-                        <option value="all">Todas as Bibliotecas</option>
-                        <option value="coletanea">Coletânea</option><option value="cia">CIA</option><option value="avulsos">Avulsos</option><option value="adicionado">Adicionado</option>
-                    </select>
-                    <div class="relative mt-1">
-                        <input type="text" id="search-input" oninput="filterHymnsDebounced()" placeholder="Buscar título ou letra..." class="w-full bg-slate-900 border border-slate-700 rounded p-1 pl-6 text-[9px] outline-none focus:border-indigo-500">
-                        <i class="fa-solid fa-magnifying-glass absolute left-1.5 top-1.5 text-slate-500 text-[9px]"></i>
-                    </div>
+    <main class="flex-1 flex overflow-hidden">
+        <!-- SEÇÃO LOUVORES -->
+        <section id="sec-hinos" class="w-[23%] min-w-[280px] border-r border-slate-900 flex flex-col bg-slate-950/50">
+            <div class="p-2 border-b border-slate-900 shrink-0">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                    <input type="text" id="search-hinos" placeholder="Buscar louvor ou trecho..." tabindex="-1" autocomplete="off" class="w-full bg-slate-900 border border-slate-800 rounded-md py-1.5 pl-8 pr-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-600 font-semibold">
                 </div>
-                <div id="hymns-list" class="flex-1 overflow-y-auto p-1 space-y-0.5"></div>
-            </div>
-
-            <div id="tab-content-biblia" class="hidden flex-col flex-1 overflow-hidden">
-                <div class="p-1.5 border-b border-slate-800 shrink-0 space-y-1.5">
-                    <div class="relative">
-                        <input type="text" id="bible-fast-search" oninput="handleFastBibleSearchDebounced()" onkeydown="handleBibleEnter(event)" placeholder="Busca Rápida (F3/F8). Ex: Jo 3 16 ou Jó 1" class="w-full bg-slate-900 border border-indigo-500/50 rounded p-1 pl-6 text-[10px] text-white font-bold outline-none focus:border-indigo-400 transition">
-                        <i class="fa-solid fa-bolt absolute left-1.5 top-1.5 text-indigo-400 text-[9px]"></i>
-                    </div>
-                    <div class="relative">
-                        <input type="text" id="bible-text-search" oninput="handleBibleTextSearchDebounced()" onkeydown="handleBibleTextSearchEnter(event)" placeholder="Buscar Palavra ou Frase. Ex: amor" class="w-full bg-slate-900 border border-emerald-500/40 rounded p-1 pl-6 text-[10px] text-white font-bold outline-none focus:border-emerald-400 transition" autocomplete="off">
-                        <i class="fa-solid fa-magnifying-glass absolute left-1.5 top-1.5 text-emerald-400 text-[9px]"></i>
-                    </div>
-                    <div class="grid grid-cols-2 gap-1">
-                        <div><label class="text-[7px] font-black text-slate-500 uppercase">Versão</label><select id="bible-version" onchange="handleVersionChange()" tabindex="-1" class="w-full bg-slate-900 border border-slate-700 rounded p-1 text-[9px] outline-none cursor-pointer"><option value="ARC">ARC</option><option value="ARA">ARA</option><option value="NVI">NVI</option></select></div>
-                        <div><label class="text-[7px] font-black text-slate-500 uppercase">Livro</label><select id="bible-book" onchange="handleBookSelectChange()" tabindex="-1" class="w-full bg-slate-900 border border-slate-700 rounded p-1 text-[9px] outline-none cursor-pointer"></select></div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-1">
-                        <div><label id="label-chapter" class="text-[10px] font-black text-slate-500 uppercase">Capítulo</label><select id="bible-chapter" onchange="loadVerses()" tabindex="-1" class="w-full bg-slate-900 border border-slate-700 rounded p-1 text-[9px] outline-none cursor-pointer"></select></div>
-                        <div><label id="label-verse" class="text-[10px] font-black text-slate-500 uppercase">Versículo</label><select id="bible-verse-select" onchange="scrollToVerse()" tabindex="-1" class="w-full bg-slate-900 border border-slate-700 rounded p-1 text-[9px] outline-none cursor-pointer"></select></div>
-                    </div>
+                <div class="flex gap-1 mt-2" id="hinos-filter-tabs">
+                    <button onclick="filterHinos('todos', this)" class="flex-1 bg-slate-800 text-slate-300 px-1 py-1 rounded text-[9px] font-bold transition">TODOS</button>
+                    <button onclick="filterHinos('coletanea', this)" class="flex-1 bg-slate-800 text-slate-300 px-1 py-1 rounded text-[9px] font-bold transition">COLETÂNEA</button>
+                    <button onclick="filterHinos('avulsos', this)" class="flex-1 bg-slate-800 text-slate-300 px-1 py-1 rounded text-[9px] font-bold transition">AVULSOS</button>
                 </div>
-                <div id="verses-list" class="flex-1 overflow-y-auto p-1 space-y-1 bg-slate-950/30"></div>
             </div>
+            <div id="hinos-list" class="flex-1 overflow-y-auto p-2 space-y-1"></div>
         </section>
 
-        <section class="flex-1 min-w-0 flex flex-col gap-1.5 overflow-hidden h-full">
-            <div class="flex gap-2 shrink-0 h-[240px] w-full">
-                <div class="h-full aspect-video bg-black rounded-lg border border-slate-700 shadow-xl relative overflow-hidden shrink-0">
-                    <div class="absolute inset-0 flex items-center justify-center">
-                        <div id="preview-slide-content" class="w-full h-full"></div>
-                        <div id="status-badge" class="status-badge" style="display:none"></div>
-                    </div>
-                </div>
-
-                <div class="flex-1 flex flex-col bg-slate-900/40 p-2 rounded-lg border border-slate-800">
-                    <div class="flex flex-col items-center bg-slate-950/80 p-1.5 rounded-md border border-slate-800 mb-2 shrink-0 shadow-sm">
-                        <span class="bg-indigo-600 text-white px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-wider mb-1 w-full text-center"><i class="fa-solid fa-play mr-1"></i> Projetando</span>
-                        <span id="active-hymn-title" class="text-[10px] font-bold text-slate-200 uppercase truncate w-full text-center">Nenhum Louvor</span>
-                    </div>
-
-                    <div id="slide-controls" class="flex gap-1.5 flex-1 mt-1.5">
-                        <button onclick="voltarProjecao()" tabindex="-1" class="ctrl-btn flex-1"><i class="fa-solid fa-arrow-left mr-2"></i> Anterior</button>
-                        <button onclick="avancarProjecao()" tabindex="-1" class="ctrl-btn flex-1">Próximo <i class="fa-solid fa-arrow-right ml-2"></i></button>
-                    </div>
-
-                    <div id="media-controls" class="hidden gap-1.5 flex-1 mt-1.5">
-                        <button onclick="sendMediaCommand('restart')" tabindex="-1" class="ctrl-btn flex-1"><i class="fa-solid fa-rotate-left mr-2"></i> Reiniciar</button>
-                        <button onclick="sendMediaCommand('pause')" tabindex="-1" class="ctrl-btn ctrl-btn-warning flex-1"><i class="fa-solid fa-pause mr-2"></i> Pausar</button>
-                        <button onclick="sendMediaCommand('play')" tabindex="-1" class="ctrl-btn ctrl-btn-primary flex-1"><i class="fa-solid fa-play mr-2"></i> Play</button>
-                    </div>
-
-                    <div id="media-progress-container" class="hidden mt-1.5 w-full bg-slate-900/80 border border-slate-700 rounded-full h-5 overflow-hidden relative cursor-pointer select-none">
-                        <div id="media-progress-bar" class="bg-indigo-500 h-full transition-all duration-1000 ease-linear rounded-full" style="width: 0%;"></div>
-                        <div id="media-progress-knob" class="absolute top-1/2 w-3 h-3 bg-white rounded-full shadow" style="left: 0%; transform: translate(-50%, -50%); transition: left 1000ms linear;"></div>
-                        <div id="media-time-display" class="absolute inset-0 flex items-center justify-center text-[11px] text-white font-bold" style="text-shadow: 0 1px 3px rgba(0,0,0,0.9); pointer-events: none;">00:00 / 00:00</div>
-                    </div>
-
-                    <div class="flex gap-1.5 flex-1 mt-1.5">
-                        <button id="btn-freeze" onclick="toggleFreeze()" tabindex="-1" class="ctrl-btn ctrl-btn-warning flex-1"><i class="fa-solid fa-snowflake mr-2"></i> Congelar</button>
-                        <button onclick="toggleBlank()" id="btn-blank" tabindex="-1" class="ctrl-btn ctrl-btn-danger flex-1"><i class="fa-regular fa-eye-slash mr-2"></i> Tela Preta</button>
-                    </div>
-
-                    <div class="flex items-center gap-1 mt-1.5">
-                        <span class="text-[8px] text-slate-500 font-bold">Escurecer</span>
-                        <input type="range" id="dim-slider" class="dim-slider flex-1" min="0.1" max="1" step="0.05" value="0.3" oninput="updateDimOpacity()">
-                        <button id="btn-dim" onclick="toggleDim()" class="text-[8px] bg-slate-700 hover:bg-slate-600 text-slate-300 px-1.5 py-0.5 rounded font-bold transition">Ativar</button>
-                    </div>
-
-                    <div class="flex gap-1.5 mt-1.5">
-                        <button id="btn-gallery" onclick="toggleGalleryMode()" tabindex="-1" class="ctrl-btn ctrl-btn-primary flex-1"><i class="fa-regular fa-images mr-2"></i> Galeria</button>
-                        <button onclick="projectLema()" tabindex="-1" class="ctrl-btn ctrl-btn-lema flex-1" title="Projetar Lema da Igreja"><i class="fa-solid fa-flag mr-2"></i> Lema</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="bg-slate-900/60 border border-slate-800 rounded-xl flex-1 flex flex-col min-h-0 overflow-hidden relative">
-                <div class="flex justify-between items-center bg-slate-800/40 border-b border-slate-800 p-1.5 shrink-0">
-                    <div class="flex gap-2">
-                        <button id="tab-setlist-btn" onclick="switchSideTab('setlist')" tabindex="-1" class="text-[10px] font-black uppercase text-indigo-400 px-2 py-0.5 rounded bg-slate-900"><i class="fa-regular fa-list-alt mr-1"></i> Fila</button>
-                        <button id="tab-history-btn" onclick="switchSideTab('history')" tabindex="-1" class="text-[10px] font-black uppercase text-slate-500 px-2 py-0.5 rounded hover:bg-slate-800 transition"><i class="fa-solid fa-clock-rotate-left mr-1"></i> Histórico</button>
-                        <button id="tab-added-btn" onclick="switchSideTab('added')" tabindex="-1" class="text-[10px] font-black uppercase text-slate-500 px-2 py-0.5 rounded hover:bg-slate-800 transition"><i class="fa-solid fa-folder-plus mr-1"></i> Adicionados</button>
-                    </div>
-                    <button onclick="clearSetlistOnly()" tabindex="-1" class="text-[9px] font-bold text-slate-500 hover:text-red-400 transition bg-slate-950 px-2 py-0.5 rounded border border-slate-800"><i class="fa-solid fa-trash-can mr-1"></i>Limpar Fila</button>
-                </div>
-                <div id="setlist-container" class="flex-1 overflow-y-auto p-1.5 space-y-1"></div>
-                <div id="history-container" class="hidden flex-1 overflow-y-auto p-1.5 space-y-1"></div>
-                <div id="added-container" class="hidden flex-1 overflow-y-auto p-1.5 space-y-1"></div>
-            </div>
-
-            <div class="flex gap-1 items-center bg-slate-900/80 border border-slate-800 rounded-lg p-1 shrink-0">
-                <i class="fa-solid fa-bullhorn text-slate-500 text-[10px] ml-1"></i>
-                <input type="text" id="alert-input" placeholder="Aviso para o telão..." class="flex-1 bg-slate-950 border border-slate-700 rounded p-1 text-[9px] text-white outline-none focus:border-indigo-500">
-                <div class="flex gap-1 border-r border-slate-700 pr-1.5">
-                    <button onclick="setAlert('Dono do veículo placa [   ] favor comparecer à portaria')" tabindex="-1" class="bg-slate-800 text-slate-300 hover:text-white text-[9px] px-2 py-1 rounded transition" title="Veículo"><i class="fa-solid fa-car"></i></button>
-                    <button onclick="setAlert('Mãe da criança [   ] favor comparecer à salinha')" tabindex="-1" class="bg-slate-800 text-slate-300 hover:text-white text-[9px] px-2 py-1 rounded transition" title="Criança"><i class="fa-solid fa-child"></i></button>
-                </div>
-                <button onclick="sendPersistentAlert()" tabindex="-1" class="bg-red-700 hover:bg-red-600 text-white px-3 py-1 rounded text-[9px] font-bold shadow transition"><i class="fa-solid fa-paper-plane mr-1"></i>Enviar</button>
-                <button id="btn-clock" onclick="toggleClock()" tabindex="-1" class="bg-slate-800 text-emerald-400 border border-slate-700 px-3 py-1 rounded text-[9px] font-bold transition"><i class="fa-regular fa-clock"></i></button>
-                <button id="btn-countdown" onclick="toggleCountdown()" tabindex="-1" class="bg-slate-800 text-amber-400 border border-slate-700 px-3 py-1 rounded text-[9px] font-bold transition"><i class="fa-solid fa-hourglass-half"></i></button>
-            </div>
-
-            <div id="alert-persistent-area" class="hidden shrink-0 bg-red-900/90 border border-red-500 rounded-lg p-1.5 px-3 flex justify-between items-center shadow">
-                <div class="flex items-center gap-2 overflow-hidden">
-                    <i class="fa-solid fa-triangle-exclamation text-red-300 text-[10px] animate-pulse"></i>
-                    <span id="alert-text-display" class="text-[10px] font-bold text-white truncate"></span>
-                </div>
-                <button onclick="dismissAlert()" tabindex="-1" class="bg-black/40 hover:bg-black text-red-100 text-[8px] font-black px-2 py-1 rounded shrink-0 transition">REMOVER AVISO (ESC)</button>
-            </div>
-        </section>
-
-        <section class="right-col bg-slate-950/80 border border-slate-800 rounded-xl flex flex-col overflow-hidden h-full">
-            <div class="p-1.5 border-b border-slate-800 flex justify-between items-center bg-slate-900/40 shrink-0">
-                <h2 id="right-panel-title" class="text-[10px] font-black text-slate-300 uppercase tracking-wide"><i class="fa-regular fa-clone mr-1 text-indigo-400"></i> Miniaturas do Slide</h2>
+        <!-- SEÇÃO BÍBLIA -->
+        <section id="sec-biblia" class="w-[23%] min-w-[280px] border-r border-slate-900 flex flex-col bg-slate-950/50 hidden">
+            <div class="p-2 border-b border-slate-900 shrink-0 space-y-2">
                 <div class="flex gap-1">
-                    <button id="btn-search-online" onclick="openOnlineMediaModal()" tabindex="-1" class="hidden text-[8px] font-black bg-indigo-700 hover:bg-indigo-600 text-white px-2 py-0.5 rounded shadow-sm"><i class="fa-solid fa-link mr-1"></i> LINK</button>
-                    <button id="btn-add-gallery" onclick="document.getElementById('gallery-upload').click()" tabindex="-1" class="hidden text-[8px] font-black bg-indigo-600 hover:bg-indigo-500 text-white px-2 py-0.5 rounded shadow-sm"><i class="fa-solid fa-plus"></i> ADD</button>
+                    <select id="biblia-versao" onchange="changeBibleVersion(this.value)" tabindex="-1" class="flex-1 bg-slate-900 border border-slate-800 rounded-md px-2 py-1.5 text-xs text-slate-200 focus:outline-none font-bold"></select>
+                    <button onclick="toggleBibliaPainel()" title="Painel de leitura" tabindex="-1" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 rounded-md transition"><i class="fa-solid fa-list text-[10px]"></i></button>
                 </div>
-                <input type="file" id="gallery-upload" multiple accept="image/*" class="hidden" onchange="addImagesToGallery(this.files)">
+                <div class="flex gap-1">
+                    <select id="biblia-testamento" onchange="populateBibleBooks()" tabindex="-1" class="w-[38%] bg-slate-900 border border-slate-800 rounded-md px-2 py-1.5 text-xs text-slate-200 focus:outline-none font-bold"></select>
+                    <select id="biblia-livro" onchange="onBookChange()" tabindex="-1" class="flex-1 bg-slate-900 border border-slate-800 rounded-md px-2 py-1.5 text-xs text-slate-200 focus:outline-none font-bold"></select>
+                </div>
+                <div class="flex gap-1">
+                    <select id="biblia-capitulo" onchange="onChapterChange()" tabindex="-1" class="flex-1 bg-slate-900 border border-slate-800 rounded-md px-2 py-1.5 text-xs text-slate-200 focus:outline-none font-bold"></select>
+                    <div class="flex-1 relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                        <input type="text" id="search-biblia" placeholder="Buscar palavra..." tabindex="-1" autocomplete="off" class="w-full bg-slate-900 border border-slate-800 rounded-md py-1.5 pl-8 pr-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-600 font-semibold">
+                    </div>
+                </div>
             </div>
-            <div id="slides-grid" class="flex-1 overflow-y-auto p-1.5 flex flex-col gap-1.5 content-start pb-6"></div>
+            <div id="biblia-list" class="flex-1 overflow-y-auto p-2 space-y-1"></div>
+        </section>
+
+        <!-- SEÇÃO CENTRAL (PRÉVIA E CONTROLES) -->
+        <section id="sec-central" class="flex-1 border-r border-slate-900 flex flex-col bg-slate-950/30 min-w-0">
+            <div class="flex-1 flex flex-col p-3 overflow-y-auto">
+                <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3 mb-3 shrink-0">
+                    <div class="flex justify-between items-center mb-2">
+                        <h2 class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Prévia (Projetor)</h2>
+                        <div id="preview-tag" class="text-[9px] font-black text-indigo-400 uppercase tracking-wider"></div>
+                    </div>
+                    <div id="preview-content" class="aspect-video w-full bg-black rounded-lg flex flex-col items-center justify-center overflow-hidden relative"></div>
+                </div>
+
+                <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3 mb-3 shrink-0">
+                    <h2 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">O que está no ar agora</h2>
+                    <div id="live-info" class="text-xs text-slate-300 font-bold"></div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 mb-3 shrink-0">
+                    <button onclick="nextSlide()" tabindex="-1" class="bg-slate-800 hover:bg-slate-700 text-white py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-2 transition shadow"><i class="fa-solid fa-forward"></i> Próximo</button>
+                    <button onclick="prevSlide()" tabindex="-1" class="bg-slate-800 hover:bg-slate-700 text-white py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-2 transition shadow"><i class="fa-solid fa-backward"></i> Anterior</button>
+                    <button onclick="clearProjection()" tabindex="-1" class="bg-slate-800 hover:bg-red-900/60 text-red-300 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-2 transition shadow"><i class="fa-solid fa-xmark"></i> Limpar Telão</button>
+                    <button onclick="reSync()" tabindex="-1" class="bg-slate-800 hover:bg-slate-700 text-white py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-2 transition shadow"><i class="fa-solid fa-rotate"></i> Sincronizar</button>
+                </div>
+
+                <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3 shrink-0">
+                    <h2 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Fila (Culto)</h2>
+                    <div id="fila-atual" class="space-y-1"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DIREITA -->
+        <section id="sec-direita" class="w-[24%] min-w-[260px] flex flex-col bg-slate-950/50">
+            <div class="p-2 border-b border-slate-900 shrink-0">
+                <div class="grid grid-cols-2 gap-1">
+                    <button onclick="showSecao('hinos')" id="tab-hinos" tabindex="-1" class="bg-slate-800 hover:bg-slate-700 text-slate-300 py-1.5 rounded-md text-[9px] font-black transition"><i class="fa-solid fa-music mr-1"></i> LOUVORES</button>
+                    <button onclick="showSecao('biblia')" id="tab-biblia" tabindex="-1" class="bg-slate-800 hover:bg-slate-700 text-slate-300 py-1.5 rounded-md text-[9px] font-black transition"><i class="fa-solid fa-book-bible mr-1"></i> BÍBLIA</button>
+                </div>
+            </div>
+            <div class="p-2 border-b border-slate-900 shrink-0 grid grid-cols-3 gap-1">
+                <button onclick="openTempHymnModal()" tabindex="-1" class="bg-slate-800 hover:bg-slate-700 text-slate-300 py-1.5 rounded-md text-[8px] font-bold transition"><i class="fa-solid fa-bolt"></i> AVULSO</button>
+                <button onclick="openCountdownModal()" tabindex="-1" class="bg-slate-800 hover:bg-slate-700 text-slate-300 py-1.5 rounded-md text-[8px] font-bold transition"><i class="fa-solid fa-hourglass-half"></i> CRONO</button>
+                <button onclick="openOnlineMediaModal()" tabindex="-1" class="bg-slate-800 hover:bg-slate-700 text-slate-300 py-1.5 rounded-md text-[8px] font-bold transition"><i class="fa-brands fa-youtube"></i> VÍDEO</button>
+            </div>
+            <div id="historico-container" class="p-2 border-b border-slate-900 shrink-0 hidden">
+                <h3 class="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">Histórico recente</h3>
+                <div id="historico-list" class="flex flex-wrap gap-1"></div>
+            </div>
+            <div id="lista-historico" class="flex-1 overflow-y-auto p-2 space-y-1"></div>
         </section>
     </main>
 </div>
 
-<div id="temp-hymn-modal" role="dialog" aria-modal="true" aria-labelledby="temp-modal-title" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center">
-    <div class="bg-slate-900 border border-slate-800 w-full max-w-lg rounded-2xl p-4 max-h-[95vh] overflow-auto">
+<!-- MODAL HINO AVULSO -->
+<div id="temp-hymn-modal" role="dialog" aria-modal="true" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl p-6 shadow-2xl">
         <div class="flex justify-between items-center mb-4">
-            <h3 class="text-white font-black text-sm"><i class="fa-solid fa-clock mr-2 text-emerald-400"></i> <span id="temp-modal-title">Novo Louvor Temporário</span></h3>
-            <button onclick="closeTempHymnModal()" class="text-slate-500 hover:text-white"><i class="fa-solid fa-times"></i></button>
+            <h3 class="text-white font-black text-sm uppercase">Hino Avulso</h3>
+            <button onclick="closeTempHymnModal()" class="text-slate-500 hover:text-white transition"><i class="fa-solid fa-times text-lg"></i></button>
         </div>
-        <div class="space-y-3">
-            <div><label class="text-xs font-bold text-indigo-400">Título *</label><input type="text" id="temp-hymn-title" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-sm text-white"></div>
-            <div><label class="text-xs font-bold text-indigo-400">Letra * (linhas em branco separam slides)</label><textarea id="temp-hymn-lyrics" rows="20" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-sm text-white font-mono"></textarea></div>
-            <p class="text-[9px] text-amber-400">Use \ para pular linha vazia. (CORO), (INTRO) ficam amarelos. Salvo apenas no navegador.</p>
-        </div>
-        <div class="mt-5 flex justify-end gap-2">
-            <button onclick="closeTempHymnModal()" class="text-xs text-slate-400 px-4 py-2">Cancelar</button>
-            <button onclick="saveTempHymn()" class="bg-emerald-600 hover:bg-emerald-500 px-6 py-2 rounded-lg text-xs font-black text-white">SALVAR</button>
-        </div>
+        <input type="text" id="temp-hymn-title" placeholder="Título (ex: AVULSO)" tabindex="-1" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-600 mb-2">
+        <textarea id="temp-hymn-lyrics" placeholder="Cole a letra aqui. Linha vazia divide as telas." tabindex="-1" rows="8" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-600 resize-none"></textarea>
+        <button onclick="projectTempHymn()" tabindex="-1" class="mt-4 w-full bg-indigo-600 hover:bg-indigo-500 text-white py-2.5 rounded-lg font-black text-sm transition shadow">PROJETAR AGORA</button>
     </div>
 </div>
 
-<div id="countdown-modal" role="dialog" aria-modal="true" aria-labelledby="countdown-modal-title" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center">
-    <div class="bg-slate-900 border border-slate-800 w-full max-w-xs rounded-2xl p-6 text-center shadow-2xl">
-        <h3 id="countdown-modal-title" class="text-white font-black text-base mb-2"><i class="fa-solid fa-hourglass-half text-amber-400 mr-2"></i> Cronômetro do Culto</h3>
-        <p class="text-slate-400 text-[10px] mb-4">Digite a hora que o culto vai iniciar (Formato 24h).</p>
-        <input type="time" id="countdown-input" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-center text-lg text-white mb-4" value="19:30">
-        <div class="flex gap-2">
-            <button onclick="closeCountdownModal()" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-lg text-xs font-bold w-full transition">Cancelar</button>
-            <button onclick="startCountdownFromModal()" class="bg-amber-600 hover:bg-amber-500 text-white px-6 py-2 rounded-lg text-xs font-black w-full transition">INICIAR</button>
+<!-- MODAL CRONÔMETRO -->
+<div id="countdown-modal" role="dialog" aria-modal="true" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-xs rounded-2xl p-6 shadow-2xl">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-white font-black text-sm uppercase">Cronômetro do Culto</h3>
+            <button onclick="closeCountdownModal()" class="text-slate-500 hover:text-white transition"><i class="fa-solid fa-times text-lg"></i></button>
         </div>
+        <div class="grid grid-cols-2 gap-2 mb-4">
+            <div>
+                <label class="text-[9px] text-slate-500 font-black uppercase block mb-1">Fim às</label>
+                <input type="time" id="countdown-end-time" tabindex="-1" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-600">
+            </div>
+            <div>
+                <label class="text-[9px] text-slate-500 font-black uppercase block mb-1">Duração (min)</label>
+                <input type="number" id="countdown-duration" value="30" tabindex="-1" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-600">
+            </div>
+        </div>
+        <button onclick="startCountdown()" tabindex="-1" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white py-2.5 rounded-lg font-black text-sm transition shadow">INICIAR NO TELÃO</button>
     </div>
 </div>
 
-<div id="online-media-modal" role="dialog" aria-modal="true" aria-labelledby="online-media-title" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 w-full max-w-2xl rounded-2xl p-5 shadow-2xl flex flex-col gap-4">
-        <div class="flex justify-between items-center pb-3 border-b border-slate-800 shrink-0">
-            <h3 id="online-media-title" class="text-white font-black text-sm flex items-center gap-2">
-                <i class="fa-solid fa-link text-indigo-400"></i>
-                <span>Adicionar Mídia por Link (Imagem, Vídeo ou YouTube)</span>
-            </h3>
+<!-- MODAL MÍDIA ONLINE -->
+<div id="online-media-modal" role="dialog" aria-modal="true" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl p-6 shadow-2xl">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-white font-black text-sm uppercase">Vídeo / Imagem Online</h3>
             <button onclick="closeOnlineMediaModal()" class="text-slate-500 hover:text-white transition"><i class="fa-solid fa-times text-lg"></i></button>
         </div>
-        <div class="space-y-3">
-            <div>
-                <label class="text-xs font-bold text-indigo-400 block mb-1">Link / URL da Mídia *</label>
-                <div class="relative">
-                    <input type="text" id="custom-media-url" oninput="updateCustomUrlPreview()" placeholder="Cole o link (ex: imagem.jpg, video.mp4 ou https://youtube.com/watch?v=...)" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 pl-8 text-xs text-white outline-none focus:border-indigo-500 font-mono transition">
-                    <i class="fa-solid fa-globe absolute left-2.5 top-3 text-slate-500 text-xs"></i>
-                </div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                    <label class="text-xs font-bold text-slate-400 block mb-1">Nome (Opcional)</label>
-                    <input type="text" id="custom-media-title" placeholder="Ex: Fundo Ceia / Vídeo Louvor" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none focus:border-indigo-500 transition">
-                </div>
-                <div>
-                    <label class="text-xs font-bold text-slate-400 block mb-1">Modo de Exibição</label>
-                    <div class="flex gap-2 pt-0.5">
-                        <label class="flex-1 bg-slate-950 border border-slate-800 rounded-lg p-2 flex items-center gap-2 cursor-pointer hover:border-slate-600 transition">
-                            <input type="radio" name="media_type_radio" id="media-type-image" checked onchange="updateCustomUrlPreview()" class="accent-indigo-500">
-                            <span class="text-xs text-slate-200 font-bold"><i class="fa-solid fa-image text-indigo-400 mr-1"></i> Foto / Capa</span>
-                        </label>
-                        <label class="flex-1 bg-slate-950 border border-slate-800 rounded-lg p-2 flex items-center gap-2 cursor-pointer hover:border-slate-600 transition">
-                            <input type="radio" name="media_type_radio" id="media-type-video" onchange="updateCustomUrlPreview()" class="accent-amber-500">
-                            <span class="text-xs text-slate-200 font-bold"><i class="fa-solid fa-film text-amber-400 mr-1"></i> Vídeo Loop</span>
-                        </label>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div>
-            <label class="text-[10px] font-black text-slate-500 uppercase tracking-wider block mb-1">Pré-Visualização</label>
-            <div id="custom-media-preview" class="w-full aspect-video bg-black rounded-xl border border-slate-800 flex items-center justify-center overflow-hidden relative shadow-inner">
-                <div class="text-slate-600 text-xs font-semibold">Cole um link acima para visualizar</div>
-            </div>
-        </div>
-        <div class="pt-2 border-t border-slate-800 flex justify-end gap-2 shrink-0">
-            <button onclick="clearCustomUrlForm()" class="text-xs text-slate-400 hover:text-white px-3 py-2 transition">Limpar</button>
-            <button onclick="salvarCustomUrlNaGaleria()" class="bg-emerald-700 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow"><i class="fa-solid fa-plus"></i> Salvar na Galeria</button>
-            <button onclick="projetarCustomUrl()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2 rounded-lg text-xs font-black transition flex items-center gap-1.5 shadow"><i class="fa-solid fa-play"></i> PROJETAR AGORA</button>
-        </div>
+        <input type="text" id="online-media-title" placeholder="Título (opcional)" tabindex="-1" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-600 mb-2">
+        <input type="text" id="online-media-url" placeholder="Link do YouTube ou imagem" tabindex="-1" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-600">
+        <button onclick="projectOnlineMedia()" tabindex="-1" class="mt-4 w-full bg-red-700 hover:bg-red-600 text-white py-2.5 rounded-lg font-black text-sm transition shadow">PROJETAR</button>
     </div>
 </div>
 
-<div id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-modal-title" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center">
-    <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl p-5 shadow-2xl">
+<!-- MODAL ATALHOS -->
+<div id="help-modal" role="dialog" aria-modal="true" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl p-6 shadow-2xl">
         <div class="flex justify-between items-center mb-4">
-            <h3 id="help-modal-title" class="text-white font-black text-sm uppercase"><i class="fa-solid fa-keyboard text-indigo-400 mr-2"></i> Guia Rápido de Atalhos</h3>
+            <h3 class="text-white font-black text-sm uppercase">Atalhos do Teclado</h3>
             <button onclick="closeHelpModal()" class="text-slate-500 hover:text-white transition"><i class="fa-solid fa-times text-lg"></i></button>
         </div>
         <div class="space-y-2">
-            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Iniciar Projeção (Abre Janela)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">F9</kbd></div>
-            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Passar Slides (Avançar/Voltar)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">Setas ⬅ ➡</kbd></div>
-            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Controle Remoto (Avançar/Voltar)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">PgDn / PgUp</kbd></div>
-            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Navegar na Fila de Projeção</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">Setas ⬆ ⬇</kbd></div>
-            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Projetar Item Selecionado (Fila)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">Espaço</kbd></div>
-            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Add à Fila (Louvor/Bíblia)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">+ ou =</kbd></div>
-            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Focar Aviso para o Telão</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">A</kbd></div>
-            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Ativar/Desativar Modo Leitura</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">L</kbd></div>
-            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Tela Preta (Ocultar Tudo)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">B</kbd></div>
-            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Escurecer Tela (Modo Dim)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">O</kbd></div>
+            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Busca (Louvor/Bíblia)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">F1</kbd></div>
+            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Tela Cheia no Console</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">F11</kbd></div>
             <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Modo Galeria Externa</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">F2</kbd></div>
             <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Focar/Limpar Busca (Louvor/Bíblia)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">F3</kbd></div>
             <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Limpar Tela Projetada</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">F8</kbd></div>
@@ -297,25 +201,35 @@
     </div>
 </div>
 
+<div id="remote-qr-modal" role="dialog" aria-modal="true" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-xs rounded-2xl p-5 text-center shadow-2xl">
+        <div class="flex justify-between items-center mb-3">
+            <h3 class="text-white font-black text-xs uppercase tracking-wide"><i class="fa-solid fa-qrcode text-indigo-400 mr-2"></i> Controle no Celular</h3>
+            <button onclick="closeRemoteQrModal()" class="text-slate-500 hover:text-white transition"><i class="fa-solid fa-times text-lg"></i></button>
+        </div>
+        <div id="qr-box" class="bg-white rounded-xl p-3 inline-flex justify-center"></div>
+        <div id="qr-codigo" class="mt-3 font-mono text-2xl font-black text-white tracking-widest">—</div>
+        <p class="mt-2 text-[10px] text-slate-400 leading-snug">Aponte a câmera do celular para o QR: o controle abre já conectado. Ou digite o código acima na página <span class="text-slate-300 font-bold">remote.html</span>.</p>
+        <div id="qr-link" class="mt-2 font-mono text-[9px] text-slate-500 break-all select-text"></div>
+    </div>
+</div>
+
 <script src="BIBLIA/ARC.js"></script>
 <script src="BIBLIA/ARA.js"></script>
 <script src="BIBLIA/NVI.js"></script>
 <script src="COLETANEA/banco_louvores.js"></script>
 <script src="AVULSOS/banco_avulsos.js"></script>
-<script src="CIA/banco_cias.js"></script>
-<script src="CIA/banco_cias_add.js"></script>
-<script src="ADICIONADO/banco_add.js"></script>
-
 <script src="js/app.js"></script>
-<script src="js/smart-media.js"></script>
-<script src="js/projector.js"></script>
 <script src="js/hymns.js"></script>
 <script src="js/bible.js"></script>
+<script src="js/projector.js"></script>
 <script src="js/queue.js"></script>
 <script src="js/gallery.js"></script>
 <script src="js/keyboard.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5/dist/mqtt.min.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://unpkg.com/mqtt@5/dist/mqtt.min.js';document.head.appendChild(s);"></script>
 <script src="js/remote-host.js"></script>
+<script src="js/qrcode.min.js"></script>
+<script src="js/remote-qr.js"></script>
 
 <script>
     /* ===== ATUALIZAÇÃO AUTOMÁTICA DOS BANCOS (desktop) =====
@@ -324,73 +238,58 @@
        projeção). Quando muda o banco_add, renova também o cache
        maranata_hymns_v4 (senão o dado velho do localStorage sombreia o novo). */
     (function () {
-        const BANCOS = ['COLETANEA/banco_louvores.js', 'AVULSOS/banco_avulsos.js', 'CIA/banco_cias.js', 'CIA/banco_cias_add.js', 'ADICIONADO/banco_add.js'];
-        async function tagDe(arquivo) {
-            const r = await fetch(arquivo, { method: 'HEAD', cache: 'no-store' });
-            return r.headers.get('ETag') || r.headers.get('Last-Modified') || null;
+        'use strict';
+
+        var ARQUIVOS = [
+            { url: 'COLETANEA/banco_louvores.js', cache: 'maranata_banco_louvores_etag' },
+            { url: 'AVULSOS/banco_avulsos.js', cache: 'maranata_banco_avulsos_etag' }
+        ];
+        var VERSAO_ATUAL = 4; // Incrementa para forçar re-cache dos louvores
+
+        var barra = null, criada = false, pendentes = 0;
+
+        function criarBarra() {
+            if (criada) return;
+            criada = true;
+            barra = document.createElement('div');
+            barra.id = 'update-bar';
+            barra.className = 'fixed bottom-0 left-0 right-0 bg-indigo-700 text-white text-xs font-bold px-4 py-2 flex items-center justify-between z-[60] shadow-lg';
+            barra.innerHTML = '<span>Há uma atualização dos bancos de louvores/bíblia disponível.</span>';
+            var btn = document.createElement('button');
+            btn.className = 'bg-white text-indigo-700 px-3 py-1 rounded-md text-[10px] font-black transition hover:bg-indigo-100';
+            btn.textContent = 'Atualizar agora';
+            btn.onclick = function () {
+                localStorage.removeItem('maranata_hymns_v' + VERSAO_ATUAL);
+                location.reload();
+            };
+            barra.appendChild(btn);
+            document.body.appendChild(barra);
+            barra.style.display = 'none';
         }
-        /* mesmo mapeamento que o js/hymns.js faz do bancoAdd */
-        function mapearBancoAdd(texto) {
-            const src = texto.replace(/^(?:const|let|var|window\.).*?=\s*/m, '').replace(/;\s*$/, '').trim();
-            return new Function(`return (${src});`)().filter(i => i && i.id && (i.titulo || i.title)).map(i => ({ db_key: `adicionado_${String(i.id)}`, id: String(i.id), title: (i.titulo || i.title), library: 'adicionado', folder: i.pasta || i.folder || '', qtd_slides: i.qtd_slides, format: i.formato || i.format || 'jpg', isTextual: i.isTextual || false, slidesText: i.slidesText || [] }));
-        }
-        function mostrarBarra() {
-            if (document.getElementById('barra-atualizacao')) return;
-            const b = document.createElement('div');
-            b.id = 'barra-atualizacao';
-            b.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:99999;display:flex;align-items:center;gap:10px;background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:10px;padding:10px 14px;font:13px/1.3 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5)';
-            b.innerHTML = '<span>🔄 Nova versão dos louvores disponível</span>';
-            const bt = document.createElement('button');
-            bt.textContent = 'Atualizar agora';
-            bt.style.cssText = 'background:#4f46e5;color:#fff;border:0;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer';
-            bt.onclick = () => location.reload();
-            const dp = document.createElement('button');
-            dp.textContent = 'Depois';
-            dp.style.cssText = 'background:transparent;color:#94a3b8;border:0;cursor:pointer;font-size:12px';
-            dp.onclick = () => b.remove();
-            b.appendChild(bt); b.appendChild(dp);
-            document.body.appendChild(b);
-        }
-        async function checarBancos(forcar) {
-            try {
-                if (!navigator.onLine) return;
-                let st = JSON.parse(localStorage.getItem('d_upd') || '{}'), agora = Date.now();
-                if (!forcar && st.ts && agora - st.ts < 600000) return;   // no máx. 1x a cada 10 min
-                st.ts = agora;
-                try { localStorage.setItem('d_upd', JSON.stringify(st)); } catch {}
-                let mudaram = [], tags = {};
-                for (const arq of BANCOS) {
-                    try { let t = await tagDe(arq); if (t) { tags[arq] = t; if (st[arq] && st[arq] !== t) mudaram.push(arq); } } catch {}
-                }
-                if (!mudaram.length) {   // nada mudou: só guarda as tags atuais
-                    Object.assign(st, tags);
-                    try { localStorage.setItem('d_upd', JSON.stringify(st)); } catch {}
-                    return;
-                }
-                let aplicadas = 0;
-                for (const arq of mudaram) {
-                    try {
-                        const res = await fetch(`${arq}?t=${agora}`, { cache: 'no-store' });
-                        if (!res.ok) continue;
-                        const txt = await res.text();
-                        if (arq === 'ADICIONADO/banco_add.js') {
-                            /* se o arquivo vier quebrado, o erro cai no catch de FORA
-                               (tag não grava, cache não mexe, retry no próximo ciclo) */
-                            const novos = mapearBancoAdd(txt);
-                            try { localStorage.setItem('maranata_hymns_v4', JSON.stringify(novos)); } catch {}
+
+        function checar() {
+            ARQUIVOS.forEach(function (f) {
+                try {
+                    fetch(f.url, { method: 'HEAD', cache: 'no-store' }).then(function (resp) {
+                        if (!resp.ok) return;
+                        var etag = resp.headers.get('ETag');
+                        if (!etag) return;
+                        var salvo = localStorage.getItem(f.cache);
+                        if (salvo && salvo !== etag) {
+                            criarBarra();
+                            pendentes++;
+                            barra.style.display = 'flex';
                         }
-                        st[arq] = tags[arq];
-                        aplicadas++;
-                    } catch {}
-                }
-                try { localStorage.setItem('d_upd', JSON.stringify(st)); } catch {}
-                if (aplicadas > 0) mostrarBarra();
-            } catch (e) { console.warn('Atualização automática (desktop):', e); }
+                        localStorage.setItem(f.cache, etag);
+                    }).catch(function () {});
+                } catch (e) {}
+            });
         }
-        window.checarBancos = checarBancos;
-        window.addEventListener('load', () => { checarBancos(); setInterval(checarBancos, 300000); });
-        document.addEventListener('visibilitychange', () => { if (!document.hidden) checarBancos(); });
+
+        // Checa ao abrir e depois a cada 10 minutos (sem atrapalhar o culto)
+        setTimeout(checar, 4000);
+        setInterval(checar, 10 * 60 * 1000);
     })();
-    </script>
+</script>
 </body>
 </html>
