@@ -295,7 +295,7 @@
         injetarUI();
         ganchoLetra();
         setUI(); /* FAB "Conectar ao culto" visível desde o início (descoberta manual) */
-        var h = (location.hash || '').match(/(\d{6})/;
+        var h = (location.hash || '').match(/(\d{6})/);
         if (h) setTimeout(function () { iniciar(h[1]); }, 600); /* QR da aba Equipe: conecta sozinho */
     }
     pronto();
