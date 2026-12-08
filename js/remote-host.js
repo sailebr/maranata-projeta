@@ -4,6 +4,9 @@
 // celular em "maranata-r/<CÓDIGO>/cmd"; responde com o estado em ".../fb".
 // O código de 6 dígitos aparece no selo "CELULAR" (canto inferior esquerdo).
 // No celular, abrir remote.html e digitar o código.
+// NOVO: o MOBILE DA EQUIPE (mobile.html) publica em ".../add" — tópico com
+// poder limitado (só adicionar louvor à fila; ver executarAdd abaixo). O
+// controle de projeção continua exclusivo do tópico /cmd.
 // - Não roda na janela do telão (projetor).
 // - Se o broker ou o CDN do MQTT falhar, o sistema continua normal.
 // - Fallback automático entre 3 brokers públicos.
@@ -18,8 +21,9 @@
     if (!/^\d{6}$/.test(code)) { code = String(Math.floor(100000 + Math.random() * 900000)); try { sessionStorage.setItem(CODE_KEY, code); } catch (e) {} }
     var T_CMD = 'maranata-r/' + code + '/cmd';
     var T_FB = 'maranata-r/' + code + '/fb';
+    var T_ADD = 'maranata-r/' + code + '/add'; /* NOVO: celular da EQUIPE (mobile.html) — só adicionar na fila */
 
-    var client = null, paired = false, lastFb = 0, lastCmdId = '', brokerIdx = 0;
+    var client = null, paired = false, lastFb = 0, lastCmdId = '', brokerIdx = 0, mobilePaired = false, lastAddId = '';
 
     function chip(txt, cor) {
         try {
@@ -45,7 +49,7 @@
     }
 
     function publicarEstado(force) {
-        if (!client || !client.connected || !paired) return;
+        if (!client || !client.connected || (!paired && !mobilePaired)) return;
         var now = Date.now();
         if (!force && now - lastFb < 2000) return;
         lastFb = now;
@@ -76,6 +80,43 @@
         if (typeof updateStatusBadge === 'function') updateStatusBadge();
         toast(text ? 'Aviso exibido' : 'Aviso removido');
     };
+
+    /* ===================================================================
+       NOVO: MOBILE DA EQUIPE (mobile.html) — tópico /add com PODER LIMITADO.
+       Aceita APENAS hello_add / state_req / bye_add / add_queue. Comandos de
+       projeção (blank/clear/proj/mídia) continuam exclusivos do /cmd, que só
+       o controle do operador usa: o grupo adiciona louvor na fila sem
+       interferir no que está projetado.
+       Matching do louvor: 1) db_key direto (coletânea/avulsos/adicionados);
+       2) fallback por TÍTULO normalizado (sem acento/caixa/pontuação) dentro
+       da mesma biblioteca — cobre a CIA (celular monta cia_<nº>, o banco do
+       PC guarda cias_<nº> interno, ex.: cia_001 -> cias_032).
+       =================================================================== */
+    function _mhNorm(s) { return (s || '').toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9\s]/g, '').toLowerCase().trim().replace(/\s+/g, ' '); }
+    function ackAdd(ok, msg) { try { if (client && client.connected) client.publish(T_FB, JSON.stringify({ k: 'add_ack', ok: !!ok, msg: msg }), { qos: 0 }); } catch (e) {} if (!ok) toast(msg); }
+    function executarAdd(txt) {
+        var m; try { m = JSON.parse(txt); } catch (e) { return; }
+        if (!m || typeof m !== 'object' || typeof m.t !== 'string') return;
+        if (m.id) { if (m.id === lastAddId) return; lastAddId = m.id; }
+        try {
+            switch (m.t) {
+                case 'hello_add': if (!mobilePaired) { mobilePaired = true; toast('Equipe conectada (mobile)'); } publicarEstado(true); break;
+                case 'bye_add': mobilePaired = false; break;
+                case 'state_req': publicarEstado(true); break;
+                case 'add_queue':
+                    var k = String(m.key || ''), h = null;
+                    if (/^[A-Za-z0-9_]{1,80}$/.test(k)) h = (AppState.activeHymns || []).find(function (x) { return x.db_key === k; });
+                    if (!h && m.lib) { var nt = _mhNorm(m.title); if (nt) h = (AppState.activeHymns || []).find(function (x) { return x.library === m.lib && _mhNorm(x.title) === nt; }); }
+                    if (!h) { ackAdd(false, 'Equipe: louvor não encontrado no PC'); break; }
+                    if ((AppState.setlist || []).some(function (i) { return i.db_key === h.db_key; })) { ackAdd(false, '“' + h.title + '” já está na fila'); break; }
+                    var antes = (AppState.setlist || []).length;
+                    if (typeof addToSetlist === 'function') { try { addToSetlist(h.db_key); } catch (e2) {} }
+                    if ((AppState.setlist || []).length > antes) { ackAdd(true, '“' + h.title + '” entrou na fila do PC ✓'); publicarEstado(true); }
+                    else ackAdd(false, 'Não foi possível adicionar agora');
+                    break;
+            }
+        } catch (e) {}
+    }
 
     function executarComando(txt) {
         var m; try { m = JSON.parse(txt); } catch (e) { return; }
@@ -133,9 +174,9 @@
             try {
                 client = mqtt.connect(url, { clientId: 'mp-host-' + code + '-' + Math.random().toString(36).slice(2, 8), clean: true, reconnectPeriod: 5000, connectTimeout: 8000 });
             } catch (e) { brokerIdx++; setTimeout(tentar, 200); return; }
-            client.on('connect', function () { ok = true; chip('ativo', '#818cf8'); try { client.subscribe(T_CMD, { qos: 0 }); } catch (e) {} publicarEstado(true); });
+            client.on('connect', function () { ok = true; chip('ativo', '#818cf8'); try { client.subscribe(T_CMD, { qos: 0 }); client.subscribe(T_ADD, { qos: 0 }); } catch (e) {} publicarEstado(true); });
             client.on('reconnect', function () { if (paired) chip('reconectando', '#fbbf24'); });
-            client.on('message', function (top, pl) { if (top === T_CMD) executarComando(pl.toString()); });
+            client.on('message', function (top, pl) { if (top === T_CMD) executarComando(pl.toString()); else if (top === T_ADD) executarAdd(pl.toString()); });
             client.on('error', function () {});
             setTimeout(function () {
                 if (!ok) { try { client.end(true); } catch (e) {} brokerIdx++; tentar(); }
