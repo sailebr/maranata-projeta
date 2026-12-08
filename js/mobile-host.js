@@ -19,6 +19,11 @@
        DO DIA inteira para a fila do PC, NA ORDEM, um louvor por vez (300ms
        entre envios), sem abrir cada louvor. O PC deduplica sozinho ("já está
        na fila"), então reenviar a lista é seguro. Continua add-only.
+     - NOVO 4: o botão FLUTUANTE saiu (ficava por cima do botão COPIAR da
+       Lista). A conexão agora mora no cartão "Fila do PC" da própria aba
+       Lista: desconectado ele mostra o botão "CONECTAR AO CULTO"; conectado
+       mostra a fila, o campo de versículo e DESCONECTAR. Nada mais flutuando
+       na tela — o COPIAR fica livre.
    SEGURANÇA: este script publica APENAS no tópico maranata-r/<CÓDIGO>/add,
    que no PC (remote-host.js) só aceita hello_add / add_queue / add_bible /
    state_req / bye_add. Comandos de controle (blank/clear/proj/mídia) continuam
@@ -32,7 +37,7 @@
 
     var code = '', client = null, cmdId = 0, brokerIdx = 0;
     var pareado = false, ultimaSt = 0, inicioTentativa = 0, girando = false, helloAgendado = null;
-    var filaPC = [], mhKey = null, painelAberto = false, ackPendente = null;
+    var filaPC = [], mhKey = null, ackPendente = null;
 
     function $(id) { return document.getElementById(id); }
     function topicoAdd() { return 'maranata-r/' + code + '/add'; }
@@ -72,28 +77,20 @@
     function el(tag, css, html) { var d = document.createElement(tag); if (css) d.style.cssText = css; if (html != null) d.innerHTML = html; return d; }
 
     function injetarUI() {
-        if ($('mh-fab')) return;
-        /* FAB acima da nav (nav = 68px + safe-area) */
-        var fab = el('button', 'position:fixed;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:110;display:none;align-items:center;gap:6px;padding:9px 14px;border-radius:9999px;border:1px solid #475569;background:#1e293b;color:#fbbf24;font:700 11px Inter,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.45);cursor:pointer;');
-        fab.id = 'mh-fab'; fab.type = 'button';
-        fab.innerHTML = '<i class="fa-solid fa-link"></i><span id="mh-fab-txt">Conectar ao culto</span>';
-        fab.addEventListener('click', function () { if (pareado) alternarPainel(); else pedirCodigo(); });
-        document.body.appendChild(fab);
+        if ($('mh-modal')) return;
 
-        /* Painel "Fila do PC" (visível só quando conectado) */
-        var p = el('div', 'position:fixed;right:12px;bottom:calc(126px + env(safe-area-inset-bottom));z-index:115;width:min(88vw,320px);max-height:45vh;overflow-y:auto;background:#0f172a;border:1px solid #334155;border-radius:14px;padding:12px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5);');
-        p.id = 'mh-panel';
-        p.innerHTML = '<div style="font:800 10px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#94a3b8;margin-bottom:8px">Fila do PC <span id="mh-fila-qtd" style="color:#34d399"></span></div><div id="mh-fila-lista" style="font:600 12px Inter,sans-serif;color:#e2e8f0"></div><div style="margin-top:10px;padding-top:8px;border-top:1px solid #1e293b"><div style="font:800 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fbbf24;margin-bottom:6px"><i class="fa-solid fa-book-bible" style="margin-right:4px"></i>Adicionar versículo</div><div style="display:flex;gap:6px"><input id="mh-v-ref" placeholder="Ex.: Jo 3 16" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="flex:1;min-width:0;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:8px;padding:8px 10px;font:700 12px Inter,sans-serif;outline:none"><button id="mh-v-send" type="button" style="background:#4f46e5;color:#fff;border:0;border-radius:8px;padding:8px 12px;font:700 11px Inter,sans-serif;cursor:pointer"><i class="fa-solid fa-paper-plane"></i></button></div></div><div style="margin-top:10px;padding-top:8px;border-top:1px solid #1e293b;font:600 10px Inter,sans-serif;color:#64748b;display:flex;justify-content:space-between;align-items:center"><span id="mh-st-code"></span><button id="mh-desconectar" type="button" style="background:none;border:0;color:#f87171;font:700 10px Inter,sans-serif;cursor:pointer;padding:0">DESCONECTAR</button></div>';
-        document.body.appendChild(p);
-        $('mh-desconectar').addEventListener('click', sair);
-
-        /* Cartão "Fila do PC" dentro da aba Lista (antes da lista local) */
+        /* Cartão "Fila do PC" dentro da aba Lista (antes da lista local).
+           NOVO 4: é o ÚNICO lugar da conexão agora — o botão flutuante saiu
+           (ficava por cima do botão COPIAR da Lista). Desconectado: botão
+           "CONECTAR AO CULTO". Conectado: fila, versículo e DESCONECTAR. */
         var cl = $('culto-list');
         if (cl && cl.parentNode) {
-            var card = el('div', 'display:none;margin-bottom:12px;background:#0f172a;border:1px solid #334155;border-radius:12px;padding:10px;');
+            var card = el('div', 'margin-bottom:12px;background:#0f172a;border:1px solid #334155;border-radius:12px;padding:10px;');
             card.id = 'mh-fila-card';
-            card.innerHTML = '<div style="font:800 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#94a3b8;margin-bottom:6px"><i class="fa-solid fa-tv" style="color:#34d399;margin-right:4px"></i>Fila do PC (operador projeta)</div><div id="mh-fila-lista2" style="font:600 11px Inter,sans-serif;color:#cbd5e1"></div><div style="margin-top:8px;padding-top:8px;border-top:1px solid #1e293b"><div style="font:800 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fbbf24;margin-bottom:6px"><i class="fa-solid fa-book-bible" style="margin-right:4px"></i>Adicionar versículo</div><div style="display:flex;gap:6px"><input id="mh-v-ref2" placeholder="Ex.: Jo 3 16" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="flex:1;min-width:0;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:8px;padding:8px 10px;font:700 12px Inter,sans-serif;outline:none"><button id="mh-v-send2" type="button" style="background:#4f46e5;color:#fff;border:0;border-radius:8px;padding:8px 12px;font:700 11px Inter,sans-serif;cursor:pointer"><i class="fa-solid fa-paper-plane"></i></button></div></div>';
+            card.innerHTML = '<div style="font:800 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#94a3b8;margin-bottom:6px"><i class="fa-solid fa-tv" style="color:#34d399;margin-right:4px"></i>Fila do PC (operador projeta) <span id="mh-fila-qtd" style="color:#34d399"></span></div><div id="mh-conectar-box" style="display:none;text-align:center;padding:4px 0 2px"><button id="mh-conectar" type="button" style="background:#059669;color:#fff;border:0;border-radius:10px;padding:10px 18px;font:700 11px Inter,sans-serif;cursor:pointer"><i class="fa-solid fa-link" style="margin-right:6px"></i>CONECTAR AO CULTO</button><div style="font:600 9px Inter,sans-serif;color:#64748b;margin-top:6px">digite o código de 6 dígitos mostrado no PC</div></div><div id="mh-conectado-box" style="display:none"><div id="mh-fila-lista2" style="font:600 11px Inter,sans-serif;color:#cbd5e1"></div><div style="margin-top:8px;padding-top:8px;border-top:1px solid #1e293b"><div style="font:800 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fbbf24;margin-bottom:6px"><i class="fa-solid fa-book-bible" style="margin-right:4px"></i>Adicionar versículo</div><div style="display:flex;gap:6px"><input id="mh-v-ref2" placeholder="Ex.: Jo 3 16" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="flex:1;min-width:0;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:8px;padding:8px 10px;font:700 12px Inter,sans-serif;outline:none"><button id="mh-v-send2" type="button" style="background:#4f46e5;color:#fff;border:0;border-radius:8px;padding:8px 12px;font:700 11px Inter,sans-serif;cursor:pointer"><i class="fa-solid fa-paper-plane"></i></button></div></div><div style="margin-top:10px;padding-top:8px;border-top:1px solid #1e293b;font:600 10px Inter,sans-serif;color:#64748b;display:flex;justify-content:space-between;align-items:center"><span id="mh-st-code"></span><button id="mh-desconectar" type="button" style="background:none;border:0;color:#f87171;font:700 10px Inter,sans-serif;cursor:pointer;padding:0">DESCONECTAR</button></div></div>';
             cl.parentNode.insertBefore(card, cl);
+            $('mh-conectar').addEventListener('click', pedirCodigo);
+            $('mh-desconectar').addEventListener('click', sair);
         }
 
         /* Botão "Enviar ao operador" no cabeçalho da letra */
@@ -121,16 +118,15 @@
         $('mh-cancel').addEventListener('click', function () { ov.style.display = 'none'; $('mh-erro').textContent = ''; });
         $('mh-codigo').addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 6); });
 
-        /* NOVO: versículo — botão e Enter no painel "Fila do PC" e no cartão da aba Lista */
-        var vB1 = $('mh-v-send'); if (vB1) vB1.addEventListener('click', function () { enviarVersiculo('mh-v-ref'); });
+        /* NOVO: versículo — botão e Enter no cartão da aba Lista */
         var vB2 = $('mh-v-send2'); if (vB2) vB2.addEventListener('click', function () { enviarVersiculo('mh-v-ref2'); });
-        ['mh-v-ref', 'mh-v-ref2'].forEach(function (idC) {
+        ['mh-v-ref2'].forEach(function (idC) {
             var c = $(idC); if (!c) return;
             c.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); enviarVersiculo(idC); } });
 
             /* NOVO 2: AUTOCOMPLETE — lista dos livros filtrada enquanto digita,
-               inserida ACIMA do campo (no painel fixo ela cresce para cima e
-               não fica escondida atrás do teclado do iPhone). Seleção por
+               inserida ACIMA do campo (dentro do cartão da aba Lista; o
+               scrollIntoView abaixo garante que ela apareça). Seleção por
                touchend com preventDefault: o iOS não desfoca o campo nem
                fecha o teclado ao escolher um livro. */
             var lista = el('div', 'display:none;margin:4px 0 6px;background:#020617;border:1px solid #334155;border-radius:8px;overflow-y:auto;max-height:150px;-webkit-overflow-scrolling:touch;');
@@ -163,32 +159,23 @@
         setTimeout(function () { try { $('mh-codigo').focus(); } catch (e) {} }, 150);
     }
 
-    function alternarPainel() {
-        painelAberto = !painelAberto;
-        var p = $('mh-panel'); if (p) p.style.display = painelAberto ? 'block' : 'none';
-        renderFila();
-    }
-
     function renderFila() {
         var itens = filaPC.length ? filaPC.map(function (t, i) { return '<div style="padding:5px 0;border-bottom:1px solid #1e293b"><span style="color:#64748b;font-weight:800">' + (i + 1) + '.</span> ' + t + '</div>'; }).join('') : '<div style="color:#64748b;padding:4px 0">Fila vazia no PC.</div>';
-        var l1 = $('mh-fila-lista'), l2 = $('mh-fila-lista2');
-        if (l1) l1.innerHTML = itens;
+        var l2 = $('mh-fila-lista2');
         if (l2) l2.innerHTML = itens;
         var q = $('mh-fila-qtd'); if (q) q.textContent = filaPC.length ? '(' + filaPC.length + ')' : '';
-        var b = $('mh-fab-txt'); if (b && pareado) b.textContent = 'Fila PC (' + filaPC.length + ')';
     }
 
     function setUI() {
         injetarUI();
-        var fab = $('mh-fab'); if (!fab) return;
-        fab.style.display = 'flex';
-        var cor = pareado ? '#34d399' : '#fbbf24';
-        fab.style.color = cor; fab.style.borderColor = pareado ? 'rgba(52,211,153,.4)' : '#475569';
-        fab.innerHTML = pareado ? '<i class="fa-solid fa-tv"></i><span id="mh-fab-txt">Fila PC (' + filaPC.length + ')</span>' : '<i class="fa-solid fa-link"></i><span id="mh-fab-txt">Conectar ao culto</span>';
         var s = $('mh-send'); if (s) s.style.display = (pareado && mhKey) ? '' : 'none';
         /* NOVO 3: botão "Enviar Lista ao Operador" da aba Lista só aparece conectado */
         var be = $('btn-enviar-lista'); if (be) be.style.display = pareado ? '' : 'none';
-        var c1 = $('mh-fila-card'); if (c1) c1.style.display = pareado ? 'block' : 'none';
+        /* NOVO 4: cartão "Fila do PC" sempre visível na aba Lista — o conteúdo
+           troca conforme a conexão (CONECTAR AO CULTO <-> fila + versículo) */
+        var cb = $('mh-conectar-box'), cc = $('mh-conectado-box');
+        if (cb) cb.style.display = pareado ? 'none' : 'block';
+        if (cc) cc.style.display = pareado ? 'block' : 'none';
         var c2 = $('mh-st-code'); if (c2) c2.textContent = pareado ? 'conectado · ' + code : '';
         renderFila();
     }
@@ -244,7 +231,6 @@
         }
         lista.innerHTML = html;
         lista.style.display = 'block';
-        var p = $('mh-panel'); if (p) p.scrollTop = p.scrollHeight;
         if (idC === 'mh-v-ref2') setTimeout(function () { try { campo.scrollIntoView({ block: 'nearest' }); } catch (e) { try { campo.scrollIntoView(); } catch (e2) {} } }, 60);
     }
 
@@ -406,9 +392,8 @@
 
     function sair() {
         enviar({ t: 'bye_add' });
-        pareado = false; painelAberto = false; filaPC = [];
+        pareado = false; filaPC = [];
         if (helloAgendado) { clearTimeout(helloAgendado); helloAgendado = null; }
-        var p = $('mh-panel'); if (p) p.style.display = 'none';
         var c = client; client = null;
         setTimeout(function () { try { if (c) c.end(true); } catch (e) {} }, 200);
         toast('Desconectado do culto'); setUI();
@@ -440,7 +425,7 @@
     function pronto() {
         injetarUI();
         ganchoLetra();
-        setUI(); /* FAB "Conectar ao culto" visível desde o início (descoberta manual) */
+        setUI(); /* cartão "Fila do PC" da aba Lista já nasce com "CONECTAR AO CULTO" */
         var h = (location.hash || '').match(/(\d{6})/);
         if (h) setTimeout(function () { iniciar(h[1]); }, 600); /* QR da aba Equipe: conecta sozinho */
     }
