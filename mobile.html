@@ -486,22 +486,5 @@ const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulsos: '#4ade80', adici
     </script>
     <script src="https://cdn.jsdelivr.net/npm/mqtt@5/dist/mqtt.min.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://unpkg.com/mqtt@5/dist/mqtt.min.js';document.head.appendChild(s);"></script>
     <script src="js/mobile-host.js"></script>
-    <script>
-    /* ===== PWA: instalável + aviso de nova versão ===== */
-    (function () {
-        if (!('serviceWorker' in navigator)) return;
-        navigator.serviceWorker.register('sw.js').catch(function () {});
-        navigator.serviceWorker.addEventListener('message', function (ev) {
-            if (!(ev.data && ev.data.type === 'MARANATA_NOVA_VERSAO')) return;
-            if (document.getElementById('pwa-update')) return;
-            let b = document.createElement('div');
-            b.id = 'pwa-update';
-            b.style.cssText = 'position:fixed;left:12px;right:12px;bottom:90px;z-index:9999;background:#1d4ed8;color:#fff;padding:12px 14px;border-radius:14px;font:700 12px Inter,sans-serif;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.5)';
-            b.textContent = '🔄 Nova versão disponível — feche e reabra o aplicativo';
-            document.body.appendChild(b);
-            setTimeout(function () { b.remove(); }, 12000);
-        });
-    })();
-    </script>
 </body>
 </html>
