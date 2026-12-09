@@ -320,16 +320,6 @@ const bancoCias = [
     "texto": ""
   },
   {
-    "db_key": "cias_108",
-    "id": "047",
-    "title": "047 - Tenho no meu coração",
-    "library": "cia",
-    "folder": "Tenho no meu coração",
-    "qtd_slides": 5,
-    "format": "jpg",
-    "texto": ""
-  },
-  {
     "db_key": "cias_138",
     "id": "049",
     "title": "049 - A minha alegria é crescer com o meu Senhor!",
@@ -1225,7 +1215,7 @@ const bancoCias = [
     "title": "219 - Ele virá no meio da noite",
     "library": "cia",
     "folder": "ELE VIRÁ NO MEIO",
-    "qtd_slides": 13,
+    "qtd_slides": 12,
     "format": "jpg",
     "texto": ""
   },
