@@ -93,7 +93,7 @@ function showToast(m) { let t = document.createElement('div'); t.className = 'to
 
 // ============ NOVO (v3.2.0): selo de versão, aviso de atualização, ============
 // ============ mini-log de erros com diagnóstico e backup em JSON ==============
-const VERSAO_SISTEMA = '3.2.5';
+const VERSAO_SISTEMA = '3.2.6';
 (function () { let e = document.getElementById('selo-versao'); if (e) e.innerText = 'v' + VERSAO_SISTEMA; })(); // v3.2.4: selo mostra a versão completa (era só major.minor)
 function registrarErro(m) { try { let l = JSON.parse(localStorage.getItem('maranata_erros') || '[]'); l.unshift({ d: new Date().toISOString().slice(0, 19).replace('T', ' '), m: String(m).slice(0, 220) }); if (l.length > 30) l.length = 30; localStorage.setItem('maranata_erros', JSON.stringify(l)); } catch (e) {} }
 window.onerror = function (msg, src, lin, col) { registrarErro(msg + ' @ ' + String(src || '').split('/').pop() + ':' + lin + ':' + col); };
@@ -108,6 +108,56 @@ function exportarBackup() { let a = document.createElement('a'); a.href = URL.cr
 function aplicarBackupJSON(obj) { if (!obj || obj.tipo !== 'backup-pc' || !obj.chaves) { showToast('Arquivo de backup inválido'); return false; } let n = 0; Object.keys(obj.chaves).forEach(k => { try { localStorage.setItem(k, obj.chaves[k]); n++; } catch (e) {} }); return n; }
 function importarBackup(input) { let f = input.files && input.files[0]; if (!f) return; let r = new FileReader(); r.onload = () => { try { let n = aplicarBackupJSON(JSON.parse(r.result)); if (n !== false) { showToast('Backup restaurado (' + n + ' itens) — recarregando'); setTimeout(() => location.reload(), 1200); } } catch (e) { showToast('Arquivo de backup inválido'); } input.value = ''; }; r.readAsText(f); }
 // ========================= FIM DO BLOCO v3.2.0 ================================
+// ============ NOVO (v3.2.6): teste de saúde pré-culto (botão "Teste") ==========
+// Verifica, em segundos, se tudo está pronto antes do culto começar.
+window.testeSaude = async function () {
+    let checagens = [];
+    let add = (nome, ok, det) => checagens.push({ nome, ok, det });
+    // 1) Bibliotecas de louvores/bíblia carregadas
+    let falta = ['bancoCias', 'bancoLouvores', 'bancoAvulsos', 'bancoAdd'].filter(n => typeof window[n] === 'undefined');
+    add('Bibliotecas de louvores', falta.length === 0, falta.length ? 'faltam: ' + falta.join(', ') : 'carregadas');
+    // 2) Armazenamento local (fila, histórico e configurações moram aqui)
+    let lsOk = true; try { localStorage.setItem('__maranata_t', '1'); localStorage.removeItem('__maranata_t'); } catch (e) { lsOk = false; }
+    add('Armazenamento local', lsOk, lsOk ? 'ok' : 'localStorage bloqueado pelo navegador');
+    // 3) Canal de comunicação com o telão
+    add('Canal de projeção', !!AppState.broadcastChannel, AppState.broadcastChannel ? 'ativo' : 'inativo — recarregue a página');
+    // 4) Janela do telão aberta
+    let pjOk = !!(AppState.projectorWindow && !AppState.projectorWindow.closed);
+    add('Janela do telão', pjOk, pjOk ? 'aberta e conectada' : 'fechada — aperte F9 para abrir');
+    // 5) Imagens do louvor atual carregam de verdade
+    let h = AppState.currentHymn || AppState.activeHymns.find(x => x.db_key === AppState.awaitingHymnKey) || null;
+    if (h && !h.isTextual && typeof getImageURL === 'function') {
+        let qt = Math.min(2, h.qtd_slides || 1);
+        let testes = [];
+        for (let i = 0; i < qt; i++) {
+            testes.push(new Promise(res => {
+                let img = new Image(), t = setTimeout(() => res(false), 4000);
+                img.onload = () => { clearTimeout(t); res(true); };
+                img.onerror = () => { clearTimeout(t); res(false); };
+                img.src = getImageURL(h, i) + '?t=' + Date.now();
+            }));
+        }
+        let rs = await Promise.all(testes);
+        let okT = rs.every(Boolean);
+        add('Imagens — "' + h.title + '"', okT, okT ? rs.length + ' testada(s), carregam ok' : 'falha ao carregar — confira a conexão/aba Louvor');
+    } else if (h) {
+        add('Louvor textual "' + h.title + '"', true, 'não usa imagens');
+    } else {
+        add('Imagens', true, 'nenhum louvor selecionado — teste ignorado');
+    }
+    // Painel de resultado (canto superior direito, some sozinho em 15s)
+    let ruim = checagens.filter(c => !c.ok).length;
+    let p = document.createElement('div');
+    p.id = 'painel-saude';
+    p.style.cssText = 'position:fixed;top:12px;right:12px;z-index:1002;background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:12px 14px;min-width:230px;max-width:330px;box-shadow:0 10px 30px rgba(0,0,0,.5);font:12px Inter,sans-serif;color:#e2e8f0;';
+    p.innerHTML = '<div style="font-weight:800;font-size:11px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px;color:' + (ruim ? '#f87171' : '#4ade80') + '">' + (ruim ? ruim + ' problema(s) encontrado(s)' : 'Tudo pronto para o culto') + '</div>'
+        + checagens.map(c => '<div style="display:flex;gap:6px;align-items:flex-start;margin-top:4px"><span style="color:' + (c.ok ? '#4ade80' : '#f87171') + ';font-weight:900">' + (c.ok ? 'OK' : 'X') + '</span><span><b style="font-weight:700">' + c.nome + '</b>' + (c.det && c.det !== 'ok' ? '<br><span style="color:#94a3b8;font-size:10px">' + c.det + '</span>' : '') + '</span></div>').join('')
+        + '<div style="margin-top:8px;text-align:right"><button onclick="this.closest(\'#painel-saude\').remove()" style="background:#334155;color:#fff;border:0;border-radius:6px;padding:4px 10px;font:700 10px Inter,sans-serif;cursor:pointer">fechar</button></div>';
+    document.body.appendChild(p);
+    setTimeout(() => { let el = document.getElementById('painel-saude'); if (el) el.remove(); }, 15000);
+    showToast(ruim ? 'Teste de saúde: ' + ruim + ' problema(s)' : 'Teste de saúde: tudo pronto');
+};
+// ======================= FIM DO BLOCO v3.2.6 ==================================
 function toAbsoluteURL(r) { if (!r) return ''; if (r.startsWith('data:') || r.startsWith('http')) return r; try { return new URL(r, location.href).href; } catch (e) { return r; } }
 function toggleModoLeitura() { document.body.classList.toggle('modo-leitura'); let b = document.getElementById('btn-modo-leitura'); if (document.body.classList.contains('modo-leitura')) { b.classList.replace('bg-slate-800', 'bg-indigo-600'); b.classList.replace('text-slate-300', 'text-white'); showToast("Modo de Leitura ATIVADO"); } else { b.classList.replace('bg-indigo-600', 'bg-slate-800'); b.classList.replace('text-white', 'text-slate-300'); showToast("Modo de Leitura DESATIVADO"); } }
 
