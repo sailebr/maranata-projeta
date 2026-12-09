@@ -93,7 +93,7 @@ function showToast(m) { let t = document.createElement('div'); t.className = 'to
 
 // ============ NOVO (v3.2.0): selo de versão, aviso de atualização, ============
 // ============ mini-log de erros com diagnóstico e backup em JSON ==============
-const VERSAO_SISTEMA = '3.2.0';
+const VERSAO_SISTEMA = '3.2.1';
 (function () { let e = document.getElementById('selo-versao'); if (e) e.innerText = 'v' + VERSAO_SISTEMA.split('.').slice(0, 2).join('.'); })();
 function registrarErro(m) { try { let l = JSON.parse(localStorage.getItem('maranata_erros') || '[]'); l.unshift({ d: new Date().toISOString().slice(0, 19).replace('T', ' '), m: String(m).slice(0, 220) }); if (l.length > 30) l.length = 30; localStorage.setItem('maranata_erros', JSON.stringify(l)); } catch (e) {} }
 window.onerror = function (msg, src, lin, col) { registrarErro(msg + ' @ ' + String(src || '').split('/').pop() + ':' + lin + ':' + col); };
@@ -132,6 +132,26 @@ async function aguardarCiaEInicializar() {
         document.documentElement.style.background = '#000'; document.body.style.background = '#000';
         document.body.innerHTML = `<div id="projector-bg" style="width:100vw;height:100vh;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:none !important;"><div id="projector-root" style="aspect-ratio:16/9;width:100%;max-height:100vh;max-width:177.777vh;position:relative;overflow:hidden;background:#000;"></div></div>`;
         document.getElementById('projector-bg').addEventListener('dblclick', () => { if (!document.fullscreenElement) { document.documentElement.requestFullscreen().catch(err => console.log(err)); } else { document.exitFullscreen(); } });
+        // ============ NOVO (v3.2.1): tecla F, dica inicial e tentativa ============
+        // ============ automática de tela cheia na janela de projeção ============
+        window.addEventListener('keydown', (e) => {
+            if (e.key !== 'f' && e.key !== 'F') return;
+            if (document.fullscreenElement) document.exitFullscreen();
+            else document.documentElement.requestFullscreen().catch(err => console.log(err));
+        });
+        (function () {
+            let hint = document.createElement('div');
+            hint.id = 'fs-hint';
+            hint.innerText = 'Duplo-clique ou F = tela cheia';
+            hint.style.cssText = 'position:fixed;top:12px;right:14px;z-index:9999;color:rgba(255,255,255,.45);font:600 12px Inter,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.8);pointer-events:none;';
+            document.body.appendChild(hint);
+            setTimeout(() => { let h = document.getElementById('fs-hint'); if (h) h.remove(); }, 8000);
+        })();
+        // Tenta tela cheia sozinho ao abrir (ideal com 2ª tela). Sem gesto do
+        // usuário o navegador costuma bloquear; se bloquear, falha em silêncio
+        // e o duplo-clique/tecla F continuam funcionando normalmente.
+        setTimeout(() => { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); }, 400);
+        // ======================= FIM DO BLOCO v3.2.1 ============================
         window.addEventListener('beforeunload', () => { if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({ type: 'projector-closed' }); });
         startProjectorMode();
         return;
