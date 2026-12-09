@@ -93,8 +93,8 @@ function showToast(m) { let t = document.createElement('div'); t.className = 'to
 
 // ============ NOVO (v3.2.0): selo de versão, aviso de atualização, ============
 // ============ mini-log de erros com diagnóstico e backup em JSON ==============
-const VERSAO_SISTEMA = '3.2.3';
-(function () { let e = document.getElementById('selo-versao'); if (e) e.innerText = 'v' + VERSAO_SISTEMA.split('.').slice(0, 2).join('.'); })();
+const VERSAO_SISTEMA = '3.2.4';
+(function () { let e = document.getElementById('selo-versao'); if (e) e.innerText = 'v' + VERSAO_SISTEMA; })(); // v3.2.4: selo mostra a versão completa (era só major.minor)
 function registrarErro(m) { try { let l = JSON.parse(localStorage.getItem('maranata_erros') || '[]'); l.unshift({ d: new Date().toISOString().slice(0, 19).replace('T', ' '), m: String(m).slice(0, 220) }); if (l.length > 30) l.length = 30; localStorage.setItem('maranata_erros', JSON.stringify(l)); } catch (e) {} }
 window.onerror = function (msg, src, lin, col) { registrarErro(msg + ' @ ' + String(src || '').split('/').pop() + ':' + lin + ':' + col); };
 window.addEventListener('unhandledrejection', (e) => registrarErro('Promise: ' + ((e.reason && (e.reason.stack || e.reason.message)) || e.reason)));
