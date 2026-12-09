@@ -101,7 +101,10 @@ async function renderSlidesGrid(h) {
         d.className = `slide-thumb rounded-md overflow-hidden relative cursor-pointer transition-all ${a?'active ring-2 ring-indigo-400 z-10':'border border-slate-800 hover:border-slate-500'}`;
         d.style.aspectRatio = "16/9";
 
-        d.onclick = async() => { if(h === AppState.currentHymn){ AppState.currentProjectedType='louvor'; AppState.currentSlideIndex = i-1; AppState.awaitingSlideIndex = i-1; await renderSlidesGrid(AppState.currentHymn); await updateLocalPreview(); await sendStateToProjector(); scrollToActiveSlide(); } else { if (AppState.awaitingHymnKey !== h.db_key) { AppState.awaitingHymnKey = h.db_key; } AppState.awaitingSlideIndex = i-1; if (typeof destacarSlidePreparacao === 'function') destacarSlidePreparacao(h); } };
+        d.onclick = async(ev) => { // v3.2.6: zona morta de 8px nas bordas — clique/duplo-clique "no nada" perto da borda não projeta nem muda a seleção
+            const rz = d.getBoundingClientRect(), mz = 8;
+            if (ev && (ev.clientX - rz.left < mz || rz.right - ev.clientX < mz || ev.clientY - rz.top < mz || rz.bottom - ev.clientY < mz)) return;
+            if(h === AppState.currentHymn){ AppState.currentProjectedType='louvor'; AppState.currentSlideIndex = i-1; AppState.awaitingSlideIndex = i-1; await renderSlidesGrid(AppState.currentHymn); await updateLocalPreview(); await sendStateToProjector(); scrollToActiveSlide(); } else { if (AppState.awaitingHymnKey !== h.db_key) { AppState.awaitingHymnKey = h.db_key; } AppState.awaitingSlideIndex = i-1; if (typeof destacarSlidePreparacao === 'function') destacarSlidePreparacao(h); } };
 
         d.innerHTML = `${construirThumb(h, i-1)}<div class="absolute bottom-1 right-1 bg-black/80 text-white text-[10px] px-1.5 py-0.5 rounded font-black z-20 shadow pointer-events-none">${i}</div>`;
         g.appendChild(d);
