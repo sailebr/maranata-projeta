@@ -43,7 +43,7 @@
                 <div class="flex items-center gap-2 mb-3">
                     <div class="bg-red-800 p-1.5 rounded-lg text-white text-xs"><i class="fa-solid fa-book-open"></i></div>
                     <div>
-                        <h1 class="text-xs font-black text-white">MARANATA PROJETA <span id="selo-versao-m" class="text-[7px] text-slate-500 font-bold align-middle">v3.2</span></h1>
+                        <h1 class="text-xs font-black text-white">MARANATA PROJETA <span id="selo-versao-m" class="text-[7px] text-slate-500 font-bold align-middle">v3.2.4</span></h1>
                         <p class="text-[7px] text-red-400 font-bold uppercase" id="hymn-count">Carregando...</p>
                     </div>
                 </div>
@@ -140,8 +140,8 @@
     (function() {
         const $ = id => document.getElementById(id);
         // ===== NOVO (v3.2.0): selo de versão, aviso de atualização e mini-log de erros =====
-        const VERSAO_MOBILE = '3.2.0';
-        const seloM = $('selo-versao-m'); if (seloM) seloM.textContent = 'v' + VERSAO_MOBILE.split('.').slice(0, 2).join('.');
+        const VERSAO_MOBILE = '3.2.4';
+        const seloM = $('selo-versao-m'); if (seloM) seloM.textContent = 'v' + VERSAO_MOBILE;
         function registrarErroM(m) { try { let l = JSON.parse(localStorage.getItem('maranata_erros_m') || '[]'); l.unshift({ d: new Date().toISOString().slice(0, 19).replace('T', ' '), m: String(m).slice(0, 220) }); if (l.length > 30) l.length = 30; localStorage.setItem('maranata_erros_m', JSON.stringify(l)); } catch (e) {} }
         window.onerror = function (msg, src, lin, col) { registrarErroM(msg + ' @ ' + String(src || '').split('/').pop() + ':' + lin + ':' + col); };
         window.addEventListener('unhandledrejection', function (e) { registrarErroM('Promise: ' + ((e.reason && (e.reason.stack || e.reason.message)) || e.reason)); });
