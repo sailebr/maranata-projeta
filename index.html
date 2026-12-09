@@ -416,17 +416,5 @@
         document.addEventListener('visibilitychange', () => { if (!document.hidden) checarBancos(); });
     })();
     </script>
-    <script>
-    /* ===== PWA: aplicativo instalável + aviso de nova versão ===== */
-    (function () {
-        if (!('serviceWorker' in navigator)) return;
-        navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('PWA:', e); });
-        navigator.serviceWorker.addEventListener('message', function (ev) {
-            if (ev.data && ev.data.type === 'MARANATA_NOVA_VERSAO' && typeof showToast === 'function') {
-                showToast('🔄 Nova versão disponível — aperte F5');
-            }
-        });
-    })();
-    </script>
 </body>
 </html>
