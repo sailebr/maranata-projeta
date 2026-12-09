@@ -18,7 +18,10 @@
     var CODE_KEY = 'maranata_remote_code';
     var code = '';
     try { code = sessionStorage.getItem(CODE_KEY) || ''; } catch (e) {}
-    if (!/^\d{6}$/.test(code)) { code = String(Math.floor(100000 + Math.random() * 900000)); try { sessionStorage.setItem(CODE_KEY, code); } catch (e) {} }
+    if (!/^\d{6,8}$/.test(code)) { code = String(Math.floor(10000000 + Math.random() * 90000000)); try { sessionStorage.setItem(CODE_KEY, code); } catch (e) {} }
+    /* SEGURANÇA: código agora tem 8 dígitos (6 era adivinhável por força bruta em broker público).
+       6,8 no regex mantém o pareamento já aberto na sessão; o código viaja no QR/link como string,
+       então controle e celular da equipe continuam nos mesmos tópicos sem outra mudança. */
     var T_CMD = 'maranata-r/' + code + '/cmd';
     var T_FB = 'maranata-r/' + code + '/fb';
     var T_ADD = 'maranata-r/' + code + '/add'; /* NOVO: celular da EQUIPE (mobile.html) — só adicionar na fila */
