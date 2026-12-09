@@ -28,7 +28,7 @@
             <div class="bg-indigo-700 p-1.5 rounded-lg text-white"><i class="fa-solid fa-tv text-xs"></i></div>
             <div>
                 <h1 class="text-xs font-black tracking-widest text-white leading-none">MARANATA PROJETA</h1>
-                <p class="text-[7px] text-indigo-400 font-bold uppercase leading-none mt-0.5">Projetado para 1366x768</p>
+                <p class="text-[7px] text-indigo-400 font-bold uppercase leading-none mt-0.5">Projetado para 1366x768 · <span id="selo-versao" class="text-slate-500">v3.2</span></p>
             </div>
         </div>
         <div class="flex items-center gap-2">
@@ -36,6 +36,10 @@
             <button id="btn-modo-leitura" onclick="toggleModoLeitura()" tabindex="-1" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md text-[9px] font-bold transition"><i class="fa-solid fa-text-height"></i> Leitura</button>
             <button onclick="openHelpModal()" tabindex="-1" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md text-[9px] font-bold transition"><i class="fa-solid fa-keyboard"></i> Atalhos</button>
             <button onclick="openRemoteQrModal()" tabindex="-1" title="Chamar o controle remoto pelo celular (QR)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md text-[9px] font-bold transition"><i class="fa-solid fa-qrcode"></i> Celular</button>
+            <button onclick="exportarBackup()" tabindex="-1" title="Baixar backup (Fila, Histórico, Temporários e Caminhos)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md text-[9px] font-bold transition"><i class="fa-solid fa-download"></i></button>
+            <button onclick="document.getElementById('input-backup').click()" tabindex="-1" title="Restaurar um arquivo de backup salvo" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md text-[9px] font-bold transition"><i class="fa-solid fa-upload"></i></button>
+            <button onclick="copiarDiagnostico()" tabindex="-1" title="Copiar diagnóstico de erros para enviar ao suporte" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md text-[9px] font-bold transition"><i class="fa-solid fa-clipboard"></i></button>
+            <input type="file" id="input-backup" accept=".json,application/json" class="hidden" onchange="importarBackup(this)">
             <div class="flex items-center gap-1">
                 <button onclick="launchProjectorWindow()" tabindex="-1" class="bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded-md text-[9px] font-black flex items-center gap-1 shadow"><i class="fa-solid fa-external-link"></i> INICIAR PROJEÇÃO</button>
                 <span title="Após abrir o telão, dê um duplo clique na janela preta para ativar a tela cheia" class="text-slate-500 hover:text-slate-300 cursor-help text-[11px]">&#9432;</span>
@@ -312,8 +316,9 @@
 </div>
 
 <script src="BIBLIA/ARC.js"></script>
-<script src="BIBLIA/ARA.js"></script>
-<script src="BIBLIA/NVI.js"></script>
+<!-- MODIFICADO: ARA e NVI (~4 MB cada) não vêm mais com a página — carregam
+     sob demanda / em segundo plano via js/bible.js (garantirBiblia). Abre mais
+     rápido e a troca de versão continua instantânea depois do preload. -->
 <script src="COLETANEA/banco_louvores.js"></script>
 <script src="AVULSOS/banco_avulsos.js"></script>
 <script src="CIA/banco_cias.js"></script>
