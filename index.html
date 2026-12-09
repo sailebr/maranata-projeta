@@ -31,12 +31,13 @@
             <div class="bg-indigo-700 p-1.5 rounded-lg text-white"><i class="fa-solid fa-tv text-xs"></i></div>
             <div>
                 <h1 class="text-xs font-black tracking-widest text-white leading-none">MARANATA PROJETA</h1>
-                <p class="text-[7px] text-slate-500 font-bold uppercase leading-none mt-0.5"><span id="selo-versao">v3.2.5</span></p>
+                <p class="text-[7px] text-slate-500 font-bold uppercase leading-none mt-0.5"><span id="selo-versao">v3.2.6</span></p>
             </div>
         </div>
         <div class="flex items-center gap-2">
             <div id="status-tag" class="flex items-center gap-1 bg-slate-900 px-2 py-0.5 rounded-full text-[9px] border border-slate-800"><span class="h-1.5 w-1.5 rounded-full bg-slate-600" id="status-dot"></span><span id="projector-status-text" class="text-slate-400 font-bold">Desconectado</span></div>
             <button id="btn-modo-leitura" onclick="toggleModoLeitura()" tabindex="-1" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md text-[9px] font-bold transition"><i class="fa-solid fa-text-height"></i> Leitura</button>
+            <button onclick="testeSaude()" tabindex="-1" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md text-[9px] font-bold transition" title="Teste de saúde: verifica bibliotecas, canal, telão e imagens"><i class="fa-solid fa-heart-pulse"></i> Teste</button>
             <button onclick="openHelpModal()" tabindex="-1" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md text-[9px] font-bold transition"><i class="fa-solid fa-keyboard"></i> Atalhos</button>
             <button onclick="openRemoteQrModal()" tabindex="-1" title="Chamar o controle remoto pelo celular (QR)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md text-[9px] font-bold transition"><i class="fa-solid fa-qrcode"></i> Celular</button>
             <button onclick="exportarBackup()" tabindex="-1" title="Baixar backup (Fila, Histórico, Temporários e Caminhos)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md text-[9px] font-bold transition"><i class="fa-solid fa-download"></i></button>
