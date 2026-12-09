@@ -90,6 +90,24 @@ function updateRightPanelTitle(h) {
 }
 
 function showToast(m) { let t = document.createElement('div'); t.className = 'toast'; t.innerText = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2500); }
+
+// ============ NOVO (v3.2.0): selo de versão, aviso de atualização, ============
+// ============ mini-log de erros com diagnóstico e backup em JSON ==============
+const VERSAO_SISTEMA = '3.2.0';
+(function () { let e = document.getElementById('selo-versao'); if (e) e.innerText = 'v' + VERSAO_SISTEMA.split('.').slice(0, 2).join('.'); })();
+function registrarErro(m) { try { let l = JSON.parse(localStorage.getItem('maranata_erros') || '[]'); l.unshift({ d: new Date().toISOString().slice(0, 19).replace('T', ' '), m: String(m).slice(0, 220) }); if (l.length > 30) l.length = 30; localStorage.setItem('maranata_erros', JSON.stringify(l)); } catch (e) {} }
+window.onerror = function (msg, src, lin, col) { registrarErro(msg + ' @ ' + String(src || '').split('/').pop() + ':' + lin + ':' + col); };
+window.addEventListener('unhandledrejection', (e) => registrarErro('Promise: ' + ((e.reason && (e.reason.stack || e.reason.message)) || e.reason)));
+function coletarDiagnostico() { let erros = []; try { erros = JSON.parse(localStorage.getItem('maranata_erros') || '[]'); } catch (e) {} return ['Maranata Projeta — diagnóstico', 'Versão: ' + VERSAO_SISTEMA, 'Data: ' + new Date().toLocaleString('pt-BR'), 'Página: ' + location.href, 'Navegador: ' + navigator.userAgent, '', 'Erros recentes (' + erros.length + '):'].concat(erros.map(x => '[' + x.d + '] ' + x.m)).join('\n'); }
+function copiarDiagnostico() { let txt = coletarDiagnostico(); let ok = () => showToast('Diagnóstico copiado — cole numa mensagem p/ mim'); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok).catch(() => prompt('Copie o diagnóstico:', txt)); else prompt('Copie o diagnóstico:', txt); }
+function checarVersao() { fetch('VERSAO.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject()).then(t => { let v = t.trim(); if (v && v !== VERSAO_SISTEMA) { let a = document.createElement('div'); a.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:1001;background:#1d4ed8;color:#fff;padding:10px 18px;border-radius:40px;font:600 12px Inter,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.4);cursor:pointer'; a.innerText = '🔄 Nova versão disponível (' + v + ') — aperte F5'; a.onclick = () => a.remove(); document.body.appendChild(a); setTimeout(() => a.remove(), 12000); } }).catch(() => {}); }
+setTimeout(checarVersao, 8000);
+const CHAVES_BACKUP = ['maranata_setlist', 'maranata_history', 'maranata_temp_hymns', 'maranata_transition_image', 'path_coletanea', 'path_cia', 'path_avulsos', 'path_adicionado', 'bible_version'];
+function gerarBackupJSON() { let chaves = {}; CHAVES_BACKUP.forEach(k => { let v = localStorage.getItem(k); if (v !== null) chaves[k] = v; }); return { app: 'maranata-projeta', tipo: 'backup-pc', versao: VERSAO_SISTEMA, data: new Date().toISOString(), chaves: chaves }; }
+function exportarBackup() { let a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(gerarBackupJSON(), null, 1)], { type: 'application/json' })); a.download = 'maranata_backup_' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); showToast('Backup baixado'); }
+function aplicarBackupJSON(obj) { if (!obj || obj.tipo !== 'backup-pc' || !obj.chaves) { showToast('Arquivo de backup inválido'); return false; } let n = 0; Object.keys(obj.chaves).forEach(k => { try { localStorage.setItem(k, obj.chaves[k]); n++; } catch (e) {} }); return n; }
+function importarBackup(input) { let f = input.files && input.files[0]; if (!f) return; let r = new FileReader(); r.onload = () => { try { let n = aplicarBackupJSON(JSON.parse(r.result)); if (n !== false) { showToast('Backup restaurado (' + n + ' itens) — recarregando'); setTimeout(() => location.reload(), 1200); } } catch (e) { showToast('Arquivo de backup inválido'); } input.value = ''; }; r.readAsText(f); }
+// ========================= FIM DO BLOCO v3.2.0 ================================
 function toAbsoluteURL(r) { if (!r) return ''; if (r.startsWith('data:') || r.startsWith('http')) return r; try { return new URL(r, location.href).href; } catch (e) { return r; } }
 function toggleModoLeitura() { document.body.classList.toggle('modo-leitura'); let b = document.getElementById('btn-modo-leitura'); if (document.body.classList.contains('modo-leitura')) { b.classList.replace('bg-slate-800', 'bg-indigo-600'); b.classList.replace('text-slate-300', 'text-white'); showToast("Modo de Leitura ATIVADO"); } else { b.classList.replace('bg-indigo-600', 'bg-slate-800'); b.classList.replace('text-white', 'text-slate-300'); showToast("Modo de Leitura DESATIVADO"); } }
 
@@ -126,7 +144,13 @@ async function aguardarCiaEInicializar() {
     updateLocalPreview();
     updateStatusBadge();
     renderHistory();
-    setTimeout(initBible, 500);
+    // MODIFICADO: se a versão salva não for a ARC (única que vem com a página),
+    // espera ela carregar antes de montar a aba Bíblia; depois pré-carrega as
+    // demais versões em segundo plano para a troca ficar instantânea no culto.
+    let vs = null; try { vs = localStorage.getItem('bible_version'); } catch (e) {}
+    let fimInitBiblia = () => { initBible(); if (typeof preCarregarBiblias === 'function') preCarregarBiblias(); };
+    if (vs && ['ARA', 'NVI'].includes(vs) && typeof garantirBiblia === 'function') garantirBiblia(vs, fimInitBiblia);
+    else setTimeout(fimInitBiblia, 500);
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aguardarCiaEInicializar); else aguardarCiaEInicializar();
