@@ -80,7 +80,7 @@
         var m = $('remote-qr-modal'); if (!m) return;
         var conf = confAtual(); if (!conf) return;
         var cod = codigoAtual();
-        var valido = /^\d{6}$/.test(cod);
+        var valido = /^\d{6,8}$/.test(cod);
         var link = valido ? montarLink(cod, conf.page) : '';
         $('qr-codigo').textContent = valido ? cod : '—';
         $('qr-link').textContent = link || 'Recarregue a página para gerar o código.';
