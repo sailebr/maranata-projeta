@@ -107,11 +107,11 @@
         /* Mini-modal para digitar o código */
         var ov = el('div', 'position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:300;display:none;align-items:center;justify-content:center;padding:24px;');
         ov.id = 'mh-modal';
-        ov.innerHTML = '<div style="background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px;width:100%;max-width:300px;text-align:center"><div style="font:800 10px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#94a3b8;margin-bottom:10px">Código mostrado no PC</div><input id="mh-codigo" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off" style="width:100%;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:10px;padding:12px;font:700 22px ui-monospace,Menlo,monospace;letter-spacing:.3em;text-align:center;outline:none"><div id="mh-erro" style="color:#f87171;font:700 11px Inter,sans-serif;min-height:16px;margin-top:6px"></div><div style="display:flex;gap:8px;margin-top:8px"><button id="mh-cancel" type="button" style="flex:1;background:#334155;color:#fff;border:0;border-radius:10px;padding:12px;font:700 11px Inter,sans-serif;cursor:pointer">CANCELAR</button><button id="mh-ok" type="button" style="flex:1;background:#059669;color:#fff;border:0;border-radius:10px;padding:12px;font:700 11px Inter,sans-serif;cursor:pointer">CONECTAR</button></div></div>';
+        ov.innerHTML = '<div style="background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px;width:100%;max-width:300px;text-align:center"><div style="font:800 10px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#94a3b8;margin-bottom:10px">Código mostrado no PC</div><input id="mh-codigo" inputmode="numeric" maxlength="8" placeholder="00000000" autocomplete="off" style="width:100%;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:10px;padding:12px;font:700 22px ui-monospace,Menlo,monospace;letter-spacing:.3em;text-align:center;outline:none"><div id="mh-erro" style="color:#f87171;font:700 11px Inter,sans-serif;min-height:16px;margin-top:6px"></div><div style="display:flex;gap:8px;margin-top:8px"><button id="mh-cancel" type="button" style="flex:1;background:#334155;color:#fff;border:0;border-radius:10px;padding:12px;font:700 11px Inter,sans-serif;cursor:pointer">CANCELAR</button><button id="mh-ok" type="button" style="flex:1;background:#059669;color:#fff;border:0;border-radius:10px;padding:12px;font:700 11px Inter,sans-serif;cursor:pointer">CONECTAR</button></div></div>';
         document.body.appendChild(ov);
         $('mh-ok').addEventListener('click', function () {
             var v = ($('mh-codigo').value || '').replace(/\D/g, '');
-            if (!/^\d{6}$/.test(v)) { $('mh-erro').textContent = 'Digite os 6 dígitos do PC.'; return; }
+            if (!/^\d{6,8}$/.test(v)) { $('mh-erro').textContent = 'Digite o código completo do PC.'; return; }
             ov.style.display = 'none'; $('mh-erro').textContent = '';
             iniciar(v);
         });
@@ -401,7 +401,7 @@
 
     function iniciar(cod) {
         code = String(cod || '').replace(/\D/g, '');
-        if (!/^\d{6}$/.test(code)) return;
+        if (!/^\d{6,8}$/.test(code)) return;
         if (client) { try { client.end(true); } catch (e) {} client = null; }
         pareado = false; filaPC = []; girando = false;
         setUI();
@@ -426,7 +426,7 @@
         injetarUI();
         ganchoLetra();
         setUI(); /* cartão "Fila do PC" da aba Lista já nasce com "CONECTAR AO CULTO" */
-        var h = (location.hash || '').match(/(\d{6})/);
+        var h = (location.hash || '').match(/(\d{6,8})/);
         if (h) setTimeout(function () { iniciar(h[1]); }, 600); /* QR da aba Equipe: conecta sozinho */
     }
     pronto();
