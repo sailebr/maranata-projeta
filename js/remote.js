@@ -171,7 +171,7 @@
             return;
         }
         var v = ($('codigo').value || '').replace(/\D/g, '');
-        if (!/^\d{6}$/.test(v)) { $('st-erro').textContent = 'Digite os 6 dígitos do código mostrado no PC.'; return; }
+        if (!/^\d{6,8}$/.test(v)) { $('st-erro').textContent = 'Digite o código completo mostrado no PC.'; return; }
         code = v;
         try { localStorage.setItem('maranata_remote_last_code', v); } catch (e) {}
         $('st-erro').textContent = '';
@@ -219,7 +219,7 @@
 
     function pronto() {
         try { var u = localStorage.getItem('maranata_remote_last_code'); if (u) $('codigo').value = u; } catch (e) {}
-        var h = (location.hash || '').match(/(\d{6})/);
+        var h = (location.hash || '').match(/(\d{6,8})/);
         if (h) $('codigo').value = h[1];
         ligarEventos();
         if (h) setTimeout(iniciar, 400); /* abriu por link/QR com o código: conecta sozinho */
