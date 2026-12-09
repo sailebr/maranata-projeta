@@ -41,7 +41,7 @@
                 <div class="flex items-center gap-2 mb-3">
                     <div class="bg-red-800 p-1.5 rounded-lg text-white text-xs"><i class="fa-solid fa-book-open"></i></div>
                     <div>
-                        <h1 class="text-xs font-black text-white">MARANATA PROJETA</h1>
+                        <h1 class="text-xs font-black text-white">MARANATA PROJETA <span id="selo-versao-m" class="text-[7px] text-slate-500 font-bold align-middle">v3.2</span></h1>
                         <p class="text-[7px] text-red-400 font-bold uppercase" id="hymn-count">Carregando...</p>
                     </div>
                 </div>
@@ -137,6 +137,15 @@
     <script>
     (function() {
         const $ = id => document.getElementById(id);
+        // ===== NOVO (v3.2.0): selo de versão, aviso de atualização e mini-log de erros =====
+        const VERSAO_MOBILE = '3.2.0';
+        const seloM = $('selo-versao-m'); if (seloM) seloM.textContent = 'v' + VERSAO_MOBILE.split('.').slice(0, 2).join('.');
+        function registrarErroM(m) { try { let l = JSON.parse(localStorage.getItem('maranata_erros_m') || '[]'); l.unshift({ d: new Date().toISOString().slice(0, 19).replace('T', ' '), m: String(m).slice(0, 220) }); if (l.length > 30) l.length = 30; localStorage.setItem('maranata_erros_m', JSON.stringify(l)); } catch (e) {} }
+        window.onerror = function (msg, src, lin, col) { registrarErroM(msg + ' @ ' + String(src || '').split('/').pop() + ':' + lin + ':' + col); };
+        window.addEventListener('unhandledrejection', function (e) { registrarErroM('Promise: ' + ((e.reason && (e.reason.stack || e.reason.message)) || e.reason)); });
+        window.copiarDiagnosticoM = function () { let erros = []; try { erros = JSON.parse(localStorage.getItem('maranata_erros_m') || '[]'); } catch (e) {} let txt = ['Maranata Mobile — diagnóstico', 'Versão: ' + VERSAO_MOBILE, 'Data: ' + new Date().toLocaleString('pt-BR'), 'Navegador: ' + navigator.userAgent, '', 'Erros recentes (' + erros.length + '):'].concat(erros.map(function (x) { return '[' + x.d + '] ' + x.m; })).join('\n'); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt); else prompt('Copie o diagnóstico:', txt); };
+        setTimeout(function () { fetch('VERSAO.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (t) { let v = t.trim(); if (v && v !== VERSAO_MOBILE) { let b = document.createElement('div'); b.style.cssText = 'position:fixed;left:12px;right:12px;bottom:16px;z-index:9999;background:#1d4ed8;color:#fff;padding:12px 14px;border-radius:14px;font:700 12px Inter,sans-serif;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.5)'; b.textContent = '🔄 Nova versão disponível — feche e reabra esta página'; b.onclick = function () { b.remove(); }; document.body.appendChild(b); setTimeout(function () { b.remove(); }, 12000); } }).catch(function () {}); }, 8000);
+        // ============================ FIM DO BLOCO v3.2.0 ============================
         const PER_PAGE = 40;
         const libs = { coletanea: "COLETANEA/", cia: "CIA/", avulsos: "AVULSOS/", adicionado: "ADICIONADO/" };
         const lbls = { coletanea: 'Coletânea', cia: 'CIA', avulsos: 'Avulso', adicionado: 'Adicionado' };
