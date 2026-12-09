@@ -1,0 +1,15 @@
+{
+  "name": "Maranata Projeta - ICM",
+  "short_name": "Maranata",
+  "description": "Sistema de projeção de louvores e Bíblia da Igreja Cristã Maranata",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050811",
+  "theme_color": "#050811",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

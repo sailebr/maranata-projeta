@@ -1,0 +1,15 @@
+{
+  "name": "Maranata · Lista de Louvores",
+  "short_name": "Maranata",
+  "description": "Lista de louvores do culto — Igreja Cristã Maranata (celular)",
+  "lang": "pt-BR",
+  "start_url": "/mobile.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050811",
+  "theme_color": "#050811",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
