@@ -43,7 +43,7 @@
                 <div class="flex items-center gap-2 mb-3">
                     <div class="bg-red-800 p-1.5 rounded-lg text-white text-xs"><i class="fa-solid fa-book-open"></i></div>
                     <div>
-                        <h1 class="text-xs font-black text-white">MARANATA PROJETA <span id="selo-versao-m" class="text-[7px] text-slate-500 font-bold align-middle">v3.3.4</span></h1>
+                        <h1 class="text-xs font-black text-white">MARANATA PROJETA <span id="selo-versao-m" class="text-[7px] text-slate-500 font-bold align-middle">v3.3.5</span></h1>
                         <p class="text-[7px] text-red-400 font-bold uppercase" id="hymn-count">Carregando...</p>
                     </div>
                 </div>
@@ -141,7 +141,7 @@
     (function() {
         const $ = id => document.getElementById(id);
         // ===== NOVO (v3.2.0): selo de versão, aviso de atualização e mini-log de erros =====
-        const VERSAO_MOBILE = '3.3.4';
+        const VERSAO_MOBILE = '3.3.5';
         const seloM = $('selo-versao-m'); if (seloM) seloM.textContent = 'v' + VERSAO_MOBILE;
         function registrarErroM(m) { try { let l = JSON.parse(localStorage.getItem('maranata_erros_m') || '[]'); l.unshift({ d: new Date().toISOString().slice(0, 19).replace('T', ' '), m: String(m).slice(0, 220) }); if (l.length > 30) l.length = 30; localStorage.setItem('maranata_erros_m', JSON.stringify(l)); } catch (e) {} }
         window.onerror = function (msg, src, lin, col) { registrarErroM(msg + ' @ ' + String(src || '').split('/').pop() + ':' + lin + ':' + col); };
@@ -276,16 +276,41 @@ const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulsos: '#4ade80', adici
             renderList(filtered);
         }, 200);
 
-        window.viewLyric = key => {
+        /* ===== v3.3.5: letras da Coletânea 2027 sob demanda (índice leve) ===== */
+        const C27_TXT_URL = 'COLETANEA2027/textos_c27.json';
+        let c27MapM = null, c27PromM = null;
+        async function carregarTextosC27M() {
+            if (c27PromM) return c27PromM;
+            c27PromM = (async () => {
+                let ok = false;
+                try { let c = JSON.parse(localStorage.getItem('maranata_c27_textos') || 'null'); if (c && c.textos) { c27MapM = c; ok = true; } } catch (e) {}
+                try { let r = await fetch(C27_TXT_URL, { cache: 'default' }); if (r.ok) { c27MapM = JSON.parse(await r.text()); ok = true; try { let ant = JSON.parse(localStorage.getItem('maranata_c27_textos') || 'null'); if (!ant || ant.v !== c27MapM.v) localStorage.setItem('maranata_c27_textos', JSON.stringify(c27MapM)); } catch (e) {} } } catch (e) {}
+                if (!ok) c27PromM = null;
+                return ok;
+            })();
+            return c27PromM;
+        }
+
+        window.viewLyric = async key => {
             if(!(selected = hymns.find(h => h.key === key))) return;
             $('lyric-title').innerText = selected.title.toUpperCase();
             $('lyric-sub').innerText = `${lbls[selected.lib]} #${selected.id||''}`;
             $('btn-fav').innerHTML = favs.includes(key) ? '<i class="fa-solid fa-star text-yellow-400"></i>' : '<i class="fa-regular fa-star"></i>';
             $('btn-add-culto').innerHTML = culto.some(x => x.key === key) ? '<i class="fa-solid fa-check"></i> Já adicionado' : '<i class="fa-solid fa-plus"></i> Adicionar';
 
-            let html = selected.txt && selected.slides.length ? fmt(selected.slides.map(s => String(s||'').replace(/^#.*#\n\n/,'')).join('\n\n')) :
-                       selected.qtd > 0 ? Array.from({length: selected.qtd}, (_,i) => `<img src="${imgUrl(selected,i)}" loading="lazy" class="w-full rounded-lg shadow-md mb-3 border border-slate-800 object-contain max-h-[40vh]" onerror="this.style.display='none'">`).join('') :
+            /* v3.3.5: C27 textual — letra entra sob demanda; se falhar, NÃO cai para os JPGs */
+            if (selected.txt && !selected.slides.length && selected.lib === 'coletanea2027') {
+                $('lyric-content').innerHTML = '<div class="text-slate-400 text-xs py-8">Carregando letra…</div>';
+                if (await carregarTextosC27M()) { let e = (c27MapM.textos || {})[selected.id]; if (e && e.s) { selected.slides = e.s; selected.qtd = e.s.length; } }
+            }
+            let html;
+            if (selected.txt) {
+                html = selected.slides.length ? fmt(selected.slides.map(s => String(s||'').replace(/^#.*#\n\n/,'')).join('\n\n')) :
+                       '<div class="text-slate-500 text-xs italic py-8">Letra não carregou — verifique a internet e tente de novo.</div>';
+            } else {
+                html = selected.qtd > 0 ? Array.from({length: selected.qtd}, (_,i) => `<img src="${imgUrl(selected,i)}" loading="lazy" class="w-full rounded-lg shadow-md mb-3 border border-slate-800 object-contain max-h-[40vh]" onerror="this.style.display='none'">`).join('') :
                        '<div class="text-slate-500 text-xs italic py-8">Letra indisponível.</div>';
+            }
 
             $('lyric-content').innerHTML = html;
             $('view-lyric').classList.remove('hidden');
