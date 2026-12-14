@@ -22,9 +22,9 @@ function formatHymnText(t) {
 }
 
 function getSortedHymns(h) { const o = {coletanea:1, cia:2, avulsos:3, adicionado:4, coletanea2027:5}; /* v3.3.0: C27 */ return h.sort((a,b) => { if(a.library !== b.library) return (o[a.library]||999) - (o[b.library]||999); return (parseInt(a.id)||0) - (parseInt(b.id)||0); }); }
-function loadHymnsFromLocalStorage() { let all = [], sv = localStorage.getItem('maranata_hymns_v5'); if(sv) { try { all.push(...JSON.parse(sv).filter(h => h.library === 'adicionado')); } catch (e) {} } /* MODIFICADO: JSON.parse protegido — localStorage corrompido não zera a biblioteca */ if(typeof bancoLouvores !== 'undefined') all.push(...bancoLouvores); if(typeof bancoAvulsos !== 'undefined') all.push(...bancoAvulsos); if(typeof bancoCias !== 'undefined') all.push(...bancoCias); if(typeof bancoCiasAdd !== 'undefined') all.push(...bancoCiasAdd); if(typeof bancoAdd !== 'undefined') { bancoAdd.forEach(i => { let id = i.id ? String(i.id) : null, t = i.titulo || i.title; if(id && t) all.push({db_key: `adicionado_${id}`, id, title: t, library: 'adicionado', folder: i.pasta || i.folder || '', qtd_slides: i.qtd_slides, format: i.formato || i.format || 'jpg', isTextual: i.isTextual || false, slidesText: i.slidesText || []}); }); } if (window.c27Liberado && window.c27Liberado() && typeof bancoColetanea2027 !== 'undefined') all.push(...bancoColetanea2027); // v3.3.0
+function loadHymnsFromLocalStorage() { let all = [], sv = localStorage.getItem('maranata_hymns_v6'); if(sv) { try { all.push(...JSON.parse(sv).filter(h => h.library === 'adicionado')); } catch (e) {} } /* MODIFICADO: JSON.parse protegido — localStorage corrompido não zera a biblioteca */ if(typeof bancoLouvores !== 'undefined') all.push(...bancoLouvores); if(typeof bancoAvulsos !== 'undefined') all.push(...bancoAvulsos); if(typeof bancoCias !== 'undefined') all.push(...bancoCias); if(typeof bancoCiasAdd !== 'undefined') all.push(...bancoCiasAdd); if(typeof bancoAdd !== 'undefined') { bancoAdd.forEach(i => { let id = i.id ? String(i.id) : null, t = i.titulo || i.title; if(id && t) all.push({db_key: `adicionado_${id}`, id, title: t, library: 'adicionado', folder: i.pasta || i.folder || '', qtd_slides: i.qtd_slides, format: i.formato || i.format || 'jpg', isTextual: i.isTextual || false, slidesText: i.slidesText || []}); }); } if (window.c27Liberado && window.c27Liberado() && typeof bancoColetanea2027 !== 'undefined') all.push(...bancoColetanea2027); // v3.3.0
     all.push(...getTempHymns()); let m = new Map(); for(let h of all) if(!m.has(h.db_key)) m.set(h.db_key, h); AppState.activeHymns = Array.from(m.values()); saveHymnsToLocalStorage(); switchLibrary(); }
-function saveHymnsToLocalStorage() { let p = AppState.activeHymns.filter(h => h.library === 'adicionado' && !h.temporary); try { localStorage.setItem('maranata_hymns_v5', JSON.stringify(p)); } catch(e) {} }
+function saveHymnsToLocalStorage() { let p = AppState.activeHymns.filter(h => h.library === 'adicionado' && !h.temporary); try { localStorage.setItem('maranata_hymns_v6', JSON.stringify(p)); } catch(e) {} }
 function switchLibrary() { let l = document.getElementById('library-selector').value, f = l === 'all' ? AppState.activeHymns : AppState.activeHymns.filter(h => h.library === l); renderHymnsList(getSortedHymns(f)); }
 
 function filterHymns() {
@@ -46,11 +46,15 @@ function construirThumb(h, i) {
     let th = '';
     if(h.isTextual){
         let t = h.slidesText[i], c = t.replace(/^#.*#\n\n/,'').trim(), s = formatHymnText(c);
+        /* v3.3.2: fundo por imagem (modelo C27) — inicial no slide 1, estrofes nos demais; sem imagem, gradiente */
+        let fg = i === 0 ? (h.fundo_inicial || '') : (h.fundo_estrofes || '');
+        let bg = fg ? `<img src="${fg}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;" onerror="this.remove()">` : '';
         th = `
         <div class="w-full h-full bg-black relative overflow-hidden pointer-events-none">
             <div class="preview-textual w-full h-full relative flex flex-col justify-center items-center" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%); padding: 10% 4% 6% 4%;">
-                <div class="textual-container w-full flex justify-start" style="max-width: 84%; padding-left: 5%;">
-                    <div class="textual-content font-semibold text-white uppercase" style="text-align: left; width: 100%; font-weight: 600; line-height: 1.72; letter-spacing: 0.02em; text-shadow: 0 1px 4px rgba(0,0,0,0.8);">
+                ${bg}
+                <div class="textual-container w-full flex justify-start" style="max-width: 84%; padding-left: 5%; position:relative; z-index:10;">
+                    <div class="textual-content font-semibold text-white uppercase" style="text-align: left; width: 100%; font-weight: 600; line-height: 1.72; letter-spacing: 0.02em; text-shadow: 0 1px 4px rgba(0,0,0,0.8), 0 2px 12px rgba(0,0,0,0.9);">
                         ${s}
                     </div>
                 </div>
