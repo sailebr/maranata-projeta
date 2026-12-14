@@ -350,7 +350,7 @@
        Detecta arquivo novo no repo (ETag via HEAD, quase sem banda) e mostra
        uma barra com "Atualizar agora" — NUNCA recarrega sozinho (protege a
        projeção). Quando muda o banco_add, renova também o cache
-       maranata_hymns_v4 (senão o dado velho do localStorage sombreia o novo). */
+       maranata_hymns_v5 (senão o dado velho do localStorage sombreia o novo). */
     (function () {
         const BANCOS = ['COLETANEA/banco_louvores.js', 'AVULSOS/banco_avulsos.js', 'CIA/banco_cias.js', 'CIA/banco_cias_add.js', 'ADICIONADO/banco_add.js'];
         async function tagDe(arquivo) {
@@ -405,7 +405,7 @@
                             /* se o arquivo vier quebrado, o erro cai no catch de FORA
                                (tag não grava, cache não mexe, retry no próximo ciclo) */
                             const novos = mapearBancoAdd(txt);
-                            try { localStorage.setItem('maranata_hymns_v4', JSON.stringify(novos)); } catch {}
+                            try { localStorage.setItem('maranata_hymns_v5', JSON.stringify(novos)); } catch {}
                         }
                         st[arq] = tags[arq];
                         aplicadas++;
