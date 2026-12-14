@@ -30,13 +30,8 @@ const libraryPaths = {
     adicionado: localStorage.getItem('path_adicionado') || "ADICIONADO/",
     coletanea2027: localStorage.getItem('path_coletanea2027') || "COLETANEA2027/"
 };
-// ============ NOVO (v3.3.0): Coletânea 2027 atrás de interruptor oculto ============
-// Ativação: abrir o sistema com ?c27=1 uma vez (fica salvo), ou no console:
-// localStorage.setItem('maranata_c27_liberado','1')  —  Desativar: .removeItem(...)
-try { if (location.search.indexOf('c27=1') !== -1) localStorage.setItem('maranata_c27_liberado', '1'); } catch (e) {}
-window.c27Liberado = function () { try { return localStorage.getItem('maranata_c27_liberado') === '1'; } catch (e) { return false; } };
-(function () { if (!window.c27Liberado()) return; let o = document.getElementById('opt-coletanea2027'); if (o) o.hidden = false; })();
-// ======================= FIM DO BLOCO v3.3.0 (interruptor) ========================
+// v3.3.3: Coletânea 2027 é uma biblioteca normal do sistema (banco de dados próprio,
+// sempre carregado e visível no seletor, como Coletânea/CIA/Avulsos/Adicionado).
 const HYMNS_PER_PAGE = 30;
 const normalizeCache = new Map();
 
@@ -101,7 +96,7 @@ function showToast(m) { let t = document.createElement('div'); t.className = 'to
 
 // ============ NOVO (v3.2.0): selo de versão, aviso de atualização, ============
 // ============ mini-log de erros com diagnóstico e backup em JSON ==============
-const VERSAO_SISTEMA = '3.3.0';
+const VERSAO_SISTEMA = '3.3.3';
 (function () { let e = document.getElementById('selo-versao'); if (e) e.innerText = 'v' + VERSAO_SISTEMA; })(); // v3.2.4: selo mostra a versão completa (era só major.minor)
 function registrarErro(m) { try { let l = JSON.parse(localStorage.getItem('maranata_erros') || '[]'); l.unshift({ d: new Date().toISOString().slice(0, 19).replace('T', ' '), m: String(m).slice(0, 220) }); if (l.length > 30) l.length = 30; localStorage.setItem('maranata_erros', JSON.stringify(l)); } catch (e) {} }
 window.onerror = function (msg, src, lin, col) { registrarErro(msg + ' @ ' + String(src || '').split('/').pop() + ':' + lin + ':' + col); };
