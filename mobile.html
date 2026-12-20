@@ -43,7 +43,7 @@
                 <div class="flex items-center gap-2 mb-3">
                     <div class="bg-red-800 p-1.5 rounded-lg text-white text-xs"><i class="fa-solid fa-book-open"></i></div>
                     <div>
-                        <h1 class="text-xs font-black text-white">MARANATA PROJETA <span id="selo-versao-m" class="text-[7px] text-slate-500 font-bold align-middle">v3.3.12</span></h1>
+                        <h1 class="text-xs font-black text-white">MARANATA PROJETA <span id="selo-versao-m" class="text-[7px] text-slate-500 font-bold align-middle">v3.3.13</span></h1>
                         <p class="text-[7px] text-red-400 font-bold uppercase" id="hymn-count">Carregando...</p>
                     </div>
                 </div>
@@ -135,13 +135,21 @@
     <script src="CIA/banco_cias.js"></script>
     <script src="CIA/banco_cias_add.js"></script>
     <script src="ADICIONADO/banco_add.js"></script>
+    <!-- v3.3.13: Coletanea 2027 NAO carrega no mobile enquanto a revisao das letras nao termina.
+         Para religar: recolocar a linha abaixo e mudar C27_ATIVA_MOBILE (mais abaixo) para true.
     <script src="COLETANEA2027/banco_coletanea2027.js"></script>
+    -->
 
     <script>
     (function() {
         const $ = id => document.getElementById(id);
         // ===== NOVO (v3.2.0): selo de versão, aviso de atualização e mini-log de erros =====
-        const VERSAO_MOBILE = '3.3.12';
+        const VERSAO_MOBILE = '3.3.13';
+        /* v3.3.13: Coletanea 2027 OCULTA no mobile — as letras 2027 ainda estao em revisao
+           no PC. O script do banco ficou comentado no bloco de bancos e a biblioteca sai
+           da busca, da lista e da Lista do Dia. Religar: C27_ATIVA_MOBILE = true e
+           descomentar a tag do banco_coletanea2027.js no bloco de bancos. */
+        const C27_ATIVA_MOBILE = false;
         const seloM = $('selo-versao-m'); if (seloM) seloM.textContent = 'v' + VERSAO_MOBILE;
         function registrarErroM(m) { try { let l = JSON.parse(localStorage.getItem('maranata_erros_m') || '[]'); l.unshift({ d: new Date().toISOString().slice(0, 19).replace('T', ' '), m: String(m).slice(0, 220) }); if (l.length > 30) l.length = 30; localStorage.setItem('maranata_erros_m', JSON.stringify(l)); } catch (e) {} }
         window.onerror = function (msg, src, lin, col) { registrarErroM(msg + ' @ ' + String(src || '').split('/').pop() + ':' + lin + ':' + col); };
@@ -162,6 +170,9 @@ const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulsos: '#4ade80', adici
             { name: 'bancoAdd', lib: 'adicionado', path: 'ADICIONADO/banco_add.js' },
             { name: 'bancoColetanea2027', lib: 'coletanea2027', path: 'COLETANEA2027/banco_coletanea2027.js' } /* v3.3.3: biblioteca normal, sempre carrega */
         ];
+        /* v3.3.13: bancos que o mobile efetivamente usa — sem Coletanea 2027 enquanto
+           C27_ATIVA_MOBILE for false (a entrada fica aqui para religar com 1 linha). */
+        const BANKS_ATIVOS = C27_ATIVA_MOBILE ? banks : banks.filter(b => b.lib !== 'coletanea2027');
         let hymns = [], renderQueue = [], renderIdx = 0, selected = null, culto = [], favs = [], previewData = null, isReordering = false;
 
         const norm = s => (s||"").toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9\s]/g, "").toLowerCase().trim();
@@ -197,7 +208,7 @@ const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulsos: '#4ade80', adici
         }
 
         async function loadHymns() {
-            let banksAtivos = banks; /* v3.3.3: todas as bibliotecas carregam, incluindo Coletânea 2027 */
+            let banksAtivos = BANKS_ATIVOS; /* v3.3.13: Coletânea 2027 fora do mobile por enquanto (flag C27_ATIVA_MOBILE) */
             let res = await Promise.all(banksAtivos.map(loadBank));
             let map = new Map();
             res.forEach((bData, i) => {
@@ -473,7 +484,7 @@ const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulsos: '#4ade80', adici
                 st.ts = now;
                 try { localStorage.setItem('m_upd', JSON.stringify(st)); } catch {}
                 let changed = [], tags = {}, applied = 0;
-                for (const cfg of banks) {
+                for (const cfg of BANKS_ATIVOS) {
                     try { let tg = await updTag(cfg); if (tg) { tags[cfg.name] = tg; if (st[cfg.name] && st[cfg.name] !== tg) changed.push(cfg); } } catch {}
                 }
                 if (!changed.length) {   // nada mudou: só guarda as tags atuais
