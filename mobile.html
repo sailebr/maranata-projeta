@@ -145,7 +145,7 @@
     (function() {
         const $ = id => document.getElementById(id);
         // ===== NOVO (v3.2.0): selo de versão, aviso de atualização e mini-log de erros =====
-        const VERSAO_MOBILE = '3.4.8';
+        const VERSAO_MOBILE = '3.4.9';
         /* v3.3.13: Coletanea 2027 OCULTA no mobile — as letras 2027 ainda estao em revisao
            no PC. O script do banco ficou comentado no bloco de bancos e a biblioteca sai
            da busca, da lista e da Lista do Dia. Religar: C27_ATIVA_MOBILE = true e
@@ -161,8 +161,8 @@
         const PER_PAGE = 40;
         const libs = { coletanea: "COLETANEA/", cia: "CIA/", avulso2027: "AVULSO2027/", adicionado: "ADICIONADO/", coletanea2027: "COLETANEA2027/" };
         const lbls = { coletanea: 'Coletânea', cia: 'CIA', avulso2027: 'Avulsos 2027', adicionado: 'Adicionado', coletanea2027: 'Coletânea 2027' };
-const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulso2027: '#a78bfa', adicionado: '#fbbf24', coletanea2027: '#22d3ee' };
-        const siglas = { coletanea: 'COL', cia: 'CIA', avulso2027: 'A27', adicionado: 'ADC', coletanea2027: 'C27' };
+const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulso2027: '#4ade80', adicionado: '#fbbf24', coletanea2027: '#22d3ee' };
+        const siglas = { coletanea: 'COL', cia: 'CIA', avulso2027: 'AVU', adicionado: 'ADC', coletanea2027: 'C27' };
         const banks = [
             { name: 'bancoLouvores', lib: 'coletanea', path: 'COLETANEA/banco_louvores.js' },
             { name: 'bancoAvulso2027', lib: 'avulso2027', path: 'AVULSO2027/banco_avulso2027.js' }, /* v3.4.8: entrou no lugar do bancoAvulsos (Avulsos antigo) */
