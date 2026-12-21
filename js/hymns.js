@@ -11,6 +11,26 @@ function getImageURL(h, i) { let s = i+1, f = `slide_${String(s).padStart(2, '0'
 function formatHymnText(t) {
     if (!t) return '';
     let e = escapeHtml(t);
+    // v3.4.2: Avulsos 2027 — linhas marcadas com (|) viram bloco BIS idêntico ao da Coletânea ([BIS]...[/BIS])
+    let grp = [], grpCount = '';
+    const out = [];
+    const fechaGrupo = () => {
+        if (!grp.length) return;
+        const linhas = grp.map(l => `<div>${l}</div>`).join('');
+        const rot = grpCount ? `BIS ${grpCount}` : 'BIS';
+        out.push(`<div class="hymn-bis-wrap" style="margin:0.15em 0;"><div class="hymn-bis" style="display:inline-flex;align-items:center;gap:0.6em;"><div style="border-right:4px solid #fbbf24;padding-right:0.6em;">${linhas}</div>%%${rot}%%</div></div>`);
+        grp = []; grpCount = '';
+    };
+    e.split('\n').forEach(ln => {
+        const m = ln.match(/^(.*?)[ \t]*\([ \t]*\|[ \t]*\)([\s\S]*)$/);
+        if (!m) { fechaGrupo(); out.push(ln); return; }
+        let resto = m[2].replace(/[ \t]*\([ \t]*\|[ \t]*\)[ \t]*/g, '');
+        resto = resto.replace(/[ \t]*\((\d+X[^)]*)\)/i, (_, c) => { if (!grpCount) grpCount = c.trim(); return ' '; });
+        resto = resto.replace(/[ \t]*\(BIS\)[ \t]*/i, ' ');
+        grp.push((m[1].replace(/[ \t]+$/, '') + (resto.trim() ? ' ' + resto.trim() : '')).trim());
+    });
+    fechaGrupo();
+    e = out.join('\n');
     e = e.replace(/\((.*?)\)/g, (m, i) => {
         let w = i.trim().toUpperCase();
         if (['CORO', 'INSTRUMENTOS', 'INTRO', 'FINAL'].includes(w)) return `<div class="hymn-tag">${w}</div>`;
@@ -22,6 +42,7 @@ function formatHymnText(t) {
     });
     e = e.replace(/\n\n/g, '\n<div style="height: 0.4em;"></div>\n');
     e = e.replace(/\s*\\\s*/g, '\n<div style="height: 0.4em;"></div>\n');
+    e = e.replace(/%%(BIS[^%]*)%%/g, (_, r) => `<span class="text-[#fbbf24] font-black whitespace-nowrap">(${r.trim()})</span>`);
     return e.split('\n').filter(l => l !== '').map(l => l.startsWith('<div') ? l : `<div>${l}</div>`).join('');
 }
 
