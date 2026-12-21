@@ -106,15 +106,21 @@ function getCurrentDisplayHTML() {
     if (AppState.currentProjectedType === 'biblia' && AppState.activeBibleVerseHtml) return AppState.activeBibleVerseHtml;
     if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn) {
         if (AppState.currentHymn.isTextual) {
-            let s = AppState.currentHymn.slidesText[AppState.currentSlideIndex], t = '', c = s;
+            let s = AppState.currentHymn.slidesText[AppState.currentSlideIndex], c = s;
+            /* v3.3.14: título do quadro em TODOS os slides textuais (C27 e Adicionados).
+               Antes só o slide 1 mostrava — o título vinha do cabeçalho #...# gravado no
+               texto do slide 1; nos JPGs das outras bibliotecas o título já vem impresso
+               na imagem de cada slide. Fonte: cabeçalho do slide 1; fallback: h.title. */
+            let h0 = (AppState.currentHymn.slidesText[0] || '').split('\n\n')[0] || '';
+            let tituloFixo = h0.startsWith('#') ? h0.replace(/^#+/, '').replace(/#+$/, '').trim() : '';
+            if (!tituloFixo) tituloFixo = String(AppState.currentHymn.title || '').trim();
+            tituloFixo = tituloFixo.replace(/^#+/, '').replace(/#+$/, '').trim();
+            let formattedTitle = tituloFixo ? escapeHtml(tituloFixo) : '';
+            if (formattedTitle.includes('(')) formattedTitle = formattedTitle.replace('(', '<br><span style="font-size: 0.82em; opacity: 0.9;">(') + '</span>';
+            let t = formattedTitle ? `<div class="textual-title" style="position:absolute;top:3.5%;left:3%;width:94%;text-align:center;font-size:clamp(20px, 5.8vmin, 58px);line-height:1.22;letter-spacing:0.07em;font-weight:800;color:#fbbf24;text-shadow:0 2px 10px rgba(0,0,0,0.95);pointer-events:none;z-index:20;">${formattedTitle}</div>` : '';
             if (s.startsWith('#')) {
                 let p = s.split('\n\n');
-                if (p.length) {
-                    let formattedTitle = escapeHtml(p[0].replace(/^#|#$/g,'').trim());
-                    if (formattedTitle.includes('(')) formattedTitle = formattedTitle.replace('(', '<br><span style="font-size: 0.82em; opacity: 0.9;">(') + '</span>';
-                    t = `<div class="textual-title" style="position:absolute;top:3.5%;left:3%;width:94%;text-align:center;font-size:clamp(20px, 5.8vmin, 58px);line-height:1.22;letter-spacing:0.07em;font-weight:800;color:#fbbf24;text-shadow:0 2px 10px rgba(0,0,0,0.95);pointer-events:none;z-index:20;">${formattedTitle}</div>`;
-                    c = p.slice(1).join('\n\n') || '';
-                }
+                c = p.slice(1).join('\n\n') || '';
             }
             let finalBadge = (AppState.currentSlideIndex === AppState.currentHymn.qtd_slides - 1) ? '<div style="position:absolute;bottom:12px;right:18px;font-size:12px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#cbd5e1;opacity:0.55;pointer-events:none;z-index:30;">FINAL</div>' : '';
             /* v3.3.2: fundo por imagem (modelo C27) — inicial para o slide 1, estrofes para os demais; sem imagem, fica o gradiente */
