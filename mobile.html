@@ -133,8 +133,8 @@
     <script src="COLETANEA/banco_louvores.js"></script>
     <!-- v3.4.8: Avulsos antigo fora do mobile — p/ reativar: <script src="AVULSOS/banco_avulsos.js"></script> + entradas 'avulsos' nos mapas/bancos abaixo -->
     <script src="AVULSO2027/banco_avulso2027.js"></script>
-    <script src="CIA/banco_cias.js"></script>
-    <script src="CIA/banco_cias_add.js"></script>
+    <!-- v3.4.14: CIA antigo (banco_cias.js + banco_cias_add.js) fora do mobile — p/ reativar: voltar as 2 tags e as entradas 'cia' nos mapas/bancos -->
+    <script src="CIAS2027/banco_cias2027.js"></script>
     <script src="ADICIONADO/banco_add.js"></script>
     <!-- v3.3.13: Coletanea 2027 NAO carrega no mobile enquanto a revisao das letras nao termina.
          Para religar: recolocar a linha abaixo e mudar C27_ATIVA_MOBILE (mais abaixo) para true.
@@ -145,7 +145,7 @@
     (function() {
         const $ = id => document.getElementById(id);
         // ===== NOVO (v3.2.0): selo de versão, aviso de atualização e mini-log de erros =====
-        const VERSAO_MOBILE = '3.4.13';
+        const VERSAO_MOBILE = '3.4.14';
         /* v3.3.13: Coletanea 2027 OCULTA no mobile — as letras 2027 ainda estao em revisao
            no PC. O script do banco ficou comentado no bloco de bancos e a biblioteca sai
            da busca, da lista e da Lista do Dia. Religar: C27_ATIVA_MOBILE = true e
@@ -159,15 +159,14 @@
         setTimeout(function () { fetch('VERSAO.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (t) { let v = t.trim(); if (v && v !== VERSAO_MOBILE) { let b = document.createElement('div'); b.style.cssText = 'position:fixed;left:12px;right:12px;bottom:16px;z-index:9999;background:#1d4ed8;color:#fff;padding:12px 14px;border-radius:14px;font:700 12px Inter,sans-serif;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.5)'; b.textContent = '🔄 Nova versão disponível — feche e reabra esta página'; b.onclick = function () { b.remove(); }; document.body.appendChild(b); setTimeout(function () { b.remove(); }, 12000); } }).catch(function () {}); }, 8000);
         // ============================ FIM DO BLOCO v3.2.0 ============================
         const PER_PAGE = 40;
-        const libs = { coletanea: "COLETANEA/", cia: "CIA/", avulso2027: "AVULSO2027/", adicionado: "ADICIONADO/", coletanea2027: "COLETANEA2027/" };
-        const lbls = { coletanea: 'Coletânea', cia: 'CIA', avulso2027: 'Avulsos 2027', adicionado: 'Adicionado', coletanea2027: 'Coletânea 2027' };
-const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulso2027: '#4ade80', adicionado: '#fbbf24', coletanea2027: '#22d3ee' };
-        const siglas = { coletanea: 'COL', cia: 'CIA', avulso2027: 'AVU', adicionado: 'ADC', coletanea2027: 'C27' };
+        const libs = { coletanea: "COLETANEA/", cia2027: "CIAS2027/", cia: "CIA/", avulso2027: "AVULSO2027/", adicionado: "ADICIONADO/", coletanea2027: "COLETANEA2027/" };
+        const lbls = { coletanea: 'Coletânea', cia2027: 'CIA 2027', cia: 'CIA', avulso2027: 'Avulsos 2027', adicionado: 'Adicionado', coletanea2027: 'Coletânea 2027' };
+const libCor = { coletanea: '#60a5fa', cia2027: '#a78bfa', cia: '#f87171', avulso2027: '#4ade80', adicionado: '#fbbf24', coletanea2027: '#22d3ee' };
+        const siglas = { coletanea: 'COL', cia2027: 'CIA27', cia: 'CIA', avulso2027: 'AVU', adicionado: 'ADC', coletanea2027: 'C27' };
         const banks = [
             { name: 'bancoLouvores', lib: 'coletanea', path: 'COLETANEA/banco_louvores.js' },
             { name: 'bancoAvulso2027', lib: 'avulso2027', path: 'AVULSO2027/banco_avulso2027.js' }, /* v3.4.8: entrou no lugar do bancoAvulsos (Avulsos antigo) */
-            { name: 'bancoCias', lib: 'cia', path: 'CIA/banco_cias.js' },
-            { name: 'bancoCiasAdd', lib: 'cia', kp: 'cia_add', path: 'CIA/banco_cias_add.js' },
+            { name: 'bancoCias2027', lib: 'cia2027', path: 'CIAS2027/banco_cias2027.js' }, /* v3.4.14: CIA 2027 no lugar do CIA antigo (bancoCias/bancoCiasAdd) */
             { name: 'bancoAdd', lib: 'adicionado', path: 'ADICIONADO/banco_add.js' },
             { name: 'bancoColetanea2027', lib: 'coletanea2027', path: 'COLETANEA2027/banco_coletanea2027.js' } /* v3.3.3: biblioteca normal, sempre carrega */
         ];
@@ -180,7 +179,9 @@ const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulso2027: '#4ade80', ad
         /* ===== v3.4.13: BUSCA NA LETRA (como a busca de frase da Bíblia) — mostra a linha achada ===== */
         const normLineCacheM = new Map();
         const normLineM = ln => { let c = normLineCacheM.get(ln); if (c === undefined) { c = norm(ln); normLineCacheM.set(ln, c); } return c; };
-        const acharLinhaM = (slides, term) => { if (!slides || !slides.length) return ''; for (let si = 0; si < slides.length; si++) { let lns = slides[si].split('\n'); for (let li = 0; li < lns.length; li++) if (normLineM(lns[li]).includes(term)) return lns[li].trim(); } return ''; };
+        /* v3.4.14: texto corrido (CIA 2027) — janela ao redor do trecho quando a linha achada é longa */
+        const janelaTrechoM = (ln, term) => { let mi = [], lp = ''; for (let i = 0; i < ln.length; i++) { let ch = ln[i].normalize('NFD')[0].toLowerCase(); if (/[a-z0-9\s]/.test(ch)) { lp += ch; mi.push(i); } } let pos = lp.indexOf(term); if (pos < 0) return ln; let ini = mi[Math.max(0, pos - 35)], fim = mi[Math.min(mi.length - 1, pos + term.length + 65)]; while (ini > 0 && /\S/.test(ln[ini - 1])) ini++; while (fim < ln.length && /\S/.test(ln[fim])) fim++; return (ini > 0 ? '… ' : '') + ln.slice(ini, fim).trim() + (fim < ln.length ? ' …' : ''); };
+        const acharLinhaM = (slides, term) => { if (!slides || !slides.length) return ''; for (let si = 0; si < slides.length; si++) { let lns = slides[si].split('\n'); for (let li = 0; li < lns.length; li++) if (normLineM(lns[li]).includes(term)) { let ln = lns[li].trim(); return ln.length <= 110 ? ln : janelaTrechoM(ln, term); } } return ''; };
         let letraSnipsM = new Map(), txtA27PedidosM = false;
         const pedirTextosA27MSeFalta = () => { if (txtA27PedidosM) return; txtA27PedidosM = true; carregarTextosA27M().then(ok => { if (ok) window.debouncedSearch(); }).catch(() => { txtA27PedidosM = false; }); };
         const esc = s => s.replace(/[&<>]/g, m => m==='&'?'&amp;':m==='<'?'&lt;':'&gt;');
@@ -224,7 +225,7 @@ const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulso2027: '#4ade80', ad
                     let id = item.id ?? '', title = String(item.titulo ?? item.title ?? '').trim();
                     if(!title && !id) return;
                     let key = `${banksAtivos[i].kp || banksAtivos[i].lib}_${id}`;
-                    map.set(key, { key, id, title: title||`Louvor ${id}`, lib: banksAtivos[i].lib, pasta: item.pasta ?? item.folder ?? '', qtd: Number(item.qtd_slides ?? item.qtdSlides)||0, fmt: item.formato ?? item.format ?? 'jpg', txt: Boolean(item.isTextual), slides: Array.isArray(item.slidesText) ? item.slidesText : [] });
+                    map.set(key, { key, id, title: title||`Louvor ${id}`, lib: banksAtivos[i].lib, pasta: item.pasta ?? item.folder ?? '', qtd: Number(item.qtd_slides ?? item.qtdSlides)||0, fmt: item.formato ?? item.format ?? 'jpg', txt: Boolean(item.isTextual), slides: Array.isArray(item.slidesText) ? item.slidesText : (item.texto ? [item.texto] : []) }); /* v3.4.14: CIA 2027 traz a letra no campo texto (p/ busca na letra) */
                 });
             });
             hymns = Array.from(map.values()).concat(JSON.parse(localStorage.getItem('m_temp')||'[]'));
@@ -240,7 +241,7 @@ const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulso2027: '#4ade80', ad
         }
 
         const saveCulto = () => localStorage.setItem('m_culto', JSON.stringify({ date: today(), items: culto.map(h => h.key) }));
-        const sortFn = (a, b) => (a.lib !== b.lib) ? ({coletanea:1, cia:2, avulso2027:3, adicionado:4, coletanea2027:5}[a.lib] - {coletanea:1, cia:2, avulso2027:3, adicionado:4, coletanea2027:5}[b.lib]) : ((parseInt(a.id)||0) - (parseInt(b.id)||0));
+        const sortFn = (a, b) => (a.lib !== b.lib) ? ({coletanea:1, cia2027:2, avulso2027:3, adicionado:4, coletanea2027:5}[a.lib] - {coletanea:1, cia2027:2, avulso2027:3, adicionado:4, coletanea2027:5}[b.lib]) : ((parseInt(a.id)||0) - (parseInt(b.id)||0));
         const sortHymns = list => list.sort(sortFn);
 
         function renderList(list) {
