@@ -27,9 +27,6 @@ function formatHymnText(t) {
 
 function getSortedHymns(h) { const o = {coletanea:1, cia:2, avulsos:3, adicionado:4, coletanea2027:5}; /* v3.3.0: C27 */ return h.sort((a,b) => { if(a.library !== b.library) return (o[a.library]||999) - (o[b.library]||999); return (parseInt(a.id)||0) - (parseInt(b.id)||0); }); }
 // ============ v3.3.5: LETRAS da Coletânea 2027 sob demanda (sistema leve) ============
-// O índice (banco_coletanea2027.js) abre leve; as LETRAS ficam em COLETANEA2027/textos_c27.json,
-// entram por aqui (cache no navegador + 1 fetch) e o sistema gera os slides de projeção a partir
-// do texto, sobre os fundos — o telão continua recebendo só HTML pronto (nada muda nele).
 const C27_TXT_URL = 'COLETANEA2027/textos_c27.json';
 const c27Map = new Map();
 let c27Prom = null;
@@ -41,18 +38,14 @@ async function carregarTextosC27() {
         let ok = false;
         let ant = null;
         try { ant = JSON.parse(localStorage.getItem('maranata_c27_textos') || 'null'); if (ant && ant.textos) { c27Ingesta(ant); ok = c27Aplicar() > 0; } } catch (e) {}
-        try { let r = await fetch(C27_TXT_URL, { cache: 'default' }); if (r.ok) { let d = JSON.parse(await r.text()); let mudou = !ant || ant.v !== d.v; c27Ingesta(d); c27Aplicar(mudou); ok = true; try { if (mudou) localStorage.setItem('maranata_c27_textos', JSON.stringify(d)); } catch (e) {} } } catch (e) {}
-        if (!ok) c27Prom = null; /* falhou sem cache: a próxima chamada tenta de novo */
+        try { let r = await fetch(C27_TXT_URL, { cache: 'no-cache' }); if (r.ok) { let d = JSON.parse(await r.text()); let mudou = !ant || ant.v !== d.v; c27Ingesta(d); c27Aplicar(mudou); ok = true; try { if (mudou) localStorage.setItem('maranata_c27_textos', JSON.stringify(d)); } catch (e) {} } } catch (e) {}
+        if (!ok) c27Prom = null;
         return ok;
     })();
     return c27Prom;
 }
 // ======================= FIM DO BLOCO v3.3.5 (textos C27) ============================
-// ============ v3.3.16: botão "Atualizar" (substituiu o "Teste") ============
-// Baixa bancos/textos mais recentes AGORA (cache 'reload', ignora o local) e
-// força a ressincronização dos hinos da Coletânea 2027 (slidesText + qtd_slides).
-// As bibliotecas antigas (COLETANEA/CIA/AVULSOS) são índices estáticos: pegam
-// versão nova com um F5 na página.
+
 window.atualizarBancos = async function (btn) {
     let icone = btn.querySelector('i');
     if (icone) icone.className = 'fa-solid fa-rotate animate-spin';
@@ -81,13 +74,17 @@ window.atualizarBancos = async function (btn) {
                 if (typeof sendStateToProjector === 'function') sendStateToProjector();
             }
         }
+        if (AppState.lastPreviewedHymnDbKey && (!AppState.currentHymn || AppState.currentHymn.db_key !== AppState.lastPreviewedHymnDbKey)) {
+            let prev = AppState.activeHymns.find(h => h.db_key === AppState.lastPreviewedHymnDbKey);
+            if (prev && prev.library === 'coletanea2027' && typeof renderSlidesGrid === 'function') renderSlidesGrid(prev);
+        }
     } catch (e) {}
     if (icone) icone.className = 'fa-solid fa-arrows-rotate';
     btn.disabled = false;
     showToast('Atualizar: ' + msg);
 };
 
-function loadHymnsFromLocalStorage() { let all = [], sv = localStorage.getItem('maranata_hymns_v6'); if(sv) { try { all.push(...JSON.parse(sv).filter(h => h.library === 'adicionado')); } catch (e) {} } /* MODIFICADO: JSON.parse protegido — localStorage corrompido não zera a biblioteca */ if(typeof bancoLouvores !== 'undefined') all.push(...bancoLouvores); if(typeof bancoAvulsos !== 'undefined') all.push(...bancoAvulsos); if(typeof bancoCias !== 'undefined') all.push(...bancoCias); if(typeof bancoCiasAdd !== 'undefined') all.push(...bancoCiasAdd); if(typeof bancoAdd !== 'undefined') { bancoAdd.forEach(i => { let id = i.id ? String(i.id) : null, t = i.titulo || i.title; if(id && t) all.push({db_key: `adicionado_${id}`, id, title: t, library: 'adicionado', folder: i.pasta || i.folder || '', qtd_slides: i.qtd_slides, format: i.formato || i.format || 'jpg', isTextual: i.isTextual || false, slidesText: i.slidesText || []}); }); } if (typeof bancoColetanea2027 !== 'undefined') { bancoColetanea2027.forEach(h => { h.isTextual = true; h.slidesText = h.slidesText || []; h.fundo_inicial = h.fundo_inicial || ''; h.fundo_estrofes = h.fundo_estrofes || ''; }); all.push(...bancoColetanea2027); } // v3.3.5: índice leve — a LETRA entra sob demanda (carregarTextosC27)
+function loadHymnsFromLocalStorage() { let all = [], sv = localStorage.getItem('maranata_hymns_v6'); if(sv) { try { all.push(...JSON.parse(sv).filter(h => h.library === 'adicionado')); } catch (e) {} } if(typeof bancoLouvores !== 'undefined') all.push(...bancoLouvores); if(typeof bancoAvulsos !== 'undefined') all.push(...bancoAvulsos); if(typeof bancoCias !== 'undefined') all.push(...bancoCias); if(typeof bancoCiasAdd !== 'undefined') all.push(...bancoCiasAdd); if(typeof bancoAdd !== 'undefined') { bancoAdd.forEach(i => { let id = i.id ? String(i.id) : null, t = i.titulo || i.title; if(id && t) all.push({db_key: `adicionado_${id}`, id, title: t, library: 'adicionado', folder: i.pasta || i.folder || '', qtd_slides: i.qtd_slides, format: i.formato || i.format || 'jpg', isTextual: i.isTextual || false, slidesText: i.slidesText || []}); }); } if (typeof bancoColetanea2027 !== 'undefined') { bancoColetanea2027.forEach(h => { h.isTextual = true; h.slidesText = h.slidesText || []; h.fundo_inicial = h.fundo_inicial || ''; h.fundo_estrofes = h.fundo_estrofes || ''; }); all.push(...bancoColetanea2027); }
     all.push(...getTempHymns()); let m = new Map(); for(let h of all) if(!m.has(h.db_key)) m.set(h.db_key, h); AppState.activeHymns = Array.from(m.values()); saveHymnsToLocalStorage(); switchLibrary(); }
 function saveHymnsToLocalStorage() { let p = AppState.activeHymns.filter(h => h.library === 'adicionado' && !h.temporary); try { localStorage.setItem('maranata_hymns_v6', JSON.stringify(p)); } catch(e) {} }
 function switchLibrary() { let l = document.getElementById('library-selector').value, f = l === 'all' ? AppState.activeHymns : AppState.activeHymns.filter(h => h.library === l); renderHymnsList(getSortedHymns(f)); }
@@ -105,18 +102,18 @@ function renderHymnsList(h) { let c = document.getElementById('hymns-list'); App
 function handleHymnsScroll(e) { if (e.target.scrollTop + e.target.clientHeight >= e.target.scrollHeight - 50) renderNextHymnsBatch(); }
 function renderNextHymnsBatch() { if (AppState.hymnsRenderIndex >= AppState.currentHymnsRenderQueue.length) return; let c = document.getElementById('hymns-list'), f = document.createDocumentFragment(), e = Math.min(AppState.hymnsRenderIndex + HYMNS_PER_PAGE, AppState.currentHymnsRenderQueue.length); for (let i = AppState.hymnsRenderIndex; i < e; i++) { let h = AppState.currentHymnsRenderQueue[i], d = document.createElement('div'); d.className = "flex justify-between items-center py-2 px-2.5 mb-1 bg-slate-900/60 rounded-md hover:bg-slate-800 cursor-pointer group border border-slate-800/30 transition-colors"; d.onclick = (e) => { if(e.target.closest('button')) return; previewHymn(h.db_key); }; d.ondblclick = (e) => { if(e.target.closest('button')) return; addToSetlist(h.db_key); }; let a = ''; if (h.temporary) { a = `<button onclick="event.stopPropagation();editTempHymn('${h.db_key}')" tabindex="-1" class="flex items-center justify-center w-8 h-8 shrink-0 -my-2 mx-0.5 text-indigo-400 hover:text-indigo-300 rounded-md hover:bg-slate-700/60 transition-colors" title="Editar temporário"><i class="fa-regular fa-pen-to-square text-[14px] pointer-events-none"></i></button><button onclick="event.stopPropagation();removeTempHymn('${h.db_key}')" tabindex="-1" class="flex items-center justify-center w-8 h-8 shrink-0 -my-2 mx-0.5 text-red-400 hover:text-red-300 rounded-md hover:bg-slate-700/60 transition-colors" title="Remover temporário"><i class="fa-regular fa-trash-can text-[14px] pointer-events-none"></i></button>`; } let b = ''; if (document.getElementById('library-selector').value === 'all') { let cor = h.library === 'coletanea' ? 'text-blue-400 border-blue-800/50' : (h.library === 'cia' ? 'text-pink-400 border-pink-800/50' : (h.library === 'avulsos' ? 'text-emerald-400 border-emerald-800/50' : (h.library === 'coletanea2027' ? 'text-cyan-400 border-cyan-800/50' : 'text-amber-400 border-amber-800/50'))), sg = h.library === 'coletanea' ? 'COL' : (h.library === 'cia' ? 'CIA' : (h.library === 'avulsos' ? 'AVU' : (h.library === 'coletanea2027' ? 'C27' : 'ADD'))); b = `<span class="ml-2 text-[8px] font-black px-1.5 py-0.5 rounded border ${cor} bg-slate-950">${sg}</span>`; } d.innerHTML = `<div class="flex-1 flex items-center min-w-0 overflow-hidden pointer-events-none"><span class="text-[11px] font-bold text-slate-200 uppercase truncate leading-tight">${escapeHtml(h.title)}</span>${b}</div><div class="flex disables-context-menu items-center">${a}<button onclick="addToSetlist('${h.db_key}');event.stopPropagation();" tabindex="-1" class="flex items-center justify-center w-9 h-9 shrink-0 text-slate-400 hover:text-emerald-300 ml-1 -my-2 -mr-2 rounded-md hover:bg-slate-700/60 transition-colors" title="Adicionar à Fila"><i class="fa-solid fa-plus text-[18px] pointer-events-none"></i></button></div>`; f.appendChild(d); } c.appendChild(f); AppState.hymnsRenderIndex = e; }
 async function previewHymn(k) { let h = AppState.activeHymns.find(x => x.db_key === k); if(!h) return; if (h.library === 'coletanea2027' && !(h.slidesText && h.slidesText.length)) { if (!await carregarTextosC27()) { showToast('Letra não carregou — verifique a internet e tente de novo'); return; } } if(AppState.isGalleryMode) toggleGalleryMode(); if (AppState.awaitingHymnKey !== k) { AppState.awaitingHymnKey = k; AppState.awaitingSlideIndex = 0; } renderSlidesGrid(h); updateLocalPreview(); if (typeof destacarSlidePreparacao === 'function') destacarSlidePreparacao(h); atualizarDestaqueSetlist(k); AppState.lastPreviewedHymnDbKey = k; }
-async function selectHymnFromSetlist(k) { let h = AppState.activeHymns.find(x => x.db_key === k); if(!h) return; if (h.library === 'coletanea2027' && !(h.slidesText && h.slidesText.length)) { if (!await carregarTextosC27()) { showToast('Letra não carregou — verifique a internet e tente de novo'); return; } } if(AppState.isGalleryMode) toggleGalleryMode(); AppState.isBlank = false; AppState.currentProjectedType = 'louvor'; AppState.currentHymn = h; let startIdx = 0; if (AppState.awaitingHymnKey === k && typeof AppState.awaitingSlideIndex === 'number') startIdx = Math.max(0, Math.min(AppState.awaitingSlideIndex, (h.qtd_slides || 1) - 1)); AppState.currentSlideIndex = startIdx; /* NOVO: o FOCO das setas passa a seguir o louvor PROJETADO (awaitingHymnKey = k). Assim, quando o louvor termina e cai na imagem de transição, as setas continuam com o FOCO total nesse louvor (seleção de slides, aguardando para projetar) em vez de mover a imagem projetada — inclusive quando ele foi projetado pelo Histórico, sem preview anterior. */ addToHistory({type:'hymn', db_key: h.db_key, id: h.id, title: h.title, library: h.library, isTextual: h.isTextual||false, slidesText: h.slidesText}); document.getElementById('active-hymn-title').innerText = h.title; await renderSlidesGrid(AppState.currentHymn); await updateLocalPreview(); await sendStateToProjector(); scrollToActiveSlide(); updateButtonsUI(); atualizarDestaqueSetlist(k); AppState.awaitingHymnKey = k; AppState.awaitingSlideIndex = AppState.currentSlideIndex; }
+async function selectHymnFromSetlist(k) { let h = AppState.activeHymns.find(x => x.db_key === k); if(!h) return; if (h.library === 'coletanea2027' && !(h.slidesText && h.slidesText.length)) { if (!await carregarTextosC27()) { showToast('Letra não carregou — verifique a internet e tente de novo'); return; } } if(AppState.isGalleryMode) toggleGalleryMode(); AppState.isBlank = false; AppState.currentProjectedType = 'louvor'; AppState.currentHymn = h; let startIdx = 0; if (AppState.awaitingHymnKey === k && typeof AppState.awaitingSlideIndex === 'number') startIdx = Math.max(0, Math.min(AppState.awaitingSlideIndex, (h.qtd_slides || 1) - 1)); AppState.currentSlideIndex = startIdx; addToHistory({type:'hymn', db_key: h.db_key, id: h.id, title: h.title, library: h.library, isTextual: h.isTextual||false, slidesText: h.slidesText}); document.getElementById('active-hymn-title').innerText = h.title; await renderSlidesGrid(AppState.currentHymn); await updateLocalPreview(); await sendStateToProjector(); scrollToActiveSlide(); updateButtonsUI(); atualizarDestaqueSetlist(k); AppState.awaitingHymnKey = k; AppState.awaitingSlideIndex = AppState.currentSlideIndex; }
 
 function construirThumb(h, i) {
     let th = '';
     if(h.isTextual){
         let t = h.slidesText[i], c = t.replace(/^#.*#\n+/,'').trim(), s = formatHymnText(c);
-        /* v3.3.2: fundo por imagem (modelo C27) — inicial no slide 1, estrofes nos demais; sem imagem, gradiente */
         let fg = i === 0 ? (h.fundo_inicial || '') : (h.fundo_estrofes || '');
         let bg = fg ? `<img src="${fg}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;" onerror="this.remove()">` : '';
+        let padTop = i === 0 ? '27%' : '10%';
         th = `
         <div class="w-full h-full bg-black relative overflow-hidden pointer-events-none">
-            <div class="preview-textual w-full h-full relative flex flex-col justify-center items-center" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%); padding: 10% 4% 6% 4%;">
+            <div class="preview-textual w-full h-full relative flex flex-col justify-center items-center" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%); padding: ${padTop} 4% 6% 4%;">
                 ${bg}
                 <div class="textual-container w-full flex justify-start" style="max-width: 84%; padding-left: 5%; position:relative; z-index:10;">
                     <div class="textual-content font-semibold text-white uppercase" style="text-align: left; width: 100%; font-weight: 600; line-height: 1.72; letter-spacing: 0.02em; text-shadow: 0 1px 4px rgba(0,0,0,0.8), 0 2px 12px rgba(0,0,0,0.9);">
@@ -171,7 +168,7 @@ async function renderSlidesGrid(h) {
         d.className = `slide-thumb rounded-md overflow-hidden relative cursor-pointer transition-all ${a?'active ring-2 ring-indigo-400 z-10':'border border-slate-800 hover:border-slate-500'}`;
         d.style.aspectRatio = "16/9";
 
-        d.onclick = async(ev) => { // v3.2.6: zona morta de 8px nas bordas — clique/duplo-clique "no nada" perto da borda não projeta nem muda a seleção
+        d.onclick = async(ev) => {
             const rz = d.getBoundingClientRect(), mz = 8;
             if (ev && (ev.clientX - rz.left < mz || rz.right - ev.clientX < mz || ev.clientY - rz.top < mz || rz.bottom - ev.clientY < mz)) return;
             if(h === AppState.currentHymn){ AppState.currentProjectedType='louvor'; AppState.currentSlideIndex = i-1; AppState.awaitingSlideIndex = i-1; await renderSlidesGrid(AppState.currentHymn); await updateLocalPreview(); await sendStateToProjector(); scrollToActiveSlide(); } else { if (AppState.awaitingHymnKey !== h.db_key) { AppState.awaitingHymnKey = h.db_key; } AppState.awaitingSlideIndex = i-1; if (typeof destacarSlidePreparacao === 'function') destacarSlidePreparacao(h); } };
@@ -185,14 +182,6 @@ async function renderSlidesGrid(h) {
     }
 }
 
-// =============================================================================
-// NOVO: destaca, SEM projetar, o slide do louvor que está SELECIONADO e aguardando
-// para projetar. Enquanto o telão mostra a imagem de transição (ou outra mídia),
-// as setas apenas movem este destaque — nada vai para a projeção.
-// COM o painel da Galeria aberto (F2), não mexe na grade: ela mostra miniaturas de
-// imagens, não de slides. A seleção continua andando no estado; o destaque é
-// restaurado automaticamente quando o painel volta para os slides do louvor.
-// =============================================================================
 function destacarSlidePreparacao(h) {
     if (!h) return;
     if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.db_key === h.db_key) return;
@@ -234,5 +223,4 @@ function atualizarDestaqueSetlist(r) {
 }
 
 async function addToSetlist(k) { let h = AppState.activeHymns.find(x => x.db_key === k); if(!h){ showToast("Louvor não encontrado — aperte F5 e tente de novo"); return; } if(AppState.setlist.some(i => i.db_key === k)){ showToast("Já está na fila"); return; } if (h.library === 'coletanea2027' && !(h.slidesText && h.slidesText.length)) { if (!await carregarTextosC27()) { showToast('Letra não carregou — verifique a internet e tente de novo'); return; } } AppState.setlist.push({type:'hymn', db_key: h.db_key, id: h.id, title: h.title, library: h.library, isTextual: h.isTextual||false, slidesText: h.slidesText}); saveSetlist(); window._queueScrollTarget = AppState.setlist.length - 1; renderSetlist(); showToast(`"${h.title}" adicionado`); }
-// v3.3.5: pré-carga das letras da C27 em segundo plano (não trava a abertura; habilita busca por letra)
 setTimeout(() => { carregarTextosC27(); }, 4000);
