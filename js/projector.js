@@ -35,7 +35,9 @@ function aplicarFontesStage(stage) {
     var c = stage.querySelector('.preview-bible'), te = c ? c.querySelector('.verse-text-projector') : null;
     if (c && te) adjustFontSize(c, te, getBaseFontSize(c));
     var w = stage.querySelector('.preview-textual'), ct = w ? w.querySelector('.textual-content') : null;
-    if (w && ct) adjustFontSize(w, ct, w.clientHeight * 0.06);
+    var z = w ? w.querySelector('.textual-zone') : null;
+    if (z && ct) adjustFontSize(z, ct, z.clientHeight * 0.09, 0.114);
+    else if (w && ct) adjustFontSize(w, ct, w.clientHeight * 0.06);
     var dt = stage.querySelector('.default-msg-text');
     if (dt) dt.style.fontSize = (STAGE_H * 0.08) + 'px';
 }
@@ -452,11 +454,6 @@ function comTrava(fn) {
     };
 }
 
-// =============================================================================
-// NOVO: louvor SELECIONADO e aguardando para projetar. Enquanto existir um louvor
-// aguardando e o telão estiver na transição/imagem da galeria, as setas NÃO
-// projetam: apenas movem a seleção do slide desse louvor (o foco é o louvor).
-// =============================================================================
 function getLouvorAguardando() {
     if (!AppState.awaitingHymnKey) return null;
     let h = AppState.activeHymns.find(x => x.db_key === AppState.awaitingHymnKey);
@@ -465,10 +462,6 @@ function getLouvorAguardando() {
     return h;
 }
 
-// NOVO: enquanto o telão mostra a IMAGEM DE TRANSIÇÃO logo após um louvor, o foco
-// das setas é TOTAL do louvor — mesmo com o painel da Galeria aberto (F2). Se
-// nenhum louvor novo estiver aguardando, o último louvor projetado continua sendo
-// o foco (só seleção de slides, sem projetar, sem mover a imagem projetada).
 function focoLouvorNaTransicao() {
     if (!AppState.transitionImageId || AppState.activeGalleryImageId !== AppState.transitionImageId) return null;
     if (!AppState.currentHymn || !AppState.currentHymn.qtd_slides) return null;
@@ -479,16 +472,6 @@ function focoLouvorNaTransicao() {
     return AppState.currentHymn;
 }
 
-// =============================================================================
-// MODIFICADO: ao terminar o último slide do louvor, se houver imagem de transição
-// selecionada, ela é projetada; caso contrário, mantém o comportamento padrão
-// (tela preta). O mesmo vale para a galeria ao avançar além da última imagem.
-// COM LOUVOR AGUARDANDO (ou com o telão na imagem de transição pós-louvor): a
-// seta NÃO projeta e NUNCA move a imagem — apenas move a seleção do slide do
-// louvor em foco. O foco é TOTAL: vale também com o painel da Galeria aberto
-// (F2) — durante a transição as setas nunca navegam/movem a imagem projetada.
-// Sem louvor em foco, a seta continua navegando as imagens como antes.
-// =============================================================================
 function avancarInterno() {
     if (!window.AppState || AppState.isFrozen) return;
     if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn) {
@@ -499,7 +482,6 @@ function avancarInterno() {
             sendStateToProjector();
             if (typeof scrollToActiveSlide === 'function') scrollToActiveSlide();
         } else if (!AppState.isBlank) {
-            // NOVO: tenta projetar a imagem de transição; se não houver, vai para tela preta (padrão)
             if (typeof projectTransitionImage === 'function' && projectTransitionImage()) {
                 // imagem de transição projetada com sucesso — não faz toggleBlank()
             } else {
@@ -509,10 +491,6 @@ function avancarInterno() {
     } else if (AppState.currentProjectedType === 'biblia') {
         if (typeof navBible === 'function') navBible(1);
     } else if (AppState.currentProjectedType === 'gallery') {
-        // NOVO: com um louvor selecionado aguardando (ou com o telão na imagem de
-        // transição pós-louvor), a seta NÃO projeta — apenas move a seleção do
-        // slide desse louvor (o foco é o louvor, nunca a imagem de transição).
-        // Vale TAMBÉM com o painel da Galeria aberto (F2).
         var ag = (typeof getLouvorAguardando === 'function') ? getLouvorAguardando() : null;
         if (!ag && typeof focoLouvorNaTransicao === 'function') ag = focoLouvorNaTransicao();
         if (ag) {
@@ -524,7 +502,6 @@ function avancarInterno() {
             var ci = AppState.galleryImages.findIndex(function (i) { return i.id === AppState.activeGalleryImageId; });
             if (ci + 1 < AppState.galleryImages.length && typeof projectGalleryImage === 'function') projectGalleryImage(AppState.galleryImages[ci + 1].id, false);
             else if (!AppState.isBlank) {
-                // NOVO: ao terminar a galeria, também tenta a imagem de transição antes da tela preta
                 if (typeof projectTransitionImage === 'function' && projectTransitionImage()) {
                     // imagem de transição projetada
                 } else {
@@ -548,10 +525,6 @@ function voltarInterno() {
     } else if (AppState.currentProjectedType === 'biblia') {
         if (typeof navBible === 'function') navBible(-1);
     } else if (AppState.currentProjectedType === 'gallery') {
-        // NOVO: com um louvor selecionado aguardando (ou com o telão na imagem de
-        // transição pós-louvor), a seta NÃO projeta — apenas volta a seleção do
-        // slide desse louvor (o foco é o louvor, nunca a imagem de transição).
-        // Vale TAMBÉM com o painel da Galeria aberto (F2).
         var ag2 = (typeof getLouvorAguardando === 'function') ? getLouvorAguardando() : null;
         if (!ag2 && typeof focoLouvorNaTransicao === 'function') ag2 = focoLouvorNaTransicao();
         if (ag2) {
@@ -580,7 +553,4 @@ window.toggleBlank = function () {
     toggleBlankAnterior();
 };
 
-
-// Selo de versão: se este selo não aparecer (ou mostrar data antiga), a janela
-// está com código em cache. Vale para o painel e para o telão (projetor).
 (function () { let mk = () => { try { if (document.getElementById('versao-sistema-badge')) return; let b = document.createElement('div'); b.id = 'versao-sistema-badge'; b.textContent = 'versão 09/12-1'; b.style.cssText = 'position:fixed;bottom:4px;right:8px;z-index:10001;font:600 9px/1.2 system-ui,sans-serif;color:#94a3b8;background:rgba(2,6,23,.45);padding:2px 7px;border-radius:9999px;pointer-events:none;'; document.body.appendChild(b); } catch (e) {} }; if (document.body) mk(); else document.addEventListener('DOMContentLoaded', mk); })();
