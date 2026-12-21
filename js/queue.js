@@ -84,8 +84,8 @@ function renderSetlist() {
         let tagHtml = '';
         if (item.type === 'hymn') {
             let lib = item.library || 'coletanea';
-            let cor = lib === 'coletanea' ? 'text-blue-400 border-blue-800/50' : (lib === 'cia' ? 'text-pink-400 border-pink-800/50' : (lib === 'avulsos' ? 'text-emerald-400 border-emerald-800/50' : 'text-amber-400 border-amber-800/50'));
-            let sg = lib === 'coletanea' ? 'COL' : (lib === 'cia' ? 'CIA' : (lib === 'avulsos' ? 'AVU' : 'ADD'));
+            let cor = lib === 'coletanea' ? 'text-blue-400 border-blue-800/50' : (lib === 'cia' ? 'text-pink-400 border-pink-800/50' : ((lib === 'avulsos' || lib === 'avulso2027') ? 'text-emerald-400 border-emerald-800/50' : 'text-amber-400 border-amber-800/50')); /* v3.4.9: avulso2027 usa o mesmo selo verde do avulsos (mostrava ADD amarelo) */
+            let sg = lib === 'coletanea' ? 'COL' : (lib === 'cia' ? 'CIA' : ((lib === 'avulsos' || lib === 'avulso2027') ? 'AVU' : 'ADD'));
             tagHtml = `<span class="ml-1.5 text-[8px] font-black px-1 py-0.5 rounded border ${cor} bg-slate-950 shrink-0 whitespace-nowrap">${lib === 'coletanea' ? sg : `${sg} #${item.id || ''}`}</span>`;
         } else if (item.type === 'bible') { tagHtml = `<span class="ml-1.5 text-[8px] font-black px-1 py-0.5 rounded border text-purple-400 border-purple-800/50 bg-slate-950 shrink-0 whitespace-nowrap">BÍBLIA</span>`; } 
         else if (item.type === 'gallery') { tagHtml = `<span class="ml-1.5 text-[8px] font-black px-1 py-0.5 rounded border text-cyan-400 border-cyan-800/50 bg-slate-950 shrink-0 whitespace-nowrap">MÍDIA</span>`; }
@@ -211,8 +211,8 @@ function renderHistory() {
         let tagHtml = '';
         if (item.type === 'hymn') {
             let lib = item.library || 'coletanea';
-            let cor = lib === 'coletanea' ? 'text-blue-400 border-blue-800/50' : (lib === 'cia' ? 'text-pink-400 border-pink-800/50' : (lib === 'avulsos' ? 'text-emerald-400 border-emerald-800/50' : 'text-amber-400 border-amber-800/50'));
-            let sg = lib === 'coletanea' ? 'COL' : (lib === 'cia' ? 'CIA' : (lib === 'avulsos' ? 'AVU' : 'ADD'));
+            let cor = lib === 'coletanea' ? 'text-blue-400 border-blue-800/50' : (lib === 'cia' ? 'text-pink-400 border-pink-800/50' : ((lib === 'avulsos' || lib === 'avulso2027') ? 'text-emerald-400 border-emerald-800/50' : 'text-amber-400 border-amber-800/50')); /* v3.4.9: avulso2027 usa o mesmo selo verde do avulsos (mostrava ADD amarelo) */
+            let sg = lib === 'coletanea' ? 'COL' : (lib === 'cia' ? 'CIA' : ((lib === 'avulsos' || lib === 'avulso2027') ? 'AVU' : 'ADD'));
             tagHtml = `<span class="ml-1.5 text-[8px] font-black px-1 py-0.5 rounded border ${cor} bg-slate-950 shrink-0 whitespace-nowrap">${lib === 'coletanea' ? sg : `${sg} #${item.id || ''}`}</span>`;
         } else if (item.type === 'bible') { tagHtml = `<span class="ml-1.5 text-[8px] font-black px-1 py-0.5 rounded border text-purple-400 border-purple-800/50 bg-slate-950 shrink-0 whitespace-nowrap">BÍBLIA</span>`; } 
         else if (item.type === 'gallery') { tagHtml = `<span class="ml-1.5 text-[8px] font-black px-1 py-0.5 rounded border text-cyan-400 border-cyan-800/50 bg-slate-950 shrink-0 whitespace-nowrap">MÍDIA</span>`; }
