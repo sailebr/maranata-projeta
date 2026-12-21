@@ -6,7 +6,7 @@ const bancoAdd = [
     "isTextual": true,
     "slidesText": [
       "#TUDO O QUE PRECISAMOS#\n\nO meu coração abri,\nPara teus mistérios\nOs meus olhos foram abertos,\nPara contemplar a tua salvação;\nOuço a tua voz, pois o meu coração não está endurecido.",
-      "(CORO)\nA tua doutrina, Senhor, goteja em meu coração,\nA tua palavra é viva e eficaz;\nTudo o que preciso é de ti, Jesus,\nA pérola de grande valor.\n(INSTRUMENTOS)",
+      "(CORO)\nA tua doutrina, Senhor, goteja em meu coração,\nA tua palavra é viva e eficaz;\nTudo o que preciso é de ti, Jesus,\nA pérola de grande valor.\n\n(INSTRUMENTOS)",
       "Bem-aventurados os meus olhos\nPorque vejo a tua glória,\nQue eu possa ouvir a tua voz e\ncompreender com o meu coração;\nQue a tua palavra seja semeada em mim\nE possa gerar frutos de justiça.",
       "(CORO)\nA tua doutrina, Senhor, goteja em meu coração,\nA tua palavra é viva e eficaz;\nTudo o que preciso é de ti, Jesus,\nA pérola de grande valor.",
       "(FINAL)\nQuem tem ouvidos para ouvir, ouça:\nTudo o que precisamos é de ti, Jesus."
@@ -23,7 +23,7 @@ const bancoAdd = [
       "#A LUZ QUE BRILHA MAIS QUE O SOL#\n\nA luz que brilha mais que o sol,\nA luz que brilha em mim,\nA luz que dissipa as trevas,\nAssim é Jesus em mim.",
       "A luz que brilha mais que o sol,\nA luz que brilha em mim,\nA luz revela a minha vida,\nAssim é Jesus em mim.",
       "A luz que brilha mais que o sol,\nA luz que brilha em mim,\nA luz que mudou meu caminho,\nAssim é Jesus em mim.",
-      "A luz que brilha mais que o sol,\nA luz que brilha em mim,\nA luz que mudou minha vida,\nAssim é Jesus em mim.\n(INSTRUMENTOS)",
+      "A luz que brilha mais que o sol,\nA luz que brilha em mim,\nA luz que mudou minha vida,\nAssim é Jesus em mim.\n\n(INSTRUMENTOS)",
       "A luz que dissipa as trevas,\nAssim é Jesus em mim,\nA luz revela a minha vida,\nAssim é Jesus em mim.",
       "A luz que mudou meu caminho,\nAssim é Jesus em mim,\nA luz que mudou minha vida,\nAssim é Jesus em mim.\nA luz que mudou minha vida,\nAssim é Jesus em mim."
     ],
@@ -144,7 +144,7 @@ const bancoAdd = [
       "#ALGUÉM ESTÁ AGORA (À PORTA DO TEU CORAÇÃO)#\n\nAlguém está agora\nÀ porta do teu coração\nE com uma voz tão meiga te diz:\n\"Filho meu, ó quanto eu te amei,\nMeu sangue derramei pra te salvar\"",
       "Este alguém é Jesus, Ele te ama\nEle te chama e quer te salvar\nJesus está a te esperar, Ele te ama\nEle te chama e quer te salvar",
       "Jesus está agora\nÀ porta do teu coração (deixa-o entrar)\nDeixa-o entrar (deixa-o viver)\nDeixa-o viver e reinar em teu ser",
-      "Jesus está a te esperar, Ele te ama\nEle te chama e quer te salvar\nJesus está a te esperar, Ele te ama\nEle te chama e quer te salvar\n(INSTRUMENTOS)",
+      "Jesus está a te esperar, Ele te ama\nEle te chama e quer te salvar\nJesus está a te esperar, Ele te ama\nEle te chama e quer te salvar\n\n(INSTRUMENTOS)",
       "Jesus está a te esperar, Ele te ama\nEle te chama e quer te salvar\nJesus está a te esperar, Ele te ama\nEle te chama e quer te salvar"
     ],
     "pasta": "adicional",
@@ -174,7 +174,7 @@ const bancoAdd = [
     "isTextual": true,
     "slidesText": [
       "#AOS TEUS PÉS SENHOR#\n\nQuando me coloco aos Teus pés Senhor\nSuplicando a Ti ó Pai que ouça a minha oração\nToma ó Deus minha vida em tuas mãos\nPois confio em ti, faz em mim teu querer.",
-      "(CORO)\nOuça, estou junto a ti meu filho amado\nE não há nada que Eu não possa fazer\nPor te amar Eu morri numa cruz, mas vivo Eu estou\nBasta crer e em mim confiar\n(INSTRUMENTOS)",
+      "(CORO)\nOuça, estou junto a ti meu filho amado\nE não há nada que Eu não possa fazer\nPor te amar Eu morri numa cruz, mas vivo Eu estou\nBasta crer e em mim confiar\n\n(INSTRUMENTOS)",
       "(FINAL)\nPor te amar Eu morri numa cruz, mas vivo Eu estou\nBasta crer e em Mim Confiar!\nBasta Somente crer, e sua vida a Mim confiar!"
     ],
     "pasta": "adicional",
@@ -431,7 +431,7 @@ const bancoAdd = [
     "slidesText": [
       "#EU SOU A FONTE DA VIDA#\n\nEU SOU A FONTE DA VIDA\nEM MIM ENCONTRARÁS A PAZ\nE RAZÃO DE SER, POIS QUERO\nTE DAR A BEBER EM MINHAS MÃOS\nÁGUAS VIVAS E TE DESSEDENTAR.",
       "QUERO PREENCHER O TEU VAZIO,\nEM TEU CORAÇÃO MORAR E TE LEVAR ALÉM,\nMUITO ALÉM DAQUILO QUE JÁ IMAGINOU DE\nBEM EU QUERO PARA TI.",
-      "FOI POR TE AMAR DEMAIS QUE MORRI\nNAQUELA CRUZ, MAS REVIVI!\nEU SOU QUEM APAGA AS TUAS TRANSGRESSÕES.\nMORRI NUMA CRUZ POR TI\nPRA SERES MEU! VEM,\nSEGUE APÓS MIM!\n(INSTRUMENTOS)",
+      "FOI POR TE AMAR DEMAIS QUE MORRI\nNAQUELA CRUZ, MAS REVIVI!\nEU SOU QUEM APAGA AS TUAS TRANSGRESSÕES.\nMORRI NUMA CRUZ POR TI\nPRA SERES MEU! VEM,\nSEGUE APÓS MIM!\n\n(INSTRUMENTOS)",
       "QUERO PREENCHER O TEU VAZIO,\nEM TEU CORAÇÃO MORAR E TE LEVAR ALÉM,\nMUITO ALÉM DAQUILO QUE JÁ IMAGINOU DE\nBEM EU QUERO PARA TI.",
       "FOI POR TE AMAR DEMAIS QUE MORRI\nNAQUELA CRUZ, MAS REVIVI! EU SOU QUEM\nAPAGA AS TUAS TRANSGRESSÕES.\nMORRI NUMA CRUZ POR TI PRA SERES MEU!\nVEM, SEGUE APÓS MIM!\n(FINAL)\nPRA SERES MEU! VEM, SEGUE APÓS MIM!"
     ],
@@ -447,7 +447,7 @@ const bancoAdd = [
       "#QUAL SUSPIRA A CORÇA INQUIETA#\n\nQUAL SUSPIRA A CORÇA INQUIETA,\nPELAS ÁGUAS, A BRAMIR,\nTUA DIVINA PRESENÇA\nQUER MINHA ALMA, Ó DEUS, SENTIR.",
       "SEDE INTENSA ME ANGUSTIA,\nQUANDO, Ó DEUS, VIRÁ O DIA\nDE CONTÍNUO ME ALEGRAR\nPOR TEU ROSTO CONTEMPLAR?",
       "SÓ DE LÁGRIMAS AMARGAS\nTENHO ENCHIDO OS DIAS MEUS,\nPOIS OS ÍMBIOS ME ATORMENTAM\nPERGUNTANDO POR MEU DEUS.",
-      "CHORO ENTÃO OS VELHOS DIAS\nQUANDO, EM SANTAS ALEGRIAS,\nPROCLAMAVA O TEU LOUVOR\nJUNTO A TI, Ó MEU SENHOR.\n(INSTRUMENTOS)",
+      "CHORO ENTÃO OS VELHOS DIAS\nQUANDO, EM SANTAS ALEGRIAS,\nPROCLAMAVA O TEU LOUVOR\nJUNTO A TI, Ó MEU SENHOR.\n\n(INSTRUMENTOS)",
       "EM RAJADAS TORMENTOSAS\nTEU JUÍZO ME ALCANÇOU;\nE MINHA ALMA INDA FERIDA,\nPENITENTE, SE HUMILHOU.",
       "TU ENTÃO, MEUS PÉS GUIANDO,\nCOM TERNURA ME AMPARANDO,\nALTO ABRIGO ME VENS DAR\n\nE NA ROCHA ME FIRMAR.",
       "POR QUE TREMES, Ó MINHA ALMA,\nE TE ABATES DENTRO EM MIM?\nVÃO BEM LONGE OS TEUS ANSEIOS,\nDEUS AO TEU PENAR PÔS FIM.",
@@ -493,7 +493,7 @@ const bancoAdd = [
     "isTextual": true,
     "slidesText": [
       "#FALA, SENHOR#\n\nFALA, SENHOR\nSENHOR, EU PRECISO TE OUVIR\nMEU CORAÇÃO JÁ ABRIU PRA OUVIR TUA VOZ\nSENHOR, TEU FALAR ME CONSOLA,\nME DÁ FORÇA E RENOVA\nA MINHA'ALMA ANSEIA TE OUVIR",
-      "(CORO)\nFALA, SENHOR\nQUE O TEU SERVO TE OUVE,\nTEU FALAR É MAIS DOCE QUE FAVO DE MEL\nFALA, SENHOR QUERO SER RENOVADO\nCOMO UNGÜENTO DERRAMADO\nSOBRE O MEU CORAÇÃO,\nÉ A TUA VOZ, SENHOR!\n(INSTRUMENTOS)",
+      "(CORO)\nFALA, SENHOR\nQUE O TEU SERVO TE OUVE,\nTEU FALAR É MAIS DOCE QUE FAVO DE MEL\nFALA, SENHOR QUERO SER RENOVADO\nCOMO UNGÜENTO DERRAMADO\nSOBRE O MEU CORAÇÃO,\nÉ A TUA VOZ, SENHOR!\n\n(INSTRUMENTOS)",
       "FALA, SENHOR\nSENHOR, EU PRECISO TE OUVIR\nMEU CORAÇÃO JÁ ABRIU PRA OUVIR TUA VOZ\nSENHOR, TEU FALAR ME CONSOLA,\nME DÁ FORÇA E RENOVA\nA MINHA'ALMA ANSEIA TE OUVIR",
       "(FINAL 2X)\nFALA, SENHOR\nQUE O TEU SERVO TE OUVE,\nTEU FALAR É MAIS DOCE QUE FAVO DE MEL\nFALA, SENHOR QUERO SER RENOVADO\nCOMO UNGÜENTO DERRAMADO\nSOBRE O MEU CORAÇÃO,\nÉ A TUA VOZ, SENHOR!"
     ],
@@ -507,7 +507,7 @@ const bancoAdd = [
     "isTextual": true,
     "slidesText": [
       "#ESTA É A MENSAGEM ETERNA DE DEUS (TEMPO DE RECONSTRUÇÃO)#\n\nEsta é a mensagem eterna de Deus:\nQue Jesus Cristo por mim já morreu,\nMas Ele vivo hoje está\nE breve dos céus virá buscar,\nE breve dos céus virá me buscar.",
-      "(CORO)\nMaranata é o grito da igreja,\nQue vitoriosa nos céus entrará\nPara herdar tudo o que Deus nos deu;\nO vencedor, de Deus, tudo herdará,\nO vencedor, de Deus, tudo herdará.\n(INSTRUMENTOS)",
+      "(CORO)\nMaranata é o grito da igreja,\nQue vitoriosa nos céus entrará\nPara herdar tudo o que Deus nos deu;\nO vencedor, de Deus, tudo herdará,\nO vencedor, de Deus, tudo herdará.\n\n(INSTRUMENTOS)",
       "Hoje é tempo de reconstrução,\nDe vigilância e de oração,\nÉ tempo de oportunidade,\nDe nova vida e felicidade,\nDe nova vida e felicidade.",
       "(CORO)\nMaranata é o grito da igreja,\nQue vitoriosa nos céus entrará\nPara herdar tudo o que Deus nos deu;\nO vencedor, de Deus, tudo herdará,\nO vencedor, de Deus, tudo herdará."
     ],
