@@ -131,7 +131,8 @@
     </div>
 
     <script src="COLETANEA/banco_louvores.js"></script>
-    <script src="AVULSOS/banco_avulsos.js"></script>
+    <!-- v3.4.8: Avulsos antigo fora do mobile — p/ reativar: <script src="AVULSOS/banco_avulsos.js"></script> + entradas 'avulsos' nos mapas/bancos abaixo -->
+    <script src="AVULSO2027/banco_avulso2027.js"></script>
     <script src="CIA/banco_cias.js"></script>
     <script src="CIA/banco_cias_add.js"></script>
     <script src="ADICIONADO/banco_add.js"></script>
@@ -144,7 +145,7 @@
     (function() {
         const $ = id => document.getElementById(id);
         // ===== NOVO (v3.2.0): selo de versão, aviso de atualização e mini-log de erros =====
-        const VERSAO_MOBILE = '3.4.3';
+        const VERSAO_MOBILE = '3.4.8';
         /* v3.3.13: Coletanea 2027 OCULTA no mobile — as letras 2027 ainda estao em revisao
            no PC. O script do banco ficou comentado no bloco de bancos e a biblioteca sai
            da busca, da lista e da Lista do Dia. Religar: C27_ATIVA_MOBILE = true e
@@ -158,13 +159,13 @@
         setTimeout(function () { fetch('VERSAO.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (t) { let v = t.trim(); if (v && v !== VERSAO_MOBILE) { let b = document.createElement('div'); b.style.cssText = 'position:fixed;left:12px;right:12px;bottom:16px;z-index:9999;background:#1d4ed8;color:#fff;padding:12px 14px;border-radius:14px;font:700 12px Inter,sans-serif;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.5)'; b.textContent = '🔄 Nova versão disponível — feche e reabra esta página'; b.onclick = function () { b.remove(); }; document.body.appendChild(b); setTimeout(function () { b.remove(); }, 12000); } }).catch(function () {}); }, 8000);
         // ============================ FIM DO BLOCO v3.2.0 ============================
         const PER_PAGE = 40;
-        const libs = { coletanea: "COLETANEA/", cia: "CIA/", avulsos: "AVULSOS/", adicionado: "ADICIONADO/", coletanea2027: "COLETANEA2027/" };
-        const lbls = { coletanea: 'Coletânea', cia: 'CIA', avulsos: 'Avulso', adicionado: 'Adicionado', coletanea2027: 'Coletânea 2027' };
-const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulsos: '#4ade80', adicionado: '#fbbf24', coletanea2027: '#22d3ee' };
-        const siglas = { coletanea: 'COL', cia: 'CIA', avulsos: 'AVU', adicionado: 'ADC', coletanea2027: 'C27' };
+        const libs = { coletanea: "COLETANEA/", cia: "CIA/", avulso2027: "AVULSO2027/", adicionado: "ADICIONADO/", coletanea2027: "COLETANEA2027/" };
+        const lbls = { coletanea: 'Coletânea', cia: 'CIA', avulso2027: 'Avulsos 2027', adicionado: 'Adicionado', coletanea2027: 'Coletânea 2027' };
+const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulso2027: '#a78bfa', adicionado: '#fbbf24', coletanea2027: '#22d3ee' };
+        const siglas = { coletanea: 'COL', cia: 'CIA', avulso2027: 'A27', adicionado: 'ADC', coletanea2027: 'C27' };
         const banks = [
             { name: 'bancoLouvores', lib: 'coletanea', path: 'COLETANEA/banco_louvores.js' },
-            { name: 'bancoAvulsos', lib: 'avulsos', path: 'AVULSOS/banco_avulsos.js' },
+            { name: 'bancoAvulso2027', lib: 'avulso2027', path: 'AVULSO2027/banco_avulso2027.js' }, /* v3.4.8: entrou no lugar do bancoAvulsos (Avulsos antigo) */
             { name: 'bancoCias', lib: 'cia', path: 'CIA/banco_cias.js' },
             { name: 'bancoCiasAdd', lib: 'cia', kp: 'cia_add', path: 'CIA/banco_cias_add.js' },
             { name: 'bancoAdd', lib: 'adicionado', path: 'ADICIONADO/banco_add.js' },
@@ -233,7 +234,7 @@ const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulsos: '#4ade80', adici
         }
 
         const saveCulto = () => localStorage.setItem('m_culto', JSON.stringify({ date: today(), items: culto.map(h => h.key) }));
-        const sortFn = (a, b) => (a.lib !== b.lib) ? ({coletanea:1, cia:2, avulsos:3, adicionado:4, coletanea2027:5}[a.lib] - {coletanea:1, cia:2, avulsos:3, adicionado:4, coletanea2027:5}[b.lib]) : ((parseInt(a.id)||0) - (parseInt(b.id)||0));
+        const sortFn = (a, b) => (a.lib !== b.lib) ? ({coletanea:1, cia:2, avulso2027:3, adicionado:4, coletanea2027:5}[a.lib] - {coletanea:1, cia:2, avulso2027:3, adicionado:4, coletanea2027:5}[b.lib]) : ((parseInt(a.id)||0) - (parseInt(b.id)||0));
         const sortHymns = list => list.sort(sortFn);
 
         function renderList(list) {
@@ -302,6 +303,21 @@ const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulsos: '#4ade80', adici
             return c27PromM;
         }
 
+        /* ===== v3.4.8: letras dos Avulsos 2027 sob demanda (mesmo sistema da C27) ===== */
+        const A27_TXT_URL = 'AVULSO2027/textos_avulso2027.json';
+        let a27MapM = null, a27PromM = null;
+        async function carregarTextosA27M() {
+            if (a27PromM) return a27PromM;
+            a27PromM = (async () => {
+                let ok = false;
+                try { let c = JSON.parse(localStorage.getItem('maranata_a27_textos') || 'null'); if (c && c.textos) { a27MapM = c; ok = true; } } catch (e) {}
+                try { let r = await fetch(A27_TXT_URL, { cache: 'no-cache' }); if (r.ok) { a27MapM = JSON.parse(await r.text()); ok = true; try { let ant = JSON.parse(localStorage.getItem('maranata_a27_textos') || 'null'); if (!ant || ant.v !== a27MapM.v) localStorage.setItem('maranata_a27_textos', JSON.stringify(a27MapM)); } catch (e) {} } } catch (e) {}
+                if (!ok) a27PromM = null;
+                return ok;
+            })();
+            return a27PromM;
+        }
+
         window.viewLyric = async key => {
             if(!(selected = hymns.find(h => h.key === key))) return;
             $('lyric-title').innerText = selected.title.toUpperCase();
@@ -309,10 +325,14 @@ const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulsos: '#4ade80', adici
             $('btn-fav').innerHTML = favs.includes(key) ? '<i class="fa-solid fa-star text-yellow-400"></i>' : '<i class="fa-regular fa-star"></i>';
             $('btn-add-culto').innerHTML = culto.some(x => x.key === key) ? '<i class="fa-solid fa-check"></i> Já adicionado' : '<i class="fa-solid fa-plus"></i> Adicionar';
 
-            /* v3.3.5: C27 textual — letra entra sob demanda; se falhar, NÃO cai para os JPGs */
-            if (selected.txt && !selected.slides.length && selected.lib === 'coletanea2027') {
+            /* v3.3.5/v3.4.8: C27 e A27 textuais — letra entra sob demanda; se falhar, NÃO cai para os JPGs */
+            if (selected.txt && !selected.slides.length && (selected.lib === 'coletanea2027' || selected.lib === 'avulso2027')) {
                 $('lyric-content').innerHTML = '<div class="text-slate-400 text-xs py-8">Carregando letra…</div>';
-                if (await carregarTextosC27M()) { let e = (c27MapM.textos || {})[selected.id]; if (e && e.s) { selected.slides = e.s; selected.qtd = e.s.length; } }
+                if (selected.lib === 'coletanea2027') {
+                    if (await carregarTextosC27M()) { let e = (c27MapM.textos || {})[selected.id]; if (e && e.s) { selected.slides = e.s; selected.qtd = e.s.length; } }
+                } else {
+                    if (await carregarTextosA27M()) { let e = (a27MapM.textos || {})[selected.id]; if (e && e.s) { selected.slides = e.s; selected.qtd = e.s.length; } }
+                }
             }
             let html;
             if (selected.txt) {
