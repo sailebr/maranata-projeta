@@ -25,13 +25,14 @@ var debounce = window.debounce;
 
 const libraryPaths = {
     coletanea: localStorage.getItem('path_coletanea') || "COLETANEA/",
+    cia2027: localStorage.getItem('path_cias2027') || "CIAS2027/",
     cia: localStorage.getItem('path_cia') || "CIA/",
     avulsos: localStorage.getItem('path_avulsos') || "AVULSOS/",
     adicionado: localStorage.getItem('path_adicionado') || "ADICIONADO/",
     coletanea2027: localStorage.getItem('path_coletanea2027') || "COLETANEA2027/"
 };
-// v3.3.3: Coletânea 2027 é uma biblioteca normal do sistema (banco de dados próprio,
-// sempre carregado e visível no seletor, como Coletânea/CIA/Avulsos/Adicionado).
+// v3.4.14: CIA 2027 é biblioteca própria (projeção por imagem); 'cia' fica só p/ histórico
+// antigo projetar (não aparece mais no seletor). v3.3.3: Coletânea 2027 idem biblioteca normal.
 const HYMNS_PER_PAGE = 30;
 const normalizeCache = new Map();
 
@@ -133,7 +134,7 @@ function waitForCondition(condFn, timeout = 10000) {
 }
 
 async function aguardarCiaEInicializar() {
-    try { await Promise.all([ waitForCondition(() => typeof bancoCias !== 'undefined'), waitForCondition(() => typeof bancoLouvores !== 'undefined'), waitForCondition(() => typeof bancoAvulso2027 !== 'undefined'), waitForCondition(() => typeof bancoAdd !== 'undefined') ]); } catch (e) { return; } // v3.4.7: espera o bancoAvulso2027 (Avulsos 2027 entrou no lugar do Avulsos antigo)
+    try { await Promise.all([ waitForCondition(() => typeof bancoCias2027 !== 'undefined'), waitForCondition(() => typeof bancoLouvores !== 'undefined'), waitForCondition(() => typeof bancoAvulso2027 !== 'undefined'), waitForCondition(() => typeof bancoAdd !== 'undefined') ]); } catch (e) { return; } // v3.4.14: espera o bancoCias2027 (CIA 2027 no lugar do CIA antigo)
     let isP = window.name === "MaranataProjetor" || location.search.includes('projetor=1') || location.hash.includes('projetor');
     if (isP) {
         document.documentElement.style.background = '#000'; document.body.style.background = '#000';
