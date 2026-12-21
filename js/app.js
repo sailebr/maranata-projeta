@@ -96,8 +96,9 @@ function showToast(m) { let t = document.createElement('div'); t.className = 'to
 
 // ============ NOVO (v3.2.0): selo de versão, aviso de atualização, ============
 // ============ mini-log de erros com diagnóstico e backup em JSON ==============
-const VERSAO_SISTEMA = '3.3.20';
+const VERSAO_SISTEMA = '3.4.3';
 (function () { let e = document.getElementById('selo-versao'); if (e) e.innerText = 'v' + VERSAO_SISTEMA; })(); // v3.2.4: selo mostra a versão completa (era só major.minor)
+try { fetch('VERSAO.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject()).then(t => { let v = t.trim(); if (!v) return; let s = document.getElementById('selo-versao'); if (s) s.innerText = 'v' + v; let b = document.getElementById('versao-sistema-badge'); if (b) b.textContent = 'versão ' + v; }).catch(() => {}); } catch (e) {} // v3.4.3: selo/badge passam a seguir o VERSAO.txt publicado (não travam mais na versão gravada no código)
 function registrarErro(m) { try { let l = JSON.parse(localStorage.getItem('maranata_erros') || '[]'); l.unshift({ d: new Date().toISOString().slice(0, 19).replace('T', ' '), m: String(m).slice(0, 220) }); if (l.length > 30) l.length = 30; localStorage.setItem('maranata_erros', JSON.stringify(l)); } catch (e) {} }
 window.onerror = function (msg, src, lin, col) { registrarErro(msg + ' @ ' + String(src || '').split('/').pop() + ':' + lin + ':' + col); };
 window.addEventListener('unhandledrejection', (e) => registrarErro('Promise: ' + ((e.reason && (e.reason.stack || e.reason.message)) || e.reason)));
