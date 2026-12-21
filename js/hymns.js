@@ -107,7 +107,7 @@ window.atualizarBancos = async function (btn) {
             msg = 'Coletânea 2027 ' + (d.v || '?') + ' — ' + n + ' hino(s) sincronizado(s)';
         } else msg = 'não consegui baixar os textos (HTTP ' + r.status + ')';
     } catch (e) { msg = 'sem conexão — tente novamente'; }
-    if (typeof bancoAvulso2027 !== 'undefined') { try { let r2 = await fetch(A27_TXT_URL, { cache: 'reload' }); if (r2.ok) { let d2 = JSON.parse(await r2.text()); a27Ingesta(d2); let n2 = a27Aplicar(true); localStorage.setItem('maranata_a27_textos', JSON.stringify(d2)); msg += ' | Avulsos 2027 ' + (d2.v || '?') + ': ' + n2 + ' sincronizado(s)'; } } catch (e) {} } // v3.4.6: só sincroniza A27 se o banco estiver carregado
+    try { let r2 = await fetch(A27_TXT_URL, { cache: 'reload' }); if (r2.ok) { let d2 = JSON.parse(await r2.text()); a27Ingesta(d2); let n2 = a27Aplicar(true); localStorage.setItem('maranata_a27_textos', JSON.stringify(d2)); msg += ' | Avulsos 2027 ' + (d2.v || '?') + ': ' + n2 + ' sincronizado(s)'; } } catch (e) {}
     try { if (typeof loadHymnsFromLocalStorage === 'function') loadHymnsFromLocalStorage(); } catch (e) {}
     try { if (typeof switchLibrary === 'function') switchLibrary(); } catch (e) {}
     try {
@@ -270,4 +270,4 @@ function atualizarDestaqueSetlist(r) {
 }
 
 async function addToSetlist(k) { let h = AppState.activeHymns.find(x => x.db_key === k); if(!h){ showToast("Louvor não encontrado — aperte F5 e tente de novo"); return; } if(AppState.setlist.some(i => i.db_key === k)){ showToast("Já está na fila"); return; } if ((h.library === 'coletanea2027' || h.library === 'avulso2027') && !(h.slidesText && h.slidesText.length)) { if (!await (h.library === 'coletanea2027' ? carregarTextosC27() : carregarTextosA27())) { showToast('Letra não carregou — verifique a internet e tente de novo'); return; } } AppState.setlist.push({type:'hymn', db_key: h.db_key, id: h.id, title: h.title, library: h.library, isTextual: h.isTextual||false, slidesText: h.slidesText}); saveSetlist(); window._queueScrollTarget = AppState.setlist.length - 1; renderSetlist(); showToast(`"${h.title}" adicionado`); }
-setTimeout(() => { carregarTextosC27(); }, 4000); // v3.4.6: sem carregarTextosA27 (avulso2027 fora do sistema por enquanto)
+setTimeout(() => { carregarTextosC27(); carregarTextosA27(); }, 4000);
