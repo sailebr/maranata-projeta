@@ -122,7 +122,9 @@ function getCurrentDisplayHTML() {
             /* v3.3.19: título ancorado DENTRO da caixa do fundo_inicial (medida: 4,3%..25,1%),
                centrado verticalmente — 1 linha: fonte maior; 2 linhas (máx.): fonte menor. */
             let titulo2L = formattedTitle.includes('<br>');
-            let t = formattedTitle ? `<div class="textual-title" data-lines="${titulo2L ? 2 : 1}" style="position:absolute;top:4.3%;height:20.8%;left:3%;width:94%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:clamp(${titulo2L ? '15px, 4.4vmin, 44px' : '20px, 5.6vmin, 56px'});line-height:1.22;letter-spacing:0.07em;font-weight:800;color:#fbbf24;text-shadow:0 2px 10px rgba(0,0,0,0.95);pointer-events:none;z-index:20;">${formattedTitle}</div>` : '';
+            /* v3.3.20: fonte ÚNICA para 1 ou 2 linhas (5.8vmin, como sempre foi) — só a
+               centralização na caixa (4,3%..25,1%) permanece; 2 linhas cabem com folga. */
+            let t = formattedTitle ? `<div class="textual-title" data-lines="${titulo2L ? 2 : 1}" style="position:absolute;top:4.3%;height:20.8%;left:3%;width:94%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:clamp(20px, 5.8vmin, 58px);line-height:1.22;letter-spacing:0.07em;font-weight:800;color:#fbbf24;text-shadow:0 2px 10px rgba(0,0,0,0.95);pointer-events:none;z-index:20;">${formattedTitle}</div>` : '';
             if (s.startsWith('#')) {
                 let p = s.split('\n\n');
                 c = p.slice(1).join('\n\n') || '';
@@ -153,9 +155,8 @@ async function updateLocalPreview() {
     }
     if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.isTextual && !AppState.isBlank && !AppState.isFrozen) {
         const wrapper = pc.querySelector('.preview-textual'), content = pc.querySelector('.textual-content'), title = pc.querySelector('.textual-title');
-        /* v3.3.19: fonte do título por nº de linhas (data-lines) — 2 linhas menores,
-           ambas centradas na caixa (4,3%..25,1%). */
-        if (title) title.style.fontSize = (pc.clientHeight * (title.getAttribute('data-lines') === '2' ? 0.05 : 0.062)) + 'px';
+        /* v3.3.20: fonte única do título (6,8% como antes) para 1 ou 2 linhas. */
+        if (title) title.style.fontSize = (pc.clientHeight * 0.068) + 'px';
         /* v3.3.17: a letra vive na .textual-zone (abaixo da área do título, 27%..93%);
            o ajuste de fonte passa a medir a zona, não o slide inteiro. */
         const zone = pc.querySelector('.textual-zone');
