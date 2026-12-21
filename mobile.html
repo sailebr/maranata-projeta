@@ -136,21 +136,18 @@
     <!-- v3.4.14: CIA antigo (banco_cias.js + banco_cias_add.js) fora do mobile — p/ reativar: voltar as 2 tags e as entradas 'cia' nos mapas/bancos -->
     <script src="CIAS2027/banco_cias2027.js"></script>
     <script src="ADICIONADO/banco_add.js"></script>
-    <!-- v3.3.13: Coletanea 2027 NAO carrega no mobile enquanto a revisao das letras nao termina.
-         Para religar: recolocar a linha abaixo e mudar C27_ATIVA_MOBILE (mais abaixo) para true.
+    <!-- v3.4.17: Coletanea 2027 RELIGADA no mobile (letras publicadas em COLETANEA2027/textos_c27.json) -->
     <script src="COLETANEA2027/banco_coletanea2027.js"></script>
-    -->
 
     <script>
     (function() {
         const $ = id => document.getElementById(id);
         // ===== NOVO (v3.2.0): selo de versão, aviso de atualização e mini-log de erros =====
-        const VERSAO_MOBILE = '3.4.16'; /* v3.4.16: alinhada ao VERSAO.txt */
-        /* v3.3.13: Coletanea 2027 OCULTA no mobile — as letras 2027 ainda estao em revisao
-           no PC. O script do banco ficou comentado no bloco de bancos e a biblioteca sai
-           da busca, da lista e da Lista do Dia. Religar: C27_ATIVA_MOBILE = true e
-           descomentar a tag do banco_coletanea2027.js no bloco de bancos. */
-        const C27_ATIVA_MOBILE = false;
+        const VERSAO_MOBILE = '3.4.17'; /* v3.4.17: alinhada ao VERSAO.txt */
+        /* v3.4.17: Coletanea 2027 ATIVA no mobile — letra abre de COLETANEA2027/textos_c27.json
+           (carregarTextosC27M) e a busca na letra usa c27MapM. P/ esconder de novo: false aqui
+           + comentar a tag do banco no bloco acima. */
+        const C27_ATIVA_MOBILE = true;
         const seloM = $('selo-versao-m'); if (seloM) seloM.textContent = 'v' + VERSAO_MOBILE;
         function registrarErroM(m) { try { let l = JSON.parse(localStorage.getItem('maranata_erros_m') || '[]'); l.unshift({ d: new Date().toISOString().slice(0, 19).replace('T', ' '), m: String(m).slice(0, 220) }); if (l.length > 30) l.length = 30; localStorage.setItem('maranata_erros_m', JSON.stringify(l)); } catch (e) {} }
         window.onerror = function (msg, src, lin, col) { registrarErroM(msg + ' @ ' + String(src || '').split('/').pop() + ':' + lin + ':' + col); };
@@ -184,8 +181,9 @@ const libCor = { coletanea: '#60a5fa', cia2027: '#a78bfa', cia: '#f87171', avuls
         /* v3.4.14: texto corrido (CIA 2027) — janela ao redor do trecho quando a linha achada é longa */
         const janelaTrechoM = (ln, term) => { let mi = [], lp = ''; for (let i = 0; i < ln.length; i++) { let ch = ln[i].normalize('NFD')[0].toLowerCase(); if (/[a-z0-9\s]/.test(ch)) { lp += ch; mi.push(i); } } let pos = lp.indexOf(term); if (pos < 0) return ln; let ini = mi[Math.max(0, pos - 35)], fim = mi[Math.min(mi.length - 1, pos + term.length + 65)]; while (ini > 0 && /\S/.test(ln[ini - 1])) ini++; while (fim < ln.length && /\S/.test(ln[fim])) fim++; return (ini > 0 ? '… ' : '') + ln.slice(ini, fim).trim() + (fim < ln.length ? ' …' : ''); };
         const acharLinhaM = (slides, term) => { if (!slides || !slides.length) return ''; for (let si = 0; si < slides.length; si++) { let lns = slides[si].split('\n'); for (let li = 0; li < lns.length; li++) if (normLineM(lns[li]).includes(term)) { let ln = lns[li].trim(); return ln.length <= 110 ? ln : janelaTrechoM(ln, term); } } return ''; };
-        let letraSnipsM = new Map(), txtA27PedidosM = false;
+        let letraSnipsM = new Map(), txtA27PedidosM = false, txtC27PedidosM = false;
         const pedirTextosA27MSeFalta = () => { if (txtA27PedidosM) return; txtA27PedidosM = true; carregarTextosA27M().then(ok => { if (ok) window.debouncedSearch(); }).catch(() => { txtA27PedidosM = false; }); };
+        const pedirTextosC27MSeFalta = () => { if (txtC27PedidosM) return; txtC27PedidosM = true; carregarTextosC27M().then(ok => { if (ok) window.debouncedSearch(); }).catch(() => { txtC27PedidosM = false; }); }; /* v3.4.17 */
         const esc = s => s.replace(/[&<>]/g, m => m==='&'?'&amp;':m==='<'?'&lt;':'&gt;');
         const fmt = t => esc(t||'').replace(/\((.*?)\)/g, (m,i) => `<span class="text-[#fbbf24] font-black block my-2">${['CORO','INSTRUMENTOS','INTRO','FINAL'].includes(i.trim().toUpperCase()) ? i.trim().toUpperCase() : `(${i.trim().toUpperCase()})`}</span>`).replace(/\\|\n/g, '<br>');
         const imgUrl = (h, i) => new URL(`${libs[h.lib]||''}${(h.pasta||'').replace(/–/g,'-')}/slide_${String(i+1).padStart(2,'0')}.${h.fmt||'jpg'}`.replace(/\/\/+/g,'/'), location.origin + location.pathname).href;
@@ -231,6 +229,11 @@ const libCor = { coletanea: '#60a5fa', cia2027: '#a78bfa', cia: '#f87171', avuls
                 });
             });
             hymns = Array.from(map.values()).concat(JSON.parse(localStorage.getItem('m_temp')||'[]'));
+            /* v3.4.17: igual ao desktop — hino oficial vence cópias antigas 'adicionado'
+               (título comparado sem acento e sem número inicial) */
+            const norD = t => String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/^\d+/,'');
+            const titulosOficiaisM = new Set(hymns.filter(h => h.lib !== 'adicionado').map(h => norD(h.title)));
+            hymns = hymns.filter(h => h.lib !== 'adicionado' || !titulosOficiaisM.has(norD(h.title)));
             $('hymn-count').textContent = `${hymns.length} louvores`;
 
             let sCulto = JSON.parse(localStorage.getItem('m_culto') || 'null');
@@ -293,8 +296,9 @@ const libCor = { coletanea: '#60a5fa', cia2027: '#a78bfa', cia: '#f87171', avuls
                 if(t.split(' ').some(w => w.startsWith(term))) return 2;
                 if(t.includes(term) || id.includes(term)) return 1;
                 if (buscaLetra) {
-                    let slides = h.slides && h.slides.length ? h.slides : (h.lib === 'avulso2027' && a27MapM ? ((a27MapM.textos || {})[String(h.id)] || {}).s : null);
+                    let slides = h.slides && h.slides.length ? h.slides : (h.lib === 'avulso2027' && a27MapM ? ((a27MapM.textos || {})[String(h.id)] || {}).s : (h.lib === 'coletanea2027' && c27MapM ? ((c27MapM.textos || {})[String(h.id)] || {}).s : null)); /* v3.4.17: C27 entra na busca pela letra */
                     if (!slides && h.lib === 'avulso2027' && h.txt) pedirTextosA27MSeFalta();
+                    if (!slides && h.lib === 'coletanea2027' && h.txt) pedirTextosC27MSeFalta(); /* v3.4.17 */
                     let ln = acharLinhaM(slides, term);
                     if (ln) { letraSnipsM.set(h.key, ln); return 1; }
                 }

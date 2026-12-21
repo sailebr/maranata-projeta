@@ -48,19 +48,6 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "004",
-    "titulo": "004 - PREPARAI-VOS, Ó IGREJA AMADA",
-    "qtd_slides": 3,
-    "isTextual": true,
-    "slidesText": [
-      "#PREPARAI-VOS, Ó IGREJA AMADA#\n\nPreparai-vos, ó igreja amada,\nPois o noivo em breve virá!\nÓ, noiva amada, ataviada,\nPreparada para o noivo está!",
-      "Com alegria, a proclamar:\nOh! Jesus, meu Senhor, vem nos buscar!\nA noiva pronta e preparada\nAnseia estar logo em seu novo lar!",
-      "Candeia acesa e revestida,\nAguarda pronta o noivo a vir buscar!\nCom fé sabemos e vigiamos,\nAnsiando este dia chegar!"
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
     "id": "005",
     "titulo": "005 - QUEM TEM OUVIDOS",
     "qtd_slides": 5,
@@ -213,20 +200,6 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "015",
-    "titulo": "015 - A DEUS LOUVAI",
-    "qtd_slides": 4,
-    "isTextual": true,
-    "slidesText": [
-      "#A DEUS LOUVAI#\n\n(CANTAR 2X)\nA DEUS LOUVAI COM GRATIDÃO!\nLOUVAI POR SUA SALVAÇÃO!\nLOUVAI PORQUE ELE NOS DEU O SEU FILHO JESUS!",
-      "(CANTAR 2X)\nE DIGA AO FRACO: \"FORTE SOU!\"\nDIGA AO POBRE: \"RICO ESTOU!\"\nPOR TUDO O QUE, POR MIM JESUS FEZ NA CRUZ.",
-      "(CANTAR 2X)\nA DEUS LOUVAI COM GRATIDÃO!\nLOUVAI POR SUA SALVAÇÃO!\nLOUVAI PORQUE ELE NOS DEU O SEU FILHO JESUS!",
-      "(CANTAR 2X)\nE DIGA AO FRACO: \"FORTE SOU!\"\nDIGA AO POBRE: \"RICO ESTOU!\"\nPOR TUDO O QUE, POR MIM JESUS FEZ NA CRUZ.\n(FINAL)\nLOUVAI!"
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
     "id": "016",
     "titulo": "016 - EU CLAMO, EU ORO",
     "qtd_slides": 3,
@@ -266,19 +239,6 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "019",
-    "titulo": "019 - MUITO EM BREVE O REI VEM!",
-    "qtd_slides": 3,
-    "isTextual": true,
-    "slidesText": [
-      "#MUITO EM BREVE O REI VEM!#\n\n(BIS)\nMuito em breve o Rei vem,\n(Sim, Jesus vem!)\nMuito em breve o Rei vem,\n(Sim, Jesus vem!)\nMuito em breve o Rei vem,\n(Sim, Jesus vem!)\nMeu Senhor Jesus vem.",
-      "Vem depressa, pois ele te chama\nTe convida a participar da festa,\nTudo já está preparado,\nMeu Senhor Jesus vem.",
-      "Vem buscar um povo preparado,\nO Espírito nos tem revelado,\nVigiai, o Rei vem, ele vem."
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
     "id": "020",
     "titulo": "020 - A SALVAÇÃO",
     "qtd_slides": 4,
@@ -288,22 +248,6 @@ const bancoAdd = [
       "(BIS)\nJesus me aconselhou\nA seguir o seu caminho,\nE no céu um dia estarei.\nE no livro da vida\nO meu nome encontrarei.",
       "A alegria nunca acabará,\nPois com Jesus pra sempre eu viverei.\nEu me lembro quando Jesus me disse:\n“Filho meu, não me esquecerei de ti,\n(Não me esquecerei de ti)",
       "(CANTAR 2X)\nMe escutaste e me seguiste\nE em tua vida milagres operarei;\nEu sou teu Deus e te digo:\nNão temas, tu és meu”."
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
-    "id": "021",
-    "titulo": "021 - AQUELE QUE HÁ DE VIR, VIRÁ (VIVEREMOS PELA FÉ)",
-    "qtd_slides": 6,
-    "isTextual": true,
-    "slidesText": [
-      "#AQUELE QUE HÁ DE VIR, VIRÁ (VIVEREMOS PELA FÉ)#\n\nAquele que há de vir, virá\nE não tardará\nO justo viverá pela fé\nE não deve recuar",
-      "Em tudo somos atribulados\nPorém, não estamos angustiados\nO Deus que ontem de mim cuidou\nHoje e sempre comigo estará",
-      "Viveremos pela fé\nSabendo que o nosso Senhor vivo está\nE em breve (e em breve)\nMuito em breve (muito em breve, em breve)\nAo céu nos levará",
-      "Não temas os temores da noite\nO Senhor contigo está\nO Deus que ontem de ti cuidou\nHoje e sempre contigo estará",
-      "Viveremos pela fé\nSabendo que o nosso Senhor vivo está\nE em breve (e em breve)\nMuito em breve (muito em breve, em breve)\nAo céu nos levará",
-      "Viveremos pela fé\nSabendo que o nosso Senhor vivo está\nE em breve (e em breve)\nMuito em breve (muito em breve, em breve)\nAo céu nos levará"
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -358,24 +302,6 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "025",
-    "titulo": "025 - COMO NÃO ENTOAR TEU LOUVOR",
-    "qtd_slides": 8,
-    "isTextual": true,
-    "slidesText": [
-      "#COMO NÃO ENTOAR TEU LOUVOR#\n\nTua canção meu Deus, vinda lá dos céus\nEcoa em meu viver\nMesmo na escuridão, com a tua mão\nVens me socorrer",
-      "(CORO)\nComo não entoar Teu louvor?\nComo deixar de proclamar\nTeu amor tão singular?\nComo não Te exaltar, meu Senhor?\nSe existe no meu coração\nA canção de eterna gratidão",
-      "Sempre elevarei meu olhar ao céu\nPois tu és a minha paz\nPor onde quer que eu for\nEspalharei Senhor, o canto que me dás",
-      "(CORO)\nComo não entoar Teu louvor?\nComo deixar de proclamar\nTeu amor tão singular?\nComo não Te exaltar, meu Senhor?\nSe existe no meu coração\nA canção de eterna gratidão",
-      "Cantarei quando a dor chegar, quando sorrir\nCantarei quando eu vacilar, cantarei ao cair\nCantarei pois me erguerás com Tua mão\nCantarei pois me escutarás indo a Ti em oração",
-      "Cantarei lá na glória minha canção\nAo redor do teu trono em perfeita adoração",
-      "(CORO)\nComo não entoar Teu louvor?\nComo deixar de proclamar\nTeu amor tão singular?\nComo não Te exaltar, meu Senhor?",
-      "Se existe no meu coração a canção eterna\nSe há no meu coração a canção eterna\nSe há no meu coração a canção de eterna gratidão\nCantarei, cantarei, cantarei!"
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
     "id": "026",
     "titulo": "026 - AO DOBRAR OS JOELHOS",
     "qtd_slides": 9,
@@ -409,21 +335,6 @@ const bancoAdd = [
     "formato": "txt"
   },
   {
-    "id": "028",
-    "titulo": "028 - DIRIGE MEUS PASSOS",
-    "qtd_slides": 5,
-    "isTextual": true,
-    "slidesText": [
-      "#DIRIGE MEUS PASSOS#\n\nDirige meus passos,\nEnche o meu coração.\nDomina a minha mente,\nSê tu a minha porção.",
-      "Governa a minha alma,\nTransforma todo o meu ser.\nDá-me tua paz e calma,\nTransborda-me com o teu poder.",
-      "(CORO)\nEnche-me, Espírito Santo, Consolador.\nEnche-me, Espírito Santo, com o teu amor.",
-      "Em caminhos de fé\nSempre tenho andado.\nNão vacilaram os meus pés,\nPorque tu me tens sustentado.",
-      "(CORO) (2X)\nEnche-me, Espírito Santo, Consolador.\nEnche-me, Espírito Santo, com o teu amor."
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
     "id": "029",
     "titulo": "029 - EU SOU A FONTE DA VIDA",
     "qtd_slides": 5,
@@ -434,24 +345,6 @@ const bancoAdd = [
       "FOI POR TE AMAR DEMAIS QUE MORRI\nNAQUELA CRUZ, MAS REVIVI!\nEU SOU QUEM APAGA AS TUAS TRANSGRESSÕES.\nMORRI NUMA CRUZ POR TI\nPRA SERES MEU! VEM,\nSEGUE APÓS MIM!\n\n(INSTRUMENTOS)",
       "QUERO PREENCHER O TEU VAZIO,\nEM TEU CORAÇÃO MORAR E TE LEVAR ALÉM,\nMUITO ALÉM DAQUILO QUE JÁ IMAGINOU DE\nBEM EU QUERO PARA TI.",
       "FOI POR TE AMAR DEMAIS QUE MORRI\nNAQUELA CRUZ, MAS REVIVI! EU SOU QUEM\nAPAGA AS TUAS TRANSGRESSÕES.\nMORRI NUMA CRUZ POR TI PRA SERES MEU!\nVEM, SEGUE APÓS MIM!\n(FINAL)\nPRA SERES MEU! VEM, SEGUE APÓS MIM!"
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
-    "id": "030",
-    "titulo": "030 - QUAL SUSPIRA A CORÇA INQUIETA",
-    "qtd_slides": 8,
-    "isTextual": true,
-    "slidesText": [
-      "#QUAL SUSPIRA A CORÇA INQUIETA#\n\nQUAL SUSPIRA A CORÇA INQUIETA,\nPELAS ÁGUAS, A BRAMIR,\nTUA DIVINA PRESENÇA\nQUER MINHA ALMA, Ó DEUS, SENTIR.",
-      "SEDE INTENSA ME ANGUSTIA,\nQUANDO, Ó DEUS, VIRÁ O DIA\nDE CONTÍNUO ME ALEGRAR\nPOR TEU ROSTO CONTEMPLAR?",
-      "SÓ DE LÁGRIMAS AMARGAS\nTENHO ENCHIDO OS DIAS MEUS,\nPOIS OS ÍMBIOS ME ATORMENTAM\nPERGUNTANDO POR MEU DEUS.",
-      "CHORO ENTÃO OS VELHOS DIAS\nQUANDO, EM SANTAS ALEGRIAS,\nPROCLAMAVA O TEU LOUVOR\nJUNTO A TI, Ó MEU SENHOR.\n\n(INSTRUMENTOS)",
-      "EM RAJADAS TORMENTOSAS\nTEU JUÍZO ME ALCANÇOU;\nE MINHA ALMA INDA FERIDA,\nPENITENTE, SE HUMILHOU.",
-      "TU ENTÃO, MEUS PÉS GUIANDO,\nCOM TERNURA ME AMPARANDO,\nALTO ABRIGO ME VENS DAR\n\nE NA ROCHA ME FIRMAR.",
-      "POR QUE TREMES, Ó MINHA ALMA,\nE TE ABATES DENTRO EM MIM?\nVÃO BEM LONGE OS TEUS ANSEIOS,\nDEUS AO TEU PENAR PÔS FIM.",
-      "ELE AS ONDAS MÁS QUEBRANTA,\nNOS SEUS BRAÇOS TE LEVANTA,\nÓ MINHA ALMA, SEM TEMOR,\n\n(FINAL)\nCANTA A DEUS O TEU LOUVOR!"
     ],
     "pasta": "adicional",
     "formato": "txt"
@@ -482,20 +375,6 @@ const bancoAdd = [
       "(CORO)\nMAS O AMOR QUE LEVA O PAI DA ETERNIDADE\nA SE ENTREGAR À MORTE TÃO CRUEL\nPRA FILHO ME TORNAR,\nAMAR O MUNDO INTEIRO,\nCHAMAR-ME COMO SOU,\nÁGAPE É O AMOR DO NOSSO PAI.",
       "ESTANDO EU PERDIDO, AO LONGE ELE ME VIU,\nDEU-ME ANEL, VESTES NOVAS\nE UM NOVO CAMINHAR;\nCONSTRANGEU-ME SEU ABRAÇO\nE O CORDEIRO OFERECEU,\nDE CERTO, AMOR MAIOR É O AMOR DO PAI.",
       "(CORO)\nMAS O AMOR QUE LEVA O PAI DA ETERNIDADE\nA SE ENTREGAR À MORTE TÃO CRUEL\nPRA FILHO ME TORNAR,\nAMAR O MUNDO INTEIRO,\nCHAMAR-ME COMO SOU,\nÁGAPE É O AMOR DO NOSSO PAI.\n\n(FINAL)\nÁGAPE É O AMOR DO NOSSO DEUS."
-    ],
-    "pasta": "adicional",
-    "formato": "txt"
-  },
-  {
-    "id": "033",
-    "titulo": "033 - FALA, SENHOR",
-    "qtd_slides": 4,
-    "isTextual": true,
-    "slidesText": [
-      "#FALA, SENHOR#\n\nFALA, SENHOR\nSENHOR, EU PRECISO TE OUVIR\nMEU CORAÇÃO JÁ ABRIU PRA OUVIR TUA VOZ\nSENHOR, TEU FALAR ME CONSOLA,\nME DÁ FORÇA E RENOVA\nA MINHA'ALMA ANSEIA TE OUVIR",
-      "(CORO)\nFALA, SENHOR\nQUE O TEU SERVO TE OUVE,\nTEU FALAR É MAIS DOCE QUE FAVO DE MEL\nFALA, SENHOR QUERO SER RENOVADO\nCOMO UNGÜENTO DERRAMADO\nSOBRE O MEU CORAÇÃO,\nÉ A TUA VOZ, SENHOR!\n\n(INSTRUMENTOS)",
-      "FALA, SENHOR\nSENHOR, EU PRECISO TE OUVIR\nMEU CORAÇÃO JÁ ABRIU PRA OUVIR TUA VOZ\nSENHOR, TEU FALAR ME CONSOLA,\nME DÁ FORÇA E RENOVA\nA MINHA'ALMA ANSEIA TE OUVIR",
-      "(FINAL 2X)\nFALA, SENHOR\nQUE O TEU SERVO TE OUVE,\nTEU FALAR É MAIS DOCE QUE FAVO DE MEL\nFALA, SENHOR QUERO SER RENOVADO\nCOMO UNGÜENTO DERRAMADO\nSOBRE O MEU CORAÇÃO,\nÉ A TUA VOZ, SENHOR!"
     ],
     "pasta": "adicional",
     "formato": "txt"
