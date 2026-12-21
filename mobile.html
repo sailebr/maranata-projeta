@@ -143,7 +143,7 @@
     (function() {
         const $ = id => document.getElementById(id);
         // ===== NOVO (v3.2.0): selo de versão, aviso de atualização e mini-log de erros =====
-        const VERSAO_MOBILE = '3.4.17'; /* v3.4.17: alinhada ao VERSAO.txt */
+        const VERSAO_MOBILE = '3.4.18'; /* v3.4.18: alinhada ao VERSAO.txt */
         /* v3.4.17: Coletanea 2027 ATIVA no mobile — letra abre de COLETANEA2027/textos_c27.json
            (carregarTextosC27M) e a busca na letra usa c27MapM. P/ esconder de novo: false aqui
            + comentar a tag do banco no bloco acima. */
@@ -225,7 +225,7 @@ const libCor = { coletanea: '#60a5fa', cia2027: '#a78bfa', cia: '#f87171', avuls
                     let id = item.id ?? '', title = String(item.titulo ?? item.title ?? '').trim();
                     if(!title && !id) return;
                     let key = `${banksAtivos[i].kp || banksAtivos[i].lib}_${id}`;
-                    map.set(key, { key, id, title: title||`Louvor ${id}`, lib: banksAtivos[i].lib, pasta: item.pasta ?? item.folder ?? '', qtd: Number(item.qtd_slides ?? item.qtdSlides)||0, fmt: item.formato ?? item.format ?? 'jpg', txt: Boolean(item.isTextual), slides: Array.isArray(item.slidesText) ? item.slidesText : (item.texto ? [item.texto] : []) }); /* v3.4.14: CIA 2027 traz a letra no campo texto (p/ busca na letra) */
+                    map.set(key, { key, id, title: title||`Louvor ${id}`, lib: banksAtivos[i].lib, pasta: item.pasta ?? item.folder ?? '', qtd: Number(item.qtd_slides ?? item.qtdSlides)||0, fmt: item.formato ?? item.format ?? 'jpg', txt: Boolean(item.isTextual) || banksAtivos[i].lib === 'coletanea2027', slides: Array.isArray(item.slidesText) ? item.slidesText : (item.texto ? [item.texto] : []) }); /* v3.4.14: CIA 2027 traz a letra no campo texto (p/ busca na letra); v3.4.18: C27 é textual — o banco dela não tem isTextual e sem isso ela abria como imagem vazia */
                 });
             });
             hymns = Array.from(map.values()).concat(JSON.parse(localStorage.getItem('m_temp')||'[]'));
