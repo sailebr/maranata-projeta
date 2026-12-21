@@ -4,10 +4,10 @@ if (typeof window.getBaseFontSize === 'undefined') {
 
 var STAGE_W = 1366, STAGE_H = 768;
 
-function adjustFontSize(c, t, b) {
+function adjustFontSize(c, t, b, maxPct) {
     if (!c || !t) return;
     if (!c.clientHeight || !c.clientWidth) return;
-    var maxLimit = c.clientHeight * 0.075;
+    var maxLimit = c.clientHeight * (maxPct || 0.075);
     var bs = Math.max(6, Math.min(b || getBaseFontSize(c), maxLimit));
     t.style.whiteSpace = 'normal';
     t.style.wordBreak = 'break-word';
@@ -126,7 +126,7 @@ function getCurrentDisplayHTML() {
             /* v3.3.2: fundo por imagem (modelo C27) — inicial para o slide 1, estrofes para os demais; sem imagem, fica o gradiente */
             let fg = (AppState.currentSlideIndex === 0 ? (AppState.currentHymn.fundo_inicial || '') : (AppState.currentHymn.fundo_estrofes || ''));
             let bg = fg ? `<img src="${fg}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;" onerror="this.remove()">` : '';
-            return `<div class="preview-textual w-full h-full relative flex flex-col justify-center items-center px-10 pt-20 pb-8" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%); font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">${bg}${t}<div class="textual-container w-full flex justify-start" style="max-width: 84%; padding-left: 5%; position:relative; z-index:10;"><div class="textual-content font-semibold text-white uppercase" style="text-align: left; width: 100%; font-weight: 600; line-height: 1.72; letter-spacing: 0.02em; text-shadow: 0 1px 4px rgba(0,0,0,0.8), 0 2px 12px rgba(0,0,0,0.9);">${typeof formatHymnText === 'function' ? formatHymnText(c) : c}</div></div>${finalBadge}</div>`;
+            return `<div class="preview-textual w-full h-full relative px-10" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%); font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">${bg}${t}<div class="textual-zone" style="position:absolute;left:0;right:0;top:27%;bottom:7%;display:flex;align-items:center;justify-content:center;z-index:10;"><div class="textual-container w-full flex justify-start" style="max-width: 84%; padding-left: 5%;"><div class="textual-content font-semibold text-white uppercase" style="text-align: left; width: 100%; font-weight: 600; line-height: 1.72; letter-spacing: 0.02em; text-shadow: 0 1px 4px rgba(0,0,0,0.8), 0 2px 12px rgba(0,0,0,0.9);">${typeof formatHymnText === 'function' ? formatHymnText(c) : c}</div></div></div>${finalBadge}</div>`;
         } else {
             let u = typeof getImageURL === 'function' ? getImageURL(AppState.currentHymn, AppState.currentSlideIndex) : '';
             return `<div class="w-full h-full"><img src="${u}" data-original-src="${u}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20fill%3D%22%23ef4444%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3Eimagem%20n%C3%A3o%20encontrada%3C%2Ftext%3E%3C%2Fsvg%3E';console.error('[ALERTA DE DIRETÓRIO] '+this.getAttribute('data-original-src'));"></div>`;
@@ -149,7 +149,11 @@ async function updateLocalPreview() {
     if (AppState.currentProjectedType === 'louvor' && AppState.currentHymn && AppState.currentHymn.isTextual && !AppState.isBlank && !AppState.isFrozen) {
         const wrapper = pc.querySelector('.preview-textual'), content = pc.querySelector('.textual-content'), title = pc.querySelector('.textual-title');
         if (title) title.style.fontSize = (pc.clientHeight * 0.068) + 'px';
-        if (wrapper && content) adjustFontSize(wrapper, content, wrapper.clientHeight * 0.06);
+        /* v3.3.17: a letra vive na .textual-zone (abaixo da área do título, 27%..93%);
+           o ajuste de fonte passa a medir a zona, não o slide inteiro. */
+        const zone = pc.querySelector('.textual-zone');
+        if (zone && content) adjustFontSize(zone, content, zone.clientHeight * 0.09, 0.114);
+        else if (wrapper && content) adjustFontSize(wrapper, content, wrapper.clientHeight * 0.06);
     }
     const dt = pc.querySelector('.default-msg-text'); if (dt) dt.style.fontSize = (pc.clientHeight * 0.08) + 'px';
     if (typeof updateMediaControlsUI === 'function') updateMediaControlsUI();
