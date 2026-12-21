@@ -1,0 +1,2492 @@
+const bancoCias2027 = [
+    {
+        "db_key": "cias2027_001",
+        "id": "001",
+        "title": "001 - MEU DEUS, MEU PAI",
+        "library": "cia2027",
+        "folder": "001 - MEU DEUS, MEU PAI",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "1 – MEU DEUS, MEU PAI PELO SANGUE DE JESUS, DÁ-ME PAZ E COMUNHÃO. MEU DEUS, MEU PAI, A TI CLAMO, MEU SENHOR, PELO SANGUE DE JESUS, DÁ-ME PAZ E COMUNHÃO. (2x) MEU DEUS, MEU PAI, A TI CLAMO, MEU SENHOR,"
+    },
+    {
+        "db_key": "cias2027_002",
+        "id": "002",
+        "title": "002 - PAI, ESTOU A TE CLAMAR",
+        "library": "cia2027",
+        "folder": "002 - PAI, ESTOU A TE CLAMAR",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "PAI, ENSINA-ME A ADORAR E A GLORIFICAR TEU NOME, EU QUERO TE AMAR. PAI, ESTOU A TE CLAMAR, PEDINDO PERDÃO, SOCORRO, EU QUERO TE OUVIR. 2 - PAI, ESTOU A TE CLAMAR PAI, EU QUERO TE SERVIR, Ó DÁ-ME DA TUA GRAÇA E ME BASTARÁ. (3x)"
+    },
+    {
+        "db_key": "cias2027_003",
+        "id": "003",
+        "title": "003 - CLAMO, Ó SENHOR, POR TEU SANGUE",
+        "library": "cia2027",
+        "folder": "003 - CLAMO, Ó SENHOR, POR TEU SANGUE",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "3 - CLAMO, Ó SENHOR, POR TEU SANGUE BIS CLAMO, Ó SENHOR, POR TEU SANGUE, SANGUE QUE POR MIM FOI VERTIDO, SANGUE DE UMA NOVA ALIANÇA. BIS SENHOR, DERRAMA TEU SANGUE SOBRE MIM, Ó SENHOR."
+    },
+    {
+        "db_key": "cias2027_004",
+        "id": "004",
+        "title": "004 - CLAMO, Ó SENHOR",
+        "library": "cia2027",
+        "folder": "004 - CLAMO, Ó SENHOR",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "CLAMO, Ó SENHOR, PELO SANGUE DE JESUS, NA TUA PRESENÇA LIMPO QUERO ESTAR, 4 - CLAMO, Ó SENHOR E SÓ LAVADO NESTE SANGUE NO SANTO DOS SANTOS POSSO ENTRAR. 2x LAVA-ME, SENHOR, VISITA-ME, SENHOR, COM O ESPÍRITO SANTO, O CONSOLADOR. TEREI PLENA COMUNHÃO E A TUA PROTEÇÃO. E A TUA PROTEÇÃO."
+    },
+    {
+        "db_key": "cias2027_005",
+        "id": "005",
+        "title": "005 - ESTOU AQUI PRA CONFESSAR",
+        "library": "cia2027",
+        "folder": "005 - ESTOU AQUI PRA CONFESSAR",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "ESTOU AQUI PRA CONFESSAR: A TI OS MEUS PECADOS PRECISO DO TEU PERDÃO, DA TUA COMUNHÃO. 5 - ESTOU AQUI PRA CONFESSAR ESTOU AQUI PRA TE PEDIR: LIMPA MEU CORAÇÃO. COMO A BRANCA LÃ TORNA-O SENHOR. SUSTENTA-ME EM TUAS MÃOS, JESUS. PROTEGIDO EM TEUS BRAÇOS QUERO ESTAR. ESCONDE-ME DE TODA MALDADE E SEMPRE CONTIGO VOU ANDAR. E SEMPRE CONTIGO VOU ANDAR."
+    },
+    {
+        "db_key": "cias2027_006",
+        "id": "006",
+        "title": "006 - PERDOA-ME, SENHOR",
+        "library": "cia2027",
+        "folder": "006 - PERDOA-ME, SENHOR",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "PERDOA-ME, SENHOR, CLAMO PELO SANGUE DE JESUS; QUERO RENOVAR A MINHA COMUNHÃO. 6 - PERDOA-ME, SENHOR PERDOA-ME, SENHOR, QUERO DEPOSITAR O MEU CORAÇÃO SEMPRE EM TEU ALTAR. E FAZE-ME HABITAR AO TEU LADO ETERNAMENTE. VISITA-ME COM O TEU ESPÍRITO"
+    },
+    {
+        "db_key": "cias2027_007",
+        "id": "007",
+        "title": "007 - É TEU SANGUE",
+        "library": "cia2027",
+        "folder": "007 - É TEU SANGUE",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "É TEU SANGUE, MEU SENHOR JESUS, QUE GARANTE A NOSSA COMUNHÃO. 7 - É TEU SANGUE É TEU SANGUE, MEU SENHOR JESUS, QUE NOS TRAZ LIBERTAÇÃO. BIS POR ISSO VOU CLAMAR E O SENHOR VAI ME PURIFICAR, E PRONTO ESTAREI PRA SERVIR NA CASA DO MEU REI!"
+    },
+    {
+        "db_key": "cias2027_008",
+        "id": "008",
+        "title": "008 - DIANTE DO TEU ALTAR",
+        "library": "cia2027",
+        "folder": "008 - DIANTE DO TEU ALTAR",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "DIANTE DO TEU ALTAR, SENHOR, OS MEUS JOELHOS VOU DOBRAR 8 - DIANTE DO TEU ALTAR E POR TEU SANGUE VOU CLAMAR, PEDINDO: VEM PURIFICAR O MEU CORAÇÃO, QUE ESPERA EM TI COM GRATIDÃO! CORO 2x EU CLAMO PELA VIDA, A VIDA QUE HÁ EM TI, JESUS! PELO PODER DO SANGUE VERTIDO NA CRUZ! INSTRUMENTOS DIANTE DO TEU ALTAR, SENHOR, OS MEUS JOELHOS VOU DOBRAR E POR TEU SANGUE VOU CLAMAR, PEDINDO: VEM PURIFICAR O MEU CORAÇÃO, QUE ESPERA EM TI COM GRATIDÃO! CORO 2x EU CLAMO PELA VIDA, A VIDA QUE HÁ EM TI, JESUS! PELO PODER DO SANGUE VERTIDO NA CRUZ!"
+    },
+    {
+        "db_key": "cias2027_009",
+        "id": "009",
+        "title": "009 - DOBRO OS MEUS JOELHOS",
+        "library": "cia2027",
+        "folder": "009 - DOBRO OS MEUS JOELHOS",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "DOBRO OS MEUS JOELHOS PARA A TI CLAMAR, SENHOR, TOCA O MEU INTERIOR, TOCA-ME SENHOR, DIANTE DE TI ESTOU PARA TE ADORAR; 9 - DOBRO OS MEUS JOELHOS GUIA-ME SENHOR, PELO TEU AMOR, PAZ E SEGURANÇA QUERO TER COM JESUS MEU SENHOR."
+    },
+    {
+        "db_key": "cias2027_010",
+        "id": "010",
+        "title": "010 - CLAMA, Ó IGREJA",
+        "library": "cia2027",
+        "folder": "010 - CLAMA, Ó IGREJA",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "10 - CLAMA, Ó IGREJA BIS NESTE SANGUE PODEROSO HÁ PERDÃO. NESTE SANGUE HÁ PODER, VIDA, PAZ, LIBERTAÇÃO, CLAMA, Ó IGREJA, CLAMA PELO SANGUE DE JESUS. BIS NESTE SANGUE PODEROSO HÁ PERDÃO. NESTE SANGUE HÁ PODER, VIDA, PAZ, LIBERTAÇÃO, CLAMA, Ó IGREJA, CLAMA PELO SANGUE DE JESUS."
+    },
+    {
+        "db_key": "cias2027_011",
+        "id": "011",
+        "title": "011 - CLAMO A TI, MEU SENHOR E PAI (UMA NOVA CANÇÃO)",
+        "library": "cia2027",
+        "folder": "011 - CLAMO A TI, MEU SENHOR E PAI (UMA NOVA CANÇÃO)",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "11 - CLAMO A TI, MEU SENHOR E PAI (UMA NOVA CANÇÃO) CLAMO A TI, MEU SENHOR E PAI E PROSTRADO AOS TEUS PÉS PEÇO PERDÃO, CLAMO PELO SANGUE DE JESUS SOBRE MIM E COM LOUVORES E CÂNTICOS TE ADORAREI. A TUA GRAÇA SEJA SOBRE MIM, MEU SENHOR A TUA LUZ RESPLANDEÇA EM MIM, COLOCA NOS MEUS LÁBIOS UMA NOVA CANÇÃO UM HINO DE LOUVOR A DEUS PAI, A DEUS PAI. BIS E PROSTRADO AOS TEUS PÉS EM PLENA COMUNHÃO, MEU SENHOR, RENOVA TEU ESPÍRITO SOBRE MIM, SOBRE NÓS."
+    },
+    {
+        "db_key": "cias2027_012",
+        "id": "012",
+        "title": "012 - PERDOA-ME SENHOR, SEGUNDO O SEU AMOR",
+        "library": "cia2027",
+        "folder": "012 - PERDOA-ME SENHOR,SEGUNDO O SEU AMOR",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "PERDOA-ME SENHOR, SEGUNDO O SEU AMOR LAVA-ME COM O SANGUE DE JESUS E ENVIA A TUA LUZ. 12 - PERDOA-ME SENHOR, SEGUNDO O SEU AMOR PURIFICA-ME SENHOR, COM O SANGUE DE JESUS NOVA CRIATURA EM TI EU SOU PRONTO PARA O TEU LOUVOR. BIS POSSO AGORA TE ADORAR POSSO TE GLORIFICAR. MEU CORAÇÃO LIBERTO ESTÁ, CHEIO DE ALEGRIA E PAZ."
+    },
+    {
+        "db_key": "cias2027_013",
+        "id": "013",
+        "title": "013 - PURIFICADO COM SANGUE ESTOU",
+        "library": "cia2027",
+        "folder": "013 - PURIFICADO COM SANGUE ESTOU",
+        "qtd_slides": 1,
+        "format": "jpg",
+        "texto": "PURIFICADO COM SANGUE ESTOU, QUAL NEVE ME TORNOU; ÁGUA DA VIDA EM JESUS BEBI, SATISFEITO ME SENTI. PARA JESUS, LÁ NA CRUZ, EU OLHEI, E O MEU FARDO AO CHÃO DEIXEI; CANTANDO VOU: GLÓRIA AO SENHOR! GLÓRIA A CRISTO, NOSSO DEUS! 13 - PURIFICADO COM SANGUE ESTOU"
+    },
+    {
+        "db_key": "cias2027_014",
+        "id": "014",
+        "title": "014 - TE SUPLICO, Ó DEUS, EM ORAÇÃO",
+        "library": "cia2027",
+        "folder": "014 - TE SUPLICO, Ó DEUS, EM ORAÇÃO",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "ENTENDER A TUA PALAVRA, TE SUPLICO, Ó DEUS, EM ORAÇÃO. POIS DESEJO DE TODO O CORAÇÃO 14 - TE SUPLICO, Ó DEUS, EM ORAÇÃO TER SABEDORIA E TEMOR PARA PRESERVAR-ME NO TEU CAMINHO, SENHOR. COMO PRATA E COMO O OURO BUSCAREI, COMO UM TESOURO ESCONDIDO, PROCURAREI; A TUA PALAVRA ENTRARÁ EM MEU CORAÇÃO DANDO-ME A LEVEZA DO PERDÃO, OS TEUS MANDAMENTOS SUAVES SERÃO E UM LOUVOR DE GRATIDÃO ENTOAREI A TI, SENHOR"
+    },
+    {
+        "db_key": "cias2027_015",
+        "id": "015",
+        "title": "015 - JESUS VEM ME ABENÇOAR",
+        "library": "cia2027",
+        "folder": "015 - JESUS VEM ME ABENÇOAR",
+        "qtd_slides": 1,
+        "format": "jpg",
+        "texto": "BIS JESUS É MEU, }3x É ELE QUEM CUIDA DE MIM. JESUS, VEM ME ABENÇOAR, SENTIR A TUA FACE. JESUS, VEM FICAR PERTINHO, DAS CRIANÇAS VEM CUIDAR. !! 15 – JESUS VEM ME ABENÇOAR"
+    },
+    {
+        "db_key": "cias2027_016",
+        "id": "016",
+        "title": "016 - PAI CELESTE",
+        "library": "cia2027",
+        "folder": "016 - PAI CELESTE",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "16 – PAI CELESTE PAI CELESTE, PAI CELESTE, VEM FICAR COMIGO, PAI CELESTE. JESUS CRISTO, JESUS CRISTO, VEM FICAR COMIGO, JESUS CRISTO. SANTO ESPÍRITO, SANTO ESPÍRITO, VEM FICAR COMIGO, SANTO ESPÍRITO."
+    },
+    {
+        "db_key": "cias2027_017",
+        "id": "017",
+        "title": "017 - QUANDO FALO COM DEUS",
+        "library": "cia2027",
+        "folder": "017 - QUANDO FALO COM DEUS",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "17 - QUANDO FALO COM DEUS QUANDO FALO COM DEUS AS LÁGRIMAS CORREM, A SUA PRESENÇA ME ENVOLVE TÃO FORTE, EM PAZ ME DEITO, PEGO NO SONO, POIS EM SEUS BRAÇOS EU DESCANSO; BEM CEDO ACORDO E ME LEVANTO, POIS SEI QUE JESUS ME SUSTENTOU. INSTRUMENTOS QUANDO FALO COM DEUS A LUZ ME ENVOLVE, TRANSPORTO PARA A ETERNIDADE, ESTOU NO PLANO DE DEUS; PEÇO TODO DIA AO MEU SENHOR QUE SALVE A MINHA FAMÍLIA PRA JUNTOS LOUVARMOS AO BOM PASTOR QUE CUIDA DE NÓS COM AMOR. } 2x"
+    },
+    {
+        "db_key": "cias2027_018",
+        "id": "018",
+        "title": "018 - BUSCAI AO SENHOR",
+        "library": "cia2027",
+        "folder": "018 - BUSCAI AO SENHOR",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "CORO 2x BUSCAI AO SENHOR ENQUANTO SE PODE ACHAR, INVOCAI-O ENQUANTO ESTÁ PERTO. 18 - BUSCAI AO SENHOR DEIXE O ÍMPIO O SEU CAMINHO, E O HOMEM MALIGNO OS SEUS PENSAMENTOS E SE CONVERTA AO SENHOR, QUE DELE SE COMPADECERÁ; TORNE PARA O NOSSO DEUS, PORQUE GRANDIOSO É EM PERDOAR. CORO 2x BUSCAI AO SENHOR ENQUANTO SE PODE ACHAR, INVOCAI-O ENQUANTO ESTÁ PERTO."
+    },
+    {
+        "db_key": "cias2027_019",
+        "id": "019",
+        "title": "019 - QUANDO DAVI AO SENHOR ORAVA",
+        "library": "cia2027",
+        "folder": "019 - QUANDO DAVI AO SENHOR ORAVA",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "QUANDO DAVI AO SENHOR ORAVA, PRA JERUSALÉM ESTAVA O SEU OLHAR, 19 - QUANDO DAVI AO SENHOR ORAVA PORQUE ELE SABIA QUE EM JERUSALÉM O NOME DO SENHOR FIRMADO ESTÁ IGUAL A DAVI, TAMBÉM VOU ORAR OLHANDO PRA JERUSALÉM CELESTIAL, A CIDADE DE MEU REI E SENHOR, QUE DO SEU TRONO IRÁ A RESPONDER À ORAÇÃO DE SEU SERVO FIEL. EU VOU ORAR, EU VOU ORAR, PORQUE EU SEI QUE MEU SENHOR VAI ME ESCUTAR. BIS"
+    },
+    {
+        "db_key": "cias2027_020",
+        "id": "020",
+        "title": "020 - QUANDO ORO AO SENHOR",
+        "library": "cia2027",
+        "folder": "020 - QUANDO ORO AO SENHOR",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "SUA PRESENÇA É TÃO REAL, SUA GRAÇA ME SATISFAZ. QUANDO ORO AO SENHOR SINTO PAZ EM MEU CORAÇÃO. 20 - QUANDO ORO AO SENHOR PORQUE JESUS POR MIM MORREU E VIVO ESTÁ A INTERCEDER AO PAI POR MIM. CORO 2x POSSO ENTÃO DESCANSAR, PORQUE EU SEI QUE O SENHOR TODO BEM FARÁ PRA MIM. TODO BEM FARÁ PRA MIM."
+    },
+    {
+        "db_key": "cias2027_021",
+        "id": "021",
+        "title": "021 - SANTO, JUSTO, PRÍNCIPE DA VIDA",
+        "library": "cia2027",
+        "folder": "021 - SANTO, JUSTO, PRÍNCIPE DA VIDA",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "SANTO, JUSTO, PRÍNCIPE DA VIDA FILHO DE DEUS, JESUS, EMANUEL HOJE ESTÁ AQUI PARA LIBERTAR 21 - SANTO, JUSTO, PRÍNCIPE DA VIDA BIS E ATRAVÉS DO SEU SANGUE ENTRAMOS DIANTE DO PAI."
+    },
+    {
+        "db_key": "cias2027_022",
+        "id": "022",
+        "title": "022 - FAZE ORAÇÃO",
+        "library": "cia2027",
+        "folder": "022 - FAZE ORAÇÃO",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "FAZE ORAÇÃO BEM CEDINHO, AO MEIO DIA, SIM, TAMBÉM; FAZE ORAÇÃO À NOITINHA QUE É DEUS QUE TE SUSTÉM. 22 - FAZE ORAÇÃO JÁ DE MANHÃ DEUS RESPONDE, AO MEIO DIA, SIM, TAMBÉM; FAZE ORAÇÃO À NOITINHA, POIS ELE LOGO VEM. JÁ DE MANHÃ DEUS ESCUTA, AO MEIO DIA, SIM, TAMBÉM; MESMO TE VÊ À NOITINHA, DE TUDO TE SUSTÉM."
+    },
+    {
+        "db_key": "cias2027_023",
+        "id": "023",
+        "title": "023 - QUANDO ISRAEL SAIU DO EGITO",
+        "library": "cia2027",
+        "folder": "023 - QUANDO ISRAEL SAIU DO EGITO",
+        "qtd_slides": 9,
+        "format": "jpg",
+        "texto": "QUANDO ISRAEL SAIU DO EGITO, ISRAEL CANTOU, CANTOU: O SENHOR É A MINHA FORÇA. 23 - QUANDO ISRAEL SAIU DO EGITO ELE ME FOI POR SALVAÇÃO, ESTE É O MEU DEUS, LHE FAREI UMA HABITAÇÃO. AO SENHOR TAMBÉM LOUVAREI PORQUE É A MINHA SALVAÇÃO, INSTRUMENTOS MEU REFÚGIO, MINHA FORTALEZA, LHE FAREI UMA HABITAÇÃO NO MEU CORAÇÃO. QUANDO ISRAEL SAIU DO EGITO, ISRAEL CANTOU, CANTOU: O SENHOR É A MINHA FORÇA. ELE ME FOI POR SALVAÇÃO, ESTE É O MEU DEUS, LHE FAREI UMA HABITAÇÃO. AO SENHOR TAMBÉM LOUVAREI PORQUE É A MINHA SALVAÇÃO, MEU REFÚGIO, MINHA FORTALEZA, LHE FAREI UMA HABITAÇÃO NO MEU CORAÇÃO. QUANDO ISRAEL SAIU DO EGITO, ISRAEL CANTOU, CANTOU: O SENHOR É A MINHA FORÇA."
+    },
+    {
+        "db_key": "cias2027_024",
+        "id": "024",
+        "title": "024 - UMA OVELHINHA DE JESUS EU SOU",
+        "library": "cia2027",
+        "folder": "024 - UMA OVELHINHA DE JESUS EU SOU",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "UMA OVELHINHA DE JESUS EU SOU, SEMPRE ESTÁ COMIGO, É MEU BOM PASTOR; 24 - UMA OVELHINHA DE JESUS EU SOU ME MOSTRA O CAMINHO EM QUE DEVO ANDAR, É MEU AMADO SALVADOR. ME LIVRA DO PERIGO, ESTENDE O SEU CAJADO, É MEU MELHOR AMIGO, DO MAL ESTOU GUARDADO; BIS EM TODA A MINHA VIDA EU O AMAREI E PARA SEMPRE VIVEREI COM JESUS."
+    },
+    {
+        "db_key": "cias2027_025",
+        "id": "025",
+        "title": "025 - ONDE QUER QUE TU FORES IREI, JESUS",
+        "library": "cia2027",
+        "folder": "025 - ONDE QUER QUE TU FORES IREI, JESUS",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "ONDE QUER QUE TU FORES IREI, JESUS, A TI MINH’ALMA JÁ DEI. 25 - ONDE QUER QUE TU FORES IREI, JESUS SOU PARTE DO TEU CORPO, PERTENÇO AO TEU POVO, TU ÉS MEU REMIDOR. AJOELHO-ME A TEUS PÉS, AGRADEÇO A SALVAÇÃO, QUE DE GRAÇA RECEBI, MEU SENHOR. TUA VOZ É PODEROSA: ORDENAS BÊNÇÃOS PARA MIM. E ME CONFORTAS NOS TEUS BRAÇOS DE AMOR."
+    },
+    {
+        "db_key": "cias2027_026",
+        "id": "026",
+        "title": "026 - EU SOU UMA OVELHINHA",
+        "library": "cia2027",
+        "folder": "026 - EU SOU UMA OVELHINHA",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "26 - EU SOU UMA OVELHINHA EU SOU UMA OVELHINHA DE JESUS. JESUS É O BOM PASTOR, JESUS CUIDA DE MIM. EU SOU UMA OVELHINHA DO SENHOR. BEM CEDO, AO LEVANTAR, EU VOU ORAR, AGRADECER A NOITE QUE ME DEU; EU LOUVO COM AMOR E DIGO SEMPRE ASSIM: EU SOU UM PEQUENINO DO SENHOR."
+    },
+    {
+        "db_key": "cias2027_027",
+        "id": "027",
+        "title": "027 - ELE É A RAIZ DE DAVI",
+        "library": "cia2027",
+        "folder": "027 - ELE É A RAIZ DE DAVI",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "ELE É A RAIZ, A RAIZ DE DAVI, ELE É O LEÃO, O LEÃO DE JUDÁ, MARAVILHOSO, CONSELHEIRO, PRÍNCIPE DA PAZ. ELE É A RAIZ, A RAIZ DE DAVI, 27 - ELE É A RAIZ DE DAVI SIM, CRISTO, MEU AMADO SALVADOR. E AGORA QUAL É A RAZÃO DA MINHA FÉ? (EU VOU DIZER) SIM, CRISTO, MEU AMADO SALVADOR."
+    },
+    {
+        "db_key": "cias2027_028",
+        "id": "028",
+        "title": "028 - SOU UMA CRIANÇA FELIZ",
+        "library": "cia2027",
+        "folder": "028 - SOU UMA CRIANÇA FELIZ",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "SOU UMA CRIANÇA FELIZ PORQUE TENHO JESUS EM MEU CORAÇÃO, COMO PROVA DESTE AMOR TÃO GRANDE EU CANTO AO MEU SENHOR UMA NOVA CANÇÃO. 28 – SOU UMA CRIANÇA FELIZ BIS UMA CANÇÃO DE AMOR QUE EXPRESSA A MINHA GRATIDÃO, OH! QUERIDO SALVADOR, PELA GRANDE SALVAÇÃO. JESUS, TU ÉS MELHOR QUE TUDO O QUE EXISTE DE MAIS PRECIOSO, NADA PODE SE COMPARAR A ESTE AMOR QUE FLUI DE UM DEUS TÃO MARAVILHOSO. UMA CANÇÃO DE AMOR QUE EXPRESSA A MINHA GRATIDÃO, OH! QUERIDO SALVADOR, PELA GRANDE SALVAÇÃO. OH! QUERIDO SALVADOR, PELA GRANDE SALVAÇÃO. BIS UMA CANÇÃO DE AMOR QUE EXPRESSA A MINHA GRATIDÃO, OH! QUERIDO SALVADOR, PELA GRANDE SALVAÇÃO. BIS"
+    },
+    {
+        "db_key": "cias2027_029",
+        "id": "029",
+        "title": "029 - JESUS, QUANDO ME LEMBRO",
+        "library": "cia2027",
+        "folder": "029 - JESUS, QUANDO ME LEMBRO",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "JESUS, QUANDO ME LEMBRO DO DIA EM QUE A TI ME ENTREGUEI, LEMBRO DO CALOR QUE SENTIA E DO AMOR QUE ME INVADIA, LEMBRO QUE A PALAVRA ABRIA E TUA VOZ OUVIA DIZER: 29 - JESUS, QUANDO ME LEMBRO “VINDE A MIM, OS CANSADOS E OPRIMIDOS, E EU VOS ALIVIAREI. VINDE A MIM, OS CANSADOS E OPRIMIDOS, E EU VOS ALIVIAREI.”"
+    },
+    {
+        "db_key": "cias2027_030",
+        "id": "030",
+        "title": "030 - ELE VIVE EM MIM",
+        "library": "cia2027",
+        "folder": "030 - ELE VIVE EM MIM",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "!! 30 - ELE VIVE EM MIM ELE VIVE EM MIM, ELE VIVE EM MIM, A FLOR DO JARDIM, JESUS, ELE VIVE EM MIM. !! ELE É O MEU REI, ELE É O MEU REI, SÓ A ELE SERVIREI, ELE É MEU REI. ELE VAI VOLTAR, ELE VAI VOLTAR, VEM A CRISTO SEM TARDAR, ELE VAI VOLTAR."
+    },
+    {
+        "db_key": "cias2027_031",
+        "id": "031",
+        "title": "031 - EU QUERO SER O SAL DA TERRA",
+        "library": "cia2027",
+        "folder": "031 - EU QUERO SER O SAL DA TERRA",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "BIS EU QUERO SER O SAL DA TERRA, EU QUERO SER A LUZ DO MUNDO, 31 - EU QUERO SER O SAL DA TERRA BIS EU QUERO BRILHAR, EU QUERO BRILHAR, EU QUERO BRILHAR ATÉ JESUS VOLTAR. BIS EU QUERO SER O SAL DA TERRA, EU QUERO SER A LUZ DO MUNDO, BIS EU QUERO BRILHAR, EU QUERO BRILHAR, EU QUERO BRILHAR ATÉ JESUS VOLTAR."
+    },
+    {
+        "db_key": "cias2027_032",
+        "id": "032",
+        "title": "032 - PRÍNCIPE DA PAZ",
+        "library": "cia2027",
+        "folder": "032 - PRÍNCIPE DA PAZ",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "32 - PRÍNCIPE DA PAZ PRÍNCIPE DA PAZ, QUERO TE AMAR, TEUS MANDAMENTOS, SIM, TODOS GUARDAR; Ó DEUS, VEM AJUDAR-ME A FAZER TUA VONTADE E EM TUDO TEU NOME LOUVAR. JESUS REDENTOR, QUERO TE ADORAR EM ESPÍRITO E EM VERDADE; Ó DEUS, VEM ENSINAR-ME A LOUVAR TUA GRANDEZA E BENDIZER TEU NOME, Ó SENHOR!"
+    },
+    {
+        "db_key": "cias2027_033",
+        "id": "033",
+        "title": "033 - CRISTO, MEU BOM MESTRE",
+        "library": "cia2027",
+        "folder": "033 - CRISTO, MEU BOM MESTRE",
+        "qtd_slides": 1,
+        "format": "jpg",
+        "texto": "33 - CRISTO, MEU BOM MESTRE SENHOR (SENHOR), MEU REI, SENHOR (SENHOR), MEU REI. BIS CRISTO, MEU BOM MESTRE, EU TE AMO E TE QUERO; EU TE ADORO, MEU SENHOR E REI."
+    },
+    {
+        "db_key": "cias2027_034",
+        "id": "034",
+        "title": "034 - TENHO UM SENHOR MUITO FORTE",
+        "library": "cia2027",
+        "folder": "034 - TENHO UM SENHOR MUITO FORTE",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "TENHO UM SENHOR MUITO FORTE, VENCEU A MORTE PARA ME DAR UM LUGAR LÁ NO CÉU. 34 - TENHO UM SENHOR MUITO FORTE ESTE SENHOR É JESUS QUE ME CONDUZ PARA UM LAR DE GOZO E DE PAZ. QUERO SERVÍ-LO, QUERO LOUVÁ-LO, JUSTO SENHOR, DEUS FORTE, MARAVILHOSO, CONSELHEIRO, PAI DA ETERNIDADE, PRÍNCIPE DA PAZ, JESUS."
+    },
+    {
+        "db_key": "cias2027_035",
+        "id": "035",
+        "title": "035 - QUERO SER COMO DAVI",
+        "library": "cia2027",
+        "folder": "035 - QUERO SER COMO DAVI",
+        "qtd_slides": 1,
+        "format": "jpg",
+        "texto": "NÃO CONFIAVA EM SI; QUERO SER TEMENTE A DEUS E ASSIM VENCER O FILISTEU. QUERO SER COMO DAVI, TÃO PEQUENINO, 35 - QUERO SER COMO DAVI"
+    },
+    {
+        "db_key": "cias2027_036",
+        "id": "036",
+        "title": "036 - EU QUERO ANDAR SEMPRE COM JESUS",
+        "library": "cia2027",
+        "folder": "036 - EU QUERO ANDARSEMPRE COM JESUS",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "EU QUERO ANDAR SEMPRE COM JESUS, À ETERNIDADE ELE ME CONDUZ; E QUANDO A LUTA TIVER QUE ENFRENTAR ELE ESTARÁ A ME PROTEGER. 36 - EU QUERO ANDAR SEMPRE COM JESUS SUSTENTA-ME, PEGA MINHA MÃO, LEVANTA-ME, DÁ-ME A SALVAÇÃO; TRABALHAR PRA ELE É A MINHA ADORAÇÃO. CRESCER COM ELE É O MAIOR TESOURO,"
+    },
+    {
+        "db_key": "cias2027_037",
+        "id": "037",
+        "title": "037 - NO MEU CORAÇÃO HÁ UM TESOURO",
+        "library": "cia2027",
+        "folder": "037 - NO MEU CORAÇÃOHÁ UM TESOURO",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "NO MEU CORAÇÃO HÁ UM TESOURO, O MAIOR QUE POSSA EXISTIR; A MELHOR COISA QUE FIZ FOI ENCONTRÁ-LO POIS VIDA ETERNA ADQUIRI. 37 - NO MEU CORAÇÃO HÁ UM TESOURO PRÍNCIPE DA VIDA, PAI DA ETERNIDADE, É O MEU TESOURO, É O MEU JESUS. PRÍNCIPE DA VIDA, PAI DA ETERNIDADE, É O MEU TESOURO;"
+    },
+    {
+        "db_key": "cias2027_038",
+        "id": "038",
+        "title": "038 - TENHO UM CORAÇÃO ALEGRE",
+        "library": "cia2027",
+        "folder": "038 - TENHO UM CORAÇÃO ALEGRE",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "TENHO UM CORAÇÃO ALEGRE, PORQUE ESTOU NA CASA DO PAI; O MEU PAI CUIDA DE MIM, NELE TENHO PAZ. 38 - TENHO UM CORAÇÃO ALEGRE NÃO DEIXAREI SUA CASA PORQUE AQUI HÁ FARTURA DE PÃO; NÃO DEIXAREI JESUS POIS NELE HÁ SALVAÇÃO. TENHO UM CORAÇÃO ALEGRE, PORQUE ESTOU NA CASA DO PAI; O MEU PAI CUIDA DE MIM, NELE TENHO PAZ, NELE HÁ SALVAÇÃO."
+    },
+    {
+        "db_key": "cias2027_039",
+        "id": "039",
+        "title": "039 - NA AREIA NÃO QUERO CONSTRUIR",
+        "library": "cia2027",
+        "folder": "039 - NA AREIA NÃO QUERO CONSTRUIR",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "NA AREIA NÃO QUERO CONSTRUIR, 39 - NA AREIA NÃO QUERO CONSTRUIR SEI MUITO BEM, A CASA VAI CAIR; MINHA BÍBLIA JÁ ME DIZ: É NA ROCHA QUE DEVO CONSTRUIR. FIRME, SIM! FIRME, SIM! MINHA CASA FIRME ESTÁ, NÃO NA AREIA, SIM NA ROCHA, E JESUS VAI SUSTENTAR; FIRME, SIM! FIRME, SIM! MINHA CASA FIRME ESTÁ. EM JESUS, ROCHA ETERNA, MINHA CASA FIRME ESTÁ; NEM A CHUVA, VENTO OU MAR, MINHA CASA VAI DERRUBAR. FIRME, SIM! FIRME, SIM! MINHA CASA FIRME ESTÁ, NÃO NA AREIA, SIM NA ROCHA, E JESUS VAI SUSTENTAR; FIRME, SIM! FIRME, SIM! MINHA CASA FIRME ESTÁ."
+    },
+    {
+        "db_key": "cias2027_040",
+        "id": "040",
+        "title": "040 - QUERO OUVIR (MEU QUERER)",
+        "library": "cia2027",
+        "folder": "040 - QUERO OUVIR (MEU QUERER)",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "QUERO OUVIR A TUA VOZ Ó MEU SENHOR, A FALAR TÃO PURA E MEIGA AO CORAÇÃO. 40 - QUERO OUVIR (MEU QUERER) E SENTIR O TOQUE DO TEU SANTO ESPÍRITO PRA QUE EU POSSA RENOVAR A COMUNHÃO. CORO QUERO LOUVAR, COM ALEGRIA EM MEU VIVER RENOVAR A MINHA FÉ, ENTREGAR TODO O MEU SER. QUERO LOUVAR, COM ALEGRIA EM MEU VIVER RENOVAR A MINHA FÉ, ENTREGAR TODO O MEU SER. INSTRUMENTOS QUERO FALAR DESSE SEU IMENSO AMOR. E DIZER A TODO O MUNDO QUE JESUS É O SALVADOR. QUE LÁ NA CRUZ ELE MORREU PRA NOS SALVAR DERRAMOU SEU SANGUE PURO E A VIDA ETERNA DÁ. CORO QUERO LOUVAR, COM ALEGRIA EM MEU VIVER RENOVAR A MINHA FÉ, ENTREGAR TODO O MEU SER. QUERO LOUVAR, COM ALEGRIA EM MEU VIVER RENOVAR A MINHA FÉ, ENTREGAR TODO O MEU SER. INSTRUMENTOS"
+    },
+    {
+        "db_key": "cias2027_041",
+        "id": "041",
+        "title": "041 - A MINHA CASA FIRME ESTÁ",
+        "library": "cia2027",
+        "folder": "041 - A MINHA CASA FIRME ESTÁ",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "A MINHA CASA FIRME ESTÁ, FIRMADA NA ROCHA ELA ESTÁ. 41 - A MINHA CASA FIRME ESTÁ PODEM A CHUVA E O VENTO SOPRAR QUE ELA NÃO SE ABALARÁ, POIS ESTA CASA É O MEU CORAÇÃO. NELA JESUS FAZ HABITAÇÃO. QUERO FALAR NESTA MINHA CANÇÃO QUE JESUS CRISTO É A SALVAÇÃO."
+    },
+    {
+        "db_key": "cias2027_042",
+        "id": "042",
+        "title": "042 - MINHA VIDA E MEU CORAÇÃO",
+        "library": "cia2027",
+        "folder": "042 - MINHA VIDA E MEU CORAÇÃO",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "MINHA VIDA E MEU CORAÇÃO PERTENCEM A JESUS, DIA A DIA EM MEU VIVER VOU ANDAR EM SUA LUZ. 42 - MINHA VIDA E MEU CORAÇÃO A PALAVRA VOU OBEDECER, COM AMOR TESTEMUNHAR, BIS E PRA SEMPRE, SEMPRE O LOUVAREI, NA ETERNIDADE EU VOU MORAR."
+    },
+    {
+        "db_key": "cias2027_043",
+        "id": "043",
+        "title": "043 - SOU FELIZ",
+        "library": "cia2027",
+        "folder": "043 - SOU FELIZ",
+        "qtd_slides": 1,
+        "format": "jpg",
+        "texto": "SOU FELIZ, ANDO EM SUA LUZ, NÃO ESTAREI NA ESCURIDÃO. SOU FELIZ TENHO JESUS EM MEU CORAÇÃO 43 - SOU FELIZ"
+    },
+    {
+        "db_key": "cias2027_044",
+        "id": "044",
+        "title": "044 - SOU SERVO DO SENHOR",
+        "library": "cia2027",
+        "folder": "044 - SOU SERVO DO SENHOR",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "SOU SERVO DO SENHOR, SERVI-LO É MEU PRAZER POIS SALVO EM SUA GRAÇA POR SEU FILHO JESUS, TORNOU-ME LIVRE. 44 - SOU SERVO DO SENHOR EM JESUS POSSO IR DIRETO AO PAI, COM OUSADIA ENTRAR NO SANTO DOS SANTOS COMO REI E SACERDOTE O SENHOR ME COLOCOU BIS POSSO GOVERNAR, POSSO MINISTRAR, AO SENHOR SEMPRE ADORAR, EM ESPÍRITO E VERDADE HOJE E ETERNAMENTE."
+    },
+    {
+        "db_key": "cias2027_045",
+        "id": "045",
+        "title": "045 - JESUS RESSUSCITOU (MEU AMIGO JESUS)",
+        "library": "cia2027",
+        "folder": "045 - JESUS RESSUSCITOU(MEU AMIGO JESUS)",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "CORO 2x JESUS RESSUSCITOU! CANTAREI EM MEU CORAÇÃO TODA GLÓRIA, HONRA E LOUVOR, A JESUS, POR SUA PAZ E PERDÃO. 45 - JESUS RESSUSCITOU (MEU AMIGO JESUS) NO MEU CORAÇÃO NÃO HÁ TRISTEZAS, POIS JESUS, COM SEU SANGUE, O LAVOU. HOJE EU CANTO COM MUITA ALEGRIA, ADORANDO AO MEU REI E SENHOR. HOJE POSSO TESTEMUNHAR DE UM AMIGO QUE SÓ ME QUER BEM. DEU, NA CRUZ, SUA VIDA POR MIM, PRA QUE EU VÁ NO CÉU MORAR TAMBÉM. CORO 2x JESUS RESSUSCITOU! CANTAREI EM MEU CORAÇÃO TODA GLÓRIA, HONRA E LOUVOR, A JESUS, POR SUA PAZ E PERDÃO. TODA GLÓRIA, HONRA E LOUVOR, A JESUS, POR SUA PAZ E PERDÃO."
+    },
+    {
+        "db_key": "cias2027_046",
+        "id": "046",
+        "title": "046 - COMO É BOM SERVIR A DEUS",
+        "library": "cia2027",
+        "folder": "046 - COMO É BOM SERVIR A DEUS",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "COMO É BOM SERVIR A DEUS CONHECÊ-LO CADA VEZ MAIS E VIVENDO NO SEU AMOR SENTIR SUA PROTEÇÃO. 46 - COMO É BOM SERVIR A DEUS QUE ME TRAZ SEGURANÇA, VIDA, AMOR, PAZ E ALEGRIA. QUE ME TRAZ SEGURANÇA, VIDA, AMOR, PAZ E ALEGRIA. COM MEU DEUS EU SEI QUE SOU MAIS QUE VENCEDOR. VOU PASSANDO AS PROVAÇÕES FIRMADO NO SEU AMOR. QUE ME TRAZ SEGURANÇA, VIDA, AMOR, PAZ E ALEGRIA. QUE ME TRAZ SEGURANÇA, VIDA, AMOR, PAZ E ALEGRIA."
+    },
+    {
+        "db_key": "cias2027_047",
+        "id": "047",
+        "title": "047 - TENHO NO MEU CORAÇÃO",
+        "library": "cia2027",
+        "folder": "047 - TENHO NO MEU CORAÇÃO",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "TENHO NO MEU CORAÇÃO O DESEJO DE LOUVAR AO SENHOR. CORO TENHO NO MEU CORAÇÃO O DESEJO DE SERVIR AO SENHOR. 47 - TENHO NO MEU CORAÇÃO SOU UM SERVO ALEGRE PORQUE POSSO SENTIR O AMOR DO SENHOR, PORQUE DESDE PEQUENINO POSSO OUVIR A VOZ DO SENHOR. O SENHOR ME ESTENDE A MÃO. QUANDO TRISTE EU ESTOU QUANDO OLHO PARA OS CÉUS, O SENHOR OUVE A MINHA ORAÇÃO. TENHO NO MEU CORAÇÃO O DESEJO DE LOUVAR AO SENHOR. CORO TENHO NO MEU CORAÇÃO O DESEJO DE SERVIR AO SENHOR. ENTÃO EU ABRO O MEU CORAÇÃO PARA TI, SENHOR, MEU JESUS. VEM EM MIM HABITAR, POIS UM SERVO EU SOU. PARA TE LOUVAR. PARA TE LOUVAR. QUERO CRESCER NA TUA PRESENÇA Ó PAI,"
+    },
+    {
+        "db_key": "cias2027_048",
+        "id": "048",
+        "title": "048 - JESUS CRISTO É O AMADO",
+        "library": "cia2027",
+        "folder": "048 - JESUS CRISTO É O AMADO",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "JESUS CRISTO É O AMADO QUE MORREU PELO PECADOR. O SEU SANGUE CLAMA AO PAI, PARA REDENÇÃO; 48 - JESUS CRISTO É O AMADO PARA OBTERMOS PERDÃO, SEGUNDO AS RIQUEZAS DE SUA GRAÇA. INSTRUMENTOS CORO POR ESTE MOTIVO ESCOLHEMOS FICAR CONTIGO, JESUS, E HONRAR TEU SACRIFÍCIO FEITO NO ALTAR DA CRUZ. ESCOLHEMOS A VIDA E A BÊNÇÃO PARA NÓS E A NOSSA HERANÇA: VIVERMOS SOB A TUA PROTEÇÃO JESUS CRISTO É O AMADO QUE MORREU PELO PECADOR. O SEU SANGUE CLAMA AO PAI, PARA REDENÇÃO; PARA OBTERMOS PERDÃO, SEGUNDO AS RIQUEZAS DE SUA GRAÇA. CORO 2X POR ESTE MOTIVO ESCOLHEMOS FICAR CONTIGO, JESUS, E HONRAR TEU SACRIFÍCIO FEITO NO ALTAR DA CRUZ. ESCOLHEMOS A VIDA E A BÊNÇÃO PARA NÓS E A NOSSA HERANÇA: VIVERMOS SOB A TUA PROTEÇÃO"
+    },
+    {
+        "db_key": "cias2027_049",
+        "id": "049",
+        "title": "049 - A MINHA ALEGRIA É CRESCER COM O MEU SENHOR!",
+        "library": "cia2027",
+        "folder": "049 - A MINHA ALEGRIA É CRESCER COM O MEU SENHOR!",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "49 - A MINHA ALEGRIA É CRESCER COM O MEU SENHOR! A MINHA ALEGRIA É CRESCER COM O MEU SENHOR! SENHOR DA MINHA VIDA, O MEU GRANDE AMOR! A TI EU RENDEREI TODA GLÓRIA E LOUVOR, AQUI TRABALHAREI NA TUA OBRA COM AMOR. USA-ME SENHOR, PRA PREGAR AO PECADOR, USA-ME SENHOR, NA TUA OBRA DE AMOR. USA-ME SENHOR, PRA MINHA CASA EDIFICAR, USA-ME SENHOR, QUERO A TI GLORIFICAR! USA-ME SENHOR, EM TODO E QUALQUER LUGAR, USA-ME SENHOR, ATÉ MEU JESUS VOLTAR."
+    },
+    {
+        "db_key": "cias2027_050",
+        "id": "050",
+        "title": "050 - DO ALTO CÉU",
+        "library": "cia2027",
+        "folder": "050 - DO ALTO CÉU",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "DO ALTO CÉU ELE ME AMOU, DO MUNDO MAU ME RETIROU; 50 - DO ALTO CÉU SEU SANGUE LAVOU O MEU CORAÇÃO, DE TODO PECADO ME PERDOOU; FIZ A ESCOLHA DA SALVAÇÃO, EU ACEITEI O CORDEIRO DE DEUS. BIS SEU SANTO ESPÍRITO ME ALCANÇOU, E HOJE SOU SALVO PELA GRAÇA DE DEUS."
+    },
+    {
+        "db_key": "cias2027_051",
+        "id": "051",
+        "title": "051 - EIS-ME AQUI, SENHOR, EM TEU ALTAR",
+        "library": "cia2027",
+        "folder": "051 - EIS-ME AQUI, SENHOR, EM TEU ALTAR",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "INSTRUMENTOS SEI QUE A PRESENÇA DO SENHOR JESUS NÃO FALHARÁ, SEI QUE TU ESTÁS AQUI, PRONTO A ABENÇOAR. EIS-ME AQUI, SENHOR, EM TEU ALTAR, EIS-ME AQUI, SENHOR, PRONTO A TE ADORAR. 51 - EIS-ME AQUI, SENHOR, EM TEU ALTAR DANDO RENOVO E TRANSFORMANDO; SANTO E GLORIOSO ÉS, VEM EM NÓS TRANSBORDAR, Ó SANTO ESPÍRITO, TOMA O TEU LUGAR. SANTO E GLORIOSO ÉS, CONOSCO ESTÁS, SANTO E GLORIOSO, VIMOS TE ADORAR, SANTO E GLORIOSO ÉS, Ó NOSSO AMADO, DO TEU ESPÍRITO TENS DERRAMADO, SEI QUE A PRESENÇA DO SENHOR JESUS NÃO FALHARÁ, SEI QUE TU ESTÁS AQUI, PRONTO A ABENÇOAR."
+    },
+    {
+        "db_key": "cias2027_052",
+        "id": "052",
+        "title": "052 - SEU NOME É MARAVILHOSO",
+        "library": "cia2027",
+        "folder": "052 - SEU NOME É MARAVILHOSO",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "3X 3X 3X SEU NOME É MARAVILHOSO, PAI DA ETERNIDADE, PRÍNCIPE DA PAZ. SEU NOME É CONSELHEIRO, PAI DA ETERNIDADE, PRÍNCIPE DA PAZ. SEU NOME É DEUS FORTE, PAI DA ETERNIDADE, PRÍNCIPE DA PAZ. 52 - SEU NOME É MARAVILHOSO IREI SEGUI-LO PARA SEMPRE POIS ELE DÁ FELICIDADE; SEU NOME É MARAVILHOSO, PAI DA ETERNIDADE, PRÍNCIPE DA PAZ."
+    },
+    {
+        "db_key": "cias2027_053",
+        "id": "053",
+        "title": "053 - É BOM, É BOM DEMAIS",
+        "library": "cia2027",
+        "folder": "053 - É BOM, É BOM DEMAIS",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "53 - É BOM, É BOM DEMAIS BIS É BOM, É BOM DEMAIS, É MUITO BOM TER JESUS NO CORAÇÃO. BIS VIVER COM ELE, PERTINHO DELE, É MUITO BOM TER JESUS NO CORAÇÃO."
+    },
+    {
+        "db_key": "cias2027_054",
+        "id": "054",
+        "title": "054 - COMO É BOM SABER",
+        "library": "cia2027",
+        "folder": "054 - COMO É BOM SABER",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "COMO É BOM SABER QUE JESUS CRISTO FOI MENINO ASSIM COMO EU, QUE BRINCAVA E TRABALHAVA COMO UM JOVEM GALILEU. 54 - COMO É BOM SABER CORO QUE PRAZER CONHECER CRISTO QUE TAMBÉM FOI MENINO AQUI E SABER QUE NO CÉU LINDO, QUER TER-ME JUNTO A SI! E É MELHOR SABER QUE JESUS CRISTO JÁ SUBIU LÁ PARA O CÉU E PREPARA UM LUGARZINHO DE UM MENINO, ASSIM, COMO EU. CORO QUE PRAZER CONHECER CRISTO QUE TAMBÉM FOI MENINO AQUI E SABER QUE NO CÉU LINDO, QUER TER-ME JUNTO A SI!"
+    },
+    {
+        "db_key": "cias2027_055",
+        "id": "055",
+        "title": "055 - É SOMENTE TEU MEU CORAÇÃO",
+        "library": "cia2027",
+        "folder": "055 - É SOMENTE TEU MEU CORAÇÃO",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "É SOMENTE TEU MEU CORAÇÃO, SENHOR, É SOMENTE TEU MEU CORPO E MEU LOUVOR; É SOMENTE TEU, MEU PAI, O MEU AMOR, SOU SOMENTE TEU, MEU REDENTOR. 55 - É SOMENTE TEU MEU CORAÇÃO QUERO TE AMAR, MEU DEUS, Ó MEU SENHOR, QUERO TE ADORAR, PRA SEMPRE, COM ARDOR; QUERO A TI ORAR COM FÉ E COM FERVOR SOU SOMENTE TEU, MEU REDENTOR."
+    },
+    {
+        "db_key": "cias2027_056",
+        "id": "056",
+        "title": "056 - CRISTO É O SENHOR",
+        "library": "cia2027",
+        "folder": "056 - CRISTO É O SENHOR",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "CRISTO É O SENHOR, DONO DO MEU VIVER, ELE ME SALVOU, COM SEU SANGUE ME LAVOU; BREVE VOLTARÁ E AO CÉU ME LEVARÁ, PRA SEMPRE COM ELE VOU ESTAR. INSTRUMENTOS 56 - CRISTO É O SENHOR BIS CRISTO É O SENHOR, DONO DO MEU VIVER, ELE ME SALVOU, COM SEU SANGUE ME LAVOU; BREVE VOLTARÁ E AO CÉU ME LEVARÁ, PRA SEMPRE COM ELE VOU ESTAR."
+    },
+    {
+        "db_key": "cias2027_057",
+        "id": "057",
+        "title": "057 - HÁ UMA LINDA CANÇÃO DE AMOR",
+        "library": "cia2027",
+        "folder": "057 - HÁ UMA LINDA CANÇÃO DE AMOR",
+        "qtd_slides": 1,
+        "format": "jpg",
+        "texto": "2X 57 - HÁ UMA LINDA CANÇÃO DE AMOR HÁ UMA LINDA CANÇÃO DE AMOR DENTRO DO MEU CORAÇÃO, CRISTO ME DEU PLENA PAZ E PERDÃO, Ó, EU SOU FELIZ! Ó, EU SOU FELIZ, FELIZ! CRISTO ME DEU PLENA PAZ E PERDÃO, Ó, EU SOU FELIZ!"
+    },
+    {
+        "db_key": "cias2027_058",
+        "id": "058",
+        "title": "058 - VIVER É TÃO LINDO",
+        "library": "cia2027",
+        "folder": "058 - VIVER É TÃO LINDO",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "58 - VIVER É TÃO LINDO VIVER É TÃO LINDO QUANDO SE TEM JESUS, O MUNDO É TÃO PEQUENO PARA O QUE EU TENHO EM MIM; E O QUE EU TENHO É BEM MAIOR QUE TUDO NA VIDA, EU TENHO É JESUS. VIVO A CANTAR, VIVO A SORRIR, TUDO O QUE EU TENHO JAMAIS SE ACABARÁ."
+    },
+    {
+        "db_key": "cias2027_059",
+        "id": "059",
+        "title": "059 - O NOME DO MEU SENHOR",
+        "library": "cia2027",
+        "folder": "059 - O NOME DO MEU SENHOR",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "59 - O NOME DO MEU SENHOR O NOME DO MEU SENHOR, O QUE VENCEU A MORTE E A CRUZ, O ÚNICO QUE É DIGNO DE LOUVOR O SEU NOME É JESUS! CORO É FIEL, É A PAZ, É AMOR, É O SALVADOR! É A ESPERANÇA ETERNA. O MEU SENHOR DERRAMOU O SEU PRECIOSO SANGUE NA CRUZ, PERDOOU MEUS PECADOS, LAVOU-ME, O SEU NOME É JESUS! CORO É FIEL, É A PAZ, É AMOR, É O SALVADOR! É A ESPERANÇA ETERNA. AGORA VOU, FELIZ, TE ADORAR POIS O TEU SANGUE ME LIMPOU. CAMINHANDO VOU PARA A PÁTRIA, Ó JESUS, VEM ME BUSCAR! CORO 2x É FIEL, É A PAZ, É AMOR, É O SALVADOR! É A ESPERANÇA ETERNA. MINHA ESPERANÇA É JESUS!"
+    },
+    {
+        "db_key": "cias2027_060",
+        "id": "060",
+        "title": "060 - DEUS FALOU COMIGO",
+        "library": "cia2027",
+        "folder": "060 - DEUS FALOU COMIGO",
+        "qtd_slides": 1,
+        "format": "jpg",
+        "texto": "DEUS FALOU COMIGO, DEUS QUER FALAR COM VOCÊ; DEUS FALOU COMIGO QUE A PORTA DO CÉU É JESUS, A PORTA DO CÉU É JESUS, A PORTA DO CÉU É JESUS. *REPETE O LOUVOR* 60 - DEUS FALOU COMIGO"
+    },
+    {
+        "db_key": "cias2027_061",
+        "id": "061",
+        "title": "061 - SEI QUE NA CRUZ SEU SANGUE VERTEU",
+        "library": "cia2027",
+        "folder": "061 - SEI QUE NA CRUZ SEU SANGUE VERTEU",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "SEI QUE NA CRUZ SEU SANGUE VERTEU, MORREU ALI MEU SENHOR, 61 - SEI QUE NA CRUZ SEU SANGUE VERTEU MAS NO TERCEIRO DIA RESSUSCITOU PRA ME DAR O CÉU DE AMOR. BIS BIS LÁ NO CÉU, LÁ NO CÉU, LÁ NO CÉU, QUERO MORAR COM MEU JESUS. COM ELE QUERO IR AO CÉU. EU QUERO JESUS QUE ME SALVA, MAS NO TERCEIRO DIA RESSUSCITOU PRA ME DAR O CÉU DE AMOR. SEI QUE NA CRUZ SEU SANGUE VERTEU, MORREU ALI MEU SENHOR, BIS BIS LÁ NO CÉU, LÁ NO CÉU, LÁ NO CÉU, QUERO MORAR COM MEU JESUS. COM ELE QUERO IR AO CÉU. EU QUERO JESUS QUE ME SALVA,"
+    },
+    {
+        "db_key": "cias2027_062",
+        "id": "062",
+        "title": "062 - É TÃO TRISTE NÃO VER A LUZ",
+        "library": "cia2027",
+        "folder": "062 - É TÃO TRISTE NÃO VER A LUZ",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "É TÃO TRISTE NÃO VER A LUZ, A ESCURIDÃO DESTA VIDA VIVER. À BEIRA DO CAMINHO, BARTIMEU VIVIA A SOFRER. 62 - É TÃO TRISTE NÃO VER A LUZ E O CEGO BEM ALTO GRITOU: ELE BEM ALTO GRITOU: MAS UMA VOZ DE ESPERANÇA, AOS SEUS OUVIDOS UM DIA CHEGOU, A MULTIDÃO O IMPEDIA, A LUZ DA VIDA RESPLANDESCER. “– Ó JESUS, FILHO DE DAVI, TEM MISERICÓRDIA DE MIM’’. QUERIA VER O SOL NASCER E JESUS TEVE COMPAIXÃO DEU-LHE CURA E REDENÇÃO E FELIZ PELO CAMINHO A JESUS SEGUIU."
+    },
+    {
+        "db_key": "cias2027_063",
+        "id": "063",
+        "title": "063 - TEM BOM ÂNIMO, POBRE PECADOR",
+        "library": "cia2027",
+        "folder": "063 - TEM BOM ÂNIMO,POBRE PECADOR",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "JESUS TEM BOM ÂNIMO, POBRE PECADOR, JESUS ESTÁ PRESENTE PARA TE SALVAR; 63 – TEM BOM ÂNIMO, POBRE PECADOR JESUS SALVOU ZAQUEU, O RICO QUE ERA POBRE, BUSCOU UM CEGO À BEIRA DO CAMINHO. JESUS QUE EU VEJA, FOI A RESPOSTA PRONTA; VENDO AGORA O ROSTO DE JESUS, LOGO O SEGUIU LOUVANDO ALEGREMENTE. (FALANDO): “BARTIMEU, QUE QUERES QUE EU TE FAÇA?” PODES TER TUDO OU NADA POSSUIR, JESUS PERGUNTA AGORA: “QUE QUERES QUE EU TE FAÇA?” RESPONDE DEPRESSA: A TUA SALVAÇÃO; VIDA ETERNA JESUS TE DÁ AGORA."
+    },
+    {
+        "db_key": "cias2027_064",
+        "id": "064",
+        "title": "064 - EU VOU CONTAR UMA HISTÓRIA",
+        "library": "cia2027",
+        "folder": "064 - EU VOU CONTAR UMA HISTÓRIA",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "EU VOU CONTAR UMA HISTÓRIA PRA VOCÊ NÃO ESQUECER. A HISTÓRIA DE UM HOMEM QUE A JESUS QUERIA VER. 64 - EU VOU CONTAR UMA HISTÓRIA SUBIU EM UMA ÁRVORE PRA VER JESUS PASSAR POIS ERA TÃO PEQUENO, NÃO PODIA O AVISTAR. OLHANDO PARA CIMA JESUS O ENCONTROU, COM SUA VOZ SUAVE ENTÃO ELE FALOU: “ - ZAQUEU DESCE DEPRESSA PORQUE HOJE ME CONVÉM POUSAR EM SUA CASA, VEM DEPRESSA, Ó SIM VEM”. ZAQUEU ENTÃO DESCEU QUANDO JESUS O CONVIDOU. JESUS MUDOU SUA VIDA, EM OUTRO HOMEM SE TORNOU."
+    },
+    {
+        "db_key": "cias2027_065",
+        "id": "065",
+        "title": "065 - ONDE NASCEU JESUS?",
+        "library": "cia2027",
+        "folder": "065 - ONDE NASCEU JESUS",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "ONDE NASCEU JESUS? EU LOGO TE RESPONDO: EM BELÉM O MEU JESUS NASCEU. 65 - ONDE NASCEU JESUS? QUEM É SEU PAI? EU LOGO TE RESPONDO: DE DEUS É FILHO E ELE TAMBÉM É DEUS. EM QUE CIDADE CRESCEU? EU LOGO TE RESPONDO: EM NAZARÉ O MEU JESUS CRESCEU. QUEM O BATIZOU? EU LOGO TE RESPONDO: FOI JOÃO BATISTA NO RIO JORDÃO. E DIGO MAIS: ELE ESTÁ VIVO, FALA CONOSCO, NOS TRAZENDO A PAZ."
+    },
+    {
+        "db_key": "cias2027_066",
+        "id": "066",
+        "title": "066 - NASCEU UM NOVO DIA",
+        "library": "cia2027",
+        "folder": "066 - NASCEU UM NOVO DIA",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "NASCEU UM NOVO DIA, BRILHOU A LUZ DO SEU AMOR A PAZ VEIO ENTÃO REINAR QUANDO JESUS EM MIM HABITOU 66 - NASCEU UM NOVO DIA NASCEU UM NOVO DIA, BRILHOU A LUZ DO SEU AMOR A PAZ VEIO ENTÃO REINAR QUANDO JESUS EM MIM HABITOU"
+    },
+    {
+        "db_key": "cias2027_067",
+        "id": "067",
+        "title": "067 - MARAVILHA É O AMOR DE DEUS",
+        "library": "cia2027",
+        "folder": "067 - MARAVILHA É O AMOR DE DEUS",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "MARAVILHA, MARAVILHA, MARAVILHA É O AMOR DE DEUS, REVELADO NO CALVÁRIO, JESUS POR NÓS MORREU. 67 - MARAVILHA É O AMOR DE DEUS MARAVILHA É ANUNCIAR ESSE AMOR, PRA VOCÊ QUE HOJE ESTÁ AQUI; VEM CONHECÊ-LO, VEM RECEBÊ-LO, E A ALEGRIA INUNDARÁ TEU SER. BIS MARAVILHA, MARAVILHA, MARAVILHA É A SALVAÇÃO. NÃO MORREREMOS! SIM, ESTAREMOS ETERNAMENTE COM O NOSSO DEUS!"
+    },
+    {
+        "db_key": "cias2027_068",
+        "id": "068",
+        "title": "068 - VEM PARA O MEIO",
+        "library": "cia2027",
+        "folder": "068 - VEM PARA O MEIO",
+        "qtd_slides": 8,
+        "format": "jpg",
+        "texto": "VEM PARA O MEIO DE UM POVO QUE SABE O CAMINHO DA ETERNIDADE, 68 - VEM PARA O MEIO ONDE A PROFECIA APONTA A DIREÇÃO; ESSE POVO SEGUE E ALCANÇA A SALVAÇÃO. VEM PARA O MEIO, JESUS ESTÁ AQUI, MERGULHA NESSAS ÁGUAS DA SALVAÇÃO; ESSAS ÁGUAS CURAM E NOVA CRIATURA SERÁS, ENTÃO, PARA O LOUVOR DE DEUS. INSTRUMENTOS VEM PARA O MEIO DE UM POVO QUE SABE O CAMINHO DA ETERNIDADE, ONDE A PROFECIA APONTA A DIREÇÃO; ESSE POVO SEGUE E ALCANÇA A SALVAÇÃO. VEM PARA O MEIO, JESUS ESTÁ AQUI, MERGULHA NESSAS ÁGUAS DA SALVAÇÃO; INSTRUMENTOS ESSAS ÁGUAS CURAM E NOVA CRIATURA SERÁS, ENTÃO, PARA O LOUVOR DE DEUS."
+    },
+    {
+        "db_key": "cias2027_069",
+        "id": "069",
+        "title": "069 - VOCÊ SABE O QUE É SALVAÇÃO?",
+        "library": "cia2027",
+        "folder": "069 - VOCÊ SABE O QUE É SALVAÇÃO",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "VOCÊ SABE O QUE É SALVAÇÃO? É SENTIR UMA GRANDE ALEGRIA QUE O MUNDO NÃO CONHECE, NELE HÁ TREVAS E SOLIDÃO. 69 - VOCÊ SABE O QUE É SALVAÇÃO? ! JESUS NOS DEU SALVAÇÃO QUANDO LÁ NA CRUZ MORREU, LEVOU OS NOSSOS PECADOS, LIBERTOS AGORA ESTAMOS. 2x BIS DÊ A ELE O SEU LOUVOR, UMA VIDA DE GRATIDÃO; VENHA AGORA E ENTREGUE A JESUS SEU CORAÇÃO."
+    },
+    {
+        "db_key": "cias2027_070",
+        "id": "070",
+        "title": "070 - O DIA DO SENHOR VIRÁ",
+        "library": "cia2027",
+        "folder": "070 - O DIA DO SENHOR VIRÁ",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "VEM DEPRESSA, VEM DEPRESSA, GRANDE BÊNÇÃO ESTÁ A TE ESPERAR. O DIA DO SENHOR VIRÁ COM JUÍZO SOBRE TODO MAL; 70 - O DIA DO SENHOR VIRÁ O SOL DA JUSTIÇA NASCERÁ, SALVAÇÃO TRARÁ EM SUAS ASAS; VEM DEPRESSA, VEM DEPRESSA, EM SUAS ASAS TE ABRIGAR. SAIREIS E ANUNCIAREIS, EM SUAS ASAS ‘INDA HÁ LUGAR. O SOL DA JUSTIÇA NASCERÁ, SALVAÇÃO E LIBERTAÇÃO; VEM DEPRESSA, VEM DEPRESSA, EM SUAS ASAS TE ABRIGAR."
+    },
+    {
+        "db_key": "cias2027_071",
+        "id": "071",
+        "title": "071 - JESUS VIU A MULTIDÃO",
+        "library": "cia2027",
+        "folder": "071 - JESUS VIU A MULTIDÃO",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "JESUS VIU A MULTIDÃO E NÃO OS DEIXOU IR, ESTAVAM TÃO FAMINTOS, COMO PODIAM PARTIR? 71 - JESUS VIU A MULTIDÃO OS DISCÍPULOS PERGUNTARAM: SENHOR, O QUE VAMOS FAZER? “DAI-LHES DE COMER”. ENTÃO ELE ORDENOU: ASSENTADOS SOBRE A RELVA, TODO O POVO SE FARTOU. CINCO PÃES E DOIS PEIXINHOS CINCO MIL ALIMENTOU, BIS O FILHO DO DEUS VIVO FAZ A MULTIPLICAÇÃO. JESUS É A SOLUÇÃO, ELE É A PROVISÃO,"
+    },
+    {
+        "db_key": "cias2027_072",
+        "id": "072",
+        "title": "072 - TU ÉS O CRISTO, O FILHO DO DEUS VIVO",
+        "library": "cia2027",
+        "folder": "072 - TU ÉS O CRISTO, O FILHO DO DEUS VIVO",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "TU ÉS O CRISTO, O FILHO DO DEUS VIVO, NOSSO SALVADOR, JESUS NOME DOCE; 72 - TU ÉS O CRISTO, O FILHO DO DEUS VIVO MORRESTE NA CRUZ PRA NOS SALVAR, RESSUSCITASTE E NO CÉU ESTÁS, VOLTARÁS E NOS LEVARÁS PARA CONTIGO HABITAR. TU ÉS O CRISTO, O FILHO DO DEUS VIVO, NOSSO SALVADOR, JESUS NOME DOCE; MORRESTE NA CRUZ PRA NOS SALVAR, RESSUSCITASTE E NO CÉU ESTÁS, VOLTARÁS E NOS LEVARÁS PARA CONTIGO HABITAR."
+    },
+    {
+        "db_key": "cias2027_073",
+        "id": "073",
+        "title": "073 - DE ETERNIDADE A ETERNIDADE",
+        "library": "cia2027",
+        "folder": "073 - DE ETERNIDADE A ETERNIDADE",
+        "qtd_slides": 7,
+        "format": "jpg",
+        "texto": "DE ETERNIDADE A ETERNIDADE JESUS É O NOSSO DEUS. 73 - DE ETERNIDADE A ETERNIDADE TODAS AS COISAS POR ELE FORAM FEITAS E SEM ELE NADA DO QUE FOI FEITO SE FEZ. O HOMEM DEUS CRIOU, IGUAL A ELE O FORMOU, PODENDO ASSIM VIVER ETERNAMENTE COM JESUS. MAS O HOMEM PECOU E DE DEUS SE AFASTOU. NOVO PROJETO DEUS CRIOU POR SEU AMOR, PRA RESGATAR O HOMEM, POBRE PECADOR: “PORQUE DEUS AMOU O MUNDO DE TAL MANEIRA QUE DEU O SEU FILHO UNIGÊNITO, PARA QUE TODO AQUELE QUE NELE CRÊ NÃO PEREÇA, MAS TENHA A VIDA ETERNA.” BIS CREIO EM JESUS, ETERNAMENTE VIVEREI; SEGUINDO A JESUS PARA O CÉU EU SUBIREI E ADORAREI O REI, ADORAREI O REI, ADORAREI O REI JESUS."
+    },
+    {
+        "db_key": "cias2027_074",
+        "id": "074",
+        "title": "074 - AQUILO QUE MELHOR EXISTE",
+        "library": "cia2027",
+        "folder": "074 - AQUILO QUE MELHOR EXISTE",
+        "qtd_slides": 7,
+        "format": "jpg",
+        "texto": "AQUILO QUE MELHOR EXISTE É FALAR DE JESUS 74 - AQUILO QUE MELHOR EXISTE ELE É O CAMINHO E A VIDA A VERDADE E A LUZ. JESUS, AO APROXIMAR-SE, JOÃO BATISTA APONTOU: BIS “EIS O CORDEIRO DE DEUS QUE VEIO AO MUNDO NOS DAR SALVAÇÃO.” OS DISCÍPULOS, DESANIMADOS POR PESCAREM EM VÃO, JESUS OS MANDA DE VOLTA AO MAR E MUITOS PEIXES PESCAR BIS ESTÁ VIVO ENTRE NÓS!” REINA PRA SEMPRE O MEU SALVADOR. ALEGRES DESCOBRIRAM: “O CORDEIRO DE DEUS"
+    },
+    {
+        "db_key": "cias2027_075",
+        "id": "075",
+        "title": "075 - VOCÊ SABE QUEM FOI JOÃO BATISTA?",
+        "library": "cia2027",
+        "folder": "075 - VOCÊ SABE QUEM FOIJOÃO BATISTA",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "VOCÊ SABE QUEM FOI JOÃO BATISTA? FOI UM PROFETA DE DEUS. ELE VEIO PARA TESTEMUNHAR DE UMA VERDADEIRA LUZ. 75 - VOCÊ SABE QUEM FOI JOÃO BATISTA? QUEM CRÊ EM JESUS TEM O PODER DE SER FEITO FILHO DE DEUS, COM O DIREITO NA HERANÇA DA VIDA ETERNA COM JESUS VOCÊ SABE QUEM FOI O OUTRO JOÃO? UM APÓSTOLO DE JESUS. ESCREVEU O EVANGELHO DE JOÃO, PRA MOSTRAR QUE JESUS É DEUS. E DAS LINDAS PROMESSAS DE DEUS PARA A SUA IGREJA. ESCREVEU TAMBÉM JOÃO 1,2,3 E O LIVRO DE APOCALIPSE, QUE CONTA A HISTÓRIA DO TEMPO DO FIM"
+    },
+    {
+        "db_key": "cias2027_076",
+        "id": "076",
+        "title": "076 - JESUS FALOU QUE O CÉU É PRA MIM",
+        "library": "cia2027",
+        "folder": "076 - JESUS FALOUQUE O CÉU É PRA MIM",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "BIS JESUS FALOU QUE O CÉU É PRA MIM, O CÉU É PRA MIM, EU VOU COM ELE SIM. 76 - JESUS FALOU QUE O CÉU É PRA MIM CORO E SE VOCÊ QUISER O CÉU TAMBÉM PRECISA ACEITAR JESUS EM SEU CORAÇÃO PARA PODER LHE TRANSFORMAR E O CÉU LHE DAR E LÁ VOCÊ MORAR. EU SOU FIEL E JESUS ME QUER BEM, JESUS ME QUER BEM, JESUS ME QUER BEM. POR ISSO EU SEI QUE O CÉU É PRA MIM, O CÉU É PRA MIM. EU VOU PRA GLÓRIA, SIM. CORO E SE VOCÊ QUISER O CÉU TAMBÉM PRECISA ACEITAR JESUS EM SEU CORAÇÃO PARA PODER LHE TRANSFORMAR E O CÉU LHE DAR E LÁ VOCÊ MORAR."
+    },
+    {
+        "db_key": "cias2027_077",
+        "id": "077",
+        "title": "077 - VOU CONTAR-VOS DE JESUS",
+        "library": "cia2027",
+        "folder": "077 - VOU CONTAR-VOS DE JESUS",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "VOU CONTAR-VOS DE JESUS O QUE JOÃO NOS ENSINOU: ELE, POR AMOR, SE FEZ NOSSO SALVADOR 77 - VOU CONTAR-VOS DE JESUS OUTRO JUDAS, O TRAIDOR. JUDAS O BOM AMIGO, TIAGO, SIMÃO, TOMÉ, FILIPE, BARTOLOMEU E MATEUS, TIAGO E JOÃO, PEDRO, ANDRÉ, DE ALUNOS QUE CHAMOU: JESUS A TODOS CHAMOU “EU SOU CAMINHO A VERDADE E A LUZ”, A ELES ENSINOU. VOU CONTAR-VOS DE JESUS O QUE JOÃO NOS ENSINOU: ELE, POR AMOR, SE FEZ NOSSO SALVADOR OUTRO JUDAS, O TRAIDOR. JUDAS O BOM AMIGO, TIAGO, SIMÃO, TOMÉ, FILIPE, BARTOLOMEU E MATEUS, TIAGO E JOÃO, PEDRO, ANDRÉ, DE ALUNOS QUE CHAMOU: JESUS A TODOS CHAMOU “EU SOU CAMINHO A VERDADE E A LUZ”, A ELES ENSINOU."
+    },
+    {
+        "db_key": "cias2027_078",
+        "id": "078",
+        "title": "078 - O SENHOR É A MINHA LUZ E A MINHA SALVAÇÃO",
+        "library": "cia2027",
+        "folder": "078 - O SENHOR É A MINHA LUZE A MINHA SALVAÇÃO",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "BIS O SENHOR É A MINHA LUZ E A MINHA SALVAÇÃO, A QUEM EU TEMEREI? DE QUEM ME RECEAREI? 78 - O SENHOR É A MINHA LUZ E A MINHA SALVAÇÃO BOM E RETO É O SENHOR, POIS APONTA O CAMINHO AO PECADOR. NELE HÁ O PERDÃO, NELE ESPERO TODO DIA, NELE ESPERO TODO DIA, NELE ESPERO TODO DIA."
+    },
+    {
+        "db_key": "cias2027_079",
+        "id": "079",
+        "title": "079 - DEUS AMA VOCÊ",
+        "library": "cia2027",
+        "folder": "079 - DEUS AMA VOCÊ",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "ELE VAI OPERAR EM SEU CORAÇÃO. DEUS AMA VOCÊ E ELE QUER LHE SALVAR, 79 - DEUS AMA VOCÊ GOZO, PAZ E ALEGRIA EM JESUS ENCONTROU. A VIDA QUE UM DIA VOCÊ NÃO CONHECIA, E OFERECE A VOCÊ SALVAÇÃO. ELE É O CAMINHO, A VERDADE E A VIDA PRA SENTIR A SUA PAZ E PERDÃO. BASTA ABRIR A PORTA DO CORAÇÃO, E OFERECE A VOCÊ SALVAÇÃO. ELE É O CAMINHO, A VERDADE E A VIDA PRA SENTIR A SUA PAZ E PERDÃO. 2x BASTA ABRIR A PORTA DO CORAÇÃO,"
+    },
+    {
+        "db_key": "cias2027_080",
+        "id": "080",
+        "title": "080 - EXISTE UM LUGAR",
+        "library": "cia2027",
+        "folder": "080 - EXISTE UM LUGAR",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "!! EXISTE UM LUGAR QUE MEU JESUS FOI PREPARAR. SE VOCÊ QUISER CHEGAR LÁ, É SÓ A ELE SE ENTREGAR. 80 - EXISTE UM LUGAR ESSE LUGAR É O CÉU DE LUZ, ONDE HABITA O MEU JESUS. SE QUERES PAZ, ALEGRIA E PERDÃO ENTREGA A ELE O TEU CORAÇÃO. 3x BOM E RETO É O SENHOR, POIS APONTA O CAMINHO AO PECADOR. NELE HÁ O PERDÃO, NELE ESPERO TODO DIA."
+    },
+    {
+        "db_key": "cias2027_081",
+        "id": "081",
+        "title": "081 - QUANDO OUVIR JESUS ME CHAMAR",
+        "library": "cia2027",
+        "folder": "081 - QUANDO OUVIR JESUS ME CHAMAR",
+        "qtd_slides": 7,
+        "format": "jpg",
+        "texto": "QUANDO OUVI JESUS ME CHAMAR PENSEI QUE ERA IRREAL, 81 - QUANDO OUVIR JESUS ME CHAMAR SUA VOZ DOCE E MEIGA A DIZER: “VINDE PEQUENINOS DO PAI”. ENTÃO PUDE VER QUE JESUS QUER USAR-ME TAMBÉM, AINDA PEQUENINO SOU, MAS POSSO LEVAR, DE DEUS, A MENSAGEM DE AMOR. QUEM QUER SUBIR PARA O CÉU PEQUENO SE FAÇA TAMBÉM, ENTREGA TUA VIDA A JESUS, O PAI CELESTE QUE DESEJA A TI TODO BEM. SE QUERES TER DE CRISTO O PERDÃO ABRE HOJE O TEU CORAÇÃO DEIXE CRISTO ENTRAR E REINAR E A PAZ EM TUA VIDA NUNCA TE FALTARÁ O PAI CELESTE QUE DESEJA A TI TODO BEM. BIS QUEM QUER SUBIR PARA O CÉU PEQUENO SE FAÇA TAMBÉM, ENTREGA TUA VIDA A JESUS, O PAI CELESTE QUE DESEJA A TI TODO BEM."
+    },
+    {
+        "db_key": "cias2027_082",
+        "id": "082",
+        "title": "082 - JESUS VEM NOS BUSCAR",
+        "library": "cia2027",
+        "folder": "082 - JESUS VEM NOS BUSCAR",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "JESUS VEM NOS BUSCAR, PROMETEU E NÃO FALHARÁ, PORÉM ELE NOS DISSE: DOIS CAMINHOS HAVERÁ. 82 - JESUS VEM NOS BUSCAR UM CAMINHO É CERTO, É ESTREITO E APERTADO, É O CAMINHO DE JESUS, FIRMADO NELE QUERO ESTAR. OUTRO CAMINHO TAMBÉM HÁ, É LARGO, ESPAÇOSO E CONDUZ À PERDIÇÃO, POR ELE MUITOS VÃO, POIS REJEITAM DE JESUS A SALVAÇÃO. BIS JESUS A TODOS CONVIDA: “EU SOU O CAMINHO A VERDADE E A VIDA”. VEM DEPRESSA, VEM DEPRESSA, VEM, A PORTA ABERTA UM DIA FECHARÁ."
+    },
+    {
+        "db_key": "cias2027_083",
+        "id": "083",
+        "title": "083 - FOI NO CAMINHO PARA DAMASCO",
+        "library": "cia2027",
+        "folder": "083 - FOI NO CAMINHO PARA DAMASCO",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "FOI NO CAMINHO PARA DAMASCO QUE O GRANDE SAULO, PERSEGUIDOR, VIU GLORIOSA LUZ CELESTE, QUE POR TERRA O DERRUBOU. 83 - FOI NO CAMINHO PARA DAMASCO DESSA LUZ SURGIU A VOZ: SAULO, SAULO, QUE ME PERSEGUES. ELE, CAÍDO, RESPONDEU: QUEM ÉS, SENHOR? QUEM ÉS, SENHOR? EU SOU JESUS, QUE TU PERSEGUES. QUE QUERES TU, SENHOR, QUE EU FAÇA? LEVANTA-TE E OBEDECE. NOVO CAMINHO JESUS TE DÁ. BIS QUERO TAMBÉM SER DE JESUS, TER ESTA LUZ, ME ILUMINAR. E A CADA PASSO OUVIR SUA VOZ, ATÉ O DIA QUE AO CÉU CHEGAR."
+    },
+    {
+        "db_key": "cias2027_084",
+        "id": "084",
+        "title": "084 - QUERES SER FELIZ?",
+        "library": "cia2027",
+        "folder": "084 - QUERES SER FELIZ",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "ELE VAI TE DAR ALEGRIA, VIDA E PAZ. QUERES SER FELIZ, CONHECER JESUS? 84 - QUERES SER FELIZ? E JESUS EM MIM VEIO HABITAR. EU JÁ SOU FELIZ, DEI MEU CORAÇÃO ELE VAI TE DAR ALEGRIA, VIDA E PAZ. QUERES SER FELIZ, CONHECER JESUS? E JESUS EM MIM VEIO HABITAR. EU JÁ SOU FELIZ, DEI MEU CORAÇÃO"
+    },
+    {
+        "db_key": "cias2027_085",
+        "id": "085",
+        "title": "085 - NESTE DIA ESPECIAL",
+        "library": "cia2027",
+        "folder": "085 - NESTE DIA ESPECIAL",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "JESUS NESTE DIA ESPECIAL, VOU LHE APRESENTAR JESUS, QUE DISSIPA TODO O MAL E FAZ RAIAR EM NÓS SUA LUZ. 85 - NESTE DIA ESPECIAL CORO JESUS É BOM AMIGO, ABRIGO NO TEMPORAL, QUE NOS LIVRA DO PERIGO E POR NÓS VENCEU O MAL. ABRA O SEU CORAÇÃO E VENHA CONHECER JESUS, COM AMOR E SEGURANÇA À VIDA ETERNA NOS CONDUZ CORO JESUS É BOM AMIGO, ABRIGO NO TEMPORAL, QUE NOS LIVRA DO PERIGO E POR NÓS VENCEU O MAL."
+    },
+    {
+        "db_key": "cias2027_086",
+        "id": "086",
+        "title": "086 - UM DIA MORREU",
+        "library": "cia2027",
+        "folder": "086 - UM DIA MORREU",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "UM DIA MORREU O MEU JESUS NAQUELA CRUZ POR MIM, O SANGUE DERRAMADO LIMPOU OS MEUS PECADOS EU VOU CANTAR, PORQUE JESUS ESTÁ AQUI. 86 - UM DIA MORREU O MEU JESUS CORO AGORA MEU JESUS VOU ADORAR, EU VOU CANTAR (EU VOU CANTAR). EU VOU LOUVAR COMO DAVI. AO DERROTAR OS QUE QUERIAM O ATINGIR. INSTRUMENTOS JESUS, EU QUERO MINHA VIDA TE ENTREGAR E QUERO MAIS A TUA OBRA REALIZAR, SERVÍ-LO SEMPRE DE TODO O CORAÇÃO E SEMPRE EU CANTAREI ESTA CANÇÃO. CORO 2X AGORA MEU JESUS VOU ADORAR, EU VOU CANTAR (EU VOU CANTAR). EU VOU LOUVAR COMO DAVI. AO DERROTAR OS QUE QUERIAM O ATINGIR."
+    },
+    {
+        "db_key": "cias2027_087",
+        "id": "087",
+        "title": "087 - O SENHOR É O BOM PASTOR",
+        "library": "cia2027",
+        "folder": "087 - O SENHOR É O BOM PASTOR",
+        "qtd_slides": 8,
+        "format": "jpg",
+        "texto": "O SENHOR É O BOM PASTOR, ELE É O SALVADOR, O DEUS DE PAZ E DE ALEGRIA, O DEUS DE AMOR. 87 - O SENHOR É O BOM PASTOR CORO ELE VEM ME BUSCAR E VAI ME LEVAR PARA A CIDADE CELESTIAL. VOCÊ TAMBÉM PODE IR, É SÓ ANDAR NO CAMINHO DE CRISTO JESUS. ELE CURA E SALVA, FALA AOS CORAÇÕES, CUIDA DOS SEUS FILHOS COM MUITO AMOR. CORO ELE VEM ME BUSCAR E VAI ME LEVAR PARA A CIDADE CELESTIAL. VOCÊ TAMBÉM PODE IR, É SÓ ANDAR NO CAMINHO DE CRISTO JESUS. CORO ELE VEM ME BUSCAR E VAI ME LEVAR PARA A CIDADE CELESTIAL. VOCÊ TAMBÉM PODE IR, É SÓ ANDAR NO CAMINHO DE CRISTO JESUS. NO CAMINHO DE CRISTO JESUS."
+    },
+    {
+        "db_key": "cias2027_088",
+        "id": "088",
+        "title": "088 - VOU CONTAR PARA VOCÊ UMA HISTÓRIA ESPECIAL",
+        "library": "cia2027",
+        "folder": "088 - VOU CONTAR PARA VOCÊ UMA HISTÓRIA ESPECIAL",
+        "qtd_slides": 7,
+        "format": "jpg",
+        "texto": "VOU CONTAR PARA VOCÊ UMA HISTÓRIA ESPECIAL: É A HISTÓRIA DE JESUS, NOSSO AMIGO LEAL. 88 - VOU CONTAR PARA VOCÊ UMA HISTÓRIA ESPECIAL ELE VEIO COM A MISSÃO DE NOS DAR A SALVAÇÃO, PARA TANTO HOMEM SE FEZ, DEIXOU O CÉU DE ESPLENDOR, VEIO À TERRA DEMONSTRAR DE DEUS O INFINITO AMOR PADECEU EM UMA CRUZ E MORREU PARA NOS LIMPAR, NOSSO PECADO LAVAR COM SEU SANGUE REMIDOR, E VIVO ELE ESTÁ! NO TERCEIRO DIA RESSUSCITOU, À DIREITA DE DEUS PAI ROGA PELO PECADOR. BREVE, BREVE VOLTARÁ PARA A IGREJA ARREBATAR E JUNTOS VAMOS MORAR NO CELESTE LAR DE AMOR. SE VOCÊ TAMBÉM QUISER NESTE LAR DE AMOR MORAR BASTA ABRIR SEU CORAÇÃO E DEIXAR JESUS ENTRAR. BASTA ABRIR SEU CORAÇÃO E DEIXAR JESUS ENTRAR."
+    },
+    {
+        "db_key": "cias2027_089",
+        "id": "089",
+        "title": "089 - CERTO HOMEM, PRÍNCIPE DOS JUDEUS (NICODEMOS)",
+        "library": "cia2027",
+        "folder": "089 - CERTO HOMEM, PRÍNCIPE DOS JUDEUS (NICODEMOS)",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "89 - CERTO HOMEM, PRÍNCIPE DOS JUDEUS (NICODEMOS) JESUS CERTO HOMEM, PRÍNCIPE DOS JUDEUS, FOI AO MESTRE PERGUNTAR-LHE ASSIM: BEM SABEMOS QUE ÉS MESTRE VINDO DE DEUS COMO PODE ALGUÉM NASCER DE NOVO? JESUS INSTRUMENTOS AQUELE QUE NÃO NASCER DA ÁGUA E DO ESPÍRITO NÃO PODE VER O REINO DE DEUS. MAS AQUELE QUE PERMANECER FIEL ATÉ O FIM, O VERÁ."
+    },
+    {
+        "db_key": "cias2027_090",
+        "id": "090",
+        "title": "090 - ELE MORREU, MAS RESSURGIU",
+        "library": "cia2027",
+        "folder": "090 - ELE MORREU, MAS RESSURGIU",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "ELE MORREU, MAS RESSURGIU; PLENA PAZ ENCHEU O MEU VIVER; JESUS É TUDO O QUE SEMPRE QUIS, JESUS ME TROUXE O SEU PERDÃO. 90 - ELE MORREU, MAS RESSURGIU QUERO FALAR DESTA SALVAÇÃO, POR ONDE QUER QUE EU POSSA ANDAR, JESUS É TUDO, ELE É A PAZ. QUE VOCÊ PODE ENCONTRAR QUE VOCÊ PODE ENCONTRAR CRISTO, O SENHOR, É QUEM ME CONDUZ, LIVRA-ME DO MAL E DA TENTAÇÃO, E O SEU AMOR SEMPRE TRADUZ VIDA REAL E O CÉU PRA MIM! CRISTO JESUS É O MEU SENHOR SEMPRE PRESENTE NO MEU CORAÇÃO. BREVE VIRÁ DO CÉU ME BUSCAR. QUE ALEGRIA SERÁ! QUE ALEGRIA SERÁ!"
+    },
+    {
+        "db_key": "cias2027_091",
+        "id": "091",
+        "title": "091 - TENHO ALGO PRA VOCÊ",
+        "library": "cia2027",
+        "folder": "091 - TENHO ALGO PRA VOCÊ",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "TENHO ALGO PRA VOCÊ NESTA CANÇÃO TENHO ALGUÉM QUE MORA EM MEU CORAÇÃO ESTE ALGUÉM DESEJA DAR A VOCÊ O PERDÃO 91 - TENHO ALGO PRA VOCÊ ESTE ALGUÉM É MUITO IMPORTANTE ESTÁ BEM PERTO DE VOCÊ A TODO INSTANTE ELE SÓ POR NÓS MORREU NUMA CRUZ ESTE ALGUÉM, LHE DIGO, É: JESUS TENHO ALGO PRA VOCÊ NESTA CANÇÃO TENHO ALGUÉM QUE MORA EM MEU CORAÇÃO ESTE ALGUÉM DESEJA DAR A VOCÊ O PERDÃO ESTE ALGUÉM É MUITO IMPORTANTE ESTÁ BEM PERTO DE VOCÊ A TODO INSTANTE ELE SÓ POR NÓS MORREU NUMA CRUZ ESTE ALGUÉM, LHE DIGO, É: JESUS"
+    },
+    {
+        "db_key": "cias2027_092",
+        "id": "092",
+        "title": "092 - JESUS CURA E SALVA",
+        "library": "cia2027",
+        "folder": "092 - JESUS CURA E SALVA",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "92 - JESUS CURA E SALVA JESUS CURA E SALVA, JESUS É O MEU SALVADOR; JESUS É MEU AMIGO, E ELE É O MEU REDENTOR. BIS QUANDO ESTOU DOENTE, CURA ELE DÁ, QUANDO ESTOU TRISTE, A PAZ VEM REINAR! BIS JESUS É: FORÇA E ESPERANÇA! JESUS É: O PRÍNCIPE DA PAZ!"
+    },
+    {
+        "db_key": "cias2027_093",
+        "id": "093",
+        "title": "093 - JESUS TE AMA",
+        "library": "cia2027",
+        "folder": "093 - JESUS TE AMA",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "93 - JESUS TE AMA JESUS TE AMA, ELE QUER TE SALVAR, DEIXA A LUZ ENTRAR EM TEU CORAÇÃO. BIS JESUS TE AMA, ELE QUER TE SALVAR, DEIXA A LUZ ENTRAR EM TEU CORAÇÃO. ELE QUER TRANSFORMAR TEU CHORO EM ALEGRIA, ELE QUER TE DAR PAZ, GOZO E ESPERANÇA. JESUS TE AMA (JESUS TE AMA), ELE QUER TE SALVAR (ELE QUER TE SALVAR), DEIXA A LUZ (DEIXA A LUZ) ENTRAR EM TEU CORAÇÃO. ELE QUER TRANSFORMAR TEU CHORO EM ALEGRIA, ELE QUER TE DAR PAZ, GOZO E ESPERANÇA. SE TU QUISERES (SE TU QUISERES) ACEITAR A CRISTO (ACEITAR A CRISTO), ABRE HOJE MESMO (ABRE HOJE MESMO) O TEU CORAÇÃO! JESUS TE CHAMA! JESUS TE AMA! JESUS TE AMA!"
+    },
+    {
+        "db_key": "cias2027_094",
+        "id": "094",
+        "title": "094 - AQUELE QUE TEM SEDE",
+        "library": "cia2027",
+        "folder": "094 - AQUELE QUE TEM SEDE",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "AQUELE QUE TEM SEDE VÁ À FONTE E BEBA, SUAS ÁGUAS DESSEDENTAM E TRAZEM VIDA. 94 - AQUELE QUE TEM SEDE RIOS DE ÁGUAS CORRERÃO NO SEU INTERIOR, E A ALEGRIA QUE SALTA PARA A VIDA ETERNA. JESUS É ESSA FONTE DE VIDA, QUE SACIA A SEDE DA ALMA. VENHA A ELE E BEBA E UMA VIDA ETERNA LHE DARÁ. AQUELE QUE TEM SEDE VÁ À FONTE E BEBA, SUAS ÁGUAS DESSEDENTAM E TRAZEM VIDA. RIOS DE ÁGUAS CORRERÃO NO SEU INTERIOR, E A ALEGRIA QUE SALTA PARA A VIDA ETERNA."
+    },
+    {
+        "db_key": "cias2027_095",
+        "id": "095",
+        "title": "095 - DO PÃO DO CÉU",
+        "library": "cia2027",
+        "folder": "095 - DO PÃO DO CÉU",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "95 - DO PÃO DO CÉU DO PÃO DO CÉU ME NUTRIREI, DA FONTE ETERNA BEBEREI; “E QUEM BEBER”, NOS DIZ JESUS, “JAMAIS DE SEDE SOFRERÁ”. BIS NÃO MAIS SEDE? QUE DIZEIS? NÃO MAIS SEDE, ASSIM SERÁ! “E QUEM BEBER”, NOS DIZ JESUS, “JAMAIS DE SEDE SOFRERÁ”. SEDE NÃO TERÁ!"
+    },
+    {
+        "db_key": "cias2027_096",
+        "id": "096",
+        "title": "096 - SONHEI COM JESUS ESTA NOITE",
+        "library": "cia2027",
+        "folder": "096 - SONHEI COM JESUS ESTA NOITE",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "96 - SONHEI COM JESUS ESTA NOITE SONHEI COM JESUS ESTA NOITE, UM CONSELHO ELE ME DEU: “NÃO SIGAS POR OUTRO CAMINHO QUE A PORTA DO CÉU SOU EU”. EU IMPLOREI A JESUS: SENHOR, TEM DE MIM COMPAIXÃO, EU VIVO VAGANDO NO MUNDO SEM PAZ, SEM CONSOLAÇÃO. SONHEI COM JESUS ESTA NOITE, UM CONSELHO ELE ME DEU: “NÃO SIGAS POR OUTRO CAMINHO QUE A PORTA DO CÉU SOU EU”. UMA VOZ ME FALOU BAIXINHO NO FUNDO DO CORAÇÃO: “Ó, PECADOR, VEM DEPRESSA, CRISTO TE DÁ SALVAÇÃO”. SONHEI COM JESUS ESTA NOITE, UM CONSELHO ELE ME DEU: “NÃO SIGAS POR OUTRO CAMINHO QUE A PORTA DO CÉU SOU EU”."
+    },
+    {
+        "db_key": "cias2027_097",
+        "id": "097",
+        "title": "097 - JESUS É O CAMINHO",
+        "library": "cia2027",
+        "folder": "097 - JESUS É O CAMINHO",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "97 - JESUS É O CAMINHO EU VOU, EU VOU EU VOU AO CÉU COM ELE. JESUS É O CAMINHO EU VOU AO CÉU COM ELE EU VOU, EU VOU EU VOU AO CÉU COM ELE. JESUS É A VERDADE EU VOU AO CÉU COM ELE JESUS É A MINHA VIDA EU VOU AO CÉU COM ELE EU VOU, EU VOU EU VOU AO CÉU COM ELE."
+    },
+    {
+        "db_key": "cias2027_098",
+        "id": "098",
+        "title": "098 - EU ABRI MEU CORAÇÃO",
+        "library": "cia2027",
+        "folder": "098 - EU ABRI MEU CORAÇÃO",
+        "qtd_slides": 1,
+        "format": "jpg",
+        "texto": "BIS EU ABRI MEU CORAÇÃO E JESUS VEIO HABITAR; DE MANSO BATEU, LOGO A PORTA ABRI EU, E ELE VEIO EM MIM MORAR. 98 - EU ABRI MEU CORAÇÃO"
+    },
+    {
+        "db_key": "cias2027_099",
+        "id": "099",
+        "title": "099 - NO MEU CORAÇÃO",
+        "library": "cia2027",
+        "folder": "099 - NO MEU CORAÇÃO",
+        "qtd_slides": 1,
+        "format": "jpg",
+        "texto": "BIS NO MEU CORAÇÃO, NO MEU CORAÇÃO VEM HOJE ENTRAR, Ó CRISTO! VEM HOJE ENTRAR, SIM, VEM MORAR NO MEU CORAÇÃO, Ó CRISTO. 99 - NO MEU CORAÇÃO"
+    },
+    {
+        "db_key": "cias2027_100",
+        "id": "100",
+        "title": "100 - CRISTO SENTE AMOR POR MIM",
+        "library": "cia2027",
+        "folder": "100 - CRISTO SENTE AMOR POR MIM",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "CRISTO SENTE AMOR POR MIM, COM CERTEZA EU CREIO ASSIM, POR AMOR DE MIM MORREU, VIVO ESTÁ, POR MIM, NO CÉU. 100 - CRISTO SENTE AMOR POR MIM CORO CRISTO NOS AMA, CRISTO NOS CHAMA, CRISTO PROCLAMA TÃO GRANDE SALVAÇÃO. CRISTO TEM POR MIM AMOR E SE FEZ MEU SALVADOR, HOJE AINDA TEM PRAZER EM MENINOS RECEBER. CORO CRISTO NOS AMA, CRISTO NOS CHAMA, CRISTO PROCLAMA TÃO GRANDE SALVAÇÃO. POR GOZAR SEU RICO AMOR HEI DE AMAR MEU SALVADOR, E DESEJO AQUI MOSTRAR SEU AMOR TÃO EXEMPLAR. CORO CRISTO NOS AMA, CRISTO NOS CHAMA, CRISTO PROCLAMA TÃO GRANDE SALVAÇÃO."
+    },
+    {
+        "db_key": "cias2027_101",
+        "id": "101",
+        "title": "101 - JESUS ME AMA",
+        "library": "cia2027",
+        "folder": "101 - JESUS ME AMA",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "JESUS ME AMA E QUER SALVAR-ME, JESUS ME AMA E QUER-ME BEM. 101 - JESUS ME AMA CORO POR ISSO EU CANTO, SEMPRE ELE AMA, JESUS ME AMA, MEU SALVADOR ESTIVE PRESO NO VIL PECADO, ESTIVE PRESO MAS ME SALVOU. CORO POR ISSO EU CANTO, SEMPRE ELE AMA, JESUS ME AMA, MEU SALVADOR CASTIGO DURO QUE EU MEREÇO, JESUS SOFREU JÁ EM MEU LUGAR. CORO POR ISSO EU CANTO, SEMPRE ELE AMA, JESUS ME AMA, MEU SALVADOR AGORA, QUERO NA MINHA VIDA, AO MEU AMIGO SEMPRE AGRADAR. CORO POR ISSO EU CANTO, SEMPRE ELE AMA, JESUS ME AMA, MEU SALVADOR"
+    },
+    {
+        "db_key": "cias2027_102",
+        "id": "102",
+        "title": "102 - DAS MARAVILHAS QUE A BÍBLIA CONTÉM",
+        "library": "cia2027",
+        "folder": "102 - DAS MARAVILHAS QUE A BÍBLIA CONTÉM",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "DAS MARAVILHAS QUE A BÍBLIA CONTÉM, EIS A MAIS LINDA: JESUS ME QUER BEM; CHEGO-ME A ELE, NINGUÉM ME DETÉM, QUANDO ME LEMBRO DE QUE ME QUER BEM. 102 - DAS MARAVILHAS QUE A BÍBLIA CONTÉM Ó QUE PRAZER! JESUS ME QUER BEM, SIM, ME QUER BEM, A TI TAMBÉM; Ó QUE PRAZER! JESUS ME QUER BEM, SIM, ME QUER BEM, JESUS."
+    },
+    {
+        "db_key": "cias2027_103",
+        "id": "103",
+        "title": "103 - VINDE MENINOS",
+        "library": "cia2027",
+        "folder": "103 - VINDE MENINOS",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "VINDE, MENINOS, VINDE A JESUS! ELE GANHOU-VOS BÊNÇÃOS NA CRUZ, OS PEQUENINOS ELE CONDUZ, Ó VINDE AO SALVADOR! 103 - VINDE MENINOS CORO QUE ALEGRIA! SEM PECADO OU MAL REUNIR-NOS TODOS, AFINAL, NA SANTA PÁTRIA CELESTIAL COM NOSSO SALVADOR. JÁ SEM DEMORA, HOJE CONVÉM IR CAMINHANDO À GLÓRIA ALÉM; JESUS VOS CHAMA, QUER VOSSO BEM, Ó VINDE AO SALVADOR! CORO QUE ALEGRIA! SEM PECADO OU MAL REUNIR-NOS TODOS, AFINAL, NA SANTA PÁTRIA CELESTIAL COM NOSSO SALVADOR. CRISTO VOS AMA, BEM ELE O DIZ, QUER RECEBER-VOS NO BOM PAÍS; QUER CONCEDER-VOS VIDA FELIZ, Ó VINDE AO SALVADOR! CORO QUE ALEGRIA! SEM PECADO OU MAL REUNIR-NOS TODOS, AFINAL, NA SANTA PÁTRIA CELESTIAL COM NOSSO SALVADOR."
+    },
+    {
+        "db_key": "cias2027_104",
+        "id": "104",
+        "title": "104 - NO CAMINHO ELE ME GUIARÁ",
+        "library": "cia2027",
+        "folder": "104 - NO CAMINHO ELE ME GUIARÁ",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "NO CAMINHO ELE ME GUIARÁ, ELE QUER BEM A TODO PECADOR, O SEU AMOR POR MIM, VOCÊ OUVIU? DEUS GOSTA DE VOCÊ. 104 - NO CAMINHO ELE ME GUIARÁ CORO DEUS GOSTA DE VOCÊ, DEUS GOSTA DE VOCÊ. O SEU AMOR VOCÊ VERÁ POR TODA A PARTE QUE OLHAR; DEUS GOSTA DE VOCÊ. O SOL DOURADO ELE FAZ NASCER, AS LINDAS FLORES ELE FAZ ABRIR, QUANDO O DESERTO CHORA A CHUVA CAI, DEUS GOSTA DE VOCÊ. CORO DEUS GOSTA DE VOCÊ, DEUS GOSTA DE VOCÊ. O SEU AMOR VOCÊ VERÁ POR TODA A PARTE QUE OLHAR; DEUS GOSTA DE VOCÊ."
+    },
+    {
+        "db_key": "cias2027_105",
+        "id": "105",
+        "title": "105 - HAVEREMOS DE CHEGAR",
+        "library": "cia2027",
+        "folder": "105 - HAVEREMOS DE CHEGAR",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "HAVEREMOS DE CHEGAR PELO PODER DO SENHOR EM JERUSALÉM; ONDE A FELICIDADE PARA SEMPRE REINARÁ, EM JERUSALÉM. 105 - HAVEREMOS DE CHEGAR INSTRUMENTOS CORO ALELUIA, CANTAREMOS, LOUVANDO AO SALVADOR EM JERUSALÉM, POIS ALI JAMAIS OS MALES PODERÃO NOS ALCANÇAR, NA FELIZ JERUSALÉM. QUERES TU TAMBÉM ENTRAR COM OS SALVOS POR JESUS EM JERUSALÉM? É PRECISO, HOJE MESMO, ACEITAR ESSA LUZ, CAMINHANDO A JERUSALÉM. CORO ALELUIA, CANTAREMOS, LOUVANDO AO SALVADOR EM JERUSALÉM, POIS ALI JAMAIS OS MALES PODERÃO NOS ALCANÇAR, NA FELIZ JERUSALÉM, NA FELIZ JERUSALÉM, NA FELIZ JERUSALÉM."
+    },
+    {
+        "db_key": "cias2027_106",
+        "id": "106",
+        "title": "106 - JESUS CRISTO É O CAMINHO",
+        "library": "cia2027",
+        "folder": "106 - JESUS CRISTO É O CAMINHO",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "JESUS CRISTO É O CAMINHO E O GUIA DE VALOR; ELE SALVA TODO AQUELE QUE CONFIA EM SEU AMOR. 106 - JESUS CRISTO É O CAMINHO BIS JESUS CRISTO É O CAMINHO, JESUS CRISTO ME SALVOU, EU FUI SALVO PELA GRAÇA QUE EM MIM DEPOSITOU."
+    },
+    {
+        "db_key": "cias2027_107",
+        "id": "107",
+        "title": "107 - EU QUERO CANTAR",
+        "library": "cia2027",
+        "folder": "107 - EU QUERO CANTAR",
+        "qtd_slides": 1,
+        "format": "jpg",
+        "texto": "107 - EU QUERO CANTAR BIS EU QUERO CANTAR, EU QUERO FALAR, QUE JESUS SALVA E CURA, QUE JESUS DEU-ME PAZ."
+    },
+    {
+        "db_key": "cias2027_108",
+        "id": "108",
+        "title": "108 - HOJE É UM GRANDE DIA",
+        "library": "cia2027",
+        "folder": "108 - HOJE É UM GRANDE DIA",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "HOJE É UM GRANDE DIA, É DIA DE LOUVAR; LOUVEMOS A JESUS QUE ESTÁ NESTE LUGAR; HOJE É DIA DE VITÓRIA E VITÓRIA ELE NOS DÁ; RECEBA JESUS, ELE QUER TE ABENÇOAR. 108 - HOJE É UM GRANDE DIA CORO VENHAM TODOS JÁ, A JESUS VAMOS LOUVAR! ACEITEM O SALVADOR QUE VIDA ETERNA QUER LHES DAR! HOJE AQUI ESTOU PARA TE LOUVAR POR TANTAS MARAVILHAS, POR SEMPRE ME AMAR. TUA OBRA EM MINHA VIDA, VOU ANUNCIAR, OBRA DE ALEGRIA, E ALEGRIA QUE É SEM PAR! CORO VENHAM TODOS JÁ, A JESUS VAMOS LOUVAR! ACEITEM O SALVADOR QUE VIDA ETERNA QUER LHES DAR!"
+    },
+    {
+        "db_key": "cias2027_109",
+        "id": "109",
+        "title": "109 - CANTA ALEGREMENTE, Ó FILHA DE SIÃO",
+        "library": "cia2027",
+        "folder": "109 - CANTA ALEGREMENTE,Ó FILHA DE SIÃO",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "CANTA ALEGREMENTE, Ó FILHA DE SIÃO; REJUBILA, Ó ISRAEL; REGOZIJA-TE E EXULTA DE TODO O CORAÇÃO, Ó FILHA DE JERUSALÉM. 109 - CANTA ALEGREMENTE, Ó FILHA DE SIÃO O SENHOR AFASTOU OS TEUS JUÍZOS, EXTERMINOU O TEU INIMIGO; O SENHOR, O REI DE ISRAEL, ESTÁ NO MEIO DE TI; TU NÃO VERÁS MAIS MAL ALGUM. NAQUELE DIA SE DIRÁ A JERUSALÉM: NÃO TEMAS, Ó SIÃO, NÃO ENFRAQUEÇAM AS TUAS MÃOS. O SENHOR TEU DEUS ESTÁ NO MEIO DE TI, PODEROSO PARA TE SALVAR; SE DELEITARÁ EM TI COM ALEGRIA; CALAR-SE-Á POR SEU AMOR, REGOZIJAR-SE-Á EM TI COM JÚBILO, Ó FILHA DE JERUSALÉM 2x"
+    },
+    {
+        "db_key": "cias2027_110",
+        "id": "110",
+        "title": "110 - EU TUDO POSSO",
+        "library": "cia2027",
+        "folder": "110 - EU TUDO POSSO",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "BIS BIS EU VÔO COMO UMA ÁGUIA, EU CRUZO MONTANHAS E VALES. EU TUDO POSSO NAQUELE QUE ME FORTALECE. 110 - EU TUDO POSSO BIS BIS EU VENÇO GIGANTES, EU VENÇO LEÕES, EU VENÇO OS LOBOS DO MUNDO. EU TUDO POSSO NAQUELE QUE ME FORTALECE. BIS BIS EU TUDO POSSO NAQUELE QUE ME FORTALECE. EU CREIO NUM DEUS QUE VIVE E REINA, EU CREIO NUM DEUS QUE VENCE POR MIM. BIS EU TUDO POSSO NAQUELE QUE ME FORTALECE."
+    },
+    {
+        "db_key": "cias2027_111",
+        "id": "111",
+        "title": "111 - ENTREGA O TEU CAMINHO",
+        "library": "cia2027",
+        "folder": "111 - ENTREGA O TEU CAMINHO",
+        "qtd_slides": 1,
+        "format": "jpg",
+        "texto": "111 - ENTREGA O TEU CAMINHO ENTREGA O TEU CAMINHO AO SENHOR, CONFIA E O MAIS ELE FARÁ. ALELUIA, ALELUIA, ALELUIA, AMÉM. ALELUIA, ALELUIA, ALELUIA, AMÉM."
+    },
+    {
+        "db_key": "cias2027_112",
+        "id": "112",
+        "title": "112 - CONSOLA-ME, ESPÍRITO SANTO",
+        "library": "cia2027",
+        "folder": "112 - CONSOLA-ME, ESPÍRITO SANTO",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "BIS CONSOLA-ME, ESPÍRITO SANTO, PARA QUE EU POSSA AGUARDAR COM FÉ A VINDA DO FILHO DO DEUS DE ABRAÃO; CONSOLA-ME, CONSOLA-ME, CONSOLA-ME, SENHOR. 112 - CONSOLA-ME, ESPÍRITO SANTO BIS CONSOLA-ME, ESPÍRITO SANTO, PARA QUE EU POSSA AGUARDAR COM FÉ A VINDA DO FILHO DO DEUS DE ABRAÃO; CONSOLA-ME, CONSOLA-ME, CONSOLA-ME, SENHOR."
+    },
+    {
+        "db_key": "cias2027_113",
+        "id": "113",
+        "title": "113 - TUA MÃO É PODEROSA",
+        "library": "cia2027",
+        "folder": "113 - TUA MÃO É PODEROSA",
+        "qtd_slides": 1,
+        "format": "jpg",
+        "texto": "NEM CONTENDES CONTRA MIM, ANTES CUIDARÁS, SENHOR, DE MIM. 113 – TUA MÃO É PODEROSA TUA MÃO É PODEROSA E O TEU NOME DOCE AMOR, NÃO TE AFASTARÁS DE MIM,"
+    },
+    {
+        "db_key": "cias2027_114",
+        "id": "114",
+        "title": "114 - O SENHOR É QUEM CUIDA DE MIM",
+        "library": "cia2027",
+        "folder": "114 - O SENHOR É QUEM CUIDA DE MIM",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "O SENHOR É QUEM CUIDA DE MIM, O SENHOR É QUEM CUIDA DE MIM, 114 -O SENHOR É QUEM CUIDA DE MIM NADA HEI DE TEMER, COM JESUS VOU VENCER, POIS EU SEI QUE ELE CUIDA DE MIM. A JESUS SERVIREI COM AMOR, POIS EU SEI QUE ELE É MEU SALVADOR. A MEU LADO ESTÁ, NUNCA VAI ME DEIXAR, POIS EU SEI QUE ELE CUIDA DE MIM."
+    },
+    {
+        "db_key": "cias2027_115",
+        "id": "115",
+        "title": "115 - JESUS, O BOM PASTOR",
+        "library": "cia2027",
+        "folder": "115 - JESUS, O BOM PASTOR",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "JESUS, O BOM PASTOR, CUIDA DE MIM COM MUITO AMOR. A PASTOS VERDEJANTES SEMPRE LEVA-ME O SENHOR 115 - JESUS, O BOM PASTOR E A ÁGUAS TÃO TRANQUILAS MANSAMENTE ME CONDUZ. NAS VEREDAS DA JUSTIÇA, VIVEREI NA LUZ. SE MESMO O PERIGO TIVER QUE ENFRENTAR, SEI QUE MEU JESUS COMIGO SEMPRE ESTARÁ. MEDO NÃO TEREI, POIS SINTO SUA MÃO EM MIM. COM O CAJADO DO SENHOR CONSOLO TENHO SIM! MESA ABUNDANTE HEI DE TER; ÓLEO DO ESPÍRITO EM MEU VIVER; CÁLICE TRANSBORDANTE, VIDA ABUNDANTE, BIS COM A MISERICÓRDIA DO SENHOR. E POR LONGOS DIAS VIVEREI EM SUA CASA ETERNA HABITAREI."
+    },
+    {
+        "db_key": "cias2027_116",
+        "id": "116",
+        "title": "116 - SOBRE AS ONDAS",
+        "library": "cia2027",
+        "folder": "116 - SOBRE AS ONDAS",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "SOBRE AS ONDAS PODEREI ANDAR. JESUS ESTÁ COMIGO, NENHUM MAL ME ATINGIRÁ. 116 - SOBRE AS ONDAS SOPRA O VENTO, DEIXA-SOPRAR JESUS ACALMA AS ONDAS E A PAZ VOLTA A REINAR. AS ONDAS VÃO SUBINDO, FORMANDO UM MONTÃO, ESTE MUNDO MAU QUER NAUFRAGAR MEU CORAÇÃO MAS NÃO TEMO, OLHO PARA JESUS AO SOM DA SUA VOZ ATÉ AS TREVAS VIRAM LUZ. AO SOM DA SUA VOZ ATÉ AS TREVAS VIRAM LUZ."
+    },
+    {
+        "db_key": "cias2027_117",
+        "id": "117",
+        "title": "117 - DEITADA NA RELVA UMA FELIZ OVELHA",
+        "library": "cia2027",
+        "folder": "117 - DEITADA NA RELVA UMA FELIZ OVELHA",
+        "qtd_slides": 8,
+        "format": "jpg",
+        "texto": "DEITADA NA RELVA UMA FELIZ OVELHA JUNTO AO PASTOR ESTÁ A DESCANSAR, 117 - DEITADA NA RELVA UMA FELIZ OVELHA NAS ÁGUAS TRANQUILAS SACIA SUA SEDE, DA RELVA BEM VERDE PODE SE ALIMENTAR. CORO OVELHA, JAMAIS DEIXE ESTE APRISCO. TENS O BOM PASTOR PARA DE TI CUIDAR. NO MUNDO LÁ FORA HÁ TRISTEZA E GUERRA, JESUS É A ALEGRIA, VERDADE E PAZ. E QUANDO AS TREVAS CAEM SOBRE O MUNDO O TENTADOR VEM DISPOSTO A TRAGAR. JESUS EM SEUS BRAÇOS, OVELHA, TE ACOLHE, PARA QUE TU POSSAS A VIDA HERDAR. CORO OVELHA, JAMAIS DEIXE ESTE APRISCO. TENS O BOM PASTOR PARA DE TI CUIDAR. NO MUNDO LÁ FORA HÁ TRISTEZA E GUERRA, JESUS É A ALEGRIA, VERDADE E PAZ."
+    },
+    {
+        "db_key": "cias2027_118",
+        "id": "118",
+        "title": "118 - UMA ÂNCORA SEGURA",
+        "library": "cia2027",
+        "folder": "118 - UMA ÂNCORA SEGURA",
+        "qtd_slides": 8,
+        "format": "jpg",
+        "texto": "UMA ÂNCORA SEGURA TENHO NO SENHOR, QUEM NELE CONFIOU JAMAIS PERDIDO SE ACHOU 118 - UMA ÂNCORA SEGURA EU CONFIO NO SENHOR, SEGURO NELE ESTOU, SEI DE FATOS GRANDIOSOS RESPOSTA DO SENHOR ELIAS PEDIU A DEUS, FOGO DO CÉU DESCEU CONSUMINDO O HOLOCAUSTO, O POVO SE ALEGROU: SÓ O SENHOR É DEUS! SÓ O SENHOR É DEUS! PEDRO SUBIU AO TEMPLO, VIU UM COXO A ESMOLAR MELHOR QUE PRATA E OURO É O NOME DE JESUS GRAÇA SE DERRAMOU, O COXO SE LEVANTOU. O POVO SE ALEGROU: SÓ O SENHOR É DEUS! PAULO VIU A TORMENTA DESTRUIR A NAU SEM RUMO TODOS DESANIMADOS, PAULO ANUNCIOU: SÓ O SENHOR É DEUS! O ANJO DE DEUS FALOU: NINGUÉM SE PERDERÁ. TODOS CHEGARAM VIVOS,"
+    },
+    {
+        "db_key": "cias2027_119",
+        "id": "119",
+        "title": "119 - JESUS, O MELHOR AMIGO",
+        "library": "cia2027",
+        "folder": "119 - JESUS, O MELHOR AMIGO",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "JESUS, O MELHOR AMIGO, QUE SEMPRE ESTÁ PRESENTE. NELE HÁ PODER PARA MUDAR O CRENTE. 119 - JESUS, O MELHOR AMIGO CORO 2x MESMO EM LUTAS E AFLIÇÕES ELE RESPONDE ÀS NOSSAS ORAÇÕES. VOCÊ VAI VENCER, PORQUE JESUS NÃO FALHA. JESUS TEM PODER, MESMO EM GUERRAS E BATALHAS. SE VOCÊ QUISER UMA BÊNÇÃO, BASTA SOMENTE CRER, É SÓ PEDIR A ELE, QUE VOCÊ VAI RECEBER. CORO 2x MESMO EM LUTAS E AFLIÇÕES ELE RESPONDE ÀS NOSSAS ORAÇÕES."
+    },
+    {
+        "db_key": "cias2027_120",
+        "id": "120",
+        "title": "120 - PODERÁ CANTAR",
+        "library": "cia2027",
+        "folder": "120 - PODERÁ CANTAR",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "PODERÁ CANTAR QUEM NA ROCHA ESTIVER, PODERÁ CANTAR, POIS COM JESUS FIRMADO ESTARÁ. 120 - PODERÁ CANTAR ESPEREI PELO SENHOR COM PACIÊNCIA E ME FIRMOU OS PASSOS. DE ESCORREGAR LIVROU-ME, DEU-ME UM NOVO CANTO. PODERÁ CANTAR QUEM NA ROCHA ESTIVER, PODERÁ CANTAR, POIS COM JESUS FIRMADO ESTARÁ. O CORAÇÃO FIRME EM CRISTO POR VENDAVAIS NÃO VACILARÁ. NÃO EM AREIA, MAS NA ROCHA, OUVI SUA VOZ, QUE SEGURANÇA! PODERÁ CANTAR QUEM NA ROCHA ESTIVER, PODERÁ CANTAR, POIS COM JESUS FIRMADO ESTARÁ."
+    },
+    {
+        "db_key": "cias2027_121",
+        "id": "121",
+        "title": "121 - MEU BARQUINHO",
+        "library": "cia2027",
+        "folder": "121 - MEU BARQUINHO",
+        "qtd_slides": 8,
+        "format": "jpg",
+        "texto": "MEU BARQUINHO NAVEGA NO MAR, MUI FELIZ VIVO SEMPRE A CANTAR, 121 - MEU BARQUINHO GRANDES ONDAS VÊM PARA O NAUFRAGAR, NÃO TENHO MEDO, VOU A ÂNCORA LANÇAR. VOU A JESUS, VOU A ÂNCORA LANÇAR. VOU A JESUS, POR SEU SANGUE VOU CLAMAR E FELIZ VOU AO PORTO CHEGAR. ALELUIA! ALELUIA! É O MEU CANTAR! MEU JESUS É AMIGO FIEL, POR SUA MÃO ME CONDUZ TÉ AO CÉU E SE UM DIA VIER A AFLIÇÃO, NÃO TENHO MEDO, POIS É ELE O CAPITÃO. VOU A JESUS, VOU A ÂNCORA LANÇAR. VOU A JESUS, POR SEU SANGUE VOU CLAMAR E FELIZ VOU AO PORTO CHEGAR. ALELUIA! ALELUIA! É O MEU CANTAR!"
+    },
+    {
+        "db_key": "cias2027_122",
+        "id": "122",
+        "title": "122 - CRISTO É MEU AMIGO",
+        "library": "cia2027",
+        "folder": "122 - CRISTO É MEU AMIGO",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "CRISTO É MEU AMIGO, ELE ESTÁ COMIGO. ALELUIA, ALELUIA, ALELUIA, ALELUIA, ELE ESTÁ COMIGO. 122 - CRISTO É MEU AMIGO CRISTO É TEU AMIGO, ELE ESTÁ CONTIGO. ALELUIA, ALELUIA, ALELUIA, ALELUIA, ELE ESTÁ CONTIGO."
+    },
+    {
+        "db_key": "cias2027_123",
+        "id": "123",
+        "title": "123 - NESTA BATALHA NÃO TEREIS QUE PELEJAR",
+        "library": "cia2027",
+        "folder": "123 - NESTA BATALHA NÃO TEREIS QUE PELEJAR",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "NESTA BATALHA NÃO TEREIS QUE PELEJAR; AGUARDAI, FICAI PARADOS, E VEDE A SALVAÇÃO DO SENHOR PARA CONVOSCO, Ó JUDÁ E JERUSALÉM. 123 - NESTA BATALHA NÃO TEREIS QUE PELEJAR NÃO TEMAIS, NEM VOS ASSUSTEIS; AMANHÃ SAÍ-LHES AO ENCONTRO, PORQUE O SENHOR SERÁ CONVOSCO. NESTA BATALHA NÃO TEREIS QUE PELEJAR."
+    },
+    {
+        "db_key": "cias2027_124",
+        "id": "124",
+        "title": "124 - O CÉU E A TERRA PASSARÃO",
+        "library": "cia2027",
+        "folder": "124 - O CÉU E A TERRA PASSARÃO",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "124 - O CÉU E A TERRA PASSARÃO O CÉU E A TERRA PASSARÃO, MAS AS MINHAS PALAVRAS NÃO HÃO DE PASSAR. EU SOU DEUS, SOU FIEL, NÃO TEMAIS, NEM VOS ASSUSTEIS! PROCLAMAI A VITÓRIA, RENOVAI A VOSSA FÉ, E O VOSSO ÂNIMO PORQUE A TERRA PROMETIDA VOS DAREI. A TERRA PROMETIDA VOS DAREI."
+    },
+    {
+        "db_key": "cias2027_125",
+        "id": "125",
+        "title": "125 - COM JESUS VENCEDOR SEREI",
+        "library": "cia2027",
+        "folder": "125 - COM JESUS VENCEDOR SEREI",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "125 - COM JESUS VENCEDOR SEREI COM JESUS VENCEDOR SEREI! COM JESUS VENCEDOR SEREI! VENCEDOR, VENCEDOR, VENCEDOR SEREI! COM JESUS VENCEDOR SEREI! NAS BATALHAS ELE ME ACOMPANHA. NAS BATALHAS ELE ME ACOMPANHA. MEU JESUS, MEU JESUS, SEMPRE ME ACOMPANHA. COM JESUS VENCEDOR SEREI! ELE É O MEU SALVADOR. ELE É O MEU SALVADOR. SALVADOR, SALVADOR É O MEU JESUS! COM JESUS VENCEDOR SEREI!"
+    },
+    {
+        "db_key": "cias2027_126",
+        "id": "126",
+        "title": "126 - DEUS FORTE COMO JEOVÁ",
+        "library": "cia2027",
+        "folder": "126 - DEUS FORTE COMO JEOVÁ",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "126 - DEUS FORTE COMO JEOVÁ DEUS FORTE COMO JEOVÁ NÃO HÁ OUTRO QUE EU CONHEÇA. DEUS DE VITÓRIA, VARÃO DE GUERRA, DEUS PODEROSO É O SENHOR. ONDE, ONDE ESTÁ O TEU DEUS? ONDE, ONDE ESTÁ O TEU DEUS? ONDE, ONDE ESTÁ O TEU DEUS? ONDE, ONDE ESTÁ O TEU DEUS? MEU DEUS ESTÁ NO CÉU, TAMBÉM NO MEU CORAÇÃO, O DO MUNDO ESTÁ MORTO MAS O MEU RESSUSCITOU."
+    },
+    {
+        "db_key": "cias2027_127",
+        "id": "127",
+        "title": "127 - CRISTO É VITÓRIA",
+        "library": "cia2027",
+        "folder": "127 - CRISTO É VITÓRIA",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "CRISTO É VITÓRIA! PROCLAMAI COM REAL PRAZER; CRISTO É VITÓRIA! E COM ELE VAMOS NÓS VENCER! SE FALTAR PRAZER E LUZ, TUDO NOS DÁ JESUS, TEMOS VITÓRIA POR QUEM JÁ VENCEU NA CRUZ. 127 - CRISTO É VITÓRIA CRISTO É VITÓRIA! PROCLAMAI COM REAL PRAZER; CRISTO É VITÓRIA! E COM ELE VAMOS NÓS VENCER! SE FALTAR PRAZER E LUZ, TUDO NOS DÁ JESUS, TEMOS VITÓRIA POR QUEM JÁ VENCEU NA CRUZ. POR QUEM JÁ VENCEU NA CRUZ."
+    },
+    {
+        "db_key": "cias2027_128",
+        "id": "128",
+        "title": "128 - CRISTO É MEU AMIGO, É MEU AMIGO",
+        "library": "cia2027",
+        "folder": "128 - CRISTO É MEU AMIGO,É MEU AMIGO",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "128 - CRISTO É MEU AMIGO, É MEU AMIGO BIS CRISTO É MEU AMIGO, É MEU AMIGO, SEGURA FIRME A MINHA MÃO! QUANDO EU ANDO BEM, QUANDO ESTOU DOENTE, QUANDO ESTOU CONTENTE, OU TRISTE ESTOU: ALELUIA! CRISTO É MEU AMIGO, É MEU AMIGO, SEGURA FIRME A MINHA MÃO! BIS CRISTO É MEU AMIGO, É MEU AMIGO, SEGURA FIRME A MINHA MÃO! QUANDO EU ANDO BEM, QUANDO ESTOU DOENTE, QUANDO ESTOU CONTENTE, OU TRISTE ESTOU: ALELUIA! CRISTO É MEU AMIGO, É MEU AMIGO, SEGURA FIRME A MINHA MÃO!"
+    },
+    {
+        "db_key": "cias2027_129",
+        "id": "129",
+        "title": "129 - ONTEM, HOJE E PARA SEMPRE",
+        "library": "cia2027",
+        "folder": "129 - ONTEM, HOJE E PARA SEMPRE",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "129 - ONTEM, HOJE E PARA SEMPRE ONTEM, HOJE E PARA SEMPRE O SALVADOR É IGUAL, TODOS MUDAM, MENOS CRISTO, ROCHA ETERNAL. ROCHA ETERNAL, ROCHA ETERNAL, TODOS MUDAM, MENOS CRISTO, ROCHA ETERNAL."
+    },
+    {
+        "db_key": "cias2027_130",
+        "id": "130",
+        "title": "130 - MEU BOM PASTOR É CRISTO",
+        "library": "cia2027",
+        "folder": "130 - MEU BOM PASTOR É CRISTO",
+        "qtd_slides": 1,
+        "format": "jpg",
+        "texto": "130 - MEU BOM PASTOR É CRISTO MEU BOM PASTOR É CRISTO, COM ELE ANDAREI; CONDUZ-ME ÀS CALMAS ÁGUAS, COM ELE ANDAREI, SEMPRE, SEMPRE COM ELE ANDAREI. SEMPRE, SEMPRE COM ELE ANDAREI."
+    },
+    {
+        "db_key": "cias2027_131",
+        "id": "131",
+        "title": "131 - COM CRISTO NO BARCO",
+        "library": "cia2027",
+        "folder": "131 - COM CRISTO NO BARCO",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "131 - COM CRISTO NO BARCO COM CRISTO NO BARCO TUDO VAI MUITO BEM, VAI MUITO BEM, VAI MUITO BEM, COM CRISTO NO BARCO TUDO VAI MUITO BEM, E PASSA O TEMPORAL. PASSA O TEMPORAL, PASSA O TEMPORAL. COM CRISTO NO BARCO TUDO VAI MUITO BEM, E PASSA O TEMPORAL."
+    },
+    {
+        "db_key": "cias2027_132",
+        "id": "132",
+        "title": "132 - MEU BARCO É PEQUENO",
+        "library": "cia2027",
+        "folder": "132 - MEU BARCO É PEQUENO",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "MEU BARCO É PEQUENO E GRANDE É O MAR, JESUS SEGURA MINHA MÃO; 132 - MEU BARCO É PEQUENO ELE É MEU PILOTO E TUDO VAI BEM NA VIAGEM PRA JERUSALÉM. ELE É MEU PILOTO E TUDO VAI BEM NA VIAGEM PRA JERUSALÉM."
+    },
+    {
+        "db_key": "cias2027_133",
+        "id": "133",
+        "title": "133 - JESUS VÊ A SUA IGREJA",
+        "library": "cia2027",
+        "folder": "133 - JESUS VÊ A SUA IGREJA",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "JESUS VÊ A SUA IGREJA COMO UM FORTE EDIFÍCIO, FIRME E EDIFICADO PARA MORADA DE DEUS. 133 - JESUS VÊ A SUA IGREJA CORO 2x NÃO É FEITA DE TIJOLO E MADEIRA, NÃO! É JESUS BEM VIVO NO CORAÇÃO. EDIFÍCIO ESPECIAL DESENHADO POR JESUS, PARA SEMPRE ERGUIDO PELO SANTO ESPÍRITO. CORO 2x NÃO É FEITA DE TIJOLO E MADEIRA, NÃO! É JESUS BEM VIVO NO CORAÇÃO. VENHA PARA A IGREJA, VAMOS JUNTOS TRABALHAR NESTA OBRA GLORIOSA ATÉ JESUS VOLTAR. CORO 2x NÃO É FEITA DE TIJOLO E MADEIRA NÃO! É JESUS BEM VIVO NO CORAÇÃO."
+    },
+    {
+        "db_key": "cias2027_134",
+        "id": "134",
+        "title": "134 - VOU CAMINHANDO PRA JERUSALÉM",
+        "library": "cia2027",
+        "folder": "134 - VOU CAMINHANDO PRA JERUSALÉM",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "134 - VOU CAMINHANDO PRA JERUSALÉM VOU CAMINHANDO PRA JERUSALÉM, A CADA DIA CHEGO MAIS PERTO, QUEM ME CONDUZ É O MEU JESUS POIS NO CLAMOR SEU SANGUE LIMPA E ANDO NA LUZ; E TENHO AS ARMAS ESPIRITUAIS: A ORAÇÃO, O LOUVOR, O JEJUM E MADRUGADA E A PALAVRA REVELADA QUE ALIMENTA A ALMA E NOS ENSINA A VONTADE DO SENHOR. SE VOCÊ QUISER, VENHA COMIGO TAMBÉM VOU CAMINHANDO PRA JERUSALÉM, SE VOCÊ QUISER, VENHA COMIGO TAMBÉM"
+    },
+    {
+        "db_key": "cias2027_135",
+        "id": "135",
+        "title": "135 - FLUA EM MIM, SENHOR",
+        "library": "cia2027",
+        "folder": "135 - FLUA EM MIM, SENHOR",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "!! FLUA EM MIM, SENHOR, DO TEU ESPÍRITO, FLUA EM MIM, SENHOR, DO TEU ESPÍRITO; 135 – FLUA EM MIM, SENHOR EU VOU TESTEMUNHAR DE TEU AMOR SEM PAR, AO MUNDO ANUNCIAR QUE CRISTO SALVA O PECADOR."
+    },
+    {
+        "db_key": "cias2027_136",
+        "id": "136",
+        "title": "136 - LÂMPADA PARA MEUS PÉS",
+        "library": "cia2027",
+        "folder": "136 - LÂMPADA PARA MEUS PÉS",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "LÂMPADA PARA MEUS PÉS, O CAMINHO ILUMINA, REVELADA POR DEUS, GUIARÁ O MEU CORAÇÃO. 136 - LÂMPADA PARA MEUS PÉS A BÍBLIA É UM TESOURO DESCOBERTO, PARA AQUELES QUE DE JESUS ESTÃO PERTO. A MINHA BÍBLIA VOU SEMPRE LER, PARA MAIS DE JESUS CONHECER. QUERO AMAR TUA PALAVRA, GUARDÁ-LA SEMPRE EM MEU CORAÇÃO, ENSINAR AS PESSOAS QUE SÓ JESUS É A SALVAÇÃO. A BÍBLIA É UM TESOURO DESCOBERTO, PARA AQUELES QUE DE JESUS ESTÃO PERTO. A MINHA BÍBLIA VOU SEMPRE LER, PARA MAIS DE JESUS CONHECER."
+    },
+    {
+        "db_key": "cias2027_137",
+        "id": "137",
+        "title": "137 - NÃO POR FORÇA",
+        "library": "cia2027",
+        "folder": "137 - NÃO POR FORÇA",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "BIS 137 - NÃO POR FORÇA “NÃO POR FORÇA NEM POR VIOLÊNCIA, MAS PELO MEU ESPÍRITO”. DIZ O SENHOR DOS EXÉRCITOS, DIZ O SENHOR DOS EXÉRCITOS: “NÃO POR FORÇA NEM POR VIOLÊNCIA, MAS PELO MEU ESPÍRITO”."
+    },
+    {
+        "db_key": "cias2027_138",
+        "id": "138",
+        "title": "138 - SOU UM SOLDADO DO BOM SALVADOR",
+        "library": "cia2027",
+        "folder": "138 - SOU UM SOLDADODO BOM SALVADOR",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "SOU UM SOLDADO DO BOM SALVADOR, POR JESUS LUTANDO COM FÉ E AMOR. 138 - SOU UM SOLDADO DO BOM SALVADOR ESPADA SEGURANDO BEM FIRME EM MINHA MÃO, A JESUS SEGUINDO, O GRANDE CAPITÃO. UM, DOIS, TRÊS, QUATRO. AO CÉU EU VOU MARCHANDO, JESUS ME ESPERA LÁ, PRA FRENTE EU VOU ANDANDO, AO CÉU EU VOU CHEGAR. SOU UM SOLDADO DO BOM SALVADOR, POR JESUS LUTANDO COM FÉ E AMOR."
+    },
+    {
+        "db_key": "cias2027_139",
+        "id": "139",
+        "title": "139 - DONS DO ESPÍRITO SANTO",
+        "library": "cia2027",
+        "folder": "139 - DONS DO ESPÍRITO SANTO",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "DONS DO ESPÍRITO SANTO, BÊNÇÃOS QUE ALMEJO TANTO 139 - DONS DO ESPÍRITO SANTO SÃO COMO PEDRAS PRECIOSAS, COMO O PERFUME DAS ROSAS DONS DE CURAR, E MARAVILHAS PROFECIA, DISCERNIMENTO, LÍNGUAS ESTRANHAS, INTERPRETAÇÃO. SABEDORIA, CIÊNCIA, FÉ, DONS DO ESPÍRITO SANTO, BÊNÇÃOS QUE ALMEJO TANTO SÃO COMO PEDRAS PRECIOSAS, COMO O PERFUME DAS ROSAS DONS DE CURAR, E MARAVILHAS PROFECIA, DISCERNIMENTO, LÍNGUAS ESTRANHAS, INTERPRETAÇÃO. SABEDORIA, CIÊNCIA, FÉ,"
+    },
+    {
+        "db_key": "cias2027_140",
+        "id": "140",
+        "title": "140 - UMA LUZ RESPLANDECENTE",
+        "library": "cia2027",
+        "folder": "140 - UMA LUZ RESPLANDECENTE",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "140 - UMA LUZ RESPLANDECENTE UMA LUZ RESPLANDECENTE HÁ EM VOLTA DO TEU OLHAR, TUA FACE RELUZENTE VEM HOJE ME MOSTRAR. SEI QUE UM DIA TU VIRÁS E ENTÃO ME LEVARÁS ANTES MESMO QUE EU PEÇA: SENHOR, VEM ME BUSCAR! SEGURA-ME PELA MÃO QUANDO A VIDA ATRAVESSAR, SEI QUE TU ESTARÁS COMIGO QUANDO O MAL ME ENCONTRAR."
+    },
+    {
+        "db_key": "cias2027_141",
+        "id": "141",
+        "title": "141 - QUEM IRÁ (PRECIOSA SEMENTE)",
+        "library": "cia2027",
+        "folder": "141 - QUEM IRÁ (PRECIOSA SEMENTE)",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "BIS QUEM IRÁ, QUEM IRÁ LEVAR A PRECIOSA SEMENTE? 141 - QUEM IRÁ (PRECIOSA SEMENTE) AQUELE QUE LEVA A PRECIOSA SEMENTE ANDANDO E CHORANDO BIS VOLTARÁ, SIM, COM ALEGRIA, TRAZENDO CONSIGO OS SEU MOLHOS BIS EU IREI, SIM IREI, LEVAR A PALAVRA DE DEUS. AQUELE QUE LEVA A PRECIOSA SEMENTE ANDANDO E CHORANDO BIS VOLTARÁ, SIM, COM ALEGRIA, TRAZENDO CONSIGO OS SEU MOLHOS"
+    },
+    {
+        "db_key": "cias2027_142",
+        "id": "142",
+        "title": "142 - COMO UMA FOLHA AO VENTO",
+        "library": "cia2027",
+        "folder": "142 - COMO UMA FOLHA AO VENTO",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "COMO UMA FOLHA AO VENTO VOA PRA LÁ E PRA CÁ, EU TAMBÉM QUERO ESTAR AONDE O ESPÍRITO SANTO MANDAR. 142 - COMO UMA FOLHA AO VENTO NÃO FAÇO MAIS O QUE EU QUERO, MAS O QUE DEUS REVELAR; COMO UMA FOLHA AO VENTO, VOANDO, VAI SEMPRE ONDE O VENTO SOPRAR, EU TAMBÉM QUERO ESTAR AONDE O ESPÍRITO SANTO MANDAR."
+    },
+    {
+        "db_key": "cias2027_143",
+        "id": "143",
+        "title": "143 - TENHO UMA CANDEIA",
+        "library": "cia2027",
+        "folder": "143 - TENHO UMA CANDEIA",
+        "qtd_slides": 11,
+        "format": "jpg",
+        "texto": "TENHO UMA CANDEIA, DE ÓLEO ESTÁ CHEIA, ELA ANUNCIA QUE JESUS VOLTARÁ; 143 - TENHO UMA CANDEIA LUZ BRILHANTE, REFULGENTE, É O GRITO DA IGREJA: JESUS VAI VOLTAR! ILUMINANDO O TEU ROSTO JESUS TE VERÁ. ACENDE TUA CANDEIA, NÃO A DEIXES APAGAR, TENHO UMA CANDEIA, DE ÓLEO ESTÁ CHEIA, ELA ANUNCIA QUE JESUS VOLTARÁ; LUZ BRILHANTE, REFULGENTE, É O GRITO DA IGREJA: JESUS VAI VOLTAR! EU NÃO QUERO, NÃO! CANDEIA VAZIA CANDEIA COM FOGO PRONTA PARA SUBIR. EU QUERO, SIM! CANDEIA CHEIA, EU NÃO QUERO, NÃO! CANDEIA VAZIA CANDEIA COM FOGO PRONTA PARA SUBIR. EU QUERO, SIM! CANDEIA CHEIA, TENHO UMA CANDEIA, DE ÓLEO ESTÁ CHEIA, ELA ANUNCIA QUE JESUS VOLTARÁ; LUZ BRILHANTE, REFULGENTE, É O GRITO DA IGREJA: JESUS VAI VOLTAR!"
+    },
+    {
+        "db_key": "cias2027_144",
+        "id": "144",
+        "title": "144 - NOVA ALIANÇA",
+        "library": "cia2027",
+        "folder": "144 - NOVA ALIANÇA",
+        "qtd_slides": 7,
+        "format": "jpg",
+        "texto": "NOVA ALIANÇA FEZ O MEU SENHOR COM O SEU POVO NUM ATO DE AMOR; “EIS QUE FAÇO NOVAS TODAS AS COISAS”, ASSIM FALOU O SENHOR. 144 - NOVA ALIANÇA PREPARO O MEU CORAÇÃO PARA O ARREBATAMENTO, NÃO SERÁ FÁCIL, LUTAS VIRÃO, MAS NA BUSCA AO SENHOR ELE DARÁ A SOLUÇÃO; COM O ESPÍRITO SANTO QUER BATIZAR E EXPERIÊNCIAS COM OS DONS QUER DAR, EU NÃO TEMEREI, COM CRISTO ANDAREI NA DIREÇÃO DO ESPÍRITO SANTO. QUANDO EU CAMINHAR COM MEU JESUS VAI RAIAR A LUZ E VIDAS SE ENTREGARÃO, RECEBENDO A SALVAÇÃO; E JUNTOS NUM CORPO UNIDO BIS VAMOS RUMO À TÃO ESPERADA SIÃO."
+    },
+    {
+        "db_key": "cias2027_145",
+        "id": "145",
+        "title": "145 - REVELAÇÃO ABRE PRA VOCÊ",
+        "library": "cia2027",
+        "folder": "145 - REVELAÇÃO ABRE PRA VOCÊ",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "REVELAÇÃO ABRE PRA VOCÊ CONHECIMENTO DE DEUS E SEU PODER; 145 - REVELAÇÃO ABRE PRA VOCÊ BIS O ESPÍRITO SANTO MOSTRA AO QUE CRÊ COISAS MARAVILHOSAS QUE O HOMEM SEM DEUS NÃO VÊ. REVELAÇÃO ABRE PRA VOCÊ CONHECIMENTO DE DEUS E SEU PODER; BIS O ESPÍRITO SANTO MOSTRA AO QUE CRÊ COISAS MARAVILHOSAS QUE O HOMEM SEM DEUS NÃO VÊ."
+    },
+    {
+        "db_key": "cias2027_146",
+        "id": "146",
+        "title": "146 - A IGREJA QUE ORA É VITORIOSA",
+        "library": "cia2027",
+        "folder": "146 - A IGREJA QUE ORA É VITORIOSA",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "A IGREJA QUE ORA É VITORIOSA, SEMPRE ESTÁ NA DEPENDÊNCIA DO SENHOR; 146 - A IGREJA QUE ORA É VITORIOSA 2x A IGREJA QUE ORA É VITORIOSA, MUITOS MILAGRES ACONTECEM. PORQUE É UM CORPO VIVO ONDE O CABEÇA É JESUS. SE UMA BÊNÇÃO QUER DOBRA OS TEUS JOELHOS, CLAMA, ORA, BUSCA SUA FACE; ORANDO, CANTANDO, VERÁS O FRUTO DO ESPÍRITO SANTO."
+    },
+    {
+        "db_key": "cias2027_147",
+        "id": "147",
+        "title": "147 - EM TUAS PISADAS",
+        "library": "cia2027",
+        "folder": "147 - EM TUAS PISADAS",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "EM TUAS PISADAS COLOCO OS MEUS PÉS ASSIM BEM FIRMADO NÃO VACILAREI 147 - EM TUAS PISADAS AS TUAS PALAVRAS SÃO MEU ALIMENTO VIVER NA TUA OBRA É O MEU SUSTENTO. OS TEUS PRECEITOS, SENHOR, OS GUARDEI INSTRUMENTOS BIS QUE BOM SENHOR, CONHECER A JESUS. CAMINHO, VIDA, VERDADE E LUZ. EM TUAS PISADAS COLOCO OS MEUS PÉS ASSIM BEM FIRMADO NÃO VACILAREI AS TUAS PALAVRAS SÃO MEU ALIMENTO VIVER NA TUA OBRA É O MEU SUSTENTO. OS TEUS PRECEITOS, SENHOR, OS GUARDEI BIS QUE BOM SENHOR, CONHECER A JESUS. CAMINHO, VIDA, VERDADE E LUZ."
+    },
+    {
+        "db_key": "cias2027_148",
+        "id": "148",
+        "title": "148 - ANDANDO EM ESPÍRITO",
+        "library": "cia2027",
+        "folder": "148 - ANDANDO EM ESPÍRITO",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "ANDANDO EM ESPÍRITO VENCEREI A TENTAÇÃO AGRADAREI A DEUS EM PERFEITA COMUNHÃO, 148 - ANDANDO EM ESPÍRITO POIS O FRUTO DO ESPÍRITO É: AMOR, GOZO, PAZ, LONGANIMIDADE, BENIGNIDADE, BONDADE, FÉ, MANSIDÃO, TEMPERANÇA. BIS VIVENDO EM ESPÍRITO, ANDANDO EM ESPÍRITO, ASSIM SOMOS SERVOS FIÉIS DE CRISTO."
+    },
+    {
+        "db_key": "cias2027_149",
+        "id": "149",
+        "title": "149 - NÓS SOMOS UMA VOZ",
+        "library": "cia2027",
+        "folder": "149 - NÓS SOMOS UMA VOZ",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "NÓS SOMOS UMA VOZ QUE CLAMA NO DESERTO, NESTE MUNDO DE ILUSÕES PROCLAMAMOS A MENSAGEM DE SALVAÇÃO. 149 - NÓS SOMOS UMA VOZ DEUS AMA O QUE SE APRESSA, ELE AMA O EVANGELISTA, AMA AQUELE QUE SE APRESSA PRA ANUNCIAR A SALVAÇÃO EM NOME DE JESUS. NÓS SOMOS UMA VOZ QUE CLAMA NO DESERTO, NESTE MUNDO DE ILUSÕES PROCLAMAMOS A MENSAGEM DE SALVAÇÃO. DEUS AMA O QUE SE APRESSA, ELE AMA O EVANGELISTA, AMA AQUELE QUE SE APRESSA PRA ANUNCIAR A SALVAÇÃO EM NOME DE JESUS."
+    },
+    {
+        "db_key": "cias2027_150",
+        "id": "150",
+        "title": "150 - CINCO SEIXOS",
+        "library": "cia2027",
+        "folder": "150 - CINCO SEIXOS",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "CINCO SEIXOS DO RIBEIRO DAVI COLOCOU EM SEU ALFORJE DE PASTOR QUANDO GOLIAS FOI A ENFRENTAR. SEM MEDO DAVI FOI LUTAR. 150 - CINCO SEIXOS DAVI OROU, CONFIOU EM DEUS, PARA ASSIM VENCER O FILISTEU. EM SEU CORAÇÃO HAVIA O LOUVOR, A PALAVRA, O JEJUM E A ORAÇÃO E NA MADRUGADA, SEMPRE A DEUS BUSCAVA DEIXANDO O SENHOR SUA VIDA DIRIGIR. E MIROU, GIROU, LANÇOU (TRUMMMM) NA TESTA DO GIGANTE A PEDRA CRAVOU E QUANDO GOLIAS FOI ENCONTRAR SÓ UMA PEDRA EM SUA FUNDA COLOCOU. DAVI FOI VENCEDOR. NO NOME DO SENHOR, NO NOME DO SENHOR. O GIGANTE CAIU,"
+    },
+    {
+        "db_key": "cias2027_151",
+        "id": "151",
+        "title": "151 - NO PRINCÍPIO ERA O VERBO",
+        "library": "cia2027",
+        "folder": "151 - NO PRINCÍPIO ERA O VERBO",
+        "qtd_slides": 9,
+        "format": "jpg",
+        "texto": "NO PRINCÍPIO ERA O VERBO E O VERBO ESTAVA COM DEUS E O VERBO ERA DEUS. 151 - NO PRINCÍPIO ERA O VERBO TODAS AS COISAS FORAM FEITAS POR ELE E SEM ELE NADA DO QUE FOI FEITO SE FEZ. VEIO TOMAR AS NOSSAS DORES, CONHECER AS NOSSAS FRAQUEZAS E, DIANTE DO PAI, O NOSSO PECADO JUSTIFICAR. ESTE VERBO É A PALAVRA VIVA, PROCLAMADA NA ETERNIDADE POR DEUS. QUANDO PROMETEU O SEU FILHO PRA MORRER EM NOSSO LUGAR. POR ISSO TE LOUVAMOS, TE ADORAMOS, Ó DEUS! PELO SACRIFÍCIO DE JESUS TE RENDEMOS GLÓRIA, TODOS OS DIAS VALORIZAMOS ESSA IDENTIDADE: A MARCA DO SANGUE, O ESPÍRITO SANTO, QUE NOS DÁ PLENA COMUNHÃO COM DEUS. POR ISSO TE LOUVAMOS, TE ADORAMOS, Ó DEUS! PELO SACRIFÍCIO DE JESUS TE RENDEMOS GLÓRIA, REP'ETE TODOS OS DIAS VALORIZAMOS ESSA IDENTIDADE: A MARCA DO SANGUE, O ESPÍRITO SANTO, QUE NOS DÁ PLENA COMUNHÃO COM DEUS."
+    },
+    {
+        "db_key": "cias2027_152",
+        "id": "152",
+        "title": "152 - NAS BATALHAS SOU UM VENCEDOR",
+        "library": "cia2027",
+        "folder": "152 - NAS BATALHAS SOU UM VENCEDOR",
+        "qtd_slides": 7,
+        "format": "jpg",
+        "texto": "NAS BATALHAS SOU UM VENCEDOR, USO AS ARMAS ESPIRITUAIS. 152 - NAS BATALHAS SOU UM VENCEDOR REVESTIDO DE TODA A ARMADURA DE DEUS, SEREI FORTALECIDO NO SENHOR. TENHO CINGIDOS OS LOMBOS COM A VERDADE, E VESTIDA A COURAÇA DA JUSTIÇA, E CALÇADOS OS PÉS NA PREPARAÇÃO DO EVANGELHO DA PAZ. TENHO SOBRETUDO O ESCUDO DA FÉ, E TAMBÉM O CAPACETE DA SALVAÇÃO, E A ESPADA DO ESPÍRITO, QUE É A PALAVRA DE DEUS. NAS BATALHAS SOU UM VENCEDOR, USO AS ARMAS ESPIRITUAIS. REP'ETE REVESTIDO DE TODA A ARMADURA DE DEUS, SEREI FORTALECIDO NO SENHOR, E NA FORÇA DO SEU PODER."
+    },
+    {
+        "db_key": "cias2027_153",
+        "id": "153",
+        "title": "153 - COMO NOÉ",
+        "library": "cia2027",
+        "folder": "153 - COMO NOÉ",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "COMO NOÉ, QUERO OBEDECER A DOCE VOZ DE DEUS, A ARCA VOU FAZER; COMO NOÉ NA ARCA VOU ENTRAR E SALVAÇÃO, VOU ALCANÇAR. 153 – COMO NOÉ PELA FÉ NOÉ EM TUDO OBEDECEU, SEGUINDO O PROJETO, NADA ELE TEMEU, HERDEIRO COM JESUS, DEUS ASSIM O FEZ, POIS A SALVAÇÃO É PRA TODO O QUE CRÊ. REP'ETE BIS COMO NOÉ, QUERO OBEDECER A DOCE VOZ DE DEUS, A ARCA VOU FAZER; COMO NOÉ NA ARCA VOU ENTRAR E SALVAÇÃO, VOU ALCANÇAR."
+    },
+    {
+        "db_key": "cias2027_154",
+        "id": "154",
+        "title": "154 - COM O ESPÍRITO DE DEUS",
+        "library": "cia2027",
+        "folder": "154 - COM O ESPÍRITO DE DEUS",
+        "qtd_slides": 7,
+        "format": "jpg",
+        "texto": "TENHO PAZ, CONSOLO, GRAÇA E ALEGRIA SOU FELIZ, SIM, SOU FELIZ! COM O ESPÍRITO DE DEUS EM MINHA VIDA, SOU FELIZ, SOU FELIZ. 154 - COM O ESPÍRITO DE DEUS CRISTO PROMETEU DEIXAR-NOS O CONSOLADOR PARA ESTAR CONOSCO SEMPRE ONDE QUER QUE FOR, O ESPÍRITO DE VERDADE QUE ACONSELHARÁ, MINHA VIDA, ENSINANDO COMO DEVO ANDAR. TENHO PAZ, CONSOLO, GRAÇA E ALEGRIA SOU FELIZ, SIM, SOU FELIZ! COM O ESPÍRITO DE DEUS EM MINHA VIDA, SOU FELIZ, SOU FELIZ. QUERO SER OBEDIENTE AO ESPÍRITO DE DEUS, SEGUIR SUA PALAVRA E OS ENSINOS SEUS. TESTEMUNHAR QUE TENHO DEUS EM MEU VIVER, MINHA VIDA É TRANSFORMADA VOU DIZER PORQUÊ: REP'ETE TENHO PAZ, CONSOLO, GRAÇA E ALEGRIA SOU FELIZ, SIM, SOU FELIZ! COM O ESPÍRITO DE DEUS EM MINHA VIDA, SOU FELIZ, SOU FELIZ."
+    },
+    {
+        "db_key": "cias2027_155",
+        "id": "155",
+        "title": "155 - QUERO ESTAR EM TUA PRESENÇA Ó DEUS",
+        "library": "cia2027",
+        "folder": "155 - QUERO ESTAR EM TUA PRESENÇA Ó DEUS",
+        "qtd_slides": 8,
+        "format": "jpg",
+        "texto": "QUERO ESTAR EM TUA PRESENÇA Ó DEUS, EM TUA OBRA PROSSEGUIR ATÉ O FIM. 155 - QUERO ESTAR EM TUA PRESENÇA Ó DEUS SEM TEMER E SEMPRE CONFIAR QUE JESUS AO MEU LADO ESTÁ. FAZE DE MIM UM VENCEDOR, NÃO IMPORTA QUAL SEJA A MINHA DOR. FAZE DE MIM UM ENVIADO TEU, PARA A TUA OBRA REALIZAR E DO TEU PODER TESTEMUNHAR POR FIM JERUSALÉM ALCANÇAR. QUERO SER UM SERVO DO SENHOR E ANDAR SOB A REVELAÇÃO, PARTILHAR DA SUA COMUNHÃO, DANDO A ELE SEMPRE O MEU CORAÇÃO FAZE DE MIM UM VENCEDOR, NÃO IMPORTA QUAL SEJA A MINHA DOR. REP'ETE FAZE DE MIM UM ENVIADO TEU, PARA A TUA OBRA REALIZAR E DO TEU PODER TESTEMUNHAR POR FIM JERUSALÉM ALCANÇAR."
+    },
+    {
+        "db_key": "cias2027_156",
+        "id": "156",
+        "title": "156 - SOMOS CIDADÃOS DO CÉU",
+        "library": "cia2027",
+        "folder": "156 - SOMOS CIDADÃOS DO CÉU",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "SOMOS CIDADÃOS, TEMOS SALVAÇÃO. SOMOS CIDADÃOS, CIDADÃOS DO CÉU. 156 - SOMOS CIDADÃOS DO CÉU IDENTIDADE TEMOS, VEIO LÁ DA CRUZ, COM O SACRIFÍCIO DO SENHOR JESUS. FALAMOS A VERDADE, SEGUIMOS A JUSTIÇA. SOMOS CIDADÃOS, CIDADÃOS DO CÉU. TEMOS AS MÃOS LIMPAS, UM PURO CORAÇÃO. SOMOS CIDADÃOS, CIDADÃOS DO CÉU. REP'ETE BIS SOMOS CIDADÃOS, TEMOS SALVAÇÃO. SOMOS CIDADÃOS, CIDADÃOS DO CÉU."
+    },
+    {
+        "db_key": "cias2027_157",
+        "id": "157",
+        "title": "157 - ESTE MUNDO NÃO É MEU LUGAR",
+        "library": "cia2027",
+        "folder": "157 - ESTE MUNDO NÃO É MEU LUGAR",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "ESTE MUNDO NÃO É MEU LUGAR, PEREGRINO, ESTOU A CAMINHAR. 157 - ESTE MUNDO NÃO É MEU LUGAR MAS PARA O CÉU IREI, MORAR COM MEU BOM REI, JESUS JÁ PREPAROU MEU NOVO LAR. TORNOU-ME CIDADÃO DO CÉU POR SEU AMOR, COM O SEU SANGUE ME COMPROU, ETERNAMENTE AO SENHOR DAREI LOUVOR, TODA GLÓRIA, HONRA, GRAÇAS E AMOR. SOU CIDADÃO DO CÉU, A PÁTRIA CELESTIAL, O GRANDE AMOR DE DEUS, SUA GRAÇA ETERNAL, ME CONCEDEU PERDÃO, ME DEU A SALVAÇÃO, REP'ETE POR ISSO SOU CIDADÃO DO CÉU, ALELUIA! SOU CIDADÃO DO CÉU, ALELUIA! SOU CIDADÃO DO CÉU!"
+    },
+    {
+        "db_key": "cias2027_158",
+        "id": "158",
+        "title": "158 - NO CAMINHO EU",
+        "library": "cia2027",
+        "folder": "158 - NO CAMINHO EU",
+        "qtd_slides": 8,
+        "format": "jpg",
+        "texto": "NO CAMINHO EU QUERO ESTAR, AO SENHOR, VOU OBEDECER. 158 - NO CAMINHO EU QUERO ESTAR AONDE QUER QUE DEUS MANDAR ANUNCIAR O SEU AMOR. ESTOU PRONTO, SENHOR, EU VOU! TANTAS VIDAS NÃO CONHECEM AO SENHOR; VIVEM TRISTES, TÃO VAZIAS, SEM AMOR, PRECISANDO RECEBER O SEU PERDÃO, PARA ASSIM ALCANÇAREM A SALVAÇÃO, QUE JESUS LÁ NO CALVÁRIO REVELOU, QUANDO SEU PRECIOSO SANGUE DERRAMOU, CONCEDENDO VIDA ETERNA AO QUE CRER, TRANSFORMANDO SUAS VIDAS, QUE PRAZER! QUE ALEGRIA PODER SERVIR A JESUS, NOSSO SALVADOR! EM SUA OBRA TRABALHAR, ATENDENDO AO SEU CHAMAR, REP'ETE ESTOU PRONTO, SENHOR, EU VOU! ESTOU PRONTO, SENHOR, EU VOU! ESTOU PRONTO, SENHOR, EU VOU!"
+    },
+    {
+        "db_key": "cias2027_159",
+        "id": "159",
+        "title": "159 - SERVO DO SENHOR EU SOU!",
+        "library": "cia2027",
+        "folder": "159 - SERVO DO SENHOR EU SOU!",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "SERVO DO SENHOR EU SOU E POSSO OUVIR SUA VOZ. SERVO DO SENHOR EU SOU E QUERO SERVIR A JESUS. 159 - SERVO DO SENHOR EU SOU! UMA SÓ VOZ FALA AO MEU CORAÇÃO, A VOZ DE JESUS, MEU SENHOR. OUÇO A VOZ DO PERFEITO AMOR, A VOZ DO MEU BOM SALVADOR! SE VOCÊ TAMBÉM QUISER, PODE OUVIR A JESUS. BASTA ABRIR SEU CORAÇÃO E DEIXAR ENTRAR SUA LUZ. REP'ETE E UMA VOZ FALARÁ AO SEU CORAÇÃO, A VOZ DE JESUS, O SENHOR. SÓ A DOCE VOZ ENCHERÁ SEU CORAÇÃO DE PAZ, ALEGRIA E AMOR. DE PAZ, ALEGRIA E AMOR."
+    },
+    {
+        "db_key": "cias2027_160",
+        "id": "160",
+        "title": "160 - EXISTEM SEGREDOS NA TUA PALAVRA",
+        "library": "cia2027",
+        "folder": "160 - EXISTEM SEGREDOS NA TUA PALAVRA",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "EXISTEM SEGREDOS NA TUA PALAVRA QUE SÓ TEU ESPÍRITO PODE REVELAR. 160 - EXISTEM SEGREDOS NA TUA PALAVRA ENSINOS DE VIDA, DE FELICIDADE, CAMINHO DE LUZ QUE JESUS VEIO NOS DAR. É LIVRO SELADO, MISTÉRIO GUARDADO, QUE O HOMEM SEM DEUS NÃO PODE ALCANÇAR. REP'ETE BIS É LIVRO ABERTO, CLARO, DESCOBERTO, PARA OS SERVOS FIÉIS QUE COM JESUS VÃO REINAR."
+    },
+    {
+        "db_key": "cias2027_161",
+        "id": "161",
+        "title": "161 - TU ÉS PRA MIM UM VASO ESCOLHIDO",
+        "library": "cia2027",
+        "folder": "161 - TU ÉS PRA MIM UM VASO ESCOLHIDO",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "TU ÉS PRA MIM UM VASO ESCOLHIDO, TU ÉS PRA MIM UM VASO DE VALOR. 161 - TU ÉS PRA MIM UM VASO ESCOLHIDO EU TE CHAMEI PARA SALVAR TUA VIDA, EU SOU JESUS, O TEU SENHOR. TU ÉS PRA MIM UM VASO ESCOLHIDO, TU ÉS PRA MIM UM VASO DE VALOR. PARA LEVAR MEU NOME A TANTAS GENTES E TESTEMUNHAS DO MEU AMOR REP'ETE JESUS TEM PRESSA E VAI VOLTAR. VAI, FALA E ANUNCIA, JESUS QUER O HOMEM TRANSFORMAR. OS DIAS PASSAM, O TEMPO FINDA, JESUS TEM PRESSA E VAI VOLTAR."
+    },
+    {
+        "db_key": "cias2027_162",
+        "id": "162",
+        "title": "162 - ANDAI NA MINHA PRESENÇA",
+        "library": "cia2027",
+        "folder": "162 - ANDAI NA MINHA PRESENÇA",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "BIS ANDAI NA MINHA PRESENÇA, ANDAI NA MINHA PRESENÇA E VOS GUIAREI. 162 - ANDAI NA MINHA PRESENÇA E VOS LEVAREI A UM LUGAR CHEIO DE GOZO E DE PAZ. FOME E SEDE JAMAIS TEREIS, POIS COMEREIS DO PÃO DA VIDA. BIS ANDAI NA MINHA PRESENÇA, ANDAI NA MINHA PRESENÇA E VOS GUIAREI. E O MEU ESPÍRITO VOS CONDUZIRÁ À PÁTRIA CELESTIAL. LUTAS E DORES NUNCA MAIS TEREIS, POIS VIVEREIS COM O VOSSO REI. REP'ETE BIS ANDAI NA MINHA PRESENÇA, ANDAI NA MINHA PRESENÇA E VOS GUIAREI."
+    },
+    {
+        "db_key": "cias2027_163",
+        "id": "163",
+        "title": "163 - DÁ-ME UM CORAÇÃO CHEIO DO TEU AMOR",
+        "library": "cia2027",
+        "folder": "163 - DÁ-ME UM CORAÇÃO CHEIO DO TEU AMOR",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "DÁ-ME UM CORAÇÃO CHEIO DO TEU AMOR, QUE SEMPRE RECONHEÇA TUA BONDADE, Ó MEU SENHOR. 163 - DÁ-ME UM CORAÇÃO CHEIO DO TEU AMOR UM CORAÇÃO QUE ESTREMEÇA AO OUVIR TUA VOZ ASSIM E QUE NUNCA SE ESQUEÇA O QUE TU FAZES POR MIM. REP'ETE BIS UM CORAÇÃO OBEDIENTE À TUA REVELAÇÃO, PURO E RENOVADO PELA TUA SALVAÇÃO. Ó SENHOR, AMÉM!"
+    },
+    {
+        "db_key": "cias2027_164",
+        "id": "164",
+        "title": "164 - DÁ-ME UM CORAÇÃO HUMILDE E RETO",
+        "library": "cia2027",
+        "folder": "164 - DÁ-ME UM CORAÇÃOHUMILDE E RETO",
+        "qtd_slides": 10,
+        "format": "jpg",
+        "texto": "164 - DÁ-ME UM CORAÇÃO HUMILDE E RETO DÁ-ME UM CORAÇÃO HUMILDE E RETO, QUE ATENTE PARA TUA PALAVRA E SABEDORIA, PRA QUE EU POSSA ANDAR EM TUA PRESENÇA. QUERO SER OBEDIENTE À TUA VOZ, TRABALHAR NA TUA OBRA COM AMOR; QUERO IR MORAR PRA SEMPRE NO PALÁCIO DO REI DOS REIS, NAS MANSÕES CELESTIAIS. QUE MINHA CASA ESTEJA FIRMADA EM JESUS, ROCHA ETERNA, ELE É MEU ABRIGO SEGURO, MINHA FORTALEZA, MEU AMIGO FIEL, O MEU SALVADOR. QUERO SER OBEDIENTE À TUA VOZ, TRABALHAR NA TUA OBRA COM AMOR; QUERO IR MORAR PRA SEMPRE NO PALÁCIO DO REI DOS REIS, NAS MANSÕES CELESTIAIS. QUERO SER OBEDIENTE À TUA VOZ, TRABALHAR NA TUA OBRA COM AMOR; REP'ETE BIS QUERO IR MORAR PRA SEMPRE NO PALÁCIO DO REI DOS REIS, NAS MANSÕES CELESTIAIS."
+    },
+    {
+        "db_key": "cias2027_165",
+        "id": "165",
+        "title": "165 - QUERO SER SANTO PARA",
+        "library": "cia2027",
+        "folder": "165 - QUERO SER SANTO PARA",
+        "qtd_slides": 9,
+        "format": "jpg",
+        "texto": "QUERO SER SANTO PARA O SENHOR, QUERO SER PURO EM SEU AMOR, 165 - QUERO SER SANTO PARA O SENHOR EM TODO O TEMPO TESTEMUNHAR DE SEU AMOR E GRAÇA SEM PAR. QUERO LEVAR A MENSAGEM DE SALVAÇÃO PARA ESTE MUNDO QUE ESTÁ NA ESCURIDÃO E QUANDO CRISTO VIER NOS BUSCAR POSSAMOS TODOS NO CÉU IR MORAR. QUERO SER SANTO PARA O SENHOR, QUERO SER PURO EM SEU AMOR, EM TODO O TEMPO TESTEMUNHAR DE SEU AMOR E GRAÇA SEM PAR. QUERO LEVAR A MENSAGEM DE SALVAÇÃO PARA ESTE MUNDO QUE ESTÁ NA ESCURIDÃO E QUANDO CRISTO VIER NOS BUSCAR POSSAMOS TODOS NO CÉU IR MORAR. REP'ETE QUERO SER SANTO, QUERO SER PURO PARA O SENHOR."
+    },
+    {
+        "db_key": "cias2027_166",
+        "id": "166",
+        "title": "166 - BRILHANDO, BRILHANDO",
+        "library": "cia2027",
+        "folder": "166 - BRILHANDO, BRILHANDO",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "BRILHANDO, BRILHANDO, MINHA CANDEIA SEMPRE ESTÁ BRILHANDO, BRILHANDO, BRILHANDO, BRILHANDO ATÉ JESUS VOLTAR. 166 - BRILHANDO, BRILHANDO NÃO FALTARÁ O ÓLEO DO ESPÍRITO, MINHA CANDEIA SEMPRE CHEIA FICARÁ, PORQUE JESUS NOS DEU SUA PROMESSA QUE SEU ESPÍRITO CONOSCO ESTARÁ. E SE VOCÊ QUISER TAMBÉM BRILHAR, É SÓ ABRIR SEU CORAÇÃO E DEIXAR CRISTO NELE ENTRAR E ASSIM VOCÊ SEMPRE ESTARÁ. BRILHANDO, BRILHANDO, MINHA CANDEIA SEMPRE ESTÁ BRILHANDO, BRILHANDO, BRILHANDO, BRILHANDO ATÉ JESUS VOLTAR."
+    },
+    {
+        "db_key": "cias2027_167",
+        "id": "167",
+        "title": "167 - DANIEL NA COVA DOS LEÕES",
+        "library": "cia2027",
+        "folder": "167 - DANIEL NA COVA DOS LEÕES",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "DANIEL TRÊS VEZES AO DIA BUSCAVA AO SENHOR, DE JOELHOS ELE ORAVA E GLORIFICAVA A DEUS. 167 - DANIEL NA COVA DOS LEÕES CERTO DIA O ENCONTRARAM ORANDO PROSTRADO AO SEU DEUS, SEUS INIMIGOS CONTARAM AO REI E PEDIRAM PARA QUE CUMPRISSE A LEI. DANIEL NA COVA DOS LEÕES, UM ANJO APARECEU. DANIEL NA COVA DOS LEÕES, O SEU DEUS O PROTEGEU. INSTRUMENTOS DANIEL FOI SALVO POR SEU DEUS E O REI COMPREENDEU. SEUS INIMIGOS FORAM PUNIDOS E O REI LOGO DECRETOU QUE O DEUS DE DANIEL É DEUS VIVO E SALVADOR. BIS DANIEL NA COVA DOS LEÕES, UM ANJO APARECEU. DANIEL NA COVA DOS LEÕES, O SEU DEUS O PROTEGEU."
+    },
+    {
+        "db_key": "cias2027_168",
+        "id": "168",
+        "title": "168 - JESUS CHAMA OS SEUS MINISTROS",
+        "library": "cia2027",
+        "folder": "168 - JESUS CHAMA OS SEUS MINISTROS",
+        "qtd_slides": 8,
+        "format": "jpg",
+        "texto": "JESUS CHAMA OS SEUS MINISTROS PARA UMA GRANDE MISSÃO: GUIAR O SEU POVO RUMO À BELA SIÃO. 168 - JESUS CHAMA OS SEUS MINISTROS O APÓSTOLO VAI À FRENTE, LEVANDO A PALAVRA DO SENHOR. TESTEMUNHA PRA MUITOS POVOS, APRESENTA A OBRA COM AMOR O PROFETA APONTA O CAMINHO, É UM PROCLAMADOR. FALA DO QUE ESTÁ POR VIR; É O INTÉRPRETE DO SENHOR. PARA O EVANGELISTA NÃO HÁ TEMPO RUIM, PREGA A PALAVRA EM TODOS OS LUGARES COM A AUTORIDADE DE JESUS. O PASTOR CUIDA DA IGREJA GUIANDO O REBANHO À SALVAÇÃO. APASCENTA COM CUIDADO, LEVANDO O POVO À ADORAÇÃO! E O MESTRE É AQUELE, O MENOR DOS IRMÃOS, ENSINA A SÃ DOUTRINA, EDUCA COM A REVELAÇÃO. ESTES SÃO OS CINCO MINISTÉRIOS, FORMA SIMPLES E PATERNA DE JESUS ORIENTAR A SUA IGREJA, LEVANDO-A À VIDA ETERNA! LEVANDO-A À VIDA ETERNA!"
+    },
+    {
+        "db_key": "cias2027_169",
+        "id": "169",
+        "title": "169 - SETE CARTAS",
+        "library": "cia2027",
+        "folder": "169 - SETE CARTAS",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "SETE CARTAS JOÃO ESCREVEU, AO ANJO DAS IGREJAS DEUS MANDOU, “CONHEÇO AS TUAS OBRAS”, ASSIM DIZ O SENHOR, 169 - SETE CARTAS “QUEM TEM OUVIDOS OUÇA A VOZ DO MEU ESPÍRITO”. ÉFESO, ESMIRNA, PÉRGAMO, TIATIRA, SARDES, FILADÉLFIA E LAODICÉIA. ÉFESO, ESMIRNA, PÉRGAMO, TIATIRA, SARDES, FILADÉLFIA E LAODICÉIA. A FALAR NO MEIO DAS IGREJAS SETE ESPÍRITOS DE DEUS, SÃO SETE CARTAS, SETE IGREJAS, INSTRUMENTOS A OPERAR NO MEIO DAS IGREJAS SETE ESPÍRITOS DE DEUS, SÃO SETE CARTAS, SETE IGREJAS,"
+    },
+    {
+        "db_key": "cias2027_170",
+        "id": "170",
+        "title": "170 - NÓS SOMOS A CARTA DE CRISTO",
+        "library": "cia2027",
+        "folder": "170 - NÓS SOMOS ACARTA DE CRISTO",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "NÓS SOMOS A CARTA DE CRISTO, A CARTA VIVA DE DEUS, PARA SER LIDA POR TODOS, REVELAR OS PROPÓSITOS DE DEUS. 170 -NÓS SOMOS A CARTA DE CRISTO O QUE COMUNICA ESSA CARTA? O AMOR, O PERDÃO DE JESUS, AS PROMESSAS DE VIDA ETERNA NO CAMINHO QUE ELE NOS CONDUZ. NÃO FOI ESCRITA NA PEDRA, MAS NAS TÁBUAS DO CORAÇÃO. E QUEM ESCREVEU ESSA CARTA FOI O ESPÍRITO SANTO DE DEUS. NÓS SOMOS A CARTA DE CRISTO, A CARTA VIVA DE DEUS TESTEMUNHANDO A TODOS PRA SALVAR-NOS JESUS MORREU."
+    },
+    {
+        "db_key": "cias2027_171",
+        "id": "171",
+        "title": "171 - SOU O SANTO",
+        "library": "cia2027",
+        "folder": "171 - SOU O SANTO",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "BIS 171 - SOU O SANTO SOU O SANTO, O VERDADEIRO, TENHO A CHAVE DE DAVI; A PORTA ABERTA ESTÁ, PRA QUE POSSAS ME ADORAR! GUARDASTE AS MINHAS PALAVRAS, NÃO NEGASTE O MEU NOME; TAMBÉM EU TE GUARDAREI, EIS QUE VENHO SEM DEMORA. BIS ENTÃO, GUARDA O QUE TENS, PARA QUE NINGUÉM TOME A TUA COROA."
+    },
+    {
+        "db_key": "cias2027_172",
+        "id": "172",
+        "title": "172 - QUATRO COISAS TÃO PEQUENINAS",
+        "library": "cia2027",
+        "folder": "172 - QUATRO COISASTÃO PEQUENINAS",
+        "qtd_slides": 9,
+        "format": "jpg",
+        "texto": "172 - QUATRO COISAS TÃO PEQUENINAS QUATRO COISAS TÃO PEQUENINAS UMA GRANDE LIÇÃO NOS DÃO: EMBORA TÃO FRÁGEIS, MUITO SÁBIAS SÃO. AS FORMIGAS SÃO TRABALHADORAS, CADA UMA EXERCE A SUA FUNÇÃO; É COMO A IGREJA DE CRISTO, TRABALHANDO PRA MANTER A SALVAÇÃO. EM SEGURANÇA O COELHO CONSTRÓI SUA CASA SOBRE A ROCHA; E, PARA ESTARMOS BEM SEGUROS, CONSTRUÍMOS NA ROCHA QUE É JESUS. OS GAFANHOTOS TODOS SAEM, E EM GRUPOS SE REPARTEM, SAÍMOS PROCLAMANDO A PALAVRA, SEMPRE UNIDOS, EM UM SÓ CORAÇÃO. E, NO FINAL DA CAMINHADA, HERDEIROS DAS PROMESSAS DE DEUS, TAL QUAL A ARANHA MORA NO PALÁCIO, MORAREMOS NAS MANSÕES COM JESUS!"
+    },
+    {
+        "db_key": "cias2027_173",
+        "id": "173",
+        "title": "173 - OUÇO O CLAMOR DO BOM PASTOR",
+        "library": "cia2027",
+        "folder": "173 - OUÇO O CLAMOR DO BOM PASTOR",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "173 - OUÇO O CLAMOR DO BOM PASTOR OUÇO O CLAMOR DO BOM PASTOR PELO DESERTO ASSOLADOR, SEUS CORDEIRINHOS A CHAMAR, MUI DESEJOSO DE OS SALVAR. CORO VAI BUSCAR, VAI BUSCAR! TRAZE-OS PARA O MEU APRISCO. VAI BUSCAR, VAI BUSCAR! VAI BUSCAR MEUS CORDEIRINHOS, VAI! E ENCAMINHÁ-LOS A JESUS, FONTE DE VIDA, AMOR E LUZ? QUEM NÃO DESEJA TRABALHAR E OS CORDEIRINHOS SEUS BUSCAR CORO VAI BUSCAR, VAI BUSCAR! TRAZE-OS PARA O MEU APRISCO. VAI BUSCAR, VAI BUSCAR! VAI BUSCAR MEUS CORDEIRINHOS, VAI! E O MESTRE CLAMA: “VAI BUSCAR!” PRA QUE OS POSSA, ENTÃO, SALVAR. PELOS DESERTOS A SOFRER, OUVE OS SEUS GRITOS AO MORRER CORO VAI BUSCAR, VAI BUSCAR! TRAZE-OS PARA O MEU APRISCO. VAI BUSCAR, VAI BUSCAR! VAI BUSCAR MEUS CORDEIRINHOS, VAI!"
+    },
+    {
+        "db_key": "cias2027_174",
+        "id": "174",
+        "title": "174 - A TUA PALAVRA É SEMENTE",
+        "library": "cia2027",
+        "folder": "174 - A TUA PALAVRA É SEMENTE",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "174 - A TUA PALAVRA É SEMENTE O MEU CORAÇÃO É A TERRA QUE TU SEMEASTE, SENHOR. A TUA PALAVRA É SEMENTE E TU ÉS O SEMEADOR, CORO A TUA PALAVRA, A TUA PALAVRA, A TUA PALAVRA, SENHOR; A TUA PALAVRA, A TUA PALAVRA, A TUA PALAVRA É AMOR. MEDITANDO EU CERTO DIA NA TUA PALAVRA, SENHOR, SENTI QUE DO ALTO DESCIA A GRAÇA DO CONSOLADOR. CORO A TUA PALAVRA, A TUA PALAVRA, A TUA PALAVRA, SENHOR; A TUA PALAVRA, A TUA PALAVRA, A TUA PALAVRA É AMOR."
+    },
+    {
+        "db_key": "cias2027_175",
+        "id": "175",
+        "title": "175 - UM CERTO PASTORZINHO",
+        "library": "cia2027",
+        "folder": "175 - UM CERTO PASTORZINHO",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "175 - UM CERTO PASTORZINHO UM CERTO PASTORZINHO, QUE SE CHAMOU DAVI, ERA MUI PEQUENO, NÃO CONFIAVA EM SI; ELE, COM OUSADIA, ORANDO SEMPRE A DEUS, FOI ENFRENTAR, UM DIA, O HERÓI DOS FILISTEUS. MAIS UMA VEZ, MAIS OUTRA VEZ, MAIS UMA VEZ GIROU, NA FUNDA UMA PEDRA COLOCOU, E GIROU, GIROU, GIROU; NA FUNDA UMA PEDRA COLOCOU, E GIROU, GIROU, GIROU; E A PEDRA ATIROU, O ALVO ACERTOU, E O GIGANTE AO CHÃO TOMBOU!"
+    },
+    {
+        "db_key": "cias2027_176",
+        "id": "176",
+        "title": "176 - CRIA EM MIM, Ó DEUS",
+        "library": "cia2027",
+        "folder": "176 - CRIA EM MIM, Ó DEUS",
+        "qtd_slides": 1,
+        "format": "jpg",
+        "texto": "176 - CRIA EM MIM, Ó DEUS CRIA EM MIM, Ó DEUS, UM CORAÇÃO PURO E RENOVA DENTRO EM MIM UM ESPÍRITO RETO. E RENOVA DENTRO EM MIM UM ESPÍRITO RETO."
+    },
+    {
+        "db_key": "cias2027_177",
+        "id": "177",
+        "title": "177 - FALA AO MEU CORAÇÃO, JESUS",
+        "library": "cia2027",
+        "folder": "177 - FALA AO MEU CORAÇÃO, JESUS",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "FALA AO MEU CORAÇÃO, JESUS! FALA AO MEU CORAÇÃO, JESUS! FALA AO MEU CORAÇÃO, JESUS! 177 - FALA AO MEU CORAÇÃO, JESUS FALA AO MEU CORAÇÃO, JESUS! FALA AO MEU CORAÇÃO! FALA, FALA, FALA, FALA AO MEU CORAÇÃO! FALA, FALA, FALA, VIVE EM MEU CORAÇÃO, JESUS! VIVE EM MEU CORAÇÃO, JESUS! VIVE EM MEU CORAÇÃO, JESUS! VIVE EM MEU CORAÇÃO, JESUS! VIVE EM MEU CORAÇÃO! VIVE, VIVE, VIVE, VIVE EM MEU CORAÇÃO! VIVE, VIVE, VIVE, REINA EM MEU CORAÇÃO, JESUS! REINA EM MEU CORAÇÃO, JESUS! REINA EM MEU CORAÇÃO, JESUS! REINA EM MEU CORAÇÃO, JESUS! REINA EM MEU CORAÇÃO. FALA, VIVE, REINA, REINA EM MEU CORAÇÃO, FALA, VIVE, REINA,"
+    },
+    {
+        "db_key": "cias2027_178",
+        "id": "178",
+        "title": "178 - DISSE JESUS AOS JUDEUS (EU TRABALHO TAMBÉM)",
+        "library": "cia2027",
+        "folder": "178 - DISSE JESUS AOS JUDEUS(EU TRABALHO TAMBÉM)",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "DISSE JESUS AOS JUDEUS, ASSIM JESUS LHES RESPONDEU: “O MEU PAI TRABALHA ATÉ AGORA, EU TRABALHO TAMBÉM! 178 - DISSE JESUS AOS JUDEUS (EU TRABALHO TAMBÉM) BIS EU TRABALHO TAMBÉM, O MEU PAI TRABALHA ATÉ AGORA, E EU TRABALHO TAMBÉM! CONVÉM QUE EU FAÇA AS MESMAS OBRAS DAQUELE QUE ME ENVIOU, ENQUANTO É DIA, A NOITE VEM QUANDO NÃO SE PODE TRABALHAR. O MEU PAI TRABALHA ATÉ AGORA, EU TRABALHO TAMBÉM! BIS QUERO TRABALHAR TAMBÉM, COM O ESPÍRITO SANTO EM MINHA VIDA, QUERO TRABALHAR TAMBÉM!"
+    },
+    {
+        "db_key": "cias2027_179",
+        "id": "179",
+        "title": "179 - ORAR FAZ BEM",
+        "library": "cia2027",
+        "folder": "179 - ORAR FAZ BEM",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "ORAR FAZ BEM! } 2x FAZ BEM À ALMA, FAZ BEM AO CORAÇÃO, ALEGRA A ALMA, ALEGRA O CORAÇÃO. 179 - ORAR FAZ BEM ORAR FAZ BEM! }2x O NOSSO DEUS RESPONDE, RETIRA A AFLIÇÃO! O NOSSO DEUS RESPONDE, CONFORTA O CORAÇÃO!"
+    },
+    {
+        "db_key": "cias2027_180",
+        "id": "180",
+        "title": "180 - QUERO SER FIEL (JESUS ESTÁ VIVO)",
+        "library": "cia2027",
+        "folder": "180 - QUERO SER FIEL(JESUS ESTÁ VIVO)",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "QUERO SER FIEL A TI, JESUS. FAZER SEMPRE A TUA VONTADE. GUARDAR A TUA PALAVRA, QUE É LUZ E VIDA PARA O MEU CAMINHO. 180 - QUERO SER FIEL (JESUS ESTÁ VIVO) CORO SER FIEL, SER FIEL, SER FIEL ATÉ O FIM. SER FIEL, SER FIEL ATÉ MEU JESUS VOLTAR! QUERO ANDAR NA TUA LUZ, SENHOR, SÓ ASSIM ESTAREI SEGURO; QUERO PROCLAMAR EM ALTA VOZ: “JESUS RESSUSCITOU AO TERCEIRO DIA, ESTÁ VIVO E REINA EM MEU VIVER.” CORO 2x SER FIEL, SER FIEL, SER FIEL ATÉ O FIM. SER FIEL, SER FIEL ATÉ MEU JESUS VOLTAR! JESUS ESTÁ VIVO, REINA EM MEU VIVER, E EM BREVE VOLTARÁ!"
+    },
+    {
+        "db_key": "cias2027_181",
+        "id": "181",
+        "title": "181 - JERUSALÉM, CIDADE DO MEU REI",
+        "library": "cia2027",
+        "folder": "181 - JERUSALÉM, CIDADE DO MEU REI",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "JERUSALÉM, CIDADE DO MEU REI, A CADA DIA ANSEIO ESTAR ALI; 181 - JERUSALÉM, CIDADE DO MEU REI CONTEMPLAREI A FACE DO SENHOR, AQUELE QUE ENTREGOU SUA VIDA POR MIM. BIS JAMAIS A MORTE VEREI POIS VIDA ETERNA ALCANCEI QUANDO ENTREGUEI MEU CORAÇÃO PARA JESUS."
+    },
+    {
+        "db_key": "cias2027_182",
+        "id": "182",
+        "title": "182 - QUERO VIVER PARA SEMPRE COM JESUS",
+        "library": "cia2027",
+        "folder": "182 - QUERO VIVERPARA SEMPRE COM JESUS",
+        "qtd_slides": 10,
+        "format": "jpg",
+        "texto": "QUERO VIVER PARA SEMPRE COM JESUS, QUERO BEBER DA ÁGUA DA VIDA. 182 - QUERO VIVER PARA SEMPRE COM JESUS QUERO COMER DA ÁRVORE DA VIDA COM JESUS ETERNAMENTE VOU VIVER VOU VIVER SIM, VOU VIVER PASSEAR NO JARDIM DO MEU SENHOR A ÁRVORE DA VIDA NO MEIO DO JARDIM É CERTEZA QUE JESUS ME PROMETEU QUERO VIVER PARA SEMPRE COM JESUS, QUERO BEBER DA ÁGUA DA VIDA. QUERO COMER DA ÁRVORE DA VIDA COM JESUS ETERNAMENTE VOU VIVER PARA TRÁS O PECADO FICARÁ, SEU DOMÍNIO NÃO ME ATINGIRÁ ESCOLHI MUITO BEM: VIVER ETERNAMENTE COM JESUS! QUERO VIVER PARA SEMPRE COM JESUS, QUERO BEBER DA ÁGUA DA VIDA. QUERO COMER DA ÁRVORE DA VIDA COM JESUS ETERNAMENTE VOU VIVER"
+    },
+    {
+        "db_key": "cias2027_183",
+        "id": "183",
+        "title": "183 - UM NOVO CÉU, UMA NOVA TERRA SE FARÁ",
+        "library": "cia2027",
+        "folder": "183 - UM NOVO CÉU,UMA NOVA TERRA SE FARÁ",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "UM NOVO CÉU, UMA NOVA TERRA SE FARÁ, NOVO NOME NUMA PEDRA BRANCA RECEBEREI, 183 – UM NOVO CÉU, UMA NOVA TERRA SE FARÁ NA CIDADE DE LUZ ETERNA IREI MORAR PARA SEMPRE COM O SALVADOR; RUAS DE OURO ANDAREI, RIO DA VIDA CONTEMPLAREI E MUITO LOUVOR ALI ENTOAREI, NÃO HAVERÁ DOR, PRANTO OU CLAMOR, TODA LÁGRIMA JESUS VAI ENXUGAR. NÓS SEREMOS O SEU POVO ETERNAMENTE E DEUS NOSSO TABERNÁCULO PARA SEMPRE; SE VOCÊ QUISER VIR A CRISTO, ABRA AGORA O SEU CORAÇÃO E DEIXA JESUS FAZER DA SUA VIDA MORADA ETERNA DE DEUS."
+    },
+    {
+        "db_key": "cias2027_184",
+        "id": "184",
+        "title": "184 - NO EXPRESSO VIAJAMOS",
+        "library": "cia2027",
+        "folder": "184 - NO EXPRESSO VIAJAMOS",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "É O NOSSO PASSAPORTE, O NOME DE JESUS NO EXPRESSO VIAJAMOS PARA O BOM PAÍS DA LUZ, 184 - NO EXPRESSO VIAJAMOS AQUELES QUE QUISEREM TER PASSAGEM NESSE TREM É HORA DA PARTIDA E ENSEJO AINDA TEM ENTRADA PARA A PÁTRIA JESUS A TODOS DÁ BEM-VINDOS SEJAM TODOS PARA O TREM QUE PARTE JÁ J E S U S RECEBE O TEU BILHETEDE PASSAGEM NESSE TREM EIS O SINAL DE MARCHA, SE QUERES IR TAMBÉM"
+    },
+    {
+        "db_key": "cias2027_185",
+        "id": "185",
+        "title": "185 - HÁ UMA LINDA MORADA",
+        "library": "cia2027",
+        "folder": "185 - HÁ UMA LINDA MORADA",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "HÁ UMA LINDA MORADA PRA MIM NO CÉU, QUE JESUS FOI ALI PREPARAR. UM LUGAR DE DELÍCIAS E AMOR SEM FIM, COM JESUS VOU PRA SEMPRE MORAR. 185 - HÁ UMA LINDA MORADA NA CIDADE DE DEUS, NOVA JERUSALÉM ONDE O SOL NÃO PRECISA BRILHAR; O CORDEIRO É A LUZ QUE ILUMINA A CIDADE, ONDE VOU PARA SEMPRE MORAR. BIS"
+    },
+    {
+        "db_key": "cias2027_186",
+        "id": "186",
+        "title": "186 - NOSSAS VIDAS SÃO MUDADAS",
+        "library": "cia2027",
+        "folder": "186 - NOSSAS VIDAS SÃO MUDADAS",
+        "qtd_slides": 8,
+        "format": "jpg",
+        "texto": "NOSSAS VIDAS SÃO MUDADAS, PARA ANDARMOS MUI FELIZES. 186 - NOSSAS VIDAS SÃO MUDADAS QUANDO OUVIMOS A PALAVRA, DO NOSSO AMIGO E JUIZ. DE TODO MAL SOMOS GUARDADOS CAMINHAMOS EM SUA LUZ ELE JULGA A NOSSA CAUSA E APAGA A TRANSGRESSÃO LUZ QUE BRILHA A CADA INSTANTE, PARA SERMOS IDENTIFICADOS. NAQUELE GRANDE DIA E POR JESUS, ARREBATADOS. MARANATA! É O NOSSO GRITO. MARANATA! VEM JESUS! EM BREVE A TROMBETA SOARÁ NO CÉU COM ELE QUERO ESTAR MARANATA! É O NOSSO GRITO. MARANATA! VEM JESUS! EM BREVE A TROMBETA SOARÁ, NO CÉU COM ELE QUERO ESTAR, NO CÉU COM ELE QUERO ESTAR."
+    },
+    {
+        "db_key": "cias2027_187",
+        "id": "187",
+        "title": "187 - VARÕES GALILEUS",
+        "library": "cia2027",
+        "folder": "187 - VARÕES GALILEUS",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "187 – VARÕES GALILEUS VARÕES GALILEUS NÃO VOS MARAVILHEIS, ESTE MESMO JESUS QUE HOJE VISTES SUBIR VOLTARÁ OUTRA VEZ. E VOS LEVARÁ (E VOS LEVARÁ) PARA UM LAR DE PAZ (UM LAR DE PAZ), A CIDADE DE LUZ ONDE A DOR CESSARÁ; BIS PRANTO NÃO TEREIS (PRANTO NÃO TEREIS), QUAIS OS ANJOS SEREIS (ANJOS SEREIS). ESTE MESMO JESUS QUE HOJE VISTES SUBIR VOLTARÁ OUTRA VEZ."
+    },
+    {
+        "db_key": "cias2027_188",
+        "id": "188",
+        "title": "188 - JERUSALÉM ANSEIO VER",
+        "library": "cia2027",
+        "folder": "188 - JERUSALÉM ANSEIO VER",
+        "qtd_slides": 8,
+        "format": "jpg",
+        "texto": "JERUSALÉM ANSEIO VER, CIDADE SANTA CHEIA DE AMOR, Ó! COMO É LINDO SEU ESPLENDOR; A LUZ QUE BRILHA, LUZ DO MEU SENHOR; 188 – JERUSALÉM ANSEIO VER RUAS DE OURO ANDAREI, JUNTO COM OS ANJOS TRILHAREI, VEREI A FACE DE JESUS E VIVEREI NA SUA LUZ. IREI MORAR, COM JESUS VOU HABITAR EM GRANDE GLÓRIA E ESPLENDOR COM MEU SENHOR; LÁ NÃO HAVERÁ DOR, TRISTEZAS NEM DESILUSÕES, SEMPRE ESTAREI BEM PERTINHO DO MEU REI. INSTRUMENTOS JERUSALÉM ANSEIO VER, CIDADE SANTA CHEIA DE AMOR, Ó! COMO É LINDO SEU ESPLENDOR; A LUZ QUE BRILHA, LUZ DO MEU SENHOR; RUAS DE OURO ANDAREI, JUNTO COM OS ANJOS TRILHAREI, VEREI A FACE DE JESUS E VIVEREI NA SUA LUZ. IREI MORAR, COM JESUS VOU HABITAR EM GRANDE GLÓRIA E ESPLENDOR COM MEU SENHOR; FINAL: SEMPRE ESTAREI BEM PERTINHO DO MEU REI. LÁ NÃO HAVERÁ DOR, TRISTEZAS NEM DESILUSÕES, SEMPRE ESTAREI BEM PERTINHO DO MEU REI. INSTRUMENTOS"
+    },
+    {
+        "db_key": "cias2027_189",
+        "id": "189",
+        "title": "189 - UM DIA A IGREJA SUBIRÁ",
+        "library": "cia2027",
+        "folder": "189 - UM DIA A IGREJA SUBIRÁ",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "BEM MAIS PERTINHO, (3x) DE JESUS VAMOS FICAR. VAMOS JUNTOS CELEBRAR, DE JESUS VAMOS FICAR; BEM MAIS PERTINHO, (3x) UM DIA A IGREJA SUBIRÁ, BEM MAIS PERTINHO 189 - UM DIA A IGREJA SUBIRÁ BEM MAIS PERTINHO, (3x) DE JESUS VAMOS FICAR. VAMOS JUNTOS CELEBRAR, DE JESUS VAMOS FICAR; BEM MAIS PERTINHO, (3x) UM DIA A IGREJA SUBIRÁ, BEM MAIS PERTINHO"
+    },
+    {
+        "db_key": "cias2027_190",
+        "id": "190",
+        "title": "190 - IGREJA, CORPO DE CRISTO",
+        "library": "cia2027",
+        "folder": "190 - IGREJA, CORPO DE CRISTO",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "A TI EU PERTENÇO, JESUS JÁ ME SALVOU. IGREJA, CORPO DE CRISTO, FOSTE COMPRADA COM O SEU SANGUE 190 - IGREJA, CORPO DE CRISTO JESUS VEM, SIM, BUSCÁ-LA, EU VOU COM O SENHOR. MINHA IGREJA É GLORIOSA, É A NOIVA DO SENHOR, QUERES TU SUBIR TAMBÉM? VEM DEPRESSA PARA JESUS. ELE TE ESPERA COM AMOR. VEM, VEM DEPRESSA VEM. JESUS VEM, SIM, BUSCÁ-LA, EU VOU COM O SENHOR. MINHA IGREJA É GLORIOSA, É A NOIVA DO SENHOR, JESUS VEM, SIM, BUSCÁ-LA, ORA VEM, SENHOR JESUS."
+    },
+    {
+        "db_key": "cias2027_191",
+        "id": "191",
+        "title": "191 - A NOIVA AMADA DO CORDEIRO",
+        "library": "cia2027",
+        "folder": "191 - A NOIVA AMADA DO CORDEIRO",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "A NOIVA AMADA DO CORDEIRO ESTÁ SENDO PREPARADA PARA O ENCONTRO COM SEU NOIVO NA LINDA FESTA NO CÉU. 191 - A NOIVA AMADA DO CORDEIRO ALELUIA! HONRA E GLÓRIA AO NOSSO SALVADOR! DIANTE DO TRONO DO CORDEIRO EXPRESSARÁ TODO AMOR; SEGUE O CORDEIRO PARA ONDE ELE VAI, LÁ ESTÁ ELA, TÃO FORMOSA! PREPARADA JÁ ESTÁ. ALELUIA! HONRA E GLÓRIA AO NOSSO SALVADOR! DIANTE DO TRONO DO CORDEIRO EXPRESSARÁ TODO AMOR; POIS SOMENTE OS REMIDOS ESTE CANTO ENTOARÃO. CANTARÁ UM CANTO NOVO E SÓ ELA SABERÁ ALELUIA! HONRA E GLÓRIA AO NOSSO SALVADOR! }2x DIANTE DO TRONO DO CORDEIRO EXPRESSARÁ TODO AMOR;"
+    },
+    {
+        "db_key": "cias2027_192",
+        "id": "192",
+        "title": "192 - VOU PRA JERUSALÉM",
+        "library": "cia2027",
+        "folder": "192 - VOU PRA JERUSALÉM",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "VOU PRA JERUSALÉM, A CIDADE DO MEU REI. ALI VEREI A JESUS, MEU SALVADOR, O FILHO DE DEUS. 192 – VOU PRA JERUSALÉM VOU PRA JERUSALÉM. EM RUAS DE OURO SEI QUE ANDAREI, DA FONTE CRISTALINA, LÁ DESFRUTAREI E A GLÓRIA ETERNA DE DEUS ME ILUMINARÁ. MAS VIVO ELE É, SENTADO ESTÁ NO TRONO COM PODER E GLÓRIA, HONRA E LOUVOR. PRA SEMPRE ESTAREI NA ETERNA MANSÃO, COM OS ANJOS ADORANDO O SALVADOR QUE EM MEU LUGAR MORREU, POR ISSO VOU PRA JERUSALÉM, VOU PRA JERUSALÉM, VOU PRA JERUSALÉM."
+    },
+    {
+        "db_key": "cias2027_193",
+        "id": "193",
+        "title": "193 - HÁ UMA IGREJA",
+        "library": "cia2027",
+        "folder": "193 - HÁ UMA IGREJA",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "HÁ UMA IGREJA QUE AGUARDA O SENHOR, POIS CONFIA NO SEU GRANDE AMOR, 193 - HÁ UMA IGREJA QUE JESUS POR NÓS DEMONSTROU: POR NOSSA VIDA UM PREÇO PAGOU! VEM, SENHOR, TUA IGREJA TE ESPERA! VEM, SENHOR, TUA IGREJA TE ESPERA! AGUARDAMOS A TUA PROMESSA, VEM, SENHOR, TUA IGREJA TE ESPERA! QUANDO CRISTO NAS NUVENS VOLTAR E AOS CÉUS SUA IGREJA LEVAR, QUE ALEGRIA ENTÃO SENTIREMOS, POIS COM ELE PRA SEMPRE ESTAREMOS! VEM, SENHOR, TUA IGREJA TE ESPERA! VEM, SENHOR, TUA IGREJA TE ESPERA! AGUARDAMOS A TUA PROMESSA, VEM, SENHOR, TUA IGREJA TE ESPERA!"
+    },
+    {
+        "db_key": "cias2027_194",
+        "id": "194",
+        "title": "194 - NA NOVA JERUSALÉM",
+        "library": "cia2027",
+        "folder": "194 - NA NOVA JERUSALÉM",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "POIS ELE PROMETEU QUE UM DIA VIRÁ ME BUSCAR! NA NOVA JERUSALÉM COM CRISTO IREI MORAR, 194 - NA NOVA JERUSALÉM NA NOVA JERUSALÉM NA NOVA JERUSALÉM COM CRISTO QUERO ESTAR. NA NOVA JERUSALÉM É SÓ A CRISTO ACEITAR E CANTAR COMIGO TAMBÉM. SE VOCÊ QUISER MORAR NA NOVA JERUSALÉM, POIS ELE PROMETEU QUE UM DIA VIRÁ ME BUSCAR! NA NOVA JERUSALÉM COM CRISTO IREI MORAR, NA NOVA JERUSALÉM NA NOVA JERUSALÉM COM CRISTO QUERO ESTAR. NA NOVA JERUSALÉM"
+    },
+    {
+        "db_key": "cias2027_195",
+        "id": "195",
+        "title": "195 - EM BREVE ESTAREMOS NA GLÓRIA",
+        "library": "cia2027",
+        "folder": "195 - EM BREVE ESTAREMOS NA GLÓRIA",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "195 - EM BREVE ESTAREMOS NA GLÓRIA NA GLÓRIA, A CANTAR ALELUIA AO CORDEIRO, EM BREVE ESTAREMOS AGUARDAMOS DIA E NOITE OUVIR O TOQUE DA TROMBETA DE DEUS ECOAR. VAMOS TER UMA GRANDE REUNIÃO NO CÉU COM O SALVADOR. O MOMENTO SE APROXIMA E A NOIVA SE APRONTA, AGUARDA O CHAMADO DO SENHOR. FELIZES SERVOS CHAMADOS PARA A GRANDE FESTA QUE ACONTECERÁ BREVEMENTE: SERÃO AS BODAS DO CORDEIRO. BIS FELIZES SERVOS CHAMADOS PARA A GRANDE FESTA QUE ACONTECERÁ BREVEMENTE: SERÃO AS BODAS DO CORDEIRO."
+    },
+    {
+        "db_key": "cias2027_196",
+        "id": "196",
+        "title": "196 - JESUS NOS PROMETEU",
+        "library": "cia2027",
+        "folder": "196 - JESUS NOS PROMETEU",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "JESUS NOS PROMETEU QUE VIRÁ NOS BUSCAR ESTE MUNDO PASSARÁ, TODO MAL FINDARÁ. 196 – JESUS NOS PROMETEU O TOQUE DA TROMBETA OUVIREMOS, O ANJO DO SENHOR A TOCARÁ. NAS NUVENS CELESTIAIS IREMOS ENCONTRAR JESUS. QUE GOZO E ALEGRIA HAVERÁ. A NOIVA DO SENHOR, ARREBATADA IRÁ COM JESUS PARA SEMPRE ESTARÁ. O TOQUE DA TROMBETA OUVIREMOS, O ANJO DO SENHOR A TOCARÁ. NAS NUVENS CELESTIAIS IREMOS ENCONTRAR JESUS."
+    },
+    {
+        "db_key": "cias2027_197",
+        "id": "197",
+        "title": "197 - MARANATA VEM SENHOR JESUS",
+        "library": "cia2027",
+        "folder": "197 - MARANATA VEM SENHOR JESUS",
+        "qtd_slides": 7,
+        "format": "jpg",
+        "texto": "MARANATA! VEM SENHOR JESUS VEM BUSCAR TUA IGREJA MARANATA! VEM SENHOR JESUS VEM BUSCAR TUA IGREJA FIEL 197 - MARANATA VEM SENHOR JESUS POR SEU SANGUE ELA FOI COMPRADA RESGATADA POR SEU GRANDE AMOR. E PELO ESPÍRITO ESTÁ SENDO ATAVIADA SE PREPARANDO PARA AS BODAS COM O SENHOR MARANATA! VEM SENHOR JESUS VEM BUSCAR TUA IGREJA MARANATA! VEM SENHOR JESUS VEM BUSCAR TUA IGREJA FIEL POR SEU SANGUE ELA FOI COMPRADA RESGATADA POR SEU GRANDE AMOR. E PELO ESPÍRITO ESTÁ SENDO ATAVIADA SE PREPARANDO PARA AS BODAS COM O SENHOR MARANATA! VEM SENHOR JESUS VEM BUSCAR TUA IGREJA MARANATA! VEM SENHOR JESUS VEM BUSCAR TUA IGREJA VEM BUSCAR TUA IGREJA FIEL"
+    },
+    {
+        "db_key": "cias2027_198",
+        "id": "198",
+        "title": "198 - O DIA ESTÁ CHEGANDO",
+        "library": "cia2027",
+        "folder": "198 - O DIA ESTÁ CHEGANDO",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "O DIA ESTÁ CHEGANDO, AS HORAS ESTÃO PASSANDO, O DIA JÁ VAI CHEGAR E JESUS VAI VOLTAR! 198 - O DIA ESTÁ CHEGANDO O TEMPO SE APRESSA, O AMOR SE ESFRIANDO, PESSOAS NÃO SE FALANDO, MAS JESUS VAI VOLTAR! POIS ASSIM SERÁ QUANDO JESUS VOLTAR. ASSIM SERÁ QUANDO JESUS VOLTAR. VAI VOLTAR, VAI VOLTAR INSTRUMENTOS MENSAGENS REVELADAS, ESCRITAS POR JESUS PARA NOS PREPARAR, PORQUE JESUS VAI VOLTAR. JESUS, MEU BOM PASTOR, QUE ME FAZ VENCEDOR. PREPARANDO OS CORAÇÕES PARA JESUS ENCONTRAR, PORQUE JESUS VAI VOLTAR, ESTAMOS PREPARANDO, PREPARANDO OS CORAÇÕES. VAI VOLTAR }3x ESTAMOS PREPARANDO OS CORAÇÕES, }2x"
+    },
+    {
+        "db_key": "cias2027_199",
+        "id": "199",
+        "title": "199 - AGUARDANDO A ORIENTAÇÃO DO SALVADOR",
+        "library": "cia2027",
+        "folder": "199 - AGUARDANDO A ORIENTAÇÃO DO SALVADOR",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "AGUARDANDO A ORIENTAÇÃO DO SALVADOR, COM JESUS MARCHAMOS, SEGUINDO SEM PARAR. 199 - AGUARDANDO A ORIENTAÇÃO DO SALVADOR A BANDEIRA DA VITÓRIA CONOSCO ESTÁ. OH! GLÓRIA, HOSANA AO REI! JESUS VENCENDO VEM! PELA FÉ AVISTAMOS NOSSO LAR, ANSIOSOS PARA O ENCONTRO COM JESUS. TODA LÁGRIMA ELE ENXUGARÁ. OH! GLÓRIA, HOSANA AO REI! JESUS VENCENDO VEM! INSTRUMENTOS COM OS ANJOS CANTAREMOS LÁ NO CÉU LOUVORES AO CORDEIRO QUE VENCEU. A COROA ELE NOS DARÁ. B I S OH! GLÓRIA, JESUS VENCENDO VEM! (GLÓRIA, GLÓRIA, GLÓRIA!) GLÓRIA, JESUS VENCENDO VEM!"
+    },
+    {
+        "db_key": "cias2027_200",
+        "id": "200",
+        "title": "200 - VOU PARA O MEU LAR",
+        "library": "cia2027",
+        "folder": "200 - VOU PARA O MEU LAR",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "VOU PARA O MEU LAR, JESUS JÁ PREPAROU O MEU LUGAR BIS 200 - VOU PARA O MEU LAR ESTÁ CHEGANDO A HORA DA PARTIDA, JESUS JÁ VEM ME BUSCAR. A TROMBETA VAI ECOAR E VOU PARA O MEU LAR. VOU PARA O MEU LAR, JESUS JÁ PREPAROU O MEU LUGAR BIS MINHA CANDEIA ESTÁ BEM ACESA E ÓLEO NA BOTIJA TAMBÉM HÁ. A TROMBETA VAI ECOAR E VOU PARA O MEU LAR. VOU PARA O MEU LAR, JESUS JÁ PREPAROU O MEU LUGAR BIS"
+    },
+    {
+        "db_key": "cias2027_201",
+        "id": "201",
+        "title": "201 - SOBRE AS NUVENS JESUS VEM",
+        "library": "cia2027",
+        "folder": "201 - SOBRE AS NUVENS JESUS VEM",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "SOBRE AS NUVENS JESUS VEM COMO REI E VENCEDOR, SUA IGREJA VEM BUSCAR CUMPRINDO SUA PROMESSA AO SEU POVO. 201 - SOBRE AS NUVENS JESUS VEM QUE ALEGRIA VER NOSSO REI. MARANATA, CANTAREMOS COM FERVOR, POIS SEU BRADO É DE VITÓRIA, ALELUIA, HONRA E GLÓRIA LHE DAREMOS COM AMOR. COMO IGREJA FIEL TODOS UNIDOS A UMA VOZ CANTAREMOS JESUS VEM VENCEDOR, JESUS VEM VENCEDOR! JESUS VEM VENCEDOR!"
+    },
+    {
+        "db_key": "cias2027_202",
+        "id": "202",
+        "title": "202 - À RAABE VEIO A ORDEM",
+        "library": "cia2027",
+        "folder": "202 - À RAABE VEIO A ORDEM",
+        "qtd_slides": 7,
+        "format": "jpg",
+        "texto": "À RAABE VEIO A ORDEM: NA JANELA DE SUA CASA COLOCAR, UM CORDÃO DE FIO DE ESCARLATA PRA DA MORTE SE LIVRAR 202 - À RAABE VEIO A ORDEM VIU MUROS, CASAS ROLAREM, ELA CREU E OBEDECEU. MAS SUA CASA NÃO CAIU FIO DE ESCARLATA A DEFENDEU. ESTE MUNDO UM DIA PASSARÁ, A TERRA TREMERÁ, CASAS, PEDRAS VÃO ROLAR, MAS COM JESUS FIRME ESTAREI. SEU SANGUE É ESTE FIO E NELE VOU CONFIAR. BIS ESTAMOS PRONTOS, MARANATA! ORA VEM, SENHOR JESUS! ORA VEM, SENHOR JESUS!"
+    },
+    {
+        "db_key": "cias2027_203",
+        "id": "203",
+        "title": "203 - O FIO DE ESCARLATA",
+        "library": "cia2027",
+        "folder": "203 - O FIO DE ESCARLATA",
+        "qtd_slides": 7,
+        "format": "jpg",
+        "texto": "O FIO DE ESCARLATA É O MISTÉRIO, DA FÉ E DA GRAÇA DO SENHOR. FOI REVELADO A NÓS E NOS LIGA À PRESENÇA DE DEUS, O SENHOR. 203 - O FIO DE ESCARLATA O MISTÉRIO SEGUINDO O FIO DE ESCARLATA VEREMOS MARANATA. ORA VEM, SENHOR JESUS! A IGREJA TRIUNFANTE, ENTOANDO UM NOVO CANTO, SUBIRÁ PRA MORAR COM JESUS. ESTE FIO DE ESCARLATA REPRESENTA O SANGUE DE JESUS: NOVA ALIANÇA, VÉU RASGADO, NOVO CAMINHO PARA O CÉU. SEGUINDO O FIO DE ESCARLATA VEREMOS MARANATA. ORA VEM, SENHOR JESUS! BIS A IGREJA TRIUNFANTE, ENTOANDO UM NOVO CANTO, SUBIRÁ PRA MORAR COM JESUS."
+    },
+    {
+        "db_key": "cias2027_204",
+        "id": "204",
+        "title": "204 - “MARCHAI! MARCHAI!”",
+        "library": "cia2027",
+        "folder": "204 - “MARCHAI! MARCHAI!”",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "“MARCHAI! MARCHAI!” FIRME, SEGURA, CONFIANTE VAI, A IGREJA ADORNADA, PREPARADA, AO ENCONTRO DE SEU NOIVO VAI. 204 - “MARCHAI! MARCHAI!” EIS O MOMENTO! ESTAMOS ATENTOS! VIGILANTES, EM CONSTANTE ADORAÇÃO. JESUS NAS NUVENS DESCERÁ, SUA IGREJA LEVARÁ PARA A NOVA JERUSALÉM, ETERNO LAR. “MARCHAI! MARCHAI!” FIRME, SEGURA, CONFIANTE VAI, A IGREJA ADORNADA, PREPARADA, AO ENCONTRO DE SEU NOIVO VAI. O FIO DE ESCARLATA NOS GARANTE AS MORADAS PREPARADAS POR JESUS. TUDO ESTÁ PRONTO! CANDEIA ACESA! SOMOS O POVO QUE O ESPÍRITO CONDUZ. BIS “MARCHAI! MARCHAI!” FIRME, SEGURA, CONFIANTE VAI, A IGREJA ADORNADA, PREPARADA, AO ENCONTRO DE SEU NOIVO VAI."
+    },
+    {
+        "db_key": "cias2027_205",
+        "id": "205",
+        "title": "205 - A MINHA ALMA ESPERA",
+        "library": "cia2027",
+        "folder": "205 - A MINHA ALMA ESPERA",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "O GRANDE REI SENHOR, O NOSSO EMANUEL E JUNTOS VAMOS ADORAR. A MINHA ALMA ESPERA, NO SENHOR ESPERA E JUNTOS VAMOS ADORAR, 205 - A MINHA ALMA ESPERA INSTRUMENTOS VEM SENHOR! A TUA IGREJA ESPERA E NÃO VAI TARDAR. A NOIVA PREPARADA ESTÁ E A IGREJA SUBIRÁ. A NOIVA PREPARADA ESTÁ E A IGREJA SUBIRÁ. O GRANDE REI SENHOR, O NOSSO EMANUEL E JUNTOS VAMOS ADORAR. A MINHA ALMA ESPERA, NO SENHOR ESPERA E JUNTOS VAMOS ADORAR, INSTRUMENTOS VEM SENHOR! A TUA IGREJA ESPERA E NÃO VAI TARDAR. A NOIVA PREPARADA ESTÁ E A IGREJA SUBIRÁ. A NOIVA PREPARADA ESTÁ E A IGREJA SUBIRÁ."
+    },
+    {
+        "db_key": "cias2027_206",
+        "id": "206",
+        "title": "206 - NO CÉU UM DIA NÓS",
+        "library": "cia2027",
+        "folder": "206 - NO CÉU UM DIA NÓS",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "NO CÉU UM DIA NÓS VAMOS MORAR COM JESUS, O BOM PASTOR, FELIZES SEREMOS. 206 - NO CÉU UM DIA NÓS VAMOS MORAR MUITOS LOUVORES NOSSO SALVADOR. CANTAREMOS AO SENHOR, CANTAREMOS AO SENHOR, CANTAREMOS AO SENHOR, QUANTA ALEGRIA, NO CÉU UM DIA NÓS VAMOS MORAR COM JESUS, O BOM PASTOR, FELIZES SEREMOS. NOSSO SALVADOR. MUITOS LOUVORES NOSSO SALVADOR, CANTAREMOS AO SENHOR, CANTAREMOS AO SENHOR, CANTAREMOS AO SENHOR, QUANTA ALEGRIA,"
+    },
+    {
+        "db_key": "cias2027_207",
+        "id": "207",
+        "title": "207 - JESUS PROMETEU NOS BUSCAR",
+        "library": "cia2027",
+        "folder": "207 - JESUS PROMETEU NOS BUSCAR",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "JESUS PROMETEU NOS BUSCAR ARREBATAR SUA IGREJA FIEL COM ELE IREMOS MORAR HABITAR LÁ NO CÉU NAS RUAS DE OURO IREMOS ANDAR. 207 - JESUS PROMETEU NOS BUSCAR OH! QUANTO ANSEIO ESTAR ALI VER FACE A FACE O MEU REI ENFIM, VOU ADORAR, JESUS. NÃO HÁ ALI TRISTEZA OU DOR NEM MORTE, NEM PRANTO OU CLAMOR SÓ HAVERÁ SEU AMOR POIS CONOSCO ESTARÁ COM O CORDEIRO IREMOS AO LAR. OH! QUANTO ANSEIO ESTAR ALI VER FACE A FACE O MEU REI ENFIM, VOU ADORAR, JESUS. ESSE DIA ESTÁ PRA CHEGAR A TROMBETA ESTÁ PRA SOAR QUEM VENCER TUDO HERDARÁ COM JESUS REINARÁ AO CORDEIRO IREMOS LOUVAR. OH! QUANTO ANSEIO ESTAR ALI VER FACE A FACE O MEU REI ENFIM, VOU ADORAR, JESUS. ENFIM, VOU CONTEMPLAR JESUS ENFIM, VOU ABRAÇAR JESUS."
+    },
+    {
+        "db_key": "cias2027_208",
+        "id": "208",
+        "title": "208 - EU QUERO IR PARA O CÉU",
+        "library": "cia2027",
+        "folder": "208 - EU QUERO IR PARA O CÉU",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "EU QUERO IR PARA O CÉU VER O MEU SALVADOR QUE ME RESGATOU, SEU SANGUE ME COMPROU 208 - EU QUERO IR PARA O CÉU EU QUERO IR PARA O CÉU VIVER COM MEU JESUS ANDAR NA SUA LUZ, PASSEAR NO SEU JARDIM. BIS EU QUERO IR PARA O CÉU NAS RUAS DE OURO ANDAR VER AS BELAS MANSÕES, SUA GLÓRIA CONTEMPLAR INSTRUMENTOS EU QUERO IR PARA O CÉU MORAR COM MEU SENHOR DA ÁRVORE DA VIDA EU QUERO DESFRUTAR, ADORAR O MEU JESUS, COM OS ANJOS VOU CANTAR BIS"
+    },
+    {
+        "db_key": "cias2027_209",
+        "id": "209",
+        "title": "209 - SE EU FALO DO GRANDE AMOR DO PAI",
+        "library": "cia2027",
+        "folder": "209 - SE EU FALO DO GRANDE AMOR DO PAI",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "SE EU FALO DO GRANDE AMOR DO PAI GRANDES BÊNÇÃOS PODEREI CONTAR. 209 - SE EU FALO DO GRANDE AMOR DO PAI SE EU CANTO AS MARAVILHAS QUE ELE FAZ, O LOUVAREI ETERNAMENTE. GRANDE É O AMOR DO PAI, MARAVILHAS ELE FAZ QUANDO A IGREJA CANTA E ORA SEM CESSAR. SANTO, JUSTO E FIEL, SUA PROMESSA CUMPRIRÁ BREVE VEM NOS BUSCAR! BREVE VEM NOS BUSCAR! BREVE VEM NOS BUSCAR! BIS MARANATA, JESUS VEM! MARANATA, JESUS VEM! BREVE VEM NOS BUSCAR!"
+    },
+    {
+        "db_key": "cias2027_210",
+        "id": "210",
+        "title": "210 - JESUS VOLTARÁ PRA ME BUSCAR (MARANATA)",
+        "library": "cia2027",
+        "folder": "210 - JESUS VOLTARÁ PRA ME BUSCAR (MARANATA)",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "JESUS VOLTARÁ PRA ME BUSCAR O MEU CORAÇÃO ANSEIA POR ESSE ENCONTRO TÃO ESPECIAL! ONDE TODA LÁGRIMA ELE VAI ENXUGAR A MINHA CANDEIA ESTÁ ACESA E O ÓLEO NA BOTIJA TAMBÉM HÁ POR ISSO EU CLAMO: } 2x 210 - JESUS VOLTARÁ PRA ME BUSCAR (MARANATA) MARANATA, VEM SENHOR JESUS! MARANATA, VEM SENHOR JESUS! A TUA IGREJA TE ESPERA A TUA IGREJA PROCLAMA VEM, SIM, VEM JESUS! INSTRUMENTOS MARANATA É O GRITO DA IGREJA MARANATA É UMA FORMA DE VIDA MARANATA É O DESPERTAR DO SONO É A ESPERANÇA DA ALMA REMIDA! POR ISSO EU CLAMO, POR ISSO EU CLAMO: MARANATA É O GRITO DA IGREJA MARANATA É UMA FORMA DE VIDA MARANATA É O DESPERTAR DO SONO É A ESPERANÇA DA ALMA REMIDA! ELE VEM! MARANATA! JESUS VEM! MARANATA! ELE VEM! MARANATA! JESUS VEM! MARANATA!"
+    },
+    {
+        "db_key": "cias2027_211",
+        "id": "211",
+        "title": "211 - OS DIAS ESTÃO PASSANDO",
+        "library": "cia2027",
+        "folder": "211 - OS DIAS ESTÃO PASSANDO",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "211 - OS DIAS ESTÃO PASSANDO OS DIAS ESTÃO PASSANDO, O MOMENTO SE APROXIMA DO ENCONTRO TRIUNFAL, A TROMBETA VAI TOCAR. A PALAVRA ME DIRIGE, APONTA O CAMINHO. OLHO PARA O ALTO E VEJO A REDENÇÃO. INSTRUMENTOS EU IREI CONTEMPLAR OS CÉUS ABERTOS, OUVIREI JESUS CHAMAR PELO MEU NOME. EU TEREI O MEU CORPO TRANSFORMADO, PARA ENCONTRAR O SALVADOR. EU IREI ANDAR NAS RUAS DE OURO, EU IREI CANTAR NO LINDO CORAL EU IREI VER A ÁRVORE DA VIDA, ESTAREI NO MEU NOVO LAR. (ESTAREI em jerusalém) QUERO ESTAR CONTIGO MEU SENHOR; (VEM, MEU SENHOR) VEM ME BUSCAR! TIRA TODA DOR E O MEU SOFRER, TRANSFORMA O MEU CHORO EM ALEGRIA. EU IREI CONTEMPLAR OS CÉUS ABERTOS, OUVIREI JESUS CHAMAR PELO MEU NOME. EU TEREI O MEU CORPO TRANSFORMADO, PaRA ENCONTRAR O SALVADOR. EU IREI ANDAR NAS RUAS DE OURO, EU IREI CANTAR NO LINDO CORAL EU irei VER A ÁRVORE DA VIDA, ESTAREI NO MEU NOVO LAR. (ESTAREI em jerusalém). EU IREI CONTEMPLAR OS CÉUS ABERTOS, OUVIREI JESUS CHAMAR PELO MEU NOME. EU TEREI O MEU CORPO TRANSFORMADO, PaRA ENCONTRAR O SALVADOR. EU IREI ANDAR NAS RUAS DE OURO, EU IREI CANTAR NO LINDO CORAL EU irei VER A ÁRVORE DA VIDA, ESTAREI NO MEU NOVO LAR. (ESTAREI em jerusalém)."
+    },
+    {
+        "db_key": "cias2027_212",
+        "id": "212",
+        "title": "212 - SEI QUE CRISTO VOLTARÁ",
+        "library": "cia2027",
+        "folder": "212 - SEI QUE CRISTO VOLTARÁ",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "SEI QUE CRISTO VOLTARÁ, POIS NA BÍBLIA ESCRITO ESTÁ, JOÃO CATORZE, UM, DOIS, TRÊS, LEDE, POIS, E SABEREIS. 212 - SEI QUE CRISTO VOLTARÁ NA BÍBLIA ESCRITO ESTÁ. SEI QUE ELE VOLTA, SEI QUE ELE VOLTA, SEI QUE ELE VOLTA,"
+    },
+    {
+        "db_key": "cias2027_213",
+        "id": "213",
+        "title": "213 - LÁ NO DOCE PORVIR",
+        "library": "cia2027",
+        "folder": "213 - LÁ NO DOCE PORVIR",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "LÁ NO DOCE PORVIR, LÁ NO DOCE PORVIR, MANSÃO DE LUZ IREI TER COM JESUS, AH! QUE PRAZER ME ENCONTRAR ALI! 213 - LÁ NO DOCE PORVIR SIM, NO DOCE PORVIR, SIM, NO DOCE PORVIR, QUANDO A LUTA FINDAR E A VITÓRIA ALCANÇAR, SIM, NO DOCE PORVIR."
+    },
+    {
+        "db_key": "cias2027_214",
+        "id": "214",
+        "title": "214 - NÓS RECEBEREMOS LÁ NO CÉU",
+        "library": "cia2027",
+        "folder": "214 - NÓS RECEBEREMOS LÁ NO CÉU",
+        "qtd_slides": 9,
+        "format": "jpg",
+        "texto": "NÓS RECEBEREMOS LÁ NO CÉU, LÁ NO CÉU, O LINDO, LINDO CÉU, OUTRO NOME NOVO ALÉM DO VÉU, NESSE LINDO CÉU. 214 - NÓS RECEBEREMOS LÁ NO CÉU NOVO NOME UM NOME NOVO, UM NOME NOVO, NÓS TEREMOS JÁ; UM NOME NOVO, UM NOME NOVO, QUANDO ENTRARMOS LÁ. NOVO NOME SIM, RECEBEREMOS LÁ NO CÉU, LÁ NO CÉU, O LINDO, LINDO CÉU, OUTRO NOME NOVO ALÉM DO VÉU, NESSE LINDO CÉU. NOVO NOME BRANCA MAIS QUE A NEVE A GUARDAREI NO REINO DE LUZ. NA PEDRINHA BRANCA, EU SÓ LEREI ESSE NOME NOVO DE JESUS; NOVO NOME PEDRINHA BRANCA, PEDRINHA BRANCA QUANDO ENTRARMOS LÁ. PEDRINHA BRANCA, PEDRINHA BRANCA NÓS TEREMOS JÁ; NOVO NOME SIM, RECEBEREMOS LÁ NO CÉU, LÁ NO CÉU, O LINDO, LINDO CÉU, OUTRO NOME NOVO ALÉM DO VÉU, NESSE LINDO CÉU. SERVE, POIS, A DEUS, TENS TODO O BEM! CRISTO É TUDO ALI. LARGA O MUNDO, CRÊ EM CRISTO E VEM! O MANÁ ESCONDIDO É PARA TI; MANÁ ESCONDIDO, MANÁ ESCONDIDO, QUANDO ENTRARMOS LÁ. MANÁ ESCONDIDO, MANÁ ESCONDIDO, NÓS TEREMOS JÁ; NOVO NOME SIM, RECEBEREMOS LÁ NO CÉU, LÁ NO CÉU, O LINDO, LINDO CÉU, OUTRO NOME NOVO ALÉM DO VÉU, NESSE LINDO CÉU."
+    },
+    {
+        "db_key": "cias2027_215",
+        "id": "215",
+        "title": "215 - EIS QUE JESUS VEM NAS NUVENS",
+        "library": "cia2027",
+        "folder": "215 - EIS QUE JESUS VEM NAS NUVENS",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "EIS QUE JESUS VEM NAS NUVENS BUSCAR SUAS JOIAS, SUAS JOIAS PRECIOSAS DE MUITO VALOR. 215 - EIS QUE JESUS VEM NAS NUVENS CORO COMO ESTRELAS DA AURORA BRILHANDO NA FRONTE DE JESUS, LÁ NA GLÓRIA, ADORNO SERÃO. VEM BUSCÁ-LAS, VAI LEVÁ-LAS AO REINO CELESTE, SUAS JOIAS RESPLENDENTES DE MUITO VALOR. CORO COMO ESTRELAS DA AURORA BRILHANDO NA FRONTE DE JESUS, LÁ NA GLÓRIA, ADORNO SERÃO. OS MENINOS E AS MENINAS QUE SERVEM A JESUS, SÃO-LHES JOIAS, RICAS JOIAS DE MUITO VALOR. CORO COMO ESTRELAS DA AURORA BRILHANDO NA FRONTE DE JESUS, LÁ NA GLÓRIA, ADORNO SERÃO."
+    },
+    {
+        "db_key": "cias2027_216",
+        "id": "216",
+        "title": "216 - SOBRE AS NUVENS DESCERÁ (ELE VIRÁ)",
+        "library": "cia2027",
+        "folder": "216 - SOBRE AS NUVENS DESCERÁ(ELE VIRÁ)",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "SOBRE AS NUVENS DESCERÁ NOSSO REI E SALVADOR; COM PODER E GRANDE GLÓRIA AO SOAR DA TROMBETA ELE VIRÁ 216 - SOBRE AS NUVENS DESCERÁ (ELE VIRÁ) CORO ELE VIRÁ (ARREBATAR) ELE VIRÁ (NÃO TARDARÁ) ELE VIRÁ PARA BUSCAR A IGREJA FIEL. TUDO AQUI HÁ DE FINDAR, TUDO NOVO ELE FARÁ! QUEM VENCER TUDO HERDARÁ E NO CÉU COM JESUS VAMOS MORAR. CORO ELE VIRÁ (ARREBATAR) ELE VIRÁ (NÃO TARDARÁ) ELE VIRÁ PARA BUSCAR A IGREJA FIEL. A NOVA JERUSALÉM O CORDEIRO ILUMINARÁ RIO PURO HAVERÁ E A ÁRVORE DA VIDA ALI ESTARÁ. CORO ELE VIRÁ (ARREBATAR) ELE VIRÁ (NÃO TARDARÁ) ELE VIRÁ PARA BUSCAR A IGREJA FIEL. ELE VIRÁ PARA BUSCAR A IGREJA FIEL."
+    },
+    {
+        "db_key": "cias2027_217",
+        "id": "217",
+        "title": "217 - VEREI MEU GRANDE REI",
+        "library": "cia2027",
+        "folder": "217 - VEREI MEU GRANDE REI",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "VEREI MEU GRANDE REI, UM VENCEDOR SEREI, VEREI O MEU JESUS! NOVA JERUSALÉM, CIDADE DO MEU REI, ESTAREI COM MEU JESUS! 217 - VEREI MEU GRANDE REI CORO Ó QUE GLÓRIA! SERÁ O ENCONTRO TRIUNFAL! ALELUIA! VEREI OS CÉUS SE ABRIREM, E COM OS ANJOS A CANTAR, NA CIDADE VOU ENTRAR. “ORA VEM, VEM SENHOR JESUS!” ELE MORREU NA CRUZ, PORÉM RESSUSCITOU E VIVO HOJE ESTÁ. QUANDO ENCONTRAR JESUS, VEREI A SUA LUZ, Ó QUE GLÓRIA ETERNAL! CORO Ó QUE GLÓRIA! SERÁ O ENCONTRO TRIUNFAL! ALELUIA! VEREI OS CÉUS SE ABRIREM, E COM OS ANJOS A CANTAR, NA CIDADE VOU ENTRAR. “ORA VEM, VEM SENHOR JESUS!” VEM SENHOR JESUS!"
+    },
+    {
+        "db_key": "cias2027_218",
+        "id": "218",
+        "title": "218 - MARANATA",
+        "library": "cia2027",
+        "folder": "218 - MARANATA",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "CORO MARANATA, MARANATA, JESUS BREVE VIRÁ! MARANATA, MARANATA, JESUS BREVE VIRÁ! 218 - MARANATA DESPERTA IGREJA, VAMOS SUBIR! O TEU LUGAR NÃO É AQUI, PORQUE EM BREVE JESUS VIRÁ! EU VOU SUBIR, POIS A TROMBETA ESCUTAREI; E LÁ NAS NUVENS COM JESUS ME ENCONTRAREI. CORO MARANATA, MARANATA, JESUS BREVE VIRÁ! MARANATA, MARANATA, JESUS BREVE VIRÁ! DESPERTA IGREJA, VAMOS SUBIR! O TEU LUGAR NÃO É AQUI, PORQUE EM BREVE JESUS VIRÁ! EU VOU SUBIR, POIS A TROMBETA ESCUTAREI; E LÁ NAS NUVENS COM JESUS ME ENCONTRAREI. DESPERTA IGREJA, VAMOS SUBIR! O TEU LUGAR NÃO É AQUI, PORQUE EM BREVE JESUS VIRÁ!"
+    },
+    {
+        "db_key": "cias2027_219",
+        "id": "219",
+        "title": "219 - ELE VIRÁ NO MEIO DA NOITE",
+        "library": "cia2027",
+        "folder": "219 - ELE VIRÁ NO MEIO DA NOITE",
+        "qtd_slides": 7,
+        "format": "jpg",
+        "texto": "219 - ELE VIRÁ NO MEIO DA NOITE ELE VIRÁ NO MEIO DA NOITE, O NOIVO VEM BUSCAR A NOIVA AMADA, ELE VEM! PARA IR À NOVA JERUSALÉM. RESGATARÁ O POVO QUE ANDA NA LUZ. OS DIAS SÃO DE TREVAS EU SEI, MAS PARA A IGREJA BRILHA A GLÓRIA DE CRISTO JESUS. ENCHE TUA CANDEIA, DEIXA BRILHAR, DEIXA O ESPÍRITO SANTO BRILHAR. INSTRUMENTOS BRILHA EM NÓS O ESPÍRITO SANTO DE DEUS, NOS LEVANDO A ENCONTRAR COM JESUS. NAQUELE GRANDE DIA SUBIRÁ QUEM ESTIVER NA LUZ. ENCHE A CANDEIA E BRILHA O FOGO DO SENHOR. ELE VIRÁ NO MEIO DA NOITE, O NOIVO VEM BUSCAR A NOIVA AMADA, ELE VEM! PARA IR À NOVA JERUSALÉM. RESGATARÁ O POVO QUE ANDA NA LUZ. OS DIAS SÃO DE TREVAS EU SEI, MAS PARA A IGREJA BRILHA A GLÓRIA DE CRISTO JESUS. ENCHE TUA CANDEIA, DEIXA BRILHAR, DEIXA O ESPÍRITO SANTO BRILHAR. BRILHA EM NÓS O ESPÍRITO SANTO DE DEUS, NOS LEVANDO A ENCONTRAR COM JESUS. NAQUELE GRANDE DIA SUBIRÁ QUEM ESTIVER NA LUZ. ENCHE A CANDEIA E BRILHA O FOGO DO SENHOR. BRILHA EM NÓS O ESPÍRITO SANTO DE DEUS, NOS LEVANDO A ENCONTRAR COM JESUS. NAQUELE GRANDE DIA SUBIRÁ QUEM ESTIVER NA LUZ. ENCHE A CANDEIA E BRILHA O FOGO DO SENHOR. ENCHE A CANDEIA E BRILHA O FOGO DO SENHOR."
+    },
+    {
+        "db_key": "cias2027_220",
+        "id": "220",
+        "title": "220 - ONDE VIVE O REI DA GLÓRIA?",
+        "library": "cia2027",
+        "folder": "220 - ONDE VIVE O REI DA GLÓRIA",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "ONDE VIVE O REI DA GLÓRIA? VIVE EM MEU CORAÇÃO. ONDE REINA O REI DA GLÓRIA? REINA EM MEU CORAÇÃO. 220 - ONDE VIVE O REI DA GLÓRIA? ELE FALA, ELE GUIA NOSSOS PASSOS A JERUSALÉM, PARA JUNTOS HABITARMOS COM JESUS, NOSSO REI. O NOSSO REI DA GLÓRIA OPERA MARAVILHAS, NO MEIO DA IGREJA, LIBERTA CORAÇÕES; E HOJE QUER TRANSFORMAR A SUA VIDA, VENHA AGORA E SINTA O PODER DO SALVADOR, ALELUIA! OH, GLÓRIA! LOUVEMOS AO SENHOR. ONDE VIVE E REINA O REI DA GLÓRIA? VIVE, REINA EM NOSSOS CORAÇÕES. EM NOSSOS CORAÇÕES."
+    },
+    {
+        "db_key": "cias2027_221",
+        "id": "221",
+        "title": "221 - VAI RAIAR O DIA",
+        "library": "cia2027",
+        "folder": "221 - VAI RAIAR O DIA",
+        "qtd_slides": 8,
+        "format": "jpg",
+        "texto": "VAI RAIAR O DIA, DIA DA VITÓRIA, VAI RAIAR O DIA, DIA EM QUE A VITÓRIA ALCANÇAREMOS. 221 - VAI RAIAR O DIA GLÓRIA E MAJESTADE ESTÃO ANTE A FACE DO SENHOR E FORMOSURA NO SEU SANTO LUGAR; ANUNCIAI ENTRE AS NAÇÕES A SUA GLÓRIA, ENTRE OS POVOS AS SUAS MARAVILHAS. VAI RAIAR O DIA, DIA DA VITÓRIA, VAI RAIAR O DIA, DIA EM QUE A VITÓRIA ALCANÇAREMOS. DAI AO SENHOR DEVIDA GLÓRIA, TRAZEI OFERTAS E ENTRAI NOS SEUS ÁTRIOS; ADORAI AO SENHOR EM SANTIDADE, COM LOUVOR ADORAI A SUA FACE. VAI RAIAR O DIA, DIA DA VITÓRIA, VAI RAIAR O DIA, DIA EM QUE A VITÓRIA ALCANÇAREMOS. DAI AO SENHOR GLÓRIA E FORÇA, BRAME O MAR E A SUA PLENITUDE; ANUNCIAI A SALVAÇÃO DE DIA EM DIA PORQUE EM BREVE A VITÓRIA ALCANÇAREMOS. VAI RAIAR O DIA, DIA DA VITÓRIA, VAI RAIAR O DIA, DIA EM QUE A VITÓRIA ALCANÇAREMOS."
+    },
+    {
+        "db_key": "cias2027_222",
+        "id": "222",
+        "title": "222 - DEUS HABITA NO MEIO DOS LOUVORES",
+        "library": "cia2027",
+        "folder": "222 - DEUS HABITA NO MEIODOS LOUVORES",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "222 - DEUS HABITA NO MEIO DOS LOUVORES DEUS HABITA NO MEIO DOS LOUVORES DEUS HABITA NO MEIO DOS LOUVORES Ó CANTAI, IGREJA, CANTAI, Ó CANTAI, DEUS HABITA NO LOUVOR. Ó CANTAI, CANTAI, CANTAI. Ó CANTAI, CANTAI, CANTAI. Ó CANTAI, LOUVORES AO SENHOR; DEUS HABITA NO MEIO DOS LOUVORES, Ó CANTAI AO SENHOR. DEUS HABITA NO MEIO DOS LOUVORES DEUS HABITA NO MEIO DOS LOUVORES Ó CANTAI, IGREJA, CANTAI, Ó CANTAI, DEUS HABITA NO LOUVOR. Ó CANTAI, CANTAI, CANTAI. Ó CANTAI, CANTAI, CANTAI. Ó CANTAI, LOUVORES AO SENHOR; DEUS HABITA NO MEIO DOS LOUVORES, Ó CANTAI AO SENHOR."
+    },
+    {
+        "db_key": "cias2027_223",
+        "id": "223",
+        "title": "223 - PAI, TUA BELEZA ME ADMIRA",
+        "library": "cia2027",
+        "folder": "223 - PAI, TUA BELEZA ME ADMIRA",
+        "qtd_slides": 10,
+        "format": "jpg",
+        "texto": "PAI, TUA BELEZA ME ADMIRA, NO UNIVERSO QUE CRIASTE, EU POSSO VER COMO TU ÉS, COMO TU ÉS. 223 - PAI, TUA BELEZA ME ADMIRA PAI, ATÉ NAS MAIS PEQUENAS COISAS, EXISTE TANTA HARMONIA, PERFEITA É A OBRA DAS TUAS MÃOS. COM TEU PODER FUNDASTE A TERRA, LEVANTASTE MONTES, SEPARASTE MARES, NO CÉU PUSESTE O SOL E A LUA, SOMENTE AO TEU MANDAR, A VIDA SE FORMOU. E DO BARRO TU FIZESTE O HOMEM, A TUA IMAGEM E SEMELHANÇA, PARA ESTAR PERANTE TI, E TE LOUVAR. INSTRUMENTOS PAI, OUVE ESTA MINHA ADORAÇÃO, É A MAIS SINCERA EXPRESSÃO, DO AMOR QUE HÁ DENTRO DE MIM. COM TEU PODER FUNDASTE A TERRA, LEVANTASTE MONTES, SEPARASTE MARES, NO CÉU PUSESTE O SOL E A LUA, SOMENTE AO TEU MANDAR, A VIDA SE FORMOU. E DO BARRO TU FIZESTE O HOMEM, A TUA IMAGEM E SEMELHANÇA, PARA ESTAR PERANTE TI, E TE LOUVAR. PAI, OUVE ESTA MINHA ADORAÇÃO, É A MAIS SINCERA EXPRESSÃO, DO AMOR QUE HÁ DENTRO DE MIM."
+    },
+    {
+        "db_key": "cias2027_224",
+        "id": "224",
+        "title": "224 - DEUS CRIOU OS CÉUS E A TERRA",
+        "library": "cia2027",
+        "folder": "224 - DEUS CRIOU OS CÉUS E A TERRA",
+        "qtd_slides": 10,
+        "format": "jpg",
+        "texto": "DEUS CRIOU OS CÉUS E A TERRA, O UNIVERSO, TUDO ELE FEZ. 224 - DEUS CRIOU OS CÉUS E A TERRA COBERTA DE TREVAS, SEMELHANTE AO CORAÇÃO DO HOMEM SEM DEUS. A TERRA ERA VAZIA, ELE TROUXE A LUZ, SEPAROU AS ÁGUAS, CRIOU A TERRA FIRME, AS ERVAS FEZ BROTAR, ILUMINOU OS CÉUS COM O BRILHO DO SOL, LUA E ESTRELAS PREPAROU TUDO TÃO BELO PARA DEPOIS O HOMEM CRIAR. ENCHEU O MAR DE VIDA, CRIOU OS ANIMAIS DO NADA ELE FEZ TUDO. COM SUA PALAVRA OS CRIOU. ELE É O DEUS DA VIDA E TUDO ESTÁ EM SUAS MÃOS. NOS REVELANDO JESUS, NOSSO SALVADOR! É ELE QUEM MOVE OS CORAÇÕES PARA CONHECERMOS O SEU AMOR. O NOVO CÉU E A NOVA TERRA JESUS NOS DARÁ. ESTA TERRA UM DIA PASSARÁ NÃO MAIS EXISTIRÁ DO NADA ELE FEZ TUDO. COM SUA PALAVRA OS CRIOU. ELE É O DEUS DA VIDA E TUDO ESTÁ EM SUAS MÃOS. NOS REVELANDO JESUS, NOSSO SALVADOR! É ELE QUEM MOVE OS CORAÇÕES PARA CONHECERMOS O SEU AMOR. BIS"
+    },
+    {
+        "db_key": "cias2027_225",
+        "id": "225",
+        "title": "225 - EU VIM AQUI SENHOR",
+        "library": "cia2027",
+        "folder": "225 - EU VIM AQUI SENHOR",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "EU VIM AQUI SENHOR PARA AGRADECER, POR TUDO QUE TENS FEITO POR MIM; ALEGRE ESTOU POR MAIS UM DIA NA TUA PRESENÇA, Ó DEUS. 225 - EU VIM AQUI SENHOR GLÓRIA A JESUS, MARAVILHOSO ÉS PRA MIM. ÉS FORTE, PODEROSO, E CUMPRE SUAS PROMESSAS. O MEU PRAZER É TE LOUVAR, PORQUE O SENHOR É FIEL. EU SEI QUE APENAS PEQUENO SOU, MAS SIRVO A TI POR AMOR. GLÓRIA A JESUS, MARAVILHOSO ÉS PRA MIM. ÉS FORTE, PODEROSO, E CUMPRE SUAS PROMESSAS."
+    },
+    {
+        "db_key": "cias2027_226",
+        "id": "226",
+        "title": "226 - IREI CANTAR E ADORAR O REI JESUS",
+        "library": "cia2027",
+        "folder": "226 - IREI CANTAR E ADORAR O REI JESUS",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "IREI CANTAR E ADORAR AO REI JESUS QUE POR AMOR MORREU NA CRUZ PRA ME SALVAR; 226 – IREI CANTAR E ADORAR O REI JESUS ALEGRE SOU POIS SALVO ESTOU E ETERNAMENTE COM O SENHOR NAS MANSÕES CELESTIAIS IREI MORAR. OH! ALELUIA, HONRA E GLÓRIA AO REI JESUS! LÁ NO CÉU ETERNAMENTE IREI CANTAR! !! ADORAREI AO MEU SENHOR, PROSTRADO AOS PÉS DO SALVADOR QUE ENTRONIZADO ESTÁ POIS ELE É O REI DOS REIS. OH! ALELUIA, HONRA E GLÓRIA AO REI JESUS! LÁ NO CÉU ETERNAMENTE IREI CANTAR! !! ADORAREI AO MEU SENHOR, PROSTRADO AOS PÉS DO SALVADOR QUE ENTRONIZADO ESTÁ POIS ELE É O REI DOS REIS."
+    },
+    {
+        "db_key": "cias2027_227",
+        "id": "227",
+        "title": "227 - A JESUS IREI LOUVAR",
+        "library": "cia2027",
+        "folder": "227 - A JESUS IREI LOUVAR",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "A JESUS IREI LOUVAR, POIS NA CRUZ SE DEU POR MIM. O SEU SANGUE DERRAMOU, MEU PECADO CARREGOU; TODA DOR ELE LEVOU, FOI QUEM PRIMEIRO ME AMOU. 227 - A JESUS IREI LOUVAR BIS COM QUERUBINS E SERAFINS A JESUS IREI LOUVAR, ALELUIA! GLÓRIA A DEUS! LÁ NO CÉU EU VOU MORAR."
+    },
+    {
+        "db_key": "cias2027_228",
+        "id": "228",
+        "title": "228 - HOSANA AO FILHO DE DAVI",
+        "library": "cia2027",
+        "folder": "228 - HOSANA AO FILHO DE DAVI",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "HOSANA AO FILHO DE DAVI, HOSANA AO REI DE ISRAEL; BENDITO O QUE VEM EM NOME DO SENHOR, HOSANA, HOSANA. 228 - HOSANA AO FILHO DE DAVI HOSANA AO QUE VEM EM NOM DO SENHOR, HOSANA, HOSANA, HOSANA NAS MAIORES ALTURAS."
+    },
+    {
+        "db_key": "cias2027_229",
+        "id": "229",
+        "title": "229 - CANTAI ALEGREMENTE A DEUS",
+        "library": "cia2027",
+        "folder": "229 - CANTAI ALEGREMENTE A DEUS",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "229 - CANTAI ALEGREMENTE A DEUS CANTAI ALEGREMENTE A DEUS, CANTAI ALEGREMENTE A DEUS, CANTAI ALEGREMENTE A DEUS, CANTAI, CANTAI ALEGREMENTE A DEUS. TOMAI O SALTÉRIO, O ADUFE, A HARPA E O ALAÚDE, TOCAI A TROMBETA, É HORA DE SOLENIDADE. !! CANTAI ALEGREMENTE A DEUS, CANTAI ALEGREMENTE A DEUS, CANTAI ALEGREMENTE A DEUS, CANTAI, CANTAI ALEGREMENTE A DEUS."
+    },
+    {
+        "db_key": "cias2027_230",
+        "id": "230",
+        "title": "230 - ESTA CANÇÃO",
+        "library": "cia2027",
+        "folder": "230 - ESTA CANÇÃO",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "ESTA CANÇÃO É PARA TI, JESUS, DO MEU CORAÇÃO TIREI ESTE LOUVOR. MEU DEUS BENDITO, GLÓRIA, GLÓRIA; MEU DEUS BENDITO, GLÓRIA, GLÓRIA. 230 - ESTA CANÇÃO PRA SEMPRE GLÓRIA, GLÓRIA, GLÓRIA. PRA SEMPRE GLÓRIA, GLÓRIA, GLÓRIA. O MEU LOUVOR PERTENCE SÓ A TI, TEUS ANJOS SEMPRE LOUVAM, A ELES VOU ME UNIR."
+    },
+    {
+        "db_key": "cias2027_231",
+        "id": "231",
+        "title": "231 - TODO SER QUE TEM FÔLEGO",
+        "library": "cia2027",
+        "folder": "231 - TODO SER QUE TEM FÔLEGO",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "TODO SER QUE TEM FÔLEGO LOUVE, LOUVE AO PAI, O SENHOR DOS SENHORES; 231 - TODO SER QUE TEM FÔLEGO TODO SER QUE TEM FÔLEGO LOUVE, LOUVE A JESUS, NOSSO REDENTOR. TODO SER QUE TEM FÔLEGO LOUVE, LOUVE AO ESPÍRITO SANTO DE DEUS; LOUVE, LOUVE, LOUVE COM CÂNTICO NOVO E TODO SEU SER."
+    },
+    {
+        "db_key": "cias2027_232",
+        "id": "232",
+        "title": "232 - HOJE EU NÃO QUERO PEDIR",
+        "library": "cia2027",
+        "folder": "232 - HOJE EU NÃO QUERO PEDIR",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "232 - HOJE EU NÃO QUERO PEDIR HOJE EU NÃO QUERO PEDIR NADA A TI, EU SÓ QUERO LOUVAR, MEU SENHOR, POIS GRANDES COISAS FIZESTES POR MIM, POR ISSO ALEGRE ESTOU. A NOITE JÁ ACABOU, FOI-SE A DOR, A ALEGRIA VOLTOU EM LOUVOR; TUA PALAVRA É FIEL, CREIO ASSIM, POR ISSO ALEGRE ESTOU."
+    },
+    {
+        "db_key": "cias2027_233",
+        "id": "233",
+        "title": "233 - NA CIDADE DE DAVI NASCEU O SALVADOR",
+        "library": "cia2027",
+        "folder": "233 - NA CIDADE DE DAVINASCEU O SALVADOR",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "NA CIDADE DE DAVI NASCEU O SALVADOR, CRISTO, O SENHOR; MULTIDÕES DE ANJOS LOUVARAM A DEUS DIZENDO: 233 - NA CIDADE DE DAVI NASCEU O SALVADOR CORO 2x GLÓRIA A DEUS NAS ALTURAS, PAZ NA TERRA, BOA VONTADE PARA COM OS HOMENS. JESUS NASCEU NUM LUGAR TÃO SIMPLES, FOI NO MEU CORAÇÃO; ACHOU LUGAR PRA NASCER EM MIM POIS ABRI MEU CORAÇÃO E AGORA O SIRVO, SIRVO, SIM. CORO 2x GLÓRIA A DEUS NAS ALTURAS, PAZ NA TERRA, BOA VONTADE PARA COM OS HOMENS."
+    },
+    {
+        "db_key": "cias2027_234",
+        "id": "234",
+        "title": "234 - SEI QUE SOU AMADO DO MEU SALVADOR",
+        "library": "cia2027",
+        "folder": "234 - SEI QUE SOU AMADO DO MEU SALVADOR",
+        "qtd_slides": 5,
+        "format": "jpg",
+        "texto": "SEI QUE SOU AMADO DO MEU SALVADOR, SEI QUE ESTOU GUARDADO PELO SEU AMOR. 234 - SEI QUE SOU AMADO DO MEU SALVADOR DIA A DIA CAMINHANDO ESTOU INDO A JERUSALÉM, SEGUINDO MEU JESUS, EU SEI QUE EM BREVE CHEGAREI. SOU FELIZ COM MEU SENHOR. }2x DIA A DIA CAMINHANDO ESTOU INDO A JERUSALÉM, SEGUINDO MEU JESUS, EU SEI QUE EM BREVE CHEGAREI. NAS MANSÕES CELESTIAIS IREI MORAR, COM OS ANJOS DO SENHOR IREI CANTAR; SEU AMOR JESUS MOSTROU POR MIM, UM POBRE PECADOR, EM MEU LUGAR MORREU NA CRUZ, AGORA SALVO ESTOU. SOU FELIZ COM MEU SENHOR. }2x DIA A DIA CAMINHANDO ESTOU INDO A JERUSALÉM, SEGUINDO MEU JESUS, EU SEI QUE EM BREVE CHEGAREI."
+    },
+    {
+        "db_key": "cias2027_235",
+        "id": "235",
+        "title": "235 - SENHOR, EU TE LOUVAREI",
+        "library": "cia2027",
+        "folder": "235 - SENHOR, EU TE LOUVAREI",
+        "qtd_slides": 2,
+        "format": "jpg",
+        "texto": "SENHOR, EU TE LOUVAREI EM TI ME ALEGRAREI, DE TODO O MEU CORAÇÃO LOUVORES A TI DAREI. 08/05/14 235 – SENHOR, EU TE LOUVAREI POIS TU NOS TENS SUSTENTADO COM TUA MÃO DE PODER, GOZO E ALEGRIA TENS DADO A TODO QUE EM TI CRER. 08/05/14"
+    },
+    {
+        "db_key": "cias2027_236",
+        "id": "236",
+        "title": "236 - SENHOR DEUS, TU ÉS VARÃO DE GUERRA",
+        "library": "cia2027",
+        "folder": "236 - SENHOR DEUS, TU ÉS VARÃO DE GUERRA",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "SENHOR DEUS, TU ÉS VARÃO DE GUERRA E VENCE AS BATALHAS POR NÓS 236 - SENHOR DEUS, TU ÉS VARÃO DE GUERRA O SOL DETÉNS SE NECESSIDADE IMPERA E TUDO OUVE A TUA VOZ. NÃO HÁ INIMIGO PODEROSO MAJESTOSO TU ÉS DEUS FORTE, VITORIOSO E TUDO ESTÁ AOS TEUS PÉS."
+    },
+    {
+        "db_key": "cias2027_237",
+        "id": "237",
+        "title": "237 - MUITOS MOTIVOS TENHO",
+        "library": "cia2027",
+        "folder": "237 - MUITOS MOTIVOS TENHO",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "MUITOS MOTIVOS TENHO PARA TE ADORAR, OH, DEUS! TU ÉS PARA MIM O MARAVILHOSO, O PRÍNCIPE DA PAZ. 237 - MUITOS MOTIVOS TENHO INSTRUMENTOS JESUS, TU ÉS PARA MIM O DEUS FIEL, MARAVILHOSO, OUTRO DEUS COMO O SENHOR NÃO HÁ. HOJE AQUI ESTOU A TE GLORIFICAR PELAS BÊNÇÃOS RECEBIDAS, POR TUDO O QUE ME FAZ. BIS OUTRO DEUS COMO O SENHOR NÃO HÁ. JESUS, TU ÉS PARA MIM O DEUS FIEL, MARAVILHOSO, OUTRO DEUS COMO O SENHOR NÃO HÁ."
+    },
+    {
+        "db_key": "cias2027_238",
+        "id": "238",
+        "title": "238 - EU VOU CANTAR",
+        "library": "cia2027",
+        "folder": "238 - EU VOU CANTAR",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "EU VOU CANTAR, CANTAR, CANTAR. EU VOU LOUVAR, LOUVAR, LOUVAR. 238 - EU VOU CANTAR POR SUA GRAÇA SALVO ESTOU. JESUS COM SEU SANGUE ME COMPROU, EU VOU CANTAR, CANTAR, CANTAR. EU VOU LOUVAR, LOUVAR, LOUVAR. INSTRUMENTOS PERTO ESTÁ O SENHOR DE VOLTAR E ASSIM VOU PARA O MEU LAR."
+    },
+    {
+        "db_key": "cias2027_239",
+        "id": "239",
+        "title": "239 - JESUS É A NOSSA VITÓRIA",
+        "library": "cia2027",
+        "folder": "239 - JESUS É A NOSSA VITÓRIA",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "JESUS É A NOSSA VITÓRIA ELE NOS LEVA PARA A SUA GLÓRIA NOS GUARDA DE TODO O PERIGO JESUS É NOSSO GRANDE AMIGO. 239 - JESUS É A NOSSA VITÓRIA EU SOU FELIZ, POIS CONHECI A JESUS E HOJE EU CAMINHO EM SUA LUZ NA ETERNIDADE COM JESUS VOU MORAR E COM OS ANJOS PARA SEMPRE O ADORAR: VIVA O REI JESUS! VIVA O REI JESUS! VIVA O REI, (VIVA O REI) VIVA O REI, (VIVA O REI) VIVA O REI,"
+    },
+    {
+        "db_key": "cias2027_240",
+        "id": "240",
+        "title": "240 - O SENHOR DOS EXÉRCITOS ESTÁ AQUI",
+        "library": "cia2027",
+        "folder": "240 - O SENHOR DOS EXÉRCITOSESTÁ AQUI",
+        "qtd_slides": 8,
+        "format": "jpg",
+        "texto": "O SENHOR DOS EXÉRCITOS ESTÁ AQUI O SENHOR DOS EXÉRCITOS ESTÁ AQUI 240 - O SENHOR DOS EXÉRCITOS ESTÁ AQUI ELE É O REI DA GLÓRIA DEUS FORTE E PODEROSO NAS BATALHAS. BIS A ELE SEJA O LOUVOR, TODA A GLÓRIA, HONRA E PODER. BIS GLÓRIA E MAJESTADE AO SENHOR POIS ÉS DIGNO DE LOUVOR BIS A ELE SEJA O LOUVOR, TODA A GLÓRIA, HONRA E PODER. O SENHOR DOS EXÉRCITOS ESTÁ AQUI O SENHOR DOS EXÉRCITOS ESTÁ AQUI ELE É MARAVILHOSO, CONSELHEIRO PRÍNCIPE DA PAZ. BIS A ELE SEJA O LOUVOR, TODA A GLÓRIA, HONRA E PODER."
+    },
+    {
+        "db_key": "cias2027_241",
+        "id": "241",
+        "title": "241 - EXALTAI, EXALTAI",
+        "library": "cia2027",
+        "folder": "241 - EXALTAI, EXALTAI",
+        "qtd_slides": 15,
+        "format": "jpg",
+        "texto": "BIS INSTRUMENTOS EXALTAI, EXALTAI, AQUELE QUE MORREU NA CRUZ PARA NOS SALVAR E HOJE VIVO ESTÁ PARA A VITÓRIA NOS DAR. 241 - EXALTAI, EXALTAI BIS MARANATA! ALELUIA! ACLAMAI, ACLAMAI, POIS DIGNO DE ABRIR O LIVRO O CORDEIRO É; BREVE JESUS VIRÁ, SUA IGREJA FIEL LEVARÁ, BREVE JESUS VIRÁ. CORO 2x MARANATA, MARANATA, JESUS BREVE VIRÁ! MARANATA EU VOU SUBIR, POIS A TROMBETA ESCUTAREI; E LÁ NAS NUVENS COM JESUS ME ENCONTRAREI. DESPERTA IGREJA, VAMOS SUBIR! O TEU LUGAR NÃO É AQUI, PORQUE EM BREVE JESUS VIRÁ. CORO 2x MARANATA, MARANATA, JESUS BREVE VIRÁ! EU VOU SUBIR, POIS A TROMBETA ESCUTAREI; E LÁ NAS NUVENS COM JESUS ME ENCONTRAREI. BIS DESPERTA IGREJA,VAMOS SUBIR! O TEU LUGAR NÃO É AQUI, PORQUE EM BREVE JESUS VIRÁ. O SENHOR É O MEU PASTOR. NADA ME FALTARÁ. O SENHOR É O MEU PASTOR DEITAR ME FAZ EM VERDES PASTOS. ENFIM VOU DESCANSAR. NADA TEMEREI. AINDA QUE EU ANDE PELO VALE DA SOMBRA DA MORTE, O SENHOR É O MEU PASTOR. NADA ME FALTARÁ. DEITAR ME FAZ EM VERDES PASTOS. ENFIM VOU DESCANSAR. AINDA QUE EU ANDE PELO VALE DA SOMBRA DA MORTE... NADA TEMEREI (NADA TEMEREI) NADA TEMEREI (NADA TEMEREI) NADA TEMEREI (NADA TEMEREI) NADA TEMEREI (NADA TEMEREI) NADA TEMEREI. SENHOR, TÃO PEQUENO SOU SENHOR, TÃO PEQUENO SOU MAS O SENHOR CUIDA DE MIM SENHOR, ÀS VEZES, NEM SEI FALAR MAS O SENHOR OUVE A MINHA ORAÇÃO ABENÇOA MEU PAI, MINHA MÃE MEUS IRMÃOS, MINHA FAMÍLIA PARA ESTARMOS TODOS OS DIAS NA TUA CASA. BATIZA-ME COM O ESPÍRITO SANTO, ABRE OS MEUS OLHOS PRA QUE EU POSSA VER A TUA GLÓRIA ENCHENDO TODA A IGREJA. INSTRUMENTOS QUERO A TI DEDICAR O MEU LOUVOR E DIZER O QUANTO EU TE AMO, POIS O SENHOR É O MEU DEUS FORTE. SENHOR, TÃO PEQUENO SOU MAS O SENHOR CUIDA DE MIM SENHOR, ÀS VEZES, NEM SEI FALAR MAS O SENHOR OUVE A MINHA ORAÇÃO ABENÇOA MEU PAI, MINHA MÃE MEUS IRMÃOS, MINHA FAMÍLIA PARA ESTARMOS TODOS OS DIAS NA TUA CASA. BATIZA-ME COM O ESPÍRITO SANTO, ABRE OS MEUS OLHOS PRA QUE EU POSSA VER A TUA GLÓRIA ENCHENDO TODA A IGREJA. QUERO A TI DEDICAR O MEU LOUVOR E DIZER O QUANTO EU TE AMO, POIS O SENHOR É O MEU DEUS FORTE. BATIZA-ME COM O ESPÍRITO SANTO, ABRE OS MEUS OLHOS PRA QUE EU POSSA VER A TUA GLÓRIA ENCHENDO TODA A IGREJA. FIM QUERO A TI DEDICAR O MEU LOUVOR E DIZER O QUANTO EU TE AMO, POIS O SENHOR É O MEU DEUS FORTE. POIS O SENHOR É O MEU DEUS FORTE. A TI A GLÓRIA DEUS O SEU FILHO ENVIOU PRA MORRER EM MEU LUGAR COMO CORDEIRO SANTO RESSUSSITOU E VIVO HOJE ESTÁ. CORO A TI A GLÓRIA E TODO, TODO LOUVOR! A TI A HONRA, POIS TU ÉS NOSSO SENHOR ME DESTE SALVAÇÃO, POR ISSO SOU TEU ADORADOR. ELE É FIEL, AMIGO, VERDADEIRO E ABRIGO SEGURO DÁ, CONSELHEIRO, DEUS FORTE, MARAVILHOSO, PROMETEU PARA O CÉU ME LEVAR."
+    },
+    {
+        "db_key": "cias2027_242",
+        "id": "242",
+        "title": "242 - SENHOR, TÃO PEQUENO SOU",
+        "library": "cia2027",
+        "folder": "242 - SENHOR, TÃO PEQUENO SOU",
+        "qtd_slides": 13,
+        "format": "jpg",
+        "texto": "SENHOR, TÃO PEQUENO SOU SENHOR, TÃO PEQUENO SOU MAS O SENHOR CUIDA DE MIM SENHOR, ÀS VEZES, NEM SEI FALAR MAS O SENHOR OUVE A MINHA ORAÇÃO ABENÇOA MEU PAI, MINHA MÃE MEUS IRMÃOS, MINHA FAMÍLIA PARA ESTARMOS TODOS OS DIAS NA TUA CASA. BATIZA-ME COM O ESPÍRITO SANTO, ABRE OS MEUS OLHOS PRA QUE EU POSSA VER A TUA GLÓRIA ENCHENDO TODA A IGREJA. QUERO A TI DEDICAR O MEU LOUVOR E DIZER O QUANTO EU TE AMO, POIS O SENHOR É O MEU DEUS FORTE. INSTRUMENTOS SENHOR, TÃO PEQUENO SOU MAS O SENHOR CUIDA DE MIM SENHOR, ÀS VEZES, NEM SEI FALAR MAS O SENHOR OUVE A MINHA ORAÇÃO ABENÇOA MEU PAI, MINHA MÃE MEUS IRMÃOS, MINHA FAMÍLIA PARA ESTARMOS TODOS OS DIAS NA TUA CASA. BATIZA-ME COM O ESPÍRITO SANTO, ABRE OS MEUS OLHOS PRA QUE EU POSSA VER A TUA GLÓRIA ENCHENDO TODA A IGREJA. QUERO A TI DEDICAR O MEU LOUVOR E DIZER O QUANTO EU TE AMO, POIS O SENHOR É O MEU DEUS FORTE. BATIZA-ME COM O ESPÍRITO SANTO, ABRE OS MEUS OLHOS PRA QUE EU POSSA VER A TUA GLÓRIA ENCHENDO TODA A IGREJA. QUERO A TI DEDICAR O MEU LOUVOR E DIZER O QUANTO EU TE AMO, POIS O SENHOR É O MEU DEUS FORTE. POIS O SENHOR É O MEU DEUS FORTE. A TI A GLÓRIA DEUS O SEU FILHO ENVIOU PRA MORRER EM MEU LUGAR COMO CORDEIRO SANTO RESSUSSITOU E VIVO HOJE ESTÁ. CORO A TI A GLÓRIA E TODO, TODO LOUVOR! A TI A HONRA, POIS TU ÉS NOSSO SENHOR ME DESTE SALVAÇÃO, POR ISSO SOU TEU ADORADOR. ELE É FIEL, AMIGO, VERDADEIRO E ABRIGO SEGURO DÁ, CONSELHEIRO, DEUS FORTE, MARAVILHOSO, PROMETEU PARA O CÉU ME LEVAR. FINAL"
+    },
+    {
+        "db_key": "cias2027_243",
+        "id": "243",
+        "title": "243 - NA BATALHA EU ORO",
+        "library": "cia2027",
+        "folder": "243 - NA BATALHA EU ORO",
+        "qtd_slides": 6,
+        "format": "jpg",
+        "texto": "NA BATALHA EU ORO AO SENHOR, NA BATALHA EU SUPLICO SEU FAVOR 243 – NA BATALHA EU ORO (VITÓRIA DA IGREJA) E DE JOELHOS EU SOU MAIS QUE VENCEDOR, GLORIFICO A DEUS QUE ATENDE AO MEU CLAMOR. 3X BATALHA, ORAÇÃO, VITÓRIA, GLÓRIA A JESUS, GLORIFICO A DEUS QUE ATENDE AO MEU CLAMOR. NA BATALHA EU ORO AO SENHOR, NA BATALHA EU SUPLICO SEU FAVOR E DE JOELHOS EU SOU MAIS QUE VENCEDOR, GLORIFICO A DEUS QUE ATENDE AO MEU CLAMOR. 3X BATALHA, ORAÇÃO, VITÓRIA, GLÓRIA A JESUS, GLORIFICO A DEUS QUE ATENDE AO MEU CLAMOR."
+    },
+    {
+        "db_key": "cias2027_244",
+        "id": "244",
+        "title": "244 - AS PARÁBOLAS DO REINO",
+        "library": "cia2027",
+        "folder": "244 - AS PARÁBOLAS DO REINO",
+        "qtd_slides": 3,
+        "format": "jpg",
+        "texto": "244 - AS PARÁBOLAS DO REINO SAINDO DE CASA NAQUELE DIA, ASSENTADO JUNTO AO MAR, JESUS FOI EXPLICAR ÀQUELA MULTIDÃO E A TODOS QUE O SEGUIAM, SOBRE AS PARÁBOLAS DE UM REINO QUE VIRIA. SEMEADOR, TRIGO E JOIO, GRÃO DE MOSTARDA, FERMENTO, TESOURO ESCONDIDO, PÉROLA E REDE. SETE SÃO AS PARÁBOLAS DO REINO: VAMOS VIGIAR E ORAR, JESUS BREVE VIRÁ, IREMOS TODOS COM ELE MORAR. MARANATA, JESUS VEM!"
+    },
+    {
+        "db_key": "cias2027_245",
+        "id": "245",
+        "title": "245 - PREPARAI-VOS Ó IGREJA AMADA!",
+        "library": "cia2027",
+        "folder": "245 - PREPARAI-VOS Ó IGREJA AMADA!",
+        "qtd_slides": 10,
+        "format": "jpg",
+        "texto": "245 - PREPARAI-VOS Ó IGREJA AMADA! PREPARAI-VOS Ó IGREJA AMADA, POIS O NOIVO EM BREVE VIRÁ! Ó NOIVA AMADA, ATAVIADA, PREPARADA PARA O NOIVO ESTÁ! COM ALEGRIA A PROCLAMAR: OH! JESUS, MEU SENHOR, VEM NOS BUSCAR! A NOIVA PRONTA E PREPARADA ANSEIA ESTAR LOGO EM SEU NOVO LAR! CANDEIA ACESA E REVESTIDA AGUARDA PRONTA O NOIVO A VIR BUSCAR! COM FÉ SABEMOS E VIGIAMOS ANSIANDO ESTE DIA CHEGAR! COM ALEGRIA A PROCLAMAR: OH! JESUS, MEU SENHOR, VEM NOS BUSCAR! A NOIVA PRONTA E PREPARADA ANSEIA ESTAR LOGO EM SEU NOVO LAR! A LUZ QUE BRILHA MAIS QUE O SOL A LUZ QUE BRILHA MAIS QUE O SOL, A LUZ QUE BRILHA EM MIM, A LUZ QUE DISSIPA AS TREVAS, ASSIM É JESUS EM MIM. A LUZ QUE BRILHA MAIS QUE O SOL, A LUZ QUE BRILHA EM MIM, A LUZ REVELA A MINHA VIDA, ASSIM É JESUS EM MIM. A LUZ QUE BRILHA MAIS QUE O SOL, A LUZ QUE BRILHA EM MIM, A LUZ QUE MUDOU MEU CAMINHO, ASSIM É JESUS EM MIM. INSTRUMENTOS A LUZ QUE BRILHA MAIS QUE O SOL, A LUZ QUE BRILHA EM MIM, A LUZ QUE MUDOU MINHA VIDA, ASSIM É JESUS EM MIM. A LUZ QUE DISSIPA AS TREVAS, ASSIM É JESUS EM MIM. A LUZ REVELA A MINHA VIDA, ASSIM É JESUS EM MIM. BIS A LUZ QUE MUDOU MEU CAMINHO, ASSIM É JESUS EM MIM. A LUZ QUE MUDOU MINHA VIDA, ASSIM É JESUS EM MIM."
+    },
+    {
+        "db_key": "cias2027_248",
+        "id": "248",
+        "title": "248 - MUITO EM BREVE O REI VEM",
+        "library": "cia2027",
+        "folder": "248 - MUITO EM BREVE O REI VEM",
+        "qtd_slides": 14,
+        "format": "jpg",
+        "texto": "BIS BIS 248 - MUITO EM BREVE O REI VEM MUITO EM BREVE O REI VEM, (SIM JESUS, VEM) MUITO EM BREVE O REI VEM, MEU SENHOR JESUS VEM. VEM DEPRESSA, POIS ELE TE CHAMA. TE CONVIDA A PARTICIPAR DA FESTA, TUDO JÁ ESTÁ PREPARADO, MEU SENHOR JESUS VEM. VEM BUSCAR UM POVO PREPARADO, O ESPÍRITO NOS TEM REVELADO, VIGIAI, O REI VEM, ELE VEM. INSTRUMENTOS BIS BIS MUITO EM BREVE O REI VEM, (SIM JESUS, VEM) MUITO EM BREVE O REI VEM, MEU SENHOR JESUS VEM. VEM DEPRESSA, POIS ELE TE CHAMA. TE CONVIDA A PARTICIPAR DA FESTA, TUDO JÁ ESTÁ PREPARADO, MEU SENHOR JESUS VEM. VEM BUSCAR UM POVO PREPARADO, O ESPÍRITO NOS TEM REVELADO, VIGIAI, O REI VEM, ELE VEM. ESTÁ CHEGANDO A HORA, O TREM JÁ VAI PARTIR LEVANDO OS CORDEIRINHOS QUE VÃO AO CÉU SUBIR. ESTÁ CHEGANDO A HORA JESUS ESTÁ CHAMANDO, A TODOS CONVIDANDO: “VENHAM SEM DEMORA PRA NOVA JERUSALÉM”. VOCÊ, Ó PEQUENINO, POR QUE NÃO VEM TAMBÉM? RECEBA O SEU BILHETE E ENTRE NESSE TREM. E ALI JUNTOS ESTAREMOS NA CELESTIAL CIDADE, COM CRISTO ANDAREMOS, SERÁ SÓ FELICIDADE. JESUS VOLTARÁ JESUS VOLTARÁ, VOU ME PREPARAR, QUE DIA GLORIOSO QUANDO ELE VOLTAR! JESUS VOLTARÁ, NA GLÓRIA ESTAREI, COM OS ANJOS CANTANDO A JESUS LOUVAREI! JESUS REUNIDO COM SUA IGREJA FIEL, SERÁ UMA FESTA COM TODOS NO CÉU! JESUS VOLTARÁ, NA GLÓRIA ESTAREI, COM OS ANJOS CANTANDO A JESUS LOUVAREI! (3x)"
+    },
+    {
+        "db_key": "cias2027_249",
+        "id": "249",
+        "title": "249 - ESTA É A MENSAGEM ETERNA DE DEUS",
+        "library": "cia2027",
+        "folder": "249 - ESTA É A MENSAGEM ETERNA DE DEUS",
+        "qtd_slides": 4,
+        "format": "jpg",
+        "texto": "BIS 249 - ESTA É A MENSAGEM ETERNA DE DEUS ESTA É A MENSAGEM ETERNA DE DEUS: QUE JESUS CRISTO POR MIM JÁ MORREU, MAS ELE VIVO HOJE ESTÁ E BREVE DOS CÉUS VIRÁ ME BUSCAR. BIS INSTRUMENTOS CORO: MARANATA É O GRITO DA IGREJA, QUE VITORIOSA NOS CÉUS ENTRARÁ PARA HERDAR TUDO O QUE DEUS NOS DEU; O VENCEDOR, DE DEUS, TUDO HERDARÁ. HOJE É TEMPO DE RECONSTRUÇÃO, DE VIGILÂNCIA E DE ORAÇÃO, É TEMPO DE OPORTUNIDADE, DE NOVA VIDA E FELICIDADE. DE NOVA VIDA E FELICIDADE. BIS CORO: MARANATA É O GRITO DA IGREJA, QUE VITORIOSA NOS CÉUS ENTRARÁ PARA HERDAR TUDO O QUE DEUS NOS DEU; O VENCEDOR, DE DEUS, TUDO HERDARÁ. FUI LAVADO NO SANGUE DO CORDEIRO, ALELUIA, GLÓRIA E ALELUIA. FUI LAVADO NO SANGUE DO CORDEIRO, ALELUIA, GLÓRIA E ALELUIA. FUI LAVADO NO SANGUE DO CORDEIRO AGORA ESTOU AQUI E VOU LOUVAR MEU SALVADOR, ALELUIA, GLÓRIA A DEUS. FUI LAVADO NO SANGUE DO CORDEIRO, ALELUIA, GLÓRIA E ALELUIA. FUI LAVADO NO SANGUE DO CORDEIRO, ALELUIA, GLÓRIA E ALELUIA. INSTRUMENTOS A JESUS HONRA E LOUVOR, ALELUIA AO MEU SALVADOR. QUEM TEM OUVIDOS OUÇA O QUE O ESPÍRITO DIZ ÀS IGREJAS; QUEM TEM OUVIDOS OUÇA O QUE O ESPÍRITO DIZ ÀS IGREJAS. QUEM TEM OUVIDOS JESUS VIRÁ, EM BREVE VIRÁ! JESUS VIRÁ, À PORTA ELE ESTÁ! QUEM TEM OUVIDOS OUÇA O QUE O ESPÍRITO DIZ ÀS IGREJAS. GUARDA O QUE TENS PARA QUE NINGUÉM TOME A TUA COROA. GUARDA O QUE TENS, EM BREVE ELE VEM! GUARDA O QUE TENS, JESUS PRESTO VEM! QUEM TEM OUVIDOS OUÇA O QUE O ESPÍRITO DIZ ÀS IGREJAS. TODO PODEROSO ÉS CORO: TODO-PODEROSO ÉS (3X) SENHOR, MEU DEUS. TODO-PODEROSO ÉS, (SIM) TODO-PODEROSO ÉS, (SIM) TODO-PODEROSO ÉS, SENHOR, MEU DEUS. HANANIAS, MISAEL E AZARIAS, DA FORNALHA OS LIVROU; ELIAS QUANDO FOI ORAR, FOGO DO CÉU DESCEU E ELE PROVOU POR QUÊ. CORO: TODO-PODEROSO ÉS (3X) SENHOR, MEU DEUS. TODO-PODEROSO ÉS, (SIM) TODO-PODEROSO ÉS, (SIM) TODO-PODEROSO ÉS, SENHOR, MEU DEUS. O PARALÍTICO SE LEVANTOU, A FILHA DE JAIRO RESSUSCITOU, OS MILAGRES ACONTECERAM POR QUÊ CORO: TODO-PODEROSO ÉS (3X) SENHOR, MEU DEUS. TODO-PODEROSO ÉS, (SIM) TODO-PODEROSO ÉS, (SIM) TODO-PODEROSO ÉS, SENHOR JESUS. CONHEÇAMOS E PROSSIGAMOS CONHEÇAMOS E PROSSIGAMOS EM CONHECER AO SENHOR, COMO A ALVA SERÁ A SUA SAÍDA. E ELE A NÓS VIRÁ COMO A CHUVA QUE REGA A TERRA. QUEREMOS TE CONHECER, Ó DEUS, CONHECER MAIS E MAIS DE TI; QUEREMOS VER A TUA FACE, CONTEMPLAR O TEU AMOR, QUEREMOS CONHECER MAIS E MAIS TUA VONTADE, SENHOR. REGA A NOSSA VIDA, SENHOR, COMO A CHUVA SERÔDIA QUE REGA A TERRA; DERRAMA EM NOSSOS CORAÇÕES A CHUVA DA TUA UNÇÃO. CONHEÇAMOS E PROSSIGAMOS EM CONHECER AO SENHOR, COMO A ALVA SERÁ A SUA SAÍDA. E ELE A NÓS VIRÁ COMO A CHUVA QUE REGA A TERRA. RENOVA OS NOSSOS CORAÇÕES, RENOVA A NOSSA FÉ; COMO A ALVA SERÁ A SUA SAÍDA. E ELE A NÓS VIRÁ, JESUS VIRÁ, JESUS VIRÁ! O ESPÍRITO DO SENHOR VEM SOBRE MIM O ESPÍRITO DO SENHOR VEM SOBRE MIM, O ESPÍRITO DO SENHOR VEM SOBRE MIM. O ESPÍRITO DE SABEDORIA E DE INTELIGÊNCIA, O ESPÍRITO DE CONSELHO E DE FORTALEZA, O ESPÍRITO DE CONHECIMENTO E DE TEMOR DO SENHOR, O ESPÍRITO DO SENHOR VEM SOBRE MIM, NADA TEMEREI, PRONTO ESTAREI, POIS O ESPÍRITO DO SENHOR VEM SOBRE MIM, MARANATA, JESUS VEM! ORA VEM, SENHOR JESUS! COM O ESPÍRITO DO SENHOR EU SUBIREI (EU SUBIREI) COM O ESPÍRITO DO SENHOR EU SUBIREI (EU SUBIREI) COM O ESPÍRITO DO SENHOR EU SUBIREI. REVELAÇÃO DE JESUS CRISTO (TEMEI A DEUS) REVELAÇÃO DE JESUS CRISTO PARA OS SEUS SERVOS FIÉIS. BREVE VIRÁ O DIA, DIA DO SENHOR. BEM-AVENTURADOS O QUE LÊ, OS QUE OUVEM E GUARDAM EM SEUS CORAÇÕES O TESTEMUNHO FIEL. OUVI UMA GRANDE VOZ, (A-A-A) A VOZ DE MUITAS ÁGUAS: (A VOZ DE MUITAS ÁGUAS) TEMEI A DEUS, (TEMEI A DEUS) E DAI-LHE GLÓRIA. CORO ADORAI! (ADORAI!) EXALTAI! (EXALTAI!) SANTIFI-CAI-VOS, Ó NOIVA! ADORAI! (ADORAI!) EXALTAI! (EXALTAI!) SANTIFI-CAI-VOS, Ó NOIVA! EM BREVE O NOIVO VEM! (EIS QUE CEDO VENHO, EIS QUE PRESTO VENHO!) EM BREVE O NOIVO VEM! (EIS QUE CEDO VENHO, EIS QUE PRESTO VENHO!) BREVE VIRÁ O SENHOR (BREVE VIRÁ) NAS NUVENS COM PODER E GLÓRIA PODER E GLÓRIA BREVE VIRÁ O SENHOR (BREVE VIRÁ) NAS NUVENS COM PODER E GLÓRIA PODER E GLÓRIA TEMEI A DEUS! CORO ADORAI! (ADORAI!) EXALTAI! (EXALTAI!) SANTIFI-CAI-VOS, Ó NOIVA! ADORAI! (ADORAI!) EXALTAI! (EXALTAI!) SANTIFI-CAI-VOS, Ó NOIVA! EM BREVE O NOIVO VEM! (EIS QUE CEDO VENHO, EIS QUE PRESTO VENHO!) EM BREVE O NOIVO VEM! (EIS QUE CEDO VENHO, EIS QUE PRESTO VENHO!) CORO ADORAI! (ADORAI!) EXALTAI! (EXALTAI!) SANTIFI-CAI-VOS, Ó NOIVA! ADORAI! (ADORAI!) EXALTAI! (EXALTAI!) SANTIFI-CAI-VOS, Ó NOIVA! EM BREVE O NOIVO VEM! (EIS QUE CEDO VENHO, EIS QUE PRESTO VENHO!) EM BREVE O NOIVO VEM! (EIS QUE CEDO VENHO, EIS QUE PRESTO VENHO!) EM BREVE O NOIVO VEM!"
+    },
+    {
+        "db_key": "cias2027_250",
+        "id": "250",
+        "title": "250 - REVELAÇÃO DE JESUS CRISTO",
+        "library": "cia2027",
+        "folder": "250 - REVELAÇÃO DE JESUS CRISTO",
+        "qtd_slides": 10,
+        "format": "jpg",
+        "texto": "250 - REVELAÇÃO DE JESUS CRISTO"
+    },
+    {
+        "db_key": "cias2027_252",
+        "id": "252",
+        "title": "252 - TODO-PODEROSO ÉS (Tu és Santo)",
+        "library": "cia2027",
+        "folder": "252 - TODO-PODEROSO ÉS (Tu és Santo)",
+        "qtd_slides": 7,
+        "format": "jpg",
+        "texto": "252 - TODO-PODEROSO ÉS (Tu és Santo)"
+    }
+];
