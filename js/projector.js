@@ -9,9 +9,18 @@ function adjustFontSize(c, t, b, maxPct) {
     if (!c.clientHeight || !c.clientWidth) return;
     var maxLimit = c.clientHeight * (maxPct || 0.075);
     var bs = Math.max(6, Math.min(b || getBaseFontSize(c), maxLimit));
-    t.style.whiteSpace = 'normal';
-    t.style.wordBreak = 'break-word';
+    /* v3.4.10: a LETRA projetada (.textual-content) NUNCA quebra linha — linha é linha:
+       a fonte encolhe até a maior linha caber na largura do telão. Antes o white-space:normal
+       deixava o navegador partir linhas compridas (ex.: "(SERVAS)" caindo sozinho para baixo). */
+    var nowrap = t.classList && t.classList.contains('textual-content');
+    t.style.whiteSpace = nowrap ? 'nowrap' : 'normal';
+    t.style.wordBreak = nowrap ? 'normal' : 'break-word';
     t.style.fontSize = bs + 'px';
+    if (nowrap) {
+        var mw = 0, wLim = t.clientWidth || c.clientWidth;
+        t.querySelectorAll('div').forEach(function (d) { if (d.scrollWidth > mw) mw = d.scrollWidth; });
+        if (mw > wLim && mw > 0) { bs = Math.max(6, bs * (wLim / mw) * 0.995); t.style.fontSize = bs + 'px'; }
+    }
 
     var re2 = c.querySelector('.verse-ref-projector');
     if (re2) {
