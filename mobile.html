@@ -145,7 +145,7 @@
     (function() {
         const $ = id => document.getElementById(id);
         // ===== NOVO (v3.2.0): selo de versão, aviso de atualização e mini-log de erros =====
-        const VERSAO_MOBILE = '3.4.14';
+        const VERSAO_MOBILE = '3.4.15'; /* v3.4.15: alinhada ao VERSAO.txt */
         /* v3.3.13: Coletanea 2027 OCULTA no mobile — as letras 2027 ainda estao em revisao
            no PC. O script do banco ficou comentado no bloco de bancos e a biblioteca sai
            da busca, da lista e da Lista do Dia. Religar: C27_ATIVA_MOBILE = true e
@@ -156,7 +156,9 @@
         window.onerror = function (msg, src, lin, col) { registrarErroM(msg + ' @ ' + String(src || '').split('/').pop() + ':' + lin + ':' + col); };
         window.addEventListener('unhandledrejection', function (e) { registrarErroM('Promise: ' + ((e.reason && (e.reason.stack || e.reason.message)) || e.reason)); });
         window.copiarDiagnosticoM = function () { let erros = []; try { erros = JSON.parse(localStorage.getItem('maranata_erros_m') || '[]'); } catch (e) {} let txt = ['Maranata Mobile — diagnóstico', 'Versão: ' + VERSAO_MOBILE, 'Data: ' + new Date().toLocaleString('pt-BR'), 'Navegador: ' + navigator.userAgent, '', 'Erros recentes (' + erros.length + '):'].concat(erros.map(function (x) { return '[' + x.d + '] ' + x.m; })).join('\n'); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt); else prompt('Copie o diagnóstico:', txt); };
-        setTimeout(function () { fetch('VERSAO.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (t) { let v = t.trim(); if (v && v !== VERSAO_MOBILE) { let b = document.createElement('div'); b.style.cssText = 'position:fixed;left:12px;right:12px;bottom:16px;z-index:9999;background:#1d4ed8;color:#fff;padding:12px 14px;border-radius:14px;font:700 12px Inter,sans-serif;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.5)'; b.textContent = '🔄 Nova versão disponível — feche e reabra esta página'; b.onclick = function () { b.remove(); }; document.body.appendChild(b); setTimeout(function () { b.remove(); }, 12000); } }).catch(function () {}); }, 8000);
+        /* v3.4.15: aviso UMA vez por versão (memorizado) e o toque ATUALIZA de verdade (reload) —
+           antes ele só sumia e voltava na próxima abertura enquanto o html velho ficava no cache. */
+        setTimeout(function () { fetch('VERSAO.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (t) { let v = t.trim(); if (v && v !== VERSAO_MOBILE) { let visto = null; try { visto = localStorage.getItem('m_aviso_versao_vista'); } catch (e) {} if (visto === v || document.getElementById('aviso-nova-versao-m')) return; try { localStorage.setItem('m_aviso_versao_vista', v); } catch (e) {} let b = document.createElement('div'); b.id = 'aviso-nova-versao-m'; b.style.cssText = 'position:fixed;left:12px;right:12px;bottom:16px;z-index:9999;background:#1d4ed8;color:#fff;padding:12px 14px;border-radius:14px;font:700 12px Inter,sans-serif;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.5);cursor:pointer'; b.textContent = '🔄 Nova versão disponível — toque aqui para atualizar'; b.onclick = function () { location.reload(); }; document.body.appendChild(b); setTimeout(function () { let x = document.getElementById('aviso-nova-versao-m'); if (x) x.remove(); }, 12000); } }).catch(function () {}); }, 8000);
         // ============================ FIM DO BLOCO v3.2.0 ============================
         const PER_PAGE = 40;
         const libs = { coletanea: "COLETANEA/", cia2027: "CIAS2027/", cia: "CIA/", avulso2027: "AVULSO2027/", adicionado: "ADICIONADO/", coletanea2027: "COLETANEA2027/" };

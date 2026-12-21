@@ -353,6 +353,7 @@
        maranata_hymns_v6 (senão o dado velho do localStorage sombreia o novo). */
     (function () {
         const BANCOS = ['COLETANEA/banco_louvores.js', 'AVULSO2027/banco_avulso2027.js', 'CIAS2027/banco_cias2027.js', 'ADICIONADO/banco_add.js']; /* v3.4.14: CIAS2027 no lugar do CIA antigo */
+        let ultimosMudaram = [], ultimasTags = {}; /* v3.4.15: "Depois" aceita as tags novas p/ o aviso não voltar a cada 10 min na mesma mudança */
         async function tagDe(arquivo) {
             const r = await fetch(arquivo, { method: 'HEAD', cache: 'no-store' });
             return r.headers.get('ETag') || r.headers.get('Last-Modified') || null;
@@ -375,7 +376,7 @@
             const dp = document.createElement('button');
             dp.textContent = 'Depois';
             dp.style.cssText = 'background:transparent;color:#94a3b8;border:0;cursor:pointer;font-size:12px';
-            dp.onclick = () => b.remove();
+            dp.onclick = () => { try { let st2 = JSON.parse(localStorage.getItem('d_upd') || '{}'); for (const arq of ultimosMudaram) if (ultimasTags[arq]) st2[arq] = ultimasTags[arq]; st2.ts = Date.now(); localStorage.setItem('d_upd', JSON.stringify(st2)); } catch (e) {} b.remove(); }; /* v3.4.15 */
             b.appendChild(bt); b.appendChild(dp);
             document.body.appendChild(b);
         }
@@ -390,6 +391,7 @@
                 for (const arq of BANCOS) {
                     try { let t = await tagDe(arq); if (t) { tags[arq] = t; if (st[arq] && st[arq] !== t) mudaram.push(arq); } } catch {}
                 }
+                ultimosMudaram = mudaram; ultimasTags = tags; /* v3.4.15 */
                 if (!mudaram.length) {   // nada mudou: só guarda as tags atuais
                     Object.assign(st, tags);
                     try { localStorage.setItem('d_upd', JSON.stringify(st)); } catch {}
