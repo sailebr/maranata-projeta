@@ -48,6 +48,44 @@ async function carregarTextosC27() {
     return c27Prom;
 }
 // ======================= FIM DO BLOCO v3.3.5 (textos C27) ============================
+// ============ v3.3.16: botão "Atualizar" (substituiu o "Teste") ============
+// Baixa bancos/textos mais recentes AGORA (cache 'reload', ignora o local) e
+// força a ressincronização dos hinos da Coletânea 2027 (slidesText + qtd_slides).
+// As bibliotecas antigas (COLETANEA/CIA/AVULSOS) são índices estáticos: pegam
+// versão nova com um F5 na página.
+window.atualizarBancos = async function (btn) {
+    let icone = btn.querySelector('i');
+    if (icone) icone.className = 'fa-solid fa-rotate animate-spin';
+    btn.disabled = true;
+    let msg = '';
+    try {
+        let r = await fetch(C27_TXT_URL, { cache: 'reload' });
+        if (r.ok) {
+            let d = JSON.parse(await r.text());
+            c27Ingesta(d);
+            let n = c27Aplicar(true);
+            localStorage.setItem('maranata_c27_textos', JSON.stringify(d));
+            msg = 'Coletânea 2027 ' + (d.v || '?') + ' — ' + n + ' hino(s) sincronizado(s)';
+        } else msg = 'não consegui baixar os textos (HTTP ' + r.status + ')';
+    } catch (e) { msg = 'sem conexão — tente novamente'; }
+    try { if (typeof loadHymnsFromLocalStorage === 'function') loadHymnsFromLocalStorage(); } catch (e) {}
+    try { if (typeof switchLibrary === 'function') switchLibrary(); } catch (e) {}
+    try {
+        if (AppState.currentHymn && AppState.currentHymn.library === 'coletanea2027') {
+            let atual = AppState.activeHymns.find(h => h.db_key === AppState.currentHymn.db_key);
+            if (atual) {
+                AppState.currentHymn = atual;
+                if (AppState.currentSlideIndex >= (atual.qtd_slides || 1)) AppState.currentSlideIndex = 0;
+                if (typeof renderSlidesGrid === 'function') renderSlidesGrid(atual);
+                if (typeof updateLocalPreview === 'function') updateLocalPreview();
+                if (typeof sendStateToProjector === 'function') sendStateToProjector();
+            }
+        }
+    } catch (e) {}
+    if (icone) icone.className = 'fa-solid fa-arrows-rotate';
+    btn.disabled = false;
+    showToast('Atualizar: ' + msg);
+};
 
 function loadHymnsFromLocalStorage() { let all = [], sv = localStorage.getItem('maranata_hymns_v6'); if(sv) { try { all.push(...JSON.parse(sv).filter(h => h.library === 'adicionado')); } catch (e) {} } /* MODIFICADO: JSON.parse protegido — localStorage corrompido não zera a biblioteca */ if(typeof bancoLouvores !== 'undefined') all.push(...bancoLouvores); if(typeof bancoAvulsos !== 'undefined') all.push(...bancoAvulsos); if(typeof bancoCias !== 'undefined') all.push(...bancoCias); if(typeof bancoCiasAdd !== 'undefined') all.push(...bancoCiasAdd); if(typeof bancoAdd !== 'undefined') { bancoAdd.forEach(i => { let id = i.id ? String(i.id) : null, t = i.titulo || i.title; if(id && t) all.push({db_key: `adicionado_${id}`, id, title: t, library: 'adicionado', folder: i.pasta || i.folder || '', qtd_slides: i.qtd_slides, format: i.formato || i.format || 'jpg', isTextual: i.isTextual || false, slidesText: i.slidesText || []}); }); } if (typeof bancoColetanea2027 !== 'undefined') { bancoColetanea2027.forEach(h => { h.isTextual = true; h.slidesText = h.slidesText || []; h.fundo_inicial = h.fundo_inicial || ''; h.fundo_estrofes = h.fundo_estrofes || ''; }); all.push(...bancoColetanea2027); } // v3.3.5: índice leve — a LETRA entra sob demanda (carregarTextosC27)
     all.push(...getTempHymns()); let m = new Map(); for(let h of all) if(!m.has(h.db_key)) m.set(h.db_key, h); AppState.activeHymns = Array.from(m.values()); saveHymnsToLocalStorage(); switchLibrary(); }
