@@ -145,7 +145,7 @@
     (function() {
         const $ = id => document.getElementById(id);
         // ===== NOVO (v3.2.0): selo de versão, aviso de atualização e mini-log de erros =====
-        const VERSAO_MOBILE = '3.4.9';
+        const VERSAO_MOBILE = '3.4.13';
         /* v3.3.13: Coletanea 2027 OCULTA no mobile — as letras 2027 ainda estao em revisao
            no PC. O script do banco ficou comentado no bloco de bancos e a biblioteca sai
            da busca, da lista e da Lista do Dia. Religar: C27_ATIVA_MOBILE = true e
@@ -177,6 +177,12 @@ const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulso2027: '#4ade80', ad
         let hymns = [], renderQueue = [], renderIdx = 0, selected = null, culto = [], favs = [], previewData = null, isReordering = false;
 
         const norm = s => (s||"").toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9\s]/g, "").toLowerCase().trim();
+        /* ===== v3.4.13: BUSCA NA LETRA (como a busca de frase da Bíblia) — mostra a linha achada ===== */
+        const normLineCacheM = new Map();
+        const normLineM = ln => { let c = normLineCacheM.get(ln); if (c === undefined) { c = norm(ln); normLineCacheM.set(ln, c); } return c; };
+        const acharLinhaM = (slides, term) => { if (!slides || !slides.length) return ''; for (let si = 0; si < slides.length; si++) { let lns = slides[si].split('\n'); for (let li = 0; li < lns.length; li++) if (normLineM(lns[li]).includes(term)) return lns[li].trim(); } return ''; };
+        let letraSnipsM = new Map(), txtA27PedidosM = false;
+        const pedirTextosA27MSeFalta = () => { if (txtA27PedidosM) return; txtA27PedidosM = true; carregarTextosA27M().then(ok => { if (ok) window.debouncedSearch(); }).catch(() => { txtA27PedidosM = false; }); };
         const esc = s => s.replace(/[&<>]/g, m => m==='&'?'&amp;':m==='<'?'&lt;':'&gt;');
         const fmt = t => esc(t||'').replace(/\((.*?)\)/g, (m,i) => `<span class="text-[#fbbf24] font-black block my-2">${['CORO','INSTRUMENTOS','INTRO','FINAL'].includes(i.trim().toUpperCase()) ? i.trim().toUpperCase() : `(${i.trim().toUpperCase()})`}</span>`).replace(/\\|\n/g, '<br>');
         const imgUrl = (h, i) => new URL(`${libs[h.lib]||''}${(h.pasta||'').replace(/–/g,'-')}/slide_${String(i+1).padStart(2,'0')}.${h.fmt||'jpg'}`.replace(/\/\/+/g,'/'), location.origin + location.pathname).href;
@@ -250,7 +256,7 @@ const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulso2027: '#4ade80', ad
                 let h = renderQueue[i], added = culto.some(x => x.key === h.key);
                 let div = document.createElement('div');
                 div.className = "p-3 bg-slate-900/80 rounded-xl border border-slate-800/60 flex justify-between hymn-card fade-in";
-                div.innerHTML = `<div class="min-w-0 flex-1" onclick="viewLyric('${h.key}')"><div class="text-xs font-bold text-slate-200 uppercase truncate">${esc(h.title).toUpperCase()}</div><div class="text-[9px] font-semibold uppercase mt-1" style="color:${libCor[h.lib]||'#94a3b8'}">${lbls[h.lib]} #${h.id||''}</div></div>
+                div.innerHTML = `<div class="min-w-0 flex-1" onclick="viewLyric('${h.key}')"><div class="text-xs font-bold text-slate-200 uppercase truncate">${esc(h.title).toUpperCase()}</div><div class="text-[9px] font-semibold uppercase mt-1" style="color:${libCor[h.lib]||'#94a3b8'}">${lbls[h.lib]} #${h.id||''}</div>${letraSnipsM.get(h.key) ? `<div class="text-[9px] text-slate-500 truncate italic mt-0.5">"${esc(letraSnipsM.get(h.key))}"</div>` : ''}</div>
                 <button data-add="${h.key}" onclick="event.stopPropagation(); addToCulto('${h.key}', this)" class="${added?'badge-added':'bg-slate-800'} p-2.5 rounded-full ml-2 btn-icon"><i class="fa-solid fa-${added?'check text-emerald-400':'plus text-slate-400'} text-sm"></i></button>`;
                 frag.appendChild(div);
             }
@@ -274,13 +280,21 @@ const libCor = { coletanea: '#60a5fa', cia: '#f87171', avulso2027: '#4ade80', ad
 
         window.debouncedSearch = debounce(() => {
             let term = norm($('search').value);
+            letraSnipsM = new Map();
             if (!term) return renderList(sortHymns([...hymns]));
+            let buscaLetra = term.length >= 3 && !/^[0-9]+$/.test(term);
 
             let score = h => {
                 let t = norm(h.title), id = norm(String(h.id));
                 if(t.startsWith(term) || id.startsWith(term)) return 3;
                 if(t.split(' ').some(w => w.startsWith(term))) return 2;
                 if(t.includes(term) || id.includes(term)) return 1;
+                if (buscaLetra) {
+                    let slides = h.slides && h.slides.length ? h.slides : (h.lib === 'avulso2027' && a27MapM ? ((a27MapM.textos || {})[String(h.id)] || {}).s : null);
+                    if (!slides && h.lib === 'avulso2027' && h.txt) pedirTextosA27MSeFalta();
+                    let ln = acharLinhaM(slides, term);
+                    if (ln) { letraSnipsM.set(h.key, ln); return 1; }
+                }
                 return 0;
             };
 
