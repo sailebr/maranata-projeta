@@ -367,7 +367,7 @@ async function toggleFreeze() {
         let cdF = { active: false, text: '' };
         if (AppState.countdownTarget) { let diff = AppState.countdownTarget - Date.now(); if (diff > 0) { let h = Math.floor(diff / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000); cdF = { active: true, text: `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}` }; } }
         AppState.frozenState = { html: applyDim(getCurrentDisplayHTML()), alert: AppState.persistentAlertText || '', showClock: AppState.showClock, countdown: cdF };
-        await updateLocalPreview(); showToast("Projetor congelado — o sistema segue liberado"); if (AppState.currentProjectedType === 'gallery') sendMediaCommand('pause');
+        await updateLocalPreview(); showToast("Projetor congelado — o sistema segue liberado"); if (AppState.currentProjectedType === 'gallery') sendMediaCommand('pause', null, true); /* v3.4.27: pausa o telão NO ato de congelar */
     }
     else { AppState.frozenState = null; await updateLocalPreview(); await sendStateToProjector(true); showToast("Descongelado"); }
     updateButtonsUI(); updateStatusBadge();
@@ -436,8 +436,10 @@ function _saveProjMediaPos(url) {
     if (pos !== null && pos > 0) { window._projMediaPos = { url: url, time: pos, paused: paused }; try { window._projMediaPosMap = window._projMediaPosMap || {}; window._projMediaPosMap[url] = { time: pos, paused: paused }; } catch (e) {} }
 }
 
-function sendMediaCommand(action, time) {
-    if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({ type: 'media_control', action: action, time: time });
+function sendMediaCommand(action, time, forcar) {
+    /* v3.4.27: congelado NÃO controla o vídeo do telão — só o preview local.
+       forcar=true é só para a pausa automática NO ato de congelar. */
+    if (AppState.broadcastChannel && (!AppState.isFrozen || forcar)) AppState.broadcastChannel.postMessage({ type: 'media_control', action: action, time: time });
     let vids = document.querySelectorAll('#preview-slide-content video');
     vids.forEach(vid => {
         if (action === 'play') vid.play().catch(() => {});

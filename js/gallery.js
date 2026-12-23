@@ -73,7 +73,7 @@ function projectGalleryImage(id, registrarHistorico){
     // clique, Fila). Navegar com as setas (registrarHistorico === false) não cria
     // registro — o Histórico fica limpo, só com o que foi projetado de verdade.
     if (registrarHistorico !== false) addToHistory({type:'gallery',id:img.id,title:img.name});
-    updateLocalPreview(); sendStateToProjector(true); updateButtonsUI(); if(AppState.isGalleryMode && typeof atualizarDestaquesGaleria === 'function') atualizarDestaquesGaleria();
+    updateLocalPreview(); sendStateToProjector(); updateButtonsUI(); /* v3.4.27: sem force — congelado só o console atualiza */ if(AppState.isGalleryMode && typeof atualizarDestaquesGaleria === 'function') atualizarDestaquesGaleria();
     // NOVO: projetar uma imagem por escolha direta devolve o foco das setas à galeria
     AppState.awaitingHymnKey = null; AppState.awaitingSlideIndex = 0;
 }
