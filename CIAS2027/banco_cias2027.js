@@ -2489,7 +2489,7 @@ const bancoCias2027 = [
     {
         "db_key": "cias2027_253",
         "id": "S/N",
-        "title": "MARANATA (LOUVOR SEM NUMERO)",
+        "title": "MARANATA",
         "library": "cia2027",
         "folder": "MARANATA (LOUVOR SEM NUMERO)",
         "qtd_slides": 6,
@@ -2499,7 +2499,7 @@ const bancoCias2027 = [
     {
         "db_key": "cias2027_254",
         "id": "S/N",
-        "title": "O SENHOR É O MEU PASTOR (LOUVOR SEM NUMERO)",
+        "title": "O SENHOR É O MEU PASTOR",
         "library": "cia2027",
         "folder": "O SENHOR É O MEU PASTOR (LOUVOR SEM NUMERO)",
         "qtd_slides": 7,
@@ -2509,7 +2509,7 @@ const bancoCias2027 = [
     {
         "db_key": "cias2027_255",
         "id": "S/N",
-        "title": "A LUZ QUE BRILHA MAIS QUE O SOL (LOUVOR SEM NUMERO)",
+        "title": "A LUZ QUE BRILHA MAIS QUE O SOL",
         "library": "cia2027",
         "folder": "A LUZ QUE BRILHA MAIS QUE O SOL (LOUVOR SEM NUMERO)",
         "qtd_slides": 6,
@@ -2519,7 +2519,7 @@ const bancoCias2027 = [
     {
         "db_key": "cias2027_256",
         "id": "S/N",
-        "title": "ESTÁ CHEGANDO A HORA (LOUVOR SEM NUMERO)",
+        "title": "ESTÁ CHEGANDO A HORA",
         "library": "cia2027",
         "folder": "ESTÁ CHEGANDO A HORA (LOUVOR SEM NUMERO)",
         "qtd_slides": 4,
@@ -2529,7 +2529,7 @@ const bancoCias2027 = [
     {
         "db_key": "cias2027_257",
         "id": "S/N",
-        "title": "JESUS VOLTARÁ (LOUVOR SEM NUMERO)",
+        "title": "JESUS VOLTARÁ",
         "library": "cia2027",
         "folder": "JESUS VOLTARÁ (LOUVOR SEM NUMERO)",
         "qtd_slides": 4,
