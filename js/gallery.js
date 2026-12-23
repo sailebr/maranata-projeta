@@ -131,7 +131,7 @@ function projetarCustomUrl() {
     AppState.currentProjectedType = 'gallery'; AppState.activeGalleryImageId = 'url_' + Date.now(); AppState.selectedGalleryImageId = AppState.activeGalleryImageId; AppState.isBlank = false;
     let m = (typeof SmartMediaSystem !== 'undefined') ? SmartMediaSystem.parseMedia(url) : { type: 'image', url: url };
     if (m && m.type === 'image' && isVideoRadio) AppState.activeMediaURL = `<video src="${url}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>`; else AppState.activeMediaURL = url;
-    document.getElementById('active-hymn-title').innerText = title.toUpperCase(); addToHistory({type:'gallery', id: AppState.activeGalleryImageId, title: title, data: AppState.activeMediaURL}); if (typeof addGalleryToSetlist === 'function') addGalleryToSetlist({ id: AppState.activeGalleryImageId, title: title, data: AppState.activeMediaURL }); updateLocalPreview(); sendStateToProjector(true); updateButtonsUI(); closeOnlineMediaModal(); showToast(`Projetando`);
+    document.getElementById('active-hymn-title').innerText = title.toUpperCase(); addToHistory({type:'gallery', id: AppState.activeGalleryImageId, title: title, data: AppState.activeMediaURL}); if (typeof addGalleryToSetlist === 'function') addGalleryToSetlist({ id: AppState.activeGalleryImageId, title: title, data: AppState.activeMediaURL }); updateLocalPreview(); sendStateToProjector(); updateButtonsUI(); /* v3.4.27: sem force */ closeOnlineMediaModal(); showToast(`Projetando`);
 }
 
 function salvarCustomUrlNaGaleria() {
