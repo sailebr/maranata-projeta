@@ -1,7 +1,16 @@
-function saveSetlist() { try { localStorage.setItem('maranata_setlist', JSON.stringify(AppState.setlist)); } catch(e) {} }
+const ehTelaoAgora = () => (typeof window !== 'undefined' && (window.name === "MaranataProjetor" || (window.location && ((window.location.search || '').includes('projetor=1') || (window.location.hash || '').includes('projetor')))));
+const HORAS_EXPIRA_FILA = 12; /* v3.4.29: a fila apaga sozinha depois deste tempo sem alteração (ex.: montou às 19h; no outro dia, 12h depois, já nasce vazia). Mude este número para ajustar. */
+function saveSetlist() { try { localStorage.setItem('maranata_setlist', JSON.stringify({ itens: AppState.setlist, salvo_em: Date.now() })); } catch(e) {} }
+function lerFilaSalva() { /* v3.4.29: lê o formato novo {itens, salvo_em} e o antigo (array puro) */ try { let s = localStorage.getItem('maranata_setlist'); if (!s) return null; let d = JSON.parse(s); if (Array.isArray(d)) return { itens: d, salvo_em: null }; if (d && Array.isArray(d.itens)) return { itens: d.itens, salvo_em: d.salvo_em || null }; return null; } catch (e) { return null; } }
+function verificarExpiracaoFila(avisar) { /* v3.4.29: fila com mais de HORAS_EXPIRA_FILA sem alteração é apagada sozinha (só a lista do console — telão e Histórico não são mexidos) */ if (typeof ehTelaoAgora === 'function' && ehTelaoAgora()) return; try { let f = lerFilaSalva(); if (!f || !f.itens.length) return; if (f.salvo_em === null) { AppState.setlist = f.itens; saveSetlist(); return; } if (Date.now() - f.salvo_em <= HORAS_EXPIRA_FILA * 60 * 60 * 1000) return; AppState.setlist = []; AppState.selectedQueueItem = null; AppState.selectedSetlistIndices = []; AppState.activeBibleReferences = []; saveSetlist(); renderSetlist(); if (avisar && typeof showToast === 'function') showToast('Fila anterior apagada automaticamente (mais de ' + HORAS_EXPIRA_FILA + 'h sem uso)'); } catch (e) {} }
+if (typeof window !== 'undefined' && !ehTelaoAgora()) setInterval(() => verificarExpiracaoFila(true), 60000); /* v3.4.29: conferência a cada 1 min no console (apaga ao vivo se passar das 12h) */
 
-function loadSavedSetlist() { 
-    try { let s = localStorage.getItem('maranata_setlist'); if(s) { AppState.setlist = JSON.parse(s); renderSetlist(); } } catch(e) {} 
+function loadSavedSetlist() {
+    /* v3.4.29: carrega o formato novo {itens, salvo_em} (ou o antigo, array) e já aplica a expiração de 12h */
+    let f = lerFilaSalva();
+    if (f) AppState.setlist = f.itens;
+    verificarExpiracaoFila(true);
+    renderSetlist();
 }
 
 function clearSetlistOnly() { 
