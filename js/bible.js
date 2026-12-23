@@ -156,7 +156,7 @@ function loadVerses() {
         };
         d.ondblclick = (e) => {
             if (e.target.closest('button')) return;
-            if (AppState.isFrozen) { addBibleVerseToSetlist(parseInt(bi), parseInt(ci), i); showToast("Adicionado à fila (Tela congelada)"); return; }
+            /* v3.4.26: congelamento não bloqueia mais — igual louvor/lema: console atualiza, telão recebe ao descongelar */
             AppState.isBlank = false;
             projectBibleVerse(parseInt(bi), parseInt(ci), i);
             addBibleVerseToSetlist(parseInt(bi), parseInt(ci), i);
@@ -218,7 +218,8 @@ function addBibleVerseToSetlist(bi, ci, vi_param) {
 }
 
 function projectBibleVerse(bi, ci, vi_param, v) {
-    if (AppState.isFrozen) { showToast("Ação Bloqueada."); return; } document.activeElement?.blur();
+    /* v3.4.26: liberado no congelamento — igual louvor/lema: console atualiza, telão trava */
+    document.activeElement?.blur();
     let bin = parseInt(bi), cin = parseInt(ci), versesArray = Array.isArray(vi_param) ? vi_param : [parseInt(vi_param)];
     if (versesArray.length === 0) return; versesArray.sort((a, b) => a - b);
 
@@ -244,7 +245,7 @@ function projectBibleVerse(bi, ci, vi_param, v) {
 }
 
 function projectMixedBibleItems(itemsArray) {
-    if (AppState.isFrozen) { showToast("Ação Bloqueada: a tela está congelada."); return; }
+    /* v3.4.26: liberado no congelamento — igual louvor/lema */
     document.activeElement?.blur();
 
     AppState.isBlank = false;
@@ -554,7 +555,7 @@ function handleBibleTextSearch() {
         };
         d.ondblclick = (e) => {
             if (e.target.closest('button')) return;
-            if (AppState.isFrozen) { addBibleVerseToSetlist(it.bi, it.ci, it.vi); showToast("Adicionado à fila (Tela congelada)"); return; }
+            /* v3.4.26: congelamento não bloqueia mais */
             AppState.isBlank = false;
             projectBibleVerse(it.bi, it.ci, it.vi);
             addBibleVerseToSetlist(it.bi, it.ci, it.vi);
