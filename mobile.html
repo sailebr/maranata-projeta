@@ -48,8 +48,9 @@
                     </div>
                 </div>
                 <div class="relative">
-                    <input type="text" id="search" oninput="debouncedSearch()" placeholder="Buscar por título ou número..." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 pl-9 text-xs text-white outline-none focus:border-red-500">
+                    <input type="text" id="search" oninput="debouncedSearch()" placeholder="Buscar por título ou número..." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 pl-9 pr-16 text-xs text-white outline-none focus:border-red-500">
                     <i class="fa-solid fa-magnifying-glass absolute left-3 top-3.5 text-slate-500 text-xs"></i>
+                    <button id="btn-letra-m" onclick="toggleBuscaLetraM()" title="Buscar na letra do louvor" class="absolute right-1.5 top-1/2 -translate-y-1/2 px-2 py-1.5 rounded-md border border-slate-700 bg-slate-800 text-slate-400 text-[9px] font-black uppercase tracking-wide transition active:scale-95"><i class="fa-solid fa-align-left mr-1"></i>Letra</button>
                 </div>
             </header>
             <div id="hymns-list" class="flex-1 overflow-y-auto p-2 space-y-1.5">
@@ -134,7 +135,7 @@
     <!-- v3.4.8: Avulsos antigo fora do mobile — p/ reativar: <script src="AVULSOS/banco_avulsos.js"></script> + entradas 'avulsos' nos mapas/bancos abaixo -->
     <script src="AVULSO2027/banco_avulso2027.js"></script>
     <!-- v3.4.14: CIA antigo (banco_cias.js + banco_cias_add.js) fora do mobile — p/ reativar: voltar as 2 tags e as entradas 'cia' nos mapas/bancos -->
-    <script src="CIAS2027/banco_cias2027.js?v=3.4.29"></script>
+    <script src="CIAS2027/banco_cias2027.js?v=3.4.30"></script>
     <script src="ADICIONADO/banco_add.js"></script>
     <!-- v3.4.17: Coletanea 2027 RELIGADA no mobile (letras publicadas em COLETANEA2027/textos_c27.json) -->
     <script src="COLETANEA2027/banco_coletanea2027.js"></script>
@@ -143,7 +144,7 @@
     (function() {
         const $ = id => document.getElementById(id);
         // ===== NOVO (v3.2.0): selo de versão, aviso de atualização e mini-log de erros =====
-        const VERSAO_MOBILE = '3.4.29'; /* v3.4.21: alinhada ao VERSAO.txt */
+        const VERSAO_MOBILE = '3.4.30'; /* v3.4.21: alinhada ao VERSAO.txt */
         /* v3.4.17: Coletanea 2027 ATIVA no mobile — letra abre de COLETANEA2027/textos_c27.json
            (carregarTextosC27M) e a busca na letra usa c27MapM. P/ esconder de novo: false aqui
            + comentar a tag do banco no bloco acima. */
@@ -284,23 +285,30 @@ const libCor = { coletanea: '#60a5fa', cia2027: '#a78bfa', cia: '#f87171', avuls
              (o clique sintético do iOS não conta como gesto direto); sem dupla execução */
           let nb = document.getElementById('nav-search'); if (nb) nb.addEventListener('touchend', (e) => { e.preventDefault(); window.goToSearch(); }, { passive: false }); }
 
+        /* v3.4.30: botão "Letra" — modo de busca na letra do louvor (experimento) */
+        window.buscaLetraModoM = false;
+        window.toggleBuscaLetraM = () => { window.buscaLetraModoM = !window.buscaLetraModoM; let b = document.getElementById('btn-letra-m'); if (b) { b.classList.toggle('bg-red-800', window.buscaLetraModoM); b.classList.toggle('border-red-600', window.buscaLetraModoM); b.classList.toggle('text-white', window.buscaLetraModoM); b.classList.toggle('text-slate-400', !window.buscaLetraModoM); } let s = $('search'); if (s) s.placeholder = window.buscaLetraModoM ? 'Buscar na letra do louvor...' : 'Buscar por título ou número...'; window.debouncedSearch(); };
+
         window.debouncedSearch = debounce(() => {
             let term = norm($('search').value);
             letraSnipsM = new Map();
             if (!term) return renderList(sortHymns([...hymns]));
-            let buscaLetra = term.length >= 3 && !/^[0-9]+$/.test(term);
+            let buscaLetra = (term.length >= 3 && !/^[0-9]+$/.test(term)) || (window.buscaLetraModoM && term.length >= 2); /* v3.4.30: modo Letra aceita 2+ caracteres */
 
             let score = h => {
                 let t = norm(h.title), id = norm(String(h.id));
+                let modoLetra = window.buscaLetraModoM && buscaLetra; /* v3.4.30 */
+                if (!modoLetra) {
                 if(t.startsWith(term) || id.startsWith(term)) return 3;
                 if(t.split(' ').some(w => w.startsWith(term))) return 2;
                 if(t.includes(term) || id.includes(term)) return 1;
+                }
                 if (buscaLetra) {
                     let slides = h.slides && h.slides.length ? h.slides : (h.lib === 'avulso2027' && a27MapM ? ((a27MapM.textos || {})[String(h.id)] || {}).s : (h.lib === 'coletanea2027' && c27MapM ? ((c27MapM.textos || {})[String(h.id)] || {}).s : null)); /* v3.4.17: C27 entra na busca pela letra */
                     if (!slides && h.lib === 'avulso2027' && h.txt) pedirTextosA27MSeFalta();
                     if (!slides && h.lib === 'coletanea2027' && h.txt) pedirTextosC27MSeFalta(); /* v3.4.17 */
                     let ln = acharLinhaM(slides, term);
-                    if (ln) { letraSnipsM.set(h.key, ln); return 1; }
+                    if (ln) { letraSnipsM.set(h.key, ln); if (modoLetra) { let lnn = normLineM(ln); return (lnn.startsWith(term) || lnn.split(' ').some(w => w.startsWith(term))) ? 3 : 2; } /* v3.4.30: modo Letra prioriza a letra */ return 1; }
                 }
                 return 0;
             };
