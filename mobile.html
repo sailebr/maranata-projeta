@@ -61,7 +61,7 @@
             </div>
         </div>
 
-        <div id="view-culto" class="view hidden">
+        <div id="view-lista" class="view hidden">
             <header class="bg-slate-950 border-b border-slate-900 p-3 shrink-0">
                 <div class="flex justify-between items-center mb-3">
                     <h1 class="text-sm font-black text-white">LISTA DO DIA</h1>
@@ -82,6 +82,17 @@
                     <button onclick="copyList()" title="Copiar texto da lista" class="flex-1 min-w-0 bg-slate-800 text-slate-300 font-bold py-2 rounded-lg text-[10px] uppercase border border-slate-700 btn-icon whitespace-nowrap"><i class="fa-solid fa-copy mr-1"></i>COPIAR</button>
                 </div>
             </div>
+        </div>
+
+        <div id="view-culto" class="view hidden">
+            <header class="bg-slate-950 border-b border-slate-900 p-3 shrink-0">
+                <div class="flex justify-between items-center">
+                    <h1 class="text-sm font-black text-white">CULTO</h1>
+                    <span class="text-[9px] text-slate-500 font-bold uppercase tracking-wide">Fila do PC</span>
+                </div>
+                <p class="text-[9px] text-slate-500 mt-1.5 leading-snug">Conecte ao PC do operador para ver a fila em tempo real e enviar versículos para o telão.</p>
+            </header>
+            <div class="flex-1 overflow-y-auto p-3"><div id="mh-fila-host" class="space-y-2"></div></div>
         </div>
 
         <div id="view-lyric" class="hidden fixed inset-0 bg-slate-950 z-50 flex flex-col">
@@ -126,7 +137,8 @@
 
         <nav class="bottom-nav flex">
             <button onclick="goToSearch()" id="nav-search" class="nav-btn active flex flex-col items-center justify-center uppercase font-bold btn-icon"><i class="fa-solid fa-magnifying-glass text-xl mb-1"></i><span class="text-[11px]">Buscar</span></button>
-            <button onclick="showView('culto')" id="nav-culto" class="nav-btn flex flex-col items-center justify-center uppercase font-bold btn-icon"><i class="fa-solid fa-list-ol text-xl mb-1"></i><span class="text-[11px]">Lista</span><span id="nav-badge" class="hidden absolute -mt-8 ml-8 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[9px] leading-[18px] font-black text-center"></span></button>
+            <button onclick="showView('lista')" id="nav-lista" class="nav-btn flex flex-col items-center justify-center uppercase font-bold btn-icon"><i class="fa-solid fa-list-ol text-xl mb-1"></i><span class="text-[11px]">Lista</span><span id="nav-badge" class="hidden absolute -mt-8 ml-8 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[9px] leading-[18px] font-black text-center"></span></button>
+            <button onclick="showView('culto')" id="nav-culto" class="nav-btn flex flex-col items-center justify-center uppercase font-bold btn-icon"><i class="fa-solid fa-tv text-xl mb-1"></i><span class="text-[11px]">Culto</span></button>
             <button onclick="window.location.href='dons.html'" class="nav-btn flex flex-col items-center justify-center uppercase font-bold btn-icon"><i class="fa-solid fa-gift text-xl mb-1"></i><span class="text-[11px]">Dons</span></button>
         </nav>
     </div>
@@ -135,7 +147,7 @@
     <!-- v3.4.8: Avulsos antigo fora do mobile — p/ reativar: <script src="AVULSOS/banco_avulsos.js"></script> + entradas 'avulsos' nos mapas/bancos abaixo -->
     <script src="AVULSO2027/banco_avulso2027.js"></script>
     <!-- v3.4.14: CIA antigo (banco_cias.js + banco_cias_add.js) fora do mobile — p/ reativar: voltar as 2 tags e as entradas 'cia' nos mapas/bancos -->
-    <script src="CIAS2027/banco_cias2027.js?v=3.4.30"></script>
+    <script src="CIAS2027/banco_cias2027.js?v=3.4.31"></script>
     <script src="ADICIONADO/banco_add.js"></script>
     <!-- v3.4.17: Coletanea 2027 RELIGADA no mobile (letras publicadas em COLETANEA2027/textos_c27.json) -->
     <script src="COLETANEA2027/banco_coletanea2027.js"></script>
@@ -144,7 +156,7 @@
     (function() {
         const $ = id => document.getElementById(id);
         // ===== NOVO (v3.2.0): selo de versão, aviso de atualização e mini-log de erros =====
-        const VERSAO_MOBILE = '3.4.30'; /* v3.4.21: alinhada ao VERSAO.txt */
+        const VERSAO_MOBILE = '3.4.31'; /* v3.4.21: alinhada ao VERSAO.txt */
         /* v3.4.17: Coletanea 2027 ATIVA no mobile — letra abre de COLETANEA2027/textos_c27.json
            (carregarTextosC27M) e a busca na letra usa c27MapM. P/ esconder de novo: false aqui
            + comentar a tag do banco no bloco acima. */
@@ -274,10 +286,10 @@ const libCor = { coletanea: '#60a5fa', cia2027: '#a78bfa', cia: '#f87171', avuls
             $('view-lyric').classList.add('hidden');
             $('view-preview').classList.add('hidden');
 
-            ['search','culto'].forEach(id => $(`view-${id}`).classList.toggle('hidden', id !== v));
+            ['search','lista','culto'].forEach(id => $(`view-${id}`).classList.toggle('hidden', id !== v));
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
             if($(`nav-${v}`)) $(`nav-${v}`).classList.add('active');
-            if(v === 'culto') renderCultoList();
+            if(v === 'lista') renderCultoList();
         };
 
         window.goToSearch = () => { showView('search'); let s = $('search'); s.value = ''; renderList(sortHymns([...hymns])); s.focus(); /* iOS: foco SÍNCRONO no gesto — com setTimeout o cursor vem, mas o teclado não sobe */ };
@@ -572,6 +584,6 @@ const libCor = { coletanea: '#60a5fa', cia2027: '#a78bfa', cia: '#f87171', avuls
     })();
     </script>
     <script src="https://cdn.jsdelivr.net/npm/mqtt@5/dist/mqtt.min.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://unpkg.com/mqtt@5/dist/mqtt.min.js';document.head.appendChild(s);"></script>
-    <script src="js/mobile-host.js"></script>
+    <script src="js/mobile-host.js?v=3.4.31"></script>
 </body>
 </html>
