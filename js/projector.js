@@ -292,6 +292,8 @@ function initBroadcastChannel() {
     AppState.broadcastChannel = new BroadcastChannel('maranata_projetor');
     let lastProjHtml = "", lastProjMedia = "";
     AppState.broadcastChannel.onmessage = (e) => {
+        /* v3.4.32: depois de desativado, o telão ignora tudo — a janela nova do INICIAR recarrega limpa */
+        if (window._projDesativado) return;
         if (e.data.type === 'update') {
             let r = document.getElementById('projector-root');
             if (r) {
@@ -331,7 +333,17 @@ function initBroadcastChannel() {
         else if (e.data.type === 'media_heartbeat') { if (typeof handleMediaHeartbeat === 'function') handleMediaHeartbeat(e.data.data); }
         else if (e.data.type === 'requestState') sendStateToProjector(true);
         else if (e.data.type === 'projector-ready') sendStateToProjector(true);
-        else if (e.data.type === 'projector-closed') { let dot = document.getElementById('status-dot'), txt = document.getElementById('projector-status-text'); if (dot) dot.className = "h-1.5 w-1.5 rounded-full bg-slate-600"; if (txt) txt.innerText = "Desconectado"; }
+        else if (e.data.type === 'projector-closed') { let dot = document.getElementById('status-dot'), txt = document.getElementById('projector-status-text'); if (dot) dot.className = "h-1.5 w-1.5 rounded-full bg-slate-600"; if (txt && txt.innerText !== "Desativado") txt.innerText = "Desconectado"; } /* v3.4.32: não sobrescreve "Desativado" (race com o fechamento do telão) */
+        /* v3.4.32: DESATIVAR PROJETOR — encerramento limpo no telão (para mídia/timers,
+           mostra "PROJEÇÃO ENCERRADA" e fecha a janela) em vez de ficar órfão com erros */
+        else if (e.data.type === 'projetor-desativar') {
+            window._projDesativado = true;
+            try { if (window.clockInterval) { clearInterval(window.clockInterval); window.clockInterval = null; } } catch (err) {}
+            let rd = document.getElementById('projector-root');
+            if (rd) { let sd = rd.querySelector('#proj-stage'); if (sd && typeof SmartMediaSystem !== 'undefined') { try { SmartMediaSystem.destroy(sd); } catch (err) {} }
+                rd.innerHTML = '<div style="position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-family:Inter,sans-serif;text-align:center;"><div style="font-size:32px;font-weight:900;color:#fff;letter-spacing:2px;">PROJEÇÃO ENCERRADA</div><div style="font-size:15px;color:#94a3b8;">Pode fechar esta janela</div></div>'; }
+            setTimeout(() => { try { window.close(); } catch (err) {} }, 250);
+        }
     };
 }
 
@@ -345,15 +357,42 @@ async function launchProjectorWindow() {
     AppState.projectorWindow = window.open(u, "MaranataProjetor", `left=${l},top=${t},width=${w},height=${h},menubar=no,toolbar=no,resizable=yes`);
     if (!AppState.projectorWindow) { alert("Permita pop-ups!"); return; }
     document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-green-500"; document.getElementById('projector-status-text').innerText = "Conectado " + si;
+    updateBtnProjetorUI(); /* v3.4.32 */
     if (window.projHeartbeat) clearInterval(window.projHeartbeat);
     window.projHeartbeat = setInterval(() => {
         if (AppState.projectorWindow && !AppState.projectorWindow.closed && AppState.broadcastChannel) { if (!AppState.isFrozen) sendStateToProjector(true); }
-        else if (AppState.projectorWindow && AppState.projectorWindow.closed) { clearInterval(window.projHeartbeat); document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-slate-600"; document.getElementById('projector-status-text').innerText = "Desconectado"; if (window.clockInterval) clearInterval(window.clockInterval); }
+        else if (AppState.projectorWindow && AppState.projectorWindow.closed) { clearInterval(window.projHeartbeat); document.getElementById('status-dot').className = "h-1.5 w-1.5 rounded-full bg-slate-600"; document.getElementById('projector-status-text').innerText = "Desconectado"; if (window.clockInterval) clearInterval(window.clockInterval); updateBtnProjetorUI(); }
     }, 2000);
     AppState.projectorWindow.addEventListener('beforeunload', () => { if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({type: 'projector-closed'}); });
     AppState.projectorWindow.addEventListener('load', () => sendStateToProjector(true));
     AppState.projectorWindow.addEventListener('focus', () => sendStateToProjector(true));
 }
+
+/* ===== v3.4.32: DESATIVAR PROJETOR =====
+   O botão INICIAR PROJEÇÃO virou toggle: com o telão aberto ele muda para
+   DESATIVAR PROJETOR e encerra a projeção com tela limpa + fecha a janela,
+   evitando telão órfão (conteúdo parado/erros) quando o app é fechado. */
+function toggleProjetor() { if (AppState.projectorWindow && !AppState.projectorWindow.closed) desativarProjetor(); else launchProjectorWindow(); }
+
+function desativarProjetor() {
+    try { if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({ type: 'projetor-desativar' }); } catch (e) {}
+    try { if (AppState.projectorWindow && !AppState.projectorWindow.closed) AppState.projectorWindow.close(); } catch (e) {}
+    AppState.projectorWindow = null;
+    if (window.projHeartbeat) { clearInterval(window.projHeartbeat); window.projHeartbeat = null; }
+    let dot = document.getElementById('status-dot'), txt = document.getElementById('projector-status-text');
+    if (dot) dot.className = "h-1.5 w-1.5 rounded-full bg-slate-600";
+    if (txt) txt.innerText = "Desativado";
+    updateBtnProjetorUI();
+    showToast("Projetor desativado — janela de projeção encerrada");
+}
+
+function updateBtnProjetorUI() {
+    let b = document.getElementById('btn-projecao'); if (!b) return;
+    let ativo = AppState.projectorWindow && !AppState.projectorWindow.closed;
+    if (ativo) { b.className = "bg-rose-600 hover:bg-rose-500 text-white px-3 py-1 rounded-md text-[9px] font-black flex items-center gap-1 shadow"; b.innerHTML = '<i class="fa-solid fa-plug-circle-xmark"></i> DESATIVAR PROJETOR'; b.title = "Encerra a projeção e fecha a janela do telão"; }
+    else { b.className = "bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded-md text-[9px] font-black flex items-center gap-1 shadow"; b.innerHTML = '<i class="fa-solid fa-external-link"></i> INICIAR PROJEÇÃO'; b.title = "Abre a janela de projeção"; }
+}
+updateBtnProjetorUI(); /* v3.4.32: estado correto do botão já no carregamento */
 
 function startProjectorMode() { initBroadcastChannel(); setTimeout(() => { AppState.broadcastChannel.postMessage({type: 'requestState'}); }, 100); setTimeout(() => { if (AppState.broadcastChannel) AppState.broadcastChannel.postMessage({type: 'projector-ready'}); }, 500); }
 
