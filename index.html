@@ -18,7 +18,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=3.4.33">
     <meta name="theme-color" content="#050811">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
@@ -44,7 +44,7 @@
             <button onclick="copiarDiagnostico()" tabindex="-1" title="Copiar diagnóstico de erros para enviar ao suporte" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md text-[9px] font-bold transition"><i class="fa-solid fa-clipboard"></i></button>
             <input type="file" id="input-backup" accept=".json,application/json" class="hidden" onchange="importarBackup(this)">
             <div class="flex items-center gap-1">
-                <button id="btn-projecao" onclick="toggleProjetor()" tabindex="-1" class="bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded-md text-[9px] font-black flex items-center gap-1 shadow"><i class="fa-solid fa-external-link"></i> INICIAR PROJEÇÃO</button>
+                <button id="btn-projecao" onclick="if(typeof toggleProjetor==='function')toggleProjetor();else launchProjectorWindow();" tabindex="-1" class="bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded-md text-[9px] font-black flex items-center gap-1 shadow"><i class="fa-solid fa-external-link"></i> INICIAR PROJEÇÃO</button>
                 <span title="Após abrir o telão, dê um duplo clique na janela preta para ativar a tela cheia" class="text-slate-500 hover:text-slate-300 cursor-help text-[11px]">&#9432;</span>
             </div>
         </div>
@@ -286,7 +286,7 @@
             <button onclick="closeHelpModal()" class="text-slate-500 hover:text-white transition"><i class="fa-solid fa-times text-lg"></i></button>
         </div>
         <div class="space-y-2">
-            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Iniciar Projeção (Abre Janela)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">F9</kbd></div>
+            <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Projeção — F9 abre; com o telão aberto, o botão vira DESATIVAR PROJETOR</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">F9</kbd></div>
             <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Passar Slides (Avançar/Voltar)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">Setas ⬅ ➡</kbd></div>
             <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Controle Remoto (Avançar/Voltar)</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">PgDn / PgUp</kbd></div>
             <div class="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800"><span class="text-xs font-bold text-slate-300">Navegar na Fila de Projeção</span><kbd class="bg-slate-800 text-indigo-400 px-2 py-1 rounded text-xs font-mono font-black shadow">Setas ⬆ ⬇</kbd></div>
@@ -321,30 +321,30 @@
     </div>
 </div>
 
-<script src="BIBLIA/ARC.js"></script>
+<script src="BIBLIA/ARC.js?v=3.4.33"></script>
 <!-- MODIFICADO: ARA e NVI (~4 MB cada) não vêm mais com a página — carregam
      sob demanda / em segundo plano via js/bible.js (garantirBiblia). Abre mais
      rápido e a troca de versão continua instantânea depois do preload. -->
-<script src="COLETANEA/banco_louvores.js"></script>
-<!-- v3.4.7: Avulsos antigo (AVULSOS/banco_avulsos.js) fora do sistema por enquanto — p/ reativar: <script src="AVULSOS/banco_avulsos.js"></script> + opção 'avulsos' no library-selector -->
+<script src="COLETANEA/banco_louvores.js?v=3.4.33"></script>
+<!-- v3.4.7: Avulsos antigo (AVULSOS/banco_avulsos.js) fora do sistema por enquanto — p/ reativar: <script src="AVULSOS/banco_avulsos.js?v=3.4.33"></script> + opção 'avulsos' no library-selector -->
 <!-- v3.4.14: CIA antigo (CIA/banco_cias.js + CIA/banco_cias_add.js) fora do sistema — p/ reativar: voltar as 2 tags abaixo e a opção 'cia' no seletor -->
-<script src="CIAS2027/banco_cias2027.js?v=3.4.31"></script>
-<script src="ADICIONADO/banco_add.js"></script>
-<script src="COLETANEA2027/banco_coletanea2027.js"></script>
-<script src="AVULSO2027/banco_avulso2027.js"></script>
+<script src="CIAS2027/banco_cias2027.js?v=3.4.33"></script>
+<script src="ADICIONADO/banco_add.js?v=3.4.33"></script>
+<script src="COLETANEA2027/banco_coletanea2027.js?v=3.4.33"></script>
+<script src="AVULSO2027/banco_avulso2027.js?v=3.4.33"></script>
 
-<script src="js/app.js"></script>
-<script src="js/smart-media.js"></script>
-<script src="js/projector.js"></script>
-<script src="js/hymns.js"></script>
-<script src="js/bible.js"></script>
-<script src="js/queue.js"></script>
-<script src="js/gallery.js"></script>
-<script src="js/keyboard.js"></script>
+<script src="js/app.js?v=3.4.33"></script>
+<script src="js/smart-media.js?v=3.4.33"></script>
+<script src="js/projector.js?v=3.4.33"></script>
+<script src="js/hymns.js?v=3.4.33"></script>
+<script src="js/bible.js?v=3.4.33"></script>
+<script src="js/queue.js?v=3.4.33"></script>
+<script src="js/gallery.js?v=3.4.33"></script>
+<script src="js/keyboard.js?v=3.4.33"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5/dist/mqtt.min.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://unpkg.com/mqtt@5/dist/mqtt.min.js';document.head.appendChild(s);"></script>
-<script src="js/remote-host.js"></script>
-<script src="js/qrcode.min.js"></script>
-<script src="js/remote-qr.js"></script>
+<script src="js/remote-host.js?v=3.4.33"></script>
+<script src="js/qrcode.min.js?v=3.4.33"></script>
+<script src="js/remote-qr.js?v=3.4.33"></script>
 
 <script>
     /* ===== ATUALIZAÇÃO AUTOMÁTICA DOS BANCOS (desktop) =====
