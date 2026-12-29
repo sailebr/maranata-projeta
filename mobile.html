@@ -7,6 +7,27 @@
     <link rel="manifest" href="manifest-mobile.json">
     <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
     <title>Maranata · Lista de Louvores</title>
+    <script>
+    /* v3.4.36: AUTO-ATUALIZAÇÃO DO MOBILE — a página (HTML) não tinha versionamento e o
+       navegador ficava preso numa versão antiga em cache (foi o caso da Coletânea 2027,
+       que já estava no código mas o celular não baixava a página nova). Agora: ao abrir,
+       compara o VERSAO.txt do servidor (sem cache) com a versão desta página; se for
+       diferente, recarrega UMA vez mantendo os parâmetros da URL (?louvor=... etc.).
+       O sessionStorage impede loop se o CDN ainda estiver desatualizado. */
+    (function () {
+        try {
+            var PAGINA = '3.4.36';
+            fetch('VERSAO.txt', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (txt) {
+                var v = (txt || '').trim();
+                if (!v || v === PAGINA) return;
+                try { if (sessionStorage.getItem('m_vrs_recarregada') === v) return; sessionStorage.setItem('m_vrs_recarregada', v); } catch (e) {}
+                var u = new URL(location.href);
+                u.searchParams.set('v', v);
+                location.replace(u.href);
+            }).catch(function () {});
+        } catch (e) {}
+    })();
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -143,14 +164,14 @@
         </nav>
     </div>
 
-    <script src="COLETANEA/banco_louvores.js?v=3.4.33"></script>
-    <!-- v3.4.8: Avulsos antigo fora do mobile — p/ reativar: <script src="AVULSOS/banco_avulsos.js?v=3.4.33"></script> + entradas 'avulsos' nos mapas/bancos abaixo -->
-    <script src="AVULSO2027/banco_avulso2027.js?v=3.4.33"></script>
+    <script src="COLETANEA/banco_louvores.js?v=3.4.36"></script>
+    <!-- v3.4.8: Avulsos antigo fora do mobile — p/ reativar: <script src="AVULSOS/banco_avulsos.js?v=3.4.36"></script> + entradas 'avulsos' nos mapas/bancos abaixo -->
+    <script src="AVULSO2027/banco_avulso2027.js?v=3.4.36"></script>
     <!-- v3.4.14: CIA antigo (banco_cias.js + banco_cias_add.js) fora do mobile — p/ reativar: voltar as 2 tags e as entradas 'cia' nos mapas/bancos -->
-    <script src="CIAS2027/banco_cias2027.js?v=3.4.33"></script>
-    <script src="ADICIONADO/banco_add.js?v=3.4.33"></script>
+    <script src="CIAS2027/banco_cias2027.js?v=3.4.36"></script>
+    <script src="ADICIONADO/banco_add.js?v=3.4.36"></script>
     <!-- v3.4.17: Coletanea 2027 RELIGADA no mobile (letras publicadas em COLETANEA2027/textos_c27.json) -->
-    <script src="COLETANEA2027/banco_coletanea2027.js?v=3.4.33"></script>
+    <script src="COLETANEA2027/banco_coletanea2027.js?v=3.4.36"></script>
 
     <script>
     (function() {
@@ -584,6 +605,6 @@ const libCor = { coletanea: '#60a5fa', cia2027: '#a78bfa', cia: '#f87171', avuls
     })();
     </script>
     <script src="https://cdn.jsdelivr.net/npm/mqtt@5/dist/mqtt.min.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://unpkg.com/mqtt@5/dist/mqtt.min.js';document.head.appendChild(s);"></script>
-    <script src="js/mobile-host.js?v=3.4.33"></script>
+    <script src="js/mobile-host.js?v=3.4.36"></script>
 </body>
 </html>
