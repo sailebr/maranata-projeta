@@ -64,6 +64,24 @@ function formatHymnText(t) {
     });
     fechaGrupo();
     e = out.join('\n');
+    /* v3.4.35: rótulos de voz (SERVAS, VARÕES, HOMENS, MULHERES, TODOS...) ganham estilo
+       próprio — azul-claro itálico menor — para nunca se confundirem com a letra no telão.
+       Ancorado e seguro: rótulo dentro de parêntese próprio (SERVAS), rótulo logo depois
+       de ')' no fim da linha (aceita (2X)/(BIS) depois) ou linha inteira só com o rótulo.
+       Nunca estiliza no meio da frase — "TODOS OS DIAS", "HOMENS" etc. continuam letra. */
+    const VOZ_RX = '(SERVAS|VARÕES|VAROES|HOMENS|MULHERES|TODOS|DIÁCONOS|DIACONOS|SOPRANOS|CONTRALTOS)';
+    const VOZ_SOZINHO_RX = '(SERVAS|VARÕES|VAROES|SOPRANOS|CONTRALTOS|DIÁCONOS|DIACONOS)';
+    const spanVoz = w => `<span style="font-style:italic;font-weight:700;font-size:0.82em;color:#7dd3fc;text-shadow:0 1px 3px #000000,0 2px 10px #000000;white-space:nowrap;">🎙 ${w}</span>`; /* sem parênteses no style — o pass de () rodaria em cima */
+    e = e.split('\n').map(ln => {
+        let L = ln;
+        // rótulo solto logo após ')' — fim da linha, ou seguido de (2X)/(BIS), ou fim de bloco
+        L = L.replace(new RegExp('\\)[ \\t]*' + VOZ_RX + '[ \\t]*(?=(?:\\([^)]{1,12}\\))?[ \\t]*(?:$|<|%))', 'gi'), (mm, w) => ') ' + spanVoz(w.toUpperCase()));
+        // rótulo dentro de parêntese próprio: (SERVAS) → 🎙 SERVAS azul
+        L = L.replace(new RegExp('\\(\\s*' + VOZ_RX + '\\s*\\)', 'gi'), (mm, w) => spanVoz(w.toUpperCase()));
+        // linha inteira só com o rótulo (sem TODOS/HOMENS/MULHERES — palavras comuns de letra)
+        L = L.replace(new RegExp('^\\s*\\(?\\s*' + VOZ_SOZINHO_RX + '\\s*\\)?\\s*$', 'i'), (mm, w) => spanVoz(w.toUpperCase()));
+        return L;
+    }).join('\n');
     e = e.replace(/\((.*?)\)/g, (m, i) => {
         let w = i.trim().toUpperCase();
         if (['CORO', 'INSTRUMENTOS', 'INTRO', 'FINAL'].includes(w)) return `<div class="hymn-tag">${w}</div>`;
