@@ -1,3 +1,20 @@
+/* v3.4.34: imagens fixas da galeria — sempre presentes (carregadas do servidor por URL,
+   não ocupam o IndexedDB e não podem ser excluídas). Ordem: Bem-vindo, Feliz Ano Novo
+   (2 modelos) e Agradecimento. */
+function IMAGENS_FIXAS_GALERIA() {
+    let base = [
+        { id: 'fixa_bemvindo',      name: 'BEM-VINDO',                file: 'GALERIA/BEM-VINDO.png' },
+        { id: 'fixa_feliz_ano_novo_1', name: 'FELIZ ANO NOVO - MODELO 1', file: 'GALERIA/FELIZ-ANO-NOVO-MODELO-1.png' },
+        { id: 'fixa_feliz_ano_novo_2', name: 'FELIZ ANO NOVO - MODELO 2', file: 'GALERIA/FELIZ-ANO-NOVO-MODELO-2.png' },
+        { id: 'fixa_agradecimento', name: 'AGRADECIMENTO',            file: 'GALERIA/AGRADECIMENTO.png' }
+    ];
+    return base.map(f => {
+        let url = f.file;
+        try { url = (typeof toAbsoluteURL === 'function') ? toAbsoluteURL(f.file) : new URL(f.file, location.href).href; } catch (e) {}
+        return { id: f.id, name: f.name, data: url, fixa: true };
+    });
+}
+
 function toggleGalleryMode(){
     AppState.isGalleryMode=!AppState.isGalleryMode;
     let ba=document.getElementById('btn-add-gallery'), bo=document.getElementById('btn-search-online'), t=document.getElementById('right-panel-title');
@@ -28,7 +45,8 @@ function renderGalleryGrid(){
         let content = `<img src="${img.data}" class="w-full h-full object-contain">`;
         if (typeof SmartMediaSystem !== 'undefined') content = SmartMediaSystem.getHTML(img.data, 'thumb');
         let transitionBadge = isTransition ? '<div class="absolute bottom-2 left-2 bg-amber-500 text-white text-[8px] px-1.5 py-0.5 rounded font-black z-50 shadow pointer-events-none">🚩 TRANSIÇÃO</div>' : '';
-        d.innerHTML=`<div class="w-full h-full aspect-video bg-black rounded flex items-center justify-center overflow-hidden border border-slate-800/50 pointer-events-none">${content}</div><button onclick="removeImageFromGallery('${img.id}');event.stopPropagation();" class="absolute top-0 right-0 bg-red-600 hover:bg-red-500 text-white rounded-bl-lg w-6 h-6 flex items-center justify-center transition-opacity text-[10px] z-50 shadow-md" title="Excluir imagem"><i class="fa-solid fa-times"></i></button><button class="flag-btn absolute top-0 left-0 ${isTransition?'bg-amber-500 hover:bg-amber-400':'bg-amber-600 hover:bg-amber-500'} text-white rounded-br-lg w-6 h-6 flex items-center justify-center transition-opacity text-[9px] z-50 shadow-md" title="Usar como imagem de transição"><i class="fa-solid fa-flag"></i></button>${transitionBadge}<div class="absolute bottom-2 right-2 bg-black/80 text-white text-[9px] px-1.5 py-0.5 rounded font-black z-50 shadow pointer-events-none">${i+1}</div>`;
+        let botaoExcluir = img.fixa ? '' : `<button onclick="removeImageFromGallery('${img.id}');event.stopPropagation();" class="absolute top-0 right-0 bg-red-600 hover:bg-red-500 text-white rounded-bl-lg w-6 h-6 flex items-center justify-center transition-opacity text-[10px] z-50 shadow-md" title="Excluir imagem"><i class="fa-solid fa-times"></i></button>`; /* v3.4.34: fixas não têm excluir */
+        d.innerHTML=`<div class="w-full h-full aspect-video bg-black rounded flex items-center justify-center overflow-hidden border border-slate-800/50 pointer-events-none">${content}</div>${botaoExcluir}<button class="flag-btn absolute top-0 left-0 ${isTransition?'bg-amber-500 hover:bg-amber-400':'bg-amber-600 hover:bg-amber-500'} text-white rounded-br-lg w-6 h-6 flex items-center justify-center transition-opacity text-[9px] z-50 shadow-md" title="Usar como imagem de transição"><i class="fa-solid fa-flag"></i></button>${transitionBadge}<div class="absolute bottom-2 right-2 bg-black/80 text-white text-[9px] px-1.5 py-0.5 rounded font-black z-50 shadow pointer-events-none">${i+1}</div>`;
         let flagBtn = d.querySelector('.flag-btn');
         if (flagBtn) flagBtn.addEventListener('click', function(e) {
             e.stopPropagation();
@@ -83,7 +101,7 @@ requestDB.onupgradeneeded=e=>{let db=e.target.result;if(!db.objectStoreNames.con
 requestDB.onerror=()=>{showToast("Erro ao abrir banco de imagens.");};
 requestDB.onsuccess=e=>{AppState.galleryDB=e.target.result;loadGalleryFromDB()};
 
-function loadGalleryFromDB(){ if(!AppState.galleryDB)return; let tx=AppState.galleryDB.transaction("images","readonly"); tx.onerror=()=>{showToast("Erro ao ler galeria.");}; tx.objectStore("images").getAll().onsuccess=e=>{AppState.galleryImages=e.target.result;if(AppState.isGalleryMode)renderGalleryGrid()}; }
+function loadGalleryFromDB(){ if(!AppState.galleryDB)return; let tx=AppState.galleryDB.transaction("images","readonly"); tx.onerror=()=>{showToast("Erro ao ler galeria.");}; tx.objectStore("images").getAll().onsuccess=e=>{AppState.galleryImages=IMAGENS_FIXAS_GALERIA().concat(e.target.result);if(AppState.isGalleryMode)renderGalleryGrid()}; } /* v3.4.34: fixas primeiro + salvas no IndexedDB */
 
 function addImagesToGallery(files){
     if(!files.length)return;
@@ -102,6 +120,7 @@ function addImagesToGallery(files){
 }
 
 function removeImageFromGallery(id){
+    if (String(id).indexOf('fixa_') === 0) { showToast("Imagem fixa não pode ser excluída"); return; } /* v3.4.34 */
     if(!confirm("Excluir?"))return;
     if(!AppState.galleryDB){ showToast("Banco de imagens indisponível"); return; }
     let tx=AppState.galleryDB.transaction("images","readwrite"); tx.onerror=()=>{showToast("Erro ao excluir imagem.");}; tx.objectStore("images").delete(id);
