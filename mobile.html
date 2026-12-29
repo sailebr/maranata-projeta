@@ -16,7 +16,7 @@
        O sessionStorage impede loop se o CDN ainda estiver desatualizado. */
     (function () {
         try {
-            var PAGINA = '3.4.36';
+            var PAGINA = '3.4.37';
             fetch('VERSAO.txt', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (txt) {
                 var v = (txt || '').trim();
                 if (!v || v === PAGINA) return;
@@ -55,6 +55,8 @@
         @media (min-width: 768px) { .bottom-nav { max-width: 600px; left: 50%; transform: translateX(-50%); border-radius: 20px 20px 0 0; } }
         .toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px); background: #1e293b; color: white; padding: 12px 24px; border-radius: 8px; font-size: 12px; font-weight: bold; border: 1px solid #334155; box-shadow: 0 4px 12px rgba(0,0,0,0.5); z-index: 200; opacity: 0; transition: all 0.3s ease; pointer-events: none; }
         .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        /* v3.4.37: tag CORO/FINAL etc. dentro dos minisslides — igual ao .hymn-tag do telão */
+        .hymn-tag { color: #fbbf24; font-weight: 900; text-align: center; width: 100%; display: block; margin: 0.5vh 0; text-transform: uppercase; }
     </style>
 </head>
 <body>
@@ -164,20 +166,20 @@
         </nav>
     </div>
 
-    <script src="COLETANEA/banco_louvores.js?v=3.4.36"></script>
-    <!-- v3.4.8: Avulsos antigo fora do mobile — p/ reativar: <script src="AVULSOS/banco_avulsos.js?v=3.4.36"></script> + entradas 'avulsos' nos mapas/bancos abaixo -->
-    <script src="AVULSO2027/banco_avulso2027.js?v=3.4.36"></script>
+    <script src="COLETANEA/banco_louvores.js?v=3.4.37"></script>
+    <!-- v3.4.8: Avulsos antigo fora do mobile — p/ reativar: <script src="AVULSOS/banco_avulsos.js?v=3.4.37"></script> + entradas 'avulsos' nos mapas/bancos abaixo -->
+    <script src="AVULSO2027/banco_avulso2027.js?v=3.4.37"></script>
     <!-- v3.4.14: CIA antigo (banco_cias.js + banco_cias_add.js) fora do mobile — p/ reativar: voltar as 2 tags e as entradas 'cia' nos mapas/bancos -->
-    <script src="CIAS2027/banco_cias2027.js?v=3.4.36"></script>
-    <script src="ADICIONADO/banco_add.js?v=3.4.36"></script>
+    <script src="CIAS2027/banco_cias2027.js?v=3.4.37"></script>
+    <script src="ADICIONADO/banco_add.js?v=3.4.37"></script>
     <!-- v3.4.17: Coletanea 2027 RELIGADA no mobile (letras publicadas em COLETANEA2027/textos_c27.json) -->
-    <script src="COLETANEA2027/banco_coletanea2027.js?v=3.4.36"></script>
+    <script src="COLETANEA2027/banco_coletanea2027.js?v=3.4.37"></script>
 
     <script>
     (function() {
         const $ = id => document.getElementById(id);
         // ===== NOVO (v3.2.0): selo de versão, aviso de atualização e mini-log de erros =====
-        const VERSAO_MOBILE = '3.4.31'; /* v3.4.21: alinhada ao VERSAO.txt */
+        const VERSAO_MOBILE = '3.4.37'; /* alinhada ao VERSAO.txt (o head compara com a PAGINA e auto-recarrega) */
         /* v3.4.17: Coletanea 2027 ATIVA no mobile — letra abre de COLETANEA2027/textos_c27.json
            (carregarTextosC27M) e a busca na letra usa c27MapM. P/ esconder de novo: false aqui
            + comentar a tag do banco no bloco acima. */
@@ -219,7 +221,101 @@ const libCor = { coletanea: '#60a5fa', cia2027: '#a78bfa', cia: '#f87171', avuls
         const pedirTextosA27MSeFalta = () => { if (txtA27PedidosM) return; txtA27PedidosM = true; carregarTextosA27M().then(ok => { if (ok) window.debouncedSearch(); }).catch(() => { txtA27PedidosM = false; }); };
         const pedirTextosC27MSeFalta = () => { if (txtC27PedidosM) return; txtC27PedidosM = true; carregarTextosC27M().then(ok => { if (ok) window.debouncedSearch(); }).catch(() => { txtC27PedidosM = false; }); }; /* v3.4.17 */
         const esc = s => s.replace(/[&<>]/g, m => m==='&'?'&amp;':m==='<'?'&lt;':'&gt;');
-        const fmt = t => esc(t||'').replace(/\((.*?)\)/g, (m,i) => `<span class="text-[#fbbf24] font-black block my-2">${['CORO','INSTRUMENTOS','INTRO','FINAL'].includes(i.trim().toUpperCase()) ? i.trim().toUpperCase() : `(${i.trim().toUpperCase()})`}</span>`).replace(/\\|\n/g, '<br>');
+        /* ===== v3.4.37: LETRA DO MOBILE = MESMA REPRESENTAÇÃO DO TELÃO =====
+           Porta fiel do formatHymnText (js/hymns.js v3.4.35): grupos (|) viram o bloco
+           BIS com barra âmbar, rótulos de voz (SERVAS/VARÕES/TODOS...) viram o 🎙 azul,
+           CORO/FINAL/INSTRUMENTOS/INTRO viram tags amarelas e \n\n vira o espaçador.
+           Paridade confirmada por teste: 6355 slides C27+A27+ADD com HTML idêntico ao telão. */
+        const VOZ_RX_M = '(SERVAS|VARÕES|VAROES|HOMENS|MULHERES|TODOS|DIÁCONOS|DIACONOS|SOPRANOS|CONTRALTOS)';
+        const VOZ_SOZINHO_RX_M = '(SERVAS|VARÕES|VAROES|SOPRANOS|CONTRALTOS|DIÁCONOS|DIACONOS)';
+        const spanVozM = w => `<span style="font-style:italic;font-weight:700;font-size:0.82em;color:#7dd3fc;text-shadow:0 1px 3px #000000,0 2px 10px #000000;white-space:nowrap;">🎙 ${w}</span>`;
+        function fmtHinoM(t) {
+            if (!t) return '';
+            let e = esc(t);
+            let grp = [], grpCount = '';
+            const out = [];
+            const fechaGrupo = () => {
+                if (!grp.length) return;
+                const linhas = grp.map(l => `<div>${l}</div>`).join('');
+                const rot = grpCount ? `BIS ${grpCount}` : 'BIS';
+                out.push(`<div class="hymn-bis-wrap" style="margin:0.15em 0;"><div class="hymn-bis" style="display:inline-flex;align-items:center;gap:0.6em;"><div style="border-right:4px solid #fbbf24;padding-right:0.6em;">${linhas}</div>%%${rot}%%</div></div>`);
+                grp = []; grpCount = '';
+            };
+            e.split('\n').forEach(ln => {
+                const m = ln.match(/^(.*?)[ \t]*\([ \t]*\|[ \t]*\)([\s\S]*)$/);
+                if (!m) { fechaGrupo(); out.push(ln); return; }
+                let resto = m[2].replace(/[ \t]*\([ \t]*\|[ \t]*\)[ \t]*/g, '');
+                resto = resto.replace(/[ \t]*\((\d+X[^)]*)\)/i, (_, c) => { if (!grpCount) grpCount = c.trim(); return ' '; });
+                resto = resto.replace(/[ \t]*\(BIS\)[ \t]*/i, ' ');
+                grp.push((m[1].replace(/[ \t]+$/, '') + (resto.trim() ? ' ' + resto.trim() : '')).trim());
+            });
+            fechaGrupo();
+            e = out.join('\n');
+            e = e.split('\n').map(ln => {
+                let L = ln;
+                L = L.replace(new RegExp('\\)[ \\t]*' + VOZ_RX_M + '[ \\t]*(?=(?:\\([^)]{1,12}\\))?[ \\t]*(?:$|<|%))', 'gi'), (mm, w) => ') ' + spanVozM(w.toUpperCase()));
+                L = L.replace(new RegExp('\\(\\s*' + VOZ_RX_M + '\\s*\\)', 'gi'), (mm, w) => spanVozM(w.toUpperCase()));
+                L = L.replace(new RegExp('^\\s*\\(?\\s*' + VOZ_SOZINHO_RX_M + '\\s*\\)?\\s*$', 'i'), (mm, w) => spanVozM(w.toUpperCase()));
+                return L;
+            }).join('\n');
+            e = e.replace(/\((.*?)\)/g, (m, i) => {
+                let w = i.trim().toUpperCase();
+                if (['CORO', 'INSTRUMENTOS', 'INTRO', 'FINAL'].includes(w)) return `<div class="hymn-tag">${w}</div>`;
+                return `<span class="text-[#fbbf24] font-black whitespace-nowrap">(${w})</span>`;
+            });
+            e = e.replace(/\[BIS\]\n?([\s\S]*?)\n?\[\/BIS\]/g, (_, bloco) => {
+                const linhas = bloco.trim().split('\n').map(l => `<div>${l}</div>`).join('');
+                return `<div class="hymn-bis-wrap" style="margin:0.15em 0;"><div class="hymn-bis" style="display:inline-flex;align-items:center;gap:0.6em;"><div style="border-right:4px solid #fbbf24;padding-right:0.6em;">${linhas}</div><span class="text-[#fbbf24] font-black whitespace-nowrap">(BIS)</span></div></div>`;
+            });
+            e = e.replace(/\n\n/g, '\n<div style="height: 0.4em;"></div>\n');
+            e = e.replace(/\s*\\\s*/g, '\n<div style="height: 0.4em;"></div>\n');
+            e = e.replace(/%%(BIS[^%]*)%%/g, (_, r) => `<span class="text-[#fbbf24] font-black whitespace-nowrap">(${r.trim()})</span>`);
+            return e.split('\n').filter(l => l !== '').map(l => l.startsWith('<div') ? l : `<div>${l}</div>`).join('');
+        }
+        /* Fundos por slide — igual ao desktop: C27/A27 trazem o fundo do hino nos textos
+           (qi/fe); 'adicionado' usa os fundos padrão da Coletânea 2027 (v3.4.19). */
+        const FUNDO_ADD_I_M = 'COLETANEA2027/fundos/fundo_inicial.jpg';
+        const FUNDO_ADD_E_M = 'COLETANEA2027/fundos/fundo_estrofes.jpg';
+        const fundoUrlM = p => p ? new URL(p, location.origin + location.pathname).href : '';
+        function fundoSlideM(h, i) {
+            let fi = h.fundoi || (h.lib === 'adicionado' ? FUNDO_ADD_I_M : '');
+            let fe = h.fundoe || (h.lib === 'adicionado' ? FUNDO_ADD_E_M : '');
+            return fundoUrlM((i === 0 ? fi : fe) || '');
+        }
+        /* Cada slide textual = um minisslide 16:9 igual ao do sistema (fundo + número). */
+        function slideCardM(h, s, i) {
+            let txt = String(s || '').replace(/^#.*#\n+/, '').trim();
+            if (!txt) return '';
+            let bg = fundoSlideM(h, i);
+            return `<div class="slide-card-m relative w-full overflow-hidden rounded-lg shadow-md border border-slate-800 bg-black" style="aspect-ratio:16/9;">` +
+                `<div class="txt-zone-m absolute inset-0 flex flex-col justify-center items-center" style="background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 45%, #020617 100%); padding: ${i === 0 ? '27%' : '10%'} 4% 6% 4%;">` +
+                (bg ? `<img src="${bg}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;" onerror="this.remove()">` : '') +
+                `<div class="w-full flex justify-start" style="max-width:84%;padding-left:5%;position:relative;z-index:10;">` +
+                `<div class="txt-content-m text-white uppercase" style="text-align:left;width:100%;font-weight:600;line-height:1.72;letter-spacing:0.02em;text-shadow:0 1px 4px rgba(0,0,0,0.8),0 2px 12px rgba(0,0,0,0.9);">${fmtHinoM(txt)}</div>` +
+                `</div></div>` +
+                `<div class="absolute bottom-1 right-1 bg-black/80 text-white text-[10px] px-1.5 py-0.5 rounded font-black z-20 pointer-events-none">${i + 1}</div>` +
+                `</div>`;
+        }
+        /* Mesmo ajuste de fonte do telão (projector.js): a linha NUNCA quebra — a fonte
+           encolhe até a maior linha caber na largura e o bloco caber na altura. */
+        function fitSlideCardsM() {
+            document.querySelectorAll('#lyric-content .slide-card-m').forEach(card => {
+                let zone = card.querySelector('.txt-zone-m'), t = card.querySelector('.txt-content-m');
+                if (!zone || !t || !zone.clientHeight) return;
+                let st = getComputedStyle(zone);
+                let availH = zone.clientHeight - (parseFloat(st.paddingTop) || 0) - (parseFloat(st.paddingBottom) || 0);
+                let availW = t.clientWidth || zone.clientWidth;
+                t.style.whiteSpace = 'nowrap'; t.style.wordBreak = 'normal';
+                let bs = Math.max(9, Math.min(zone.clientHeight * 0.075, 17));
+                t.style.fontSize = bs + 'px';
+                let mw = 0;
+                t.querySelectorAll('div').forEach(d => { if (d.scrollWidth > mw) mw = d.scrollWidth; });
+                if (mw > availW && mw > 0) { bs = Math.max(6.5, bs * (availW / mw) * 0.995); t.style.fontSize = bs + 'px'; }
+                let ts = bs, n = 0;
+                while ((t.scrollHeight > availH || t.scrollWidth > availW) && ts > 6.5 && n < 200) { ts *= 0.95; t.style.fontSize = ts + 'px'; n++; }
+            });
+        }
+        /* ===== FIM DO BLOCO v3.4.37 ===== */
         const imgUrl = (h, i) => new URL(`${libs[h.lib]||''}${(h.pasta||'').replace(/–/g,'-')}/slide_${String(i+1).padStart(2,'0')}.${h.fmt||'jpg'}`.replace(/\/\/+/g,'/'), location.origin + location.pathname).href;
         const today = () => { let d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
 
@@ -259,7 +355,7 @@ const libCor = { coletanea: '#60a5fa', cia2027: '#a78bfa', cia: '#f87171', avuls
                     let id = item.id ?? '', title = String(item.titulo ?? item.title ?? '').trim();
                     if(!title && !id) return;
                     let key = `${banksAtivos[i].kp || banksAtivos[i].lib}_${id}`;
-                    map.set(key, { key, id, title: title||`Louvor ${id}`, lib: banksAtivos[i].lib, pasta: item.pasta ?? item.folder ?? '', qtd: Number(item.qtd_slides ?? item.qtdSlides)||0, fmt: item.formato ?? item.format ?? 'jpg', txt: Boolean(item.isTextual) || banksAtivos[i].lib === 'coletanea2027', slides: Array.isArray(item.slidesText) ? item.slidesText : (item.texto ? [item.texto] : []) }); /* v3.4.14: CIA 2027 traz a letra no campo texto (p/ busca na letra); v3.4.18: C27 é textual — o banco dela não tem isTextual e sem isso ela abria como imagem vazia */
+                    map.set(key, { key, id, title: title||`Louvor ${id}`, lib: banksAtivos[i].lib, pasta: item.pasta ?? item.folder ?? '', qtd: Number(item.qtd_slides ?? item.qtdSlides)||0, fmt: item.formato ?? item.format ?? 'jpg', txt: Boolean(item.isTextual) || banksAtivos[i].lib === 'coletanea2027', fundoi: item.fundo_inicial ?? item.fundoInicial ?? '', fundoe: item.fundo_estrofes ?? item.fundoEstrofes ?? '', slides: Array.isArray(item.slidesText) ? item.slidesText : (item.texto ? [item.texto] : []) }); /* v3.4.14: CIA 2027 traz a letra no campo texto (p/ busca na letra); v3.4.18: C27 é textual — o banco dela não tem isTextual e sem isso ela abria como imagem vazia */
                 });
             });
             hymns = Array.from(map.values()).concat(JSON.parse(localStorage.getItem('m_temp')||'[]'));
@@ -391,14 +487,18 @@ const libCor = { coletanea: '#60a5fa', cia2027: '#a78bfa', cia: '#f87171', avuls
             if (selected.txt && !selected.slides.length && (selected.lib === 'coletanea2027' || selected.lib === 'avulso2027')) {
                 $('lyric-content').innerHTML = '<div class="text-slate-400 text-xs py-8">Carregando letra…</div>';
                 if (selected.lib === 'coletanea2027') {
-                    if (await carregarTextosC27M()) { let e = (c27MapM.textos || {})[selected.id]; if (e && e.s) { selected.slides = e.s; selected.qtd = e.s.length; } }
+                    if (await carregarTextosC27M()) { let e = (c27MapM.textos || {})[selected.id]; if (e && e.s) { selected.slides = e.s; selected.qtd = e.s.length; if (e.qi) selected.fundoi = e.qi; if (e.fe) selected.fundoe = e.fe; } } /* v3.4.37: fundo por hino */
                 } else {
-                    if (await carregarTextosA27M()) { let e = (a27MapM.textos || {})[selected.id]; if (e && e.s) { selected.slides = e.s; selected.qtd = e.s.length; } }
+                    if (await carregarTextosA27M()) { let e = (a27MapM.textos || {})[selected.id]; if (e && e.s) { selected.slides = e.s; selected.qtd = e.s.length; if (e.qi) selected.fundoi = e.qi; if (e.fe) selected.fundoe = e.fe; } } /* v3.4.37: fundo por hino */
                 }
             }
             let html;
             if (selected.txt) {
-                html = selected.slides.length ? fmt(selected.slides.map(s => String(s||'').replace(/^#.*#\n\n/,'')).join('\n\n')) :
+                /* v3.4.37: cada slide vira um MINISSLIDE igual ao telão — mesmo fundo, mesma
+                   formatação (vozes 🎙, BIS, tags) e mesmo ajuste de fonte. Antes era um fmt()
+                   simplificado que mostrava (SERVAS), (|) e (BIS) crus: a representação ficava
+                   bem diferente do slide projetado (valia p/ Avulsos 2027 e Adicionado). */
+                html = selected.slides.length ? selected.slides.map((s, i) => slideCardM(selected, s, i)).join('') :
                        '<div class="text-slate-500 text-xs italic py-8">Letra não carregou — verifique a internet e tente de novo.</div>';
             } else {
                 html = selected.qtd > 0 ? Array.from({length: selected.qtd}, (_,i) => `<img src="${imgUrl(selected,i)}" loading="lazy" class="w-full rounded-lg shadow-md mb-3 border border-slate-800 object-contain max-h-[40vh]" onerror="this.style.display='none'">`).join('') :
@@ -407,6 +507,7 @@ const libCor = { coletanea: '#60a5fa', cia2027: '#a78bfa', cia: '#f87171', avuls
 
             $('lyric-content').innerHTML = html;
             $('view-lyric').classList.remove('hidden');
+            if (selected.txt) { requestAnimationFrame(fitSlideCardsM); setTimeout(fitSlideCardsM, 350); } /* v3.4.37: 2ª passa após fontes carregarem */
         };
 
         window.closeLyric = () => {
@@ -605,6 +706,6 @@ const libCor = { coletanea: '#60a5fa', cia2027: '#a78bfa', cia: '#f87171', avuls
     })();
     </script>
     <script src="https://cdn.jsdelivr.net/npm/mqtt@5/dist/mqtt.min.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://unpkg.com/mqtt@5/dist/mqtt.min.js';document.head.appendChild(s);"></script>
-    <script src="js/mobile-host.js?v=3.4.36"></script>
+    <script src="js/mobile-host.js?v=3.4.37"></script>
 </body>
 </html>
