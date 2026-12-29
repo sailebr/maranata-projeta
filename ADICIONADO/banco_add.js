@@ -22,8 +22,8 @@ const bancoAdd = [
     "slidesText": [
       "#A LUZ QUE BRILHA MAIS QUE O SOL#\n\nA luz que brilha mais que o sol,\nA luz que brilha em mim,\nA luz que dissipa as trevas,\nAssim é Jesus em mim.",
       "A luz que brilha mais que o sol,\nA luz que brilha em mim,\nA luz revela a minha vida,\nAssim é Jesus em mim.",
-      "A luz que brilha mais que o sol,\nA luz que mudou meu caminho,\nAssim é Jesus em mim.",
-      "A luz que brilha mais que o sol,\nA luz que mudou minha vida,\nAssim é Jesus em mim.\n\n(INSTRUMENTOS)",
+      "A luz que brilha mais que o sol,\nA luz que brilha em mim,\nA luz que mudou meu caminho,\nAssim é Jesus em mim.",
+      "A luz que brilha mais que o sol,\nA luz que brilha em mim,\nA luz que mudou minha vida,\nAssim é Jesus em mim.\n\n(INSTRUMENTOS)",
       "A luz que dissipa as trevas,\nAssim é Jesus em mim,\nA luz revela a minha vida,\nAssim é Jesus em mim.",
       "A luz que mudou meu caminho,\nAssim é Jesus em mim,\nA luz que mudou minha vida,\nAssim é Jesus em mim.\nA luz que mudou minha vida,\nAssim é Jesus em mim."
     ],
@@ -430,7 +430,6 @@ const bancoAdd = [
     "id": "037",
     "titulo": "037 - MARAVILHOSO ÉS PRA MIM (A)",
     "qtd_slides": 6,
-    "isTextual": true,
     "slidesText": [
       "#MARAVILHOSO ÉS PRA MIM#\n\nEle é pra mim o ar que eu respiro\nEle é pra mim o autor da minha fé\nEle é pra mim a paz que acalma a alma\nEle é pra mim o verdadeiro amor",
       "(CORO)\nMaravilhoso, és pra mim\nMaravilhoso, meu Jesus\nMaravilhoso é o teu nome\nNome igual não há",
@@ -439,7 +438,7 @@ const bancoAdd = [
       "(CORO 2X)\nMaravilhoso, és pra mim\nMaravilhoso, meu Jesus\nMaravilhoso é o teu nome\nNome igual não há\n\nMaravilhoso és pra mim\nVenceu a morte lá na cruz\nGlorificado, vivo está\nTudo és pra mim!",
       "(FINAL)\nGlorificado, vivo está\nTudo és pra mim, pra mim"
     ],
-    "pasta": "adicional",
-    "formato": "txt"
+    "pasta": "037 - MARAVILHOSO ÉS PRA MIM (A)",
+    "formato": "jpg"
   }
 ];
