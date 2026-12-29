@@ -429,11 +429,10 @@ const bancoAdd = [
   {
     "id": "037",
     "titulo": "037 - MARAVILHOSO ÉS PRA MIM (A)",
-    "qtd_slides": 7,
+    "qtd_slides": 6,
     "isTextual": true,
     "slidesText": [
-      "#MARAVILHOSO ÉS PRA MIM#\n\n(INTRO)\nGlorificado, vivo está\nTudo és pra mim",
-      "Ele é pra mim o ar que eu respiro\nEle é pra mim o autor da minha fé\nEle é pra mim a paz que acalma a alma\nEle é pra mim o verdadeiro amor",
+      "#MARAVILHOSO ÉS PRA MIM#\n\nEle é pra mim o ar que eu respiro\nEle é pra mim o autor da minha fé\nEle é pra mim a paz que acalma a alma\nEle é pra mim o verdadeiro amor",
       "(CORO)\nMaravilhoso, és pra mim\nMaravilhoso, meu Jesus\nMaravilhoso é o teu nome\nNome igual não há",
       "(CORO)\nMaravilhoso és pra mim\nVenceu a morte lá na cruz\nGlorificado, vivo está\nTudo és pra mim!",
       "Ele é pra mim amigo e conselheiro\nEle é pra mim o príncipe da paz\nEle é pra mim o pai da eternidade\nEle é pra mim o autor do meu louvor",
