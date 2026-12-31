@@ -465,5 +465,438 @@ const bancoAdd = [
     ],
     "pasta": "adicional",
     "formato": "txt"
+  },
+  {
+    "id": "039",
+    "titulo": "039 - NOSSAS VIDAS SÃO MUDADAS",
+    "qtd_slides": 4,
+    "isTextual": true,
+    "slidesText": [
+      "#NOSSAS VIDAS SÃO MUDADAS#\n\nNossas vidas são mudadas\nPara andarmos mui felizes,\nQuando ouvimos a palavra,\nDo nosso amigo e juiz.",
+      "Ele julga a nossa causa\nE apaga a transgressão,\nDe todo mal somos guardados,\nCaminhamos em sua luz.",
+      "Luz que brilha a cada instante\nPara sermos identificados,\nNaquele grande dia,\nE por Jesus arrebatados.",
+      "(CORO) (2X)\nMaranata! É o nosso grito,\nMaranata! Vem, Jesus!\nEm breve a trombeta soará,\nNo céu com ele quero estar.\n(FINAL) No céu com ele quero estar."
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "040",
+    "titulo": "040 - NA AREIA NÃO QUERO CONSTRUIR",
+    "qtd_slides": 4,
+    "isTextual": true,
+    "slidesText": [
+      "#NA AREIA NÃO QUERO CONSTRUIR#\n\nNa areia não quero construir,\nSei muito bem, a casa vai cair;\nMinha Bíblia já me diz:\nÉ na rocha que devo construir.",
+      "(CORO)\nFirme, sim! Firme, sim!\nMinha casa firme está,\nNão na areia, sim na rocha,\nE Jesus vai sustentar;\nFirme, sim! Firme, sim!\nMinha casa firme está.",
+      "Em Jesus, rocha eterna,\nMinha casa firme está;\nNem a chuva, vento ou mar,\nMinha casa vai derrubar.",
+      "(CORO)\nFirme, sim! Firme, sim!\nMinha casa firme está,\nNão na areia, sim na rocha,\nE Jesus vai sustentar;\nFirme, sim! Firme, sim!\nMinha casa firme está."
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "041",
+    "titulo": "041 - NAS BATALHAS SOU UM VENCEDOR",
+    "qtd_slides": 4,
+    "isTextual": true,
+    "slidesText": [
+      "#NAS BATALHAS SOU UM VENCEDOR#\n\nNas batalhas sou um vencedor\nUso as armas espirituais\nRevestido de toda armadura\nde Deus\nSerei fortalecido no Senhor",
+      "Tenho cingido os lombos\ncom a verdade\nE vestida a couraça da justiça\nE calçado os pés\nNa preparação\nDo evangelho da paz",
+      "Tenho sobretudo o escudo da fé\nE também o capacete da salvação\nE a espada do espírito\nQue é a palavra\nde Deus",
+      "Nas batalhas sou um vencedor\nUso as armas espirituais\nRevestido de toda armadura de Deus\nSerei fortalecido no Senhor\nE na força do seu poder"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "042",
+    "titulo": "042 - NASCEU UM NOVO DIA",
+    "qtd_slides": 2,
+    "isTextual": true,
+    "slidesText": [
+      "#NASCEU UM NOVO DIA#\n\nNasceu um novo dia\nBrilhou a luz do Teu amor\nA paz veio então reinar\nQuando Jesus em mim, habitou!",
+      "Nasceu um novo dia\nBrilhou a luz do Teu amor\nA paz veio então reinar\nQuando Jesus em mim, habitou!"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "043",
+    "titulo": "043 - O DIA DO SENHOR VIRÁ (O SOL DA JUSTIÇA)",
+    "qtd_slides": 3,
+    "isTextual": true,
+    "slidesText": [
+      "#O DIA DO SENHOR VIRÁ (O SOL DA JUSTIÇA)#\n\nO dia do Senhor virá\nCom juízo sobre todo mal;\nVem depressa, vem depressa,\nGrande bênção está a te esperar.",
+      "O Sol da justiça nascerá,\nSalvação trará em suas asas;\nVem depressa, vem depressa,\nEm suas asas te abrigar.",
+      "O Sol da justiça nascerá,\nSalvação e libertação;\nSaireis e anunciareis,\nEm suas asas inda há lugar.\nVem depressa, vem depressa,\nEm suas asas te abrigar."
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "044",
+    "titulo": "044 - O SENHOR É O BOM PASTOR",
+    "qtd_slides": 4,
+    "isTextual": true,
+    "slidesText": [
+      "#O SENHOR É O BOM PASTOR#\n\nO Senhor é o bom pastor,\nEle é o Salvador,\nO Deus de paz e de alegria,\nO Deus de amor.",
+      "(CORO)\nEle vem me buscar e vai me levar\nPara a cidade celestial.\nVocê também pode ir,\nÉ só andar no caminho de Cristo Jesus.",
+      "Ele cura e salva,\nFala aos corações,\nCuida dos seus filhos\nCom muito amor.",
+      "(CORO) (2X)\nEle vem me buscar e vai me levar\nPara a cidade celestial.\nVocê também pode ir,\nÉ só andar no caminho de Cristo Jesus.\n(FINAL) No caminho de Cristo Jesus."
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "045",
+    "titulo": "045 - OS DIAS ESTÃO PASSANDO",
+    "qtd_slides": 7,
+    "isTextual": true,
+    "slidesText": [
+      "#OS DIAS ESTÃO PASSANDO#\n\nOs dias estão passando, o momento se aproxima\nDo encontro triunfal, a trombeta vai tocar\nA palavra me dirige, aponta o caminho\nOlho para o alto e vejo a redenção",
+      "Eu irei, contemplar os céus abertos\nOuvirei, Jesus chamar pelo meu nome\nEu terei, o meu corpo transformado\nPara encontrar o salvador",
+      "Eu irei, andar nas ruas de ouro\nEu irei, cantar no lindo coral\nEu irei, ver a árvore da vida\nEstarei em meu novo lar (estarei em Jerusalém)",
+      "Quero estar contigo meu senhor (vem, meu senhor)\nVem me buscar!\nTira toda dor e o meu sofrer\nTransforma o meu choro, em alegria",
+      "Eu irei, contemplar os céus abertos\nOuvirei, Jesus chamar pelo meu nome\nEu terei, o meu corpo transformado\nPara encontrar o salvador",
+      "Eu irei, andar nas ruas de ouro\nEu irei, cantar no lindo coral\nEu irei, ver a árvore da vida\nEstarei em meu novo lar (estarei em Jerusalém)",
+      "(CANTAR 2X)\nEu irei, contemplar os céus abertos\nOuvirei, Jesus chamar pelo meu nome\nEu terei, o meu corpo transformado\nPara encontrar o salvador\n\nEu irei, andar nas ruas de ouro\nEu irei, cantar no lindo coral\nEu irei, ver a árvore da vida\nEstarei em meu novo lar (estarei em Jerusalém)"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "046",
+    "titulo": "046 - PAI, TUA BELEZA ME ADMIRA",
+    "qtd_slides": 5,
+    "isTextual": true,
+    "slidesText": [
+      "#PAI, TUA BELEZA ME ADMIRA#\n\nPai, tua beleza me admira,\nNo universo que criaste\nEu posso ver como tu és (como tu és)\nPai, até nas mais pequenas coisas\nExiste tanta harmonia,\nPerfeita é a obra das tuas mãos.",
+      "(CORO)\nCom teu poder fundaste a terra,\nLevantaste montes, separaste mares;\nNo céu puseste o sol e a lua,\nSomente ao teu mandar a vida se formou.",
+      "E do barro tu fizeste o homem\nÀ tua imagem e semelhança\nPara estar perante ti e te louvar;\nPai, ouve esta minha adoração,\nÉ a mais sincera expressão\nDo amor que há dentro de mim.",
+      "(CORO)\nCom teu poder fundaste a terra,\nLevantaste montes, separaste mares;\nNo céu puseste o sol e a lua,\nSomente ao teu mandar a vida se formou.",
+      "E do barro tu fizeste o homem\nÀ tua imagem e semelhança\nPara estar perante ti e te louvar;\nPai, ouve esta minha adoração,\nÉ a mais sincera expressão\nDo amor que há dentro de mim."
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "047",
+    "titulo": "047 - PREPARAI-VOS, Ó IGREJA AMADA",
+    "qtd_slides": 3,
+    "isTextual": true,
+    "slidesText": [
+      "#PREPARAI-VOS, Ó IGREJA AMADA#\n\nPreparai-vos, ó igreja amada,\nPois o noivo em breve virá!\nÓ, noiva amada, ataviada,\nPreparada para o noivo está!",
+      "Com alegria, a proclamar:\nOh! Jesus, meu Senhor, vem nos buscar!\nA noiva pronta e preparada\nAnseia estar logo em seu novo lar!",
+      "Candeia acesa e revestida,\nAguarda pronta o noivo a vir buscar!\nCom fé sabemos e vigiamos,\nAnsiando este dia chegar!"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "048",
+    "titulo": "048 - QUANDO FALO COM DEUS",
+    "qtd_slides": 2,
+    "isTextual": true,
+    "slidesText": [
+      "#QUANDO FALO COM DEUS#\n\nQuando falo com Deus as lágrimas correm,\nA sua presença me envolve tão forte,\nEm paz me deito, pego no sono,\nPois em seus braços eu descanso;\nBem cedo acordo e me levanto,\nPois sei que Jesus me sustentou.",
+      "Quando falo com Deus a luz me envolve,\nTransporto para a eternidade,\nEstou no plano de Deus;\nPeço todo dia ao meu Senhor\nQue salve a minha família\nPra juntos louvarmos ao bom Pastor\nQue cuida de nós com amor."
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "049",
+    "titulo": "049 - QUEM IRÁ?",
+    "qtd_slides": 4,
+    "isTextual": true,
+    "slidesText": [
+      "#QUEM IRÁ?#\n\n(BIS)\nQuem irá? Quem irá?\nLevar a preciosa semente?",
+      "Aquele que leva a preciosa semente\nAndando e chorando,\nVoltará, sim, com alegria\n\nTrazendo consigo os seus molhos (BIS)",
+      "(BIS)\nEu irei, sim, irei\nLevar a Palavra de Deus",
+      "Aquele que leva a preciosa semente\nAndando e chorando,\nVoltará, sim, com alegria\n\nTrazendo consigo os seus molhos (3X)"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "050",
+    "titulo": "050 - QUERO SER FIEL",
+    "qtd_slides": 4,
+    "isTextual": true,
+    "slidesText": [
+      "#QUERO SER FIEL#\n\nQuero ser fiel a ti, Jesus.\nFazer sempre a tua vontade.\nGuardar a tua palavra,\nQue é luz e vida para o meu caminho.",
+      "(CORO) (BIS)\nSer fiel, ser fiel, ser fiel até o fim.\nSer fiel, ser fiel até meu Jesus voltar!",
+      "Quero andar na tua luz, Senhor,\nSó assim estou seguro;\nQuero proclamar em alta voz:\n“Jesus ressuscitou ao terceiro dia,\nEstá vivo e reina em meu viver”.",
+      "(CORO)\nSer fiel, ser fiel, ser fiel até o fim.\nSer fiel, ser fiel até meu Jesus voltar!\n(FINAL) Jesus está vivo, reina em meu viver,\nE em breve voltará"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "051",
+    "titulo": "051 - SOU O SANTO",
+    "qtd_slides": 4,
+    "isTextual": true,
+    "slidesText": [
+      "#SOU O SANTO#\n\nSou o Santo, o Verdadeiro,\nTenho a chave de Davi;\nA porta aberta está, pra que possas me adorar!",
+      "Sou o Santo, o Verdadeiro,\nTenho a chave de Davi;\nA porta aberta está, pra que possas me adorar!",
+      "Guardaste as minhas palavras,\nNão negaste o meu nome;\nTambém eu te guardarei,\nEis que venho sem demora.",
+      "Então, guarda o que tens,\nPara que ninguém tome a tua coroa.\nEntão, guarda o que tens,\nPara que ninguém tome a tua coroa."
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "052",
+    "titulo": "052 - JESUS CRISTO É O AMADO",
+    "qtd_slides": 5,
+    "isTextual": true,
+    "slidesText": [
+      "#JESUS CRISTO É O AMADO#\n\nJesus Cristo é o amado\nQue morreu pelo pecador\nO seu sangue clama ao Pai\nPara redenção\nPara obtermos perdão\nSegundo as riquezas de sua graça",
+      "Por esse motivo escolhemos\nFicar contigo, Jesus\nE honrar o teu sacrifício\nFeito no altar da cruz\nEscolhemos a vida e a bênção\nPara nós e a nossa herança\nVivermos sob a tua proteção",
+      "Jesus Cristo é o amado\nQue morreu pelo pecador\nO seu sangue clama ao Pai\nPara redenção\nPara obtermos perdão\nSegundo as riquezas de sua graça",
+      "Por esse motivo escolhemos\nFicar contigo, Jesus\nE honrar o teu sacrifício\nFeito no altar da cruz\nEscolhemos a vida e a bênção\nPara nós e a nossa herança\nVivermos sob a tua proteção",
+      "Por esse motivo escolhemos\nFicar contigo, Jesus\nE honrar o teu sacrifício\nFeito no altar da cruz\nEscolhemos a vida e a bênção\nPara nós e a nossa herança\nVivermos sob a tua proteção"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "053",
+    "titulo": "053 - QUERO OUVIR (MEU QUERER)",
+    "qtd_slides": 4,
+    "isTextual": true,
+    "slidesText": [
+      "#QUERO OUVIR (MEU QUERER)#\n\nQuero ouvir a tua voz, ó meu Senhor,\nA falar tão pura e meiga ao coração\nE sentir o toque do teu Santo Espírito\nPara que eu possa renovar a comunhão.",
+      "(CORO) (BIS)\nQuero louvar, com alegria em meu viver\nRenovar a minha fé, entregar todo o meu ser.\n(INSTRUMENTOS)",
+      "Quero falar deste seu imenso amor.\nE dizer a todo o mundo que Jesus é o Salvador.\nQue lá na cruz ele morreu para nos salvar\nDerramou seu sangue puro e a vida eterna dá.",
+      "(CORO) (BIS)\nQuero louvar, com alegria em meu viver\nRenovar a minha fé, entregar todo o meu ser."
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "054",
+    "titulo": "054 - MARANATA (JESUS BREVE VIRÁ)",
+    "qtd_slides": 6,
+    "isTextual": true,
+    "slidesText": [
+      "#MARANATA (JESUS BREVE VIRÁ)#\n\nMaranata\nMaranata\nJesus breve virá\n\nMaranata\nMaranata\nJesus breve virá",
+      "Eu vou subir, pois a trombeta escutarei\nE lá nas nuvens com Jesus me encontrarei\nDesperta Igreja, vamos subir\nO teu lugar não é aqui\nPorque em breve Jesus virá",
+      "Maranata\nMaranata\nJesus breve virá\n\nMaranata\nMaranata\nJesus breve virá",
+      "Eu vou subir, pois a trombeta escutarei\nE lá nas nuvens com Jesus me encontrarei\nDesperta Igreja, vamos subir\nO teu lugar não é aqui\nPorque em breve Jesus virá",
+      "Desperta Igreja, vamos subir\nO teu lugar não é aqui\nPorque em breve Jesus virá",
+      "(FINAL)\nDesperta Igreja, vamos subir\nO teu lugar não é aqui\nPorque em breve Jesus virá"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "055",
+    "titulo": "055 - ANDAI NA MINHA PRESENÇA",
+    "qtd_slides": 5,
+    "isTextual": true,
+    "slidesText": [
+      "#ANDAI NA MINHA PRESENÇA#\n\n(CORO) (2X)\nAndai na minha presença,\nAndai na minha presença\nE vos guiarei",
+      "E vos levarei a um lugar\nCheio de gozo e de paz.\nFome e sede jamais tereis,\nPois comereis do Pão da Vida",
+      "(CORO) (2X)\nAndai na minha presença,\nAndai na minha presença\nE vos guiarei",
+      "E o meu Espírito vos conduzirá\nÀ pátria celestial.\nLutas e dores nunca mais tereis,\nPois vivereis com o vosso Rei.",
+      "(CORO) (2X)\nAndai na minha presença,\nAndai na minha presença\nE vos guiarei"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "056",
+    "titulo": "056 - A DEUS LOUVAI",
+    "qtd_slides": 4,
+    "isTextual": true,
+    "slidesText": [
+      "#A DEUS LOUVAI#\n\n(CANTAR 2X)\nA DEUS LOUVAI COM GRATIDÃO!\nLOUVAI POR SUA SALVAÇÃO!\nLOUVAI PORQUE ELE NOS DEU O SEU FILHO JESUS!",
+      "(CANTAR 2X)\nE DIGA AO FRACO: \"FORTE SOU!\"\nDIGA AO POBRE: \"RICO ESTOU!\"\nPOR TUDO O QUE, POR MIM JESUS FEZ NA CRUZ.",
+      "(CANTAR 2X)\nA DEUS LOUVAI COM GRATIDÃO!\nLOUVAI POR SUA SALVAÇÃO!\nLOUVAI PORQUE ELE NOS DEU O SEU FILHO JESUS!",
+      "(CANTAR 2X)\nE DIGA AO FRACO: \"FORTE SOU!\"\nDIGA AO POBRE: \"RICO ESTOU!\"\nPOR TUDO O QUE, POR MIM JESUS FEZ NA CRUZ.\n(FINAL)\nLOUVAI!"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "057",
+    "titulo": "057 - MUITO EM BREVE O REI VEM!",
+    "qtd_slides": 3,
+    "isTextual": true,
+    "slidesText": [
+      "#MUITO EM BREVE O REI VEM!#\n\n(BIS)\nMuito em breve o Rei vem,\n(Sim, Jesus vem!)\nMuito em breve o Rei vem,\n(Sim, Jesus vem!)\nMuito em breve o Rei vem,\n(Sim, Jesus vem!)\nMeu Senhor Jesus vem.",
+      "Vem depressa, pois ele te chama\nTe convida a participar da festa,\nTudo já está preparado,\nMeu Senhor Jesus vem.",
+      "Vem buscar um povo preparado,\nO Espírito nos tem revelado,\nVigiai, o Rei vem, ele vem."
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "058",
+    "titulo": "058 - AQUELE QUE HÁ DE VIR, VIRÁ (VIVEREMOS PELA FÉ)",
+    "qtd_slides": 6,
+    "isTextual": true,
+    "slidesText": [
+      "#AQUELE QUE HÁ DE VIR, VIRÁ (VIVEREMOS PELA FÉ)#\n\nAquele que há de vir, virá\nE não tardará\nO justo viverá pela fé\nE não deve recuar",
+      "Em tudo somos atribulados\nPorém, não estamos angustiados\nO Deus que ontem de mim cuidou\nHoje e sempre comigo estará",
+      "Viveremos pela fé\nSabendo que o nosso Senhor vivo está\nE em breve (e em breve)\nMuito em breve (muito em breve, em breve)\nAo céu nos levará",
+      "Não temas os temores da noite\nO Senhor contigo está\nO Deus que ontem de ti cuidou\nHoje e sempre contigo estará",
+      "Viveremos pela fé\nSabendo que o nosso Senhor vivo está\nE em breve (e em breve)\nMuito em breve (muito em breve, em breve)\nAo céu nos levará",
+      "Viveremos pela fé\nSabendo que o nosso Senhor vivo está\nE em breve (e em breve)\nMuito em breve (muito em breve, em breve)\nAo céu nos levará"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "059",
+    "titulo": "059 - DEITADA NA RELVA",
+    "qtd_slides": 4,
+    "isTextual": true,
+    "slidesText": [
+      "#DEITADA NA RELVA#\n\nDeitada na relva uma feliz ovelha\nJunto ao pastor está a descansar,\nNas águas tranquilas sacia sua sede,\nDa relva bem verde pode se alimentar.",
+      "(CORO)\nOvelha, jamais deixe este aprisco,\nTens o Bom Pastor para de ti cuidar,\nNo mundo lá fora há tristeza e guerra,\nJesus é a alegria, verdade e paz.",
+      "E quando as trevas caem sobre o mundo,\nO tentador vem disposto a tragar,\nJesus em seus braços, ovelha, te acolhe\nPara que tu possas a vida herdar.",
+      "(CORO)\nOvelha, jamais deixe este aprisco,\nTens o Bom Pastor para de ti cuidar,\nNo mundo lá fora há tristeza e guerra,\nJesus é a alegria, verdade e paz."
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "060",
+    "titulo": "060 - DO PÃO DO CÉU",
+    "qtd_slides": 3,
+    "isTextual": true,
+    "slidesText": [
+      "#DO PÃO DO CÉU#\n\nDO PÃO DO CÉU ME NUTRIREI,\nDA FONTE ETERNA BEBEREI;\n“E QUEM BEBER”,\nNOS DIZ JESUS,\n“JAMAIS DE SEDE SOFRERÁ.”",
+      "(BIS)\nNÃO MAIS SEDE?\nQUE DIZEIS?\nNÃO MAIS SEDE\nASSIM SERÁS!",
+      "“E QUEM BEBER,”\nNOS DIZ JESUS\n“JAMAIS DE SEDE SOFRERÁ.”\nSEDE NÃO TERÁ!"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "061",
+    "titulo": "061 - JESUS CURA E SALVA",
+    "qtd_slides": 3,
+    "isTextual": true,
+    "slidesText": [
+      "#JESUS CURA E SALVA#\n\nJesus cura e salva\nJesus é o meu salvador\nJesus é meu amigo\nE ele é o meu Redentor",
+      "Quando estou doente, cura ele dá\nQuando estou triste, a paz vem reinar\nQuando estou doente, cura ele dá\nQuando estou triste, a paz vem reinar",
+      "Jesus é força e esperança\nJesus é o Príncipe da Paz\nJesus é força e esperança\nJesus é o Príncipe da Paz"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "062",
+    "titulo": "062 - COMO NÃO ENTOAR TEU LOUVOR",
+    "qtd_slides": 8,
+    "isTextual": true,
+    "slidesText": [
+      "#COMO NÃO ENTOAR TEU LOUVOR#\n\nTua canção meu Deus, vinda lá dos céus\nEcoa em meu viver\nMesmo na escuridão, com a tua mão\nVens me socorrer",
+      "(CORO)\nComo não entoar Teu louvor?\nComo deixar de proclamar\nTeu amor tão singular?\nComo não Te exaltar, meu Senhor?\nSe existe no meu coração\nA canção de eterna gratidão",
+      "Sempre elevarei meu olhar ao céu\nPois tu és a minha paz\nPor onde quer que eu for\nEspalharei Senhor, o canto que me dás",
+      "(CORO)\nComo não entoar Teu louvor?\nComo deixar de proclamar\nTeu amor tão singular?\nComo não Te exaltar, meu Senhor?\nSe existe no meu coração\nA canção de eterna gratidão",
+      "Cantarei quando a dor chegar, quando sorrir\nCantarei quando eu vacilar, cantarei ao cair\nCantarei pois me erguerás com Tua mão\nCantarei pois me escutarás indo a Ti em oração",
+      "Cantarei lá na glória minha canção\nAo redor do teu trono em perfeita adoração",
+      "(CORO)\nComo não entoar Teu louvor?\nComo deixar de proclamar\nTeu amor tão singular?\nComo não Te exaltar, meu Senhor?",
+      "Se existe no meu coração a canção eterna\nSe há no meu coração a canção eterna\nSe há no meu coração a canção de eterna gratidão\nCantarei, cantarei, cantarei!"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "063",
+    "titulo": "063 - DIRIGE MEUS PASSOS",
+    "qtd_slides": 5,
+    "isTextual": true,
+    "slidesText": [
+      "#DIRIGE MEUS PASSOS#\n\nDirige meus passos,\nEnche o meu coração.\nDomina a minha mente,\nSê tu a minha porção.",
+      "Governa a minha alma,\nTransforma todo o meu ser.\nDá-me tua paz e calma,\nTransborda-me com o teu poder.",
+      "(CORO)\nEnche-me, Espírito Santo, Consolador.\nEnche-me, Espírito Santo, com o teu amor.",
+      "Em caminhos de fé\nSempre tenho andado.\nNão vacilaram os meus pés,\nPorque tu me tens sustentado.",
+      "(CORO) (2X)\nEnche-me, Espírito Santo, Consolador.\nEnche-me, Espírito Santo, com o teu amor."
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "064",
+    "titulo": "064 - QUAL SUSPIRA A CORÇA INQUIETA",
+    "qtd_slides": 8,
+    "isTextual": true,
+    "slidesText": [
+      "#QUAL SUSPIRA A CORÇA INQUIETA#\n\nQUAL SUSPIRA A CORÇA INQUIETA,\nPELAS ÁGUAS, A BRAMIR,\nTUA DIVINA PRESENÇA\nQUER MINHA ALMA, Ó DEUS, SENTIR.",
+      "SEDE INTENSA ME ANGUSTIA,\nQUANDO, Ó DEUS, VIRÁ O DIA\nDE CONTÍNUO ME ALEGRAR\nPOR TEU ROSTO CONTEMPLAR?",
+      "SÓ DE LÁGRIMAS AMARGAS\nTENHO ENCHIDO OS DIAS MEUS,\nPOIS OS ÍMBIOS ME ATORMENTAM\nPERGUNTANDO POR MEU DEUS.",
+      "CHORO ENTÃO OS VELHOS DIAS\nQUANDO, EM SANTAS ALEGRIAS,\nPROCLAMAVA O TEU LOUVOR\nJUNTO A TI, Ó MEU SENHOR.\n(INSTRUMENTOS)",
+      "EM RAJADAS TORMENTOSAS\nTEU JUÍZO ME ALCANÇOU;\nE MINHA ALMA INDA FERIDA,\nPENITENTE, SE HUMILHOU.",
+      "TU ENTÃO, MEUS PÉS GUIANDO,\nCOM TERNURA ME AMPARANDO,\nALTO ABRIGO ME VENS DAR\n\nE NA ROCHA ME FIRMAR.",
+      "POR QUE TREMES, Ó MINHA ALMA,\nE TE ABATES DENTRO EM MIM?\nVÃO BEM LONGE OS TEUS ANSEIOS,\nDEUS AO TEU PENAR PÔS FIM.",
+      "ELE AS ONDAS MÁS QUEBRANTA,\nNOS SEUS BRAÇOS TE LEVANTA,\nÓ MINHA ALMA, SEM TEMOR,\n\n(FINAL)\nCANTA A DEUS O TEU LOUVOR!"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "065",
+    "titulo": "065 - FALA, SENHOR",
+    "qtd_slides": 4,
+    "isTextual": true,
+    "slidesText": [
+      "#FALA, SENHOR#\n\nFALA, SENHOR\nSENHOR, EU PRECISO TE OUVIR\nMEU CORAÇÃO JÁ ABRIU PRA OUVIR TUA VOZ\nSENHOR, TEU FALAR ME CONSOLA,\nME DÁ FORÇA E RENOVA\nA MINHA'ALMA ANSEIA TE OUVIR",
+      "(CORO)\nFALA, SENHOR\nQUE O TEU SERVO TE OUVE,\nTEU FALAR É MAIS DOCE QUE FAVO DE MEL\nFALA, SENHOR QUERO SER RENOVADO\nCOMO UNGÜENTO DERRAMADO\nSOBRE O MEU CORAÇÃO,\nÉ A TUA VOZ, SENHOR!\n(INSTRUMENTOS)",
+      "FALA, SENHOR\nSENHOR, EU PRECISO TE OUVIR\nMEU CORAÇÃO JÁ ABRIU PRA OUVIR TUA VOZ\nSENHOR, TEU FALAR ME CONSOLA,\nME DÁ FORÇA E RENOVA\nA MINHA'ALMA ANSEIA TE OUVIR",
+      "(FINAL 2X)\nFALA, SENHOR\nQUE O TEU SERVO TE OUVE,\nTEU FALAR É MAIS DOCE QUE FAVO DE MEL\nFALA, SENHOR QUERO SER RENOVADO\nCOMO UNGÜENTO DERRAMADO\nSOBRE O MEU CORAÇÃO,\nÉ A TUA VOZ, SENHOR!"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "066",
+    "titulo": "066 - QUANDO OUVI JESUS ME CHAMAR",
+    "qtd_slides": 6,
+    "isTextual": true,
+    "slidesText": [
+      "#QUANDO OUVI JESUS ME CHAMAR#\n\nQuando ouvi Jesus me chamar\nPensei que era irreal\nSua voz doce meiga dizer\nVinde pequeninos do Pai",
+      "Então pude crer que Jesus\nQuer usar-me também\nAinda pequenino sou\nMas posso levar de Deus a mensagem de amor",
+      "(CORO)\nQuem quer subir para o céu\nPequeno se faça também\nEntrega tua vida a Jesus\nO Pai Celeste\nQue deseja a ti todo bem",
+      "Se queres ter de Cristo o perdão\nAbre hoje o teu coração\nDeixe Cristo entrar e reinar\nE a paz em tua vida nunca irá faltar",
+      "(CORO) (2x)\nQuem quer subir para o céu\nPequeno se faça também\nEntrega tua vida a Jesus\nO Pai Celeste\nQue deseja a ti todo bem",
+      "(FINAL)\nO Pai Celeste\nQue deseja a ti todo bem"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
+  },
+  {
+    "id": "067",
+    "titulo": "067 - CULTO DE VIGÍLIA",
+    "qtd_slides": 19,
+    "isTextual": true,
+    "slidesText": [
+      "#CULTO DE VIGÍLIA#\n\nTEXTO-BASE\n\nAGEU 2:9",
+      "“A GLÓRIA DESTA ÚLTIMA CASA\nSERÁ MAIOR DO QUE A DA PRIMEIRA,\nDIZ O SENHOR DOS EXÉRCITOS,\nE NESTE LUGAR DAREI A PAZ,\nDIZ O SENHOR DOS EXÉRCITOS”\n(AGEU 2:9)",
+      "INTRODUÇÃO\nO FINAL DO CATIVEIRO BABILÔNICO\nO RETORNO PARA RECONSTRUIR\nJERUSALÉM E O TEMPLO\nCIRO – ISAÍAS 44:28; 45:1-3\nDARIO, O REI DA MÉDIA",
+      "AS PROFECIAS DE AGEU\nDIANTE DO ABANDONO DA OBRA",
+      "“ACASO, É TEMPO DE HABITARDES\nVÓS EM CASAS LUXUOSAS,\nENQUANTO ESTA CASA PERMANECE\nEM RUÍNAS?”\n(AGEU 1:4)",
+      "“SEMEAIS MUITO, E RECOLHEIS POUCO;\nCOMEIS, PORÉM NÃO VOS FARTAIS;\nBEBEIS, PORÉM NÃO VOS SACIAIS;",
+      "VESTIS-VOS, PORÉM NINGUÉM\nSE AQUECE; E O QUE RECEBE\nSALÁRIO, RECEBE-O\nNUM SACO FURADO”\n(AGEU 1:6)",
+      "“ESPERASTES O MUITO, MAS EIS QUE\nVEIO A SER POUCO; E ESSE POUCO,\nQUANDO O TROUXESTES PARA CASA,\nEU DISSIPEI COM UM SOPRO.",
+      "POR QUE CAUSA? DISSE O SENHOR\nDOS EXÉRCITOS. POR CAUSA DA\nMINHA CASA, QUE ESTÁ DESERTA,\nENQUANTO CADA UM DE VÓS\nCORRE À SUA PRÓPRIA CASA”\n(AGEU 1:9)",
+      "OS LÍDERES DESPERTARAM\n“ENTÃO, AGEU, O EMBAIXADOR DO\nSENHOR FALOU AO POVO, CONFORME\nA MENSAGEM DO SENHOR, DIZENDO:\nEU SOU CONVOSCO, DIZ O SENHOR”\n(AGEU 1:13)",
+      "“ORA, POIS, ESFORÇA-TE, ZOROBABEL,\nDIZ O SENHOR, E ESFORÇA-TE,\nJOSUÉ, FILHO DE JOZADAQUE,\nSUMO SACERDOTE, E ESFORÇA-TE,\nTODO O POVO DA TERRA,\nDIZ O SENHOR,",
+      "E TRABALHAI; PORQUE EU SOU\nCONVOSCO, DIZ O SENHOR\nDOS EXÉRCITOS”\n(AGEU 2:4)",
+      "UM COMPROMISSO COM DEUS\n“AGORA, POIS, APLICAI O VOSSO\nCORAÇÃO A ISSO, DESDE ESTE DIA\nEM DIANTE, ANTES DE PORDES\nPEDRA SOBRE PEDRA NO TEMPLO\nDO SENHOR” (AGEU 2:15)",
+      "UM PROPÓSITO: REALIZAR A OBRA\nDO SENHOR COM ZELO\n“MALDITO AQUELE QUE FIZER\nA OBRA DO SENHOR\nFRAUDULETAMENTE!...”\n(JEREMIAS 48:10)",
+      "A PROMESSA DE GRAÇA\n“PORQUE ASSIM DIZ O SENHOR DOS\nEXÉRCITOS: AINDA UMA VEZ,\nDAQUI A POUCO, E FAREI TREMER\nOS CÉUS, E A TERRA, E O MAR,\nE A TERRA SECA;",
+      "E FAREI TREMER TODAS AS NAÇÕES,\nE VIRÁ O DESEJADO DE TODAS AS\nNAÇÕES, E ENCHEREI ESTA CASA\nDE GLÓRIA, DIZ O SENHOR DOS\nEXÉRCITOS”\n(AGEU 2:6,7)",
+      "FAÇA A OBRA E A GLÓRIA DO\nSENHOR SE MANIFESTARÁ",
+      "“A GLÓRIA DESTA ÚLTIMA CASA\nSERÁ MAIOR DO QUE A DA PRIMEIRA,\nDIZ O SENHOR DOS EXÉRCITOS,\nE NESTE LUGAR DAREI A PAZ,\nDIZ O SENHOR DOS EXÉRCITOS”\n(AGEU 2:9)",
+      "TOMEMOS ESSA DECISÃO AGORA\n“SUBI O MONTE (1), E TRAZEI\nMADEIRA (2), E EDIFICAI A CASA\n(3); E DELA ME AGRADAREI\nE EU SEREI GLORIFICADO,\nDIZ O SENHOR” (AGEU 1:8)"
+    ],
+    "pasta": "adicional",
+    "formato": "txt"
   }
 ];
