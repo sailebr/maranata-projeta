@@ -869,29 +869,5 @@ const bancoAdd = [
     ],
     "pasta": "adicional",
     "formato": "txt"
-  },
-{
-    "id": "067",
-    "titulo": "067 - CULTO DE VIGÍLIA",
-    "qtd_slides": 14,
-    "isTextual": false,
-    "slidesText": [
-      "IGREJA CRISTÃ MARANATA\nA FIDELIDADEDOS SERVOS\nMensagem para 31 de dezembro de 2026\n“A glória desta última casa será maior do que a da primeira.”(Ageu 2:9)\nCIRCULAR 223/26",
-      "02\n1. O CONTEXTO: UM POVO DESANIMADO\nA reconstrução do templo depois do cativeiro babilônico\n•  Israel havia retornado a Jerusalém após 70 anos de cativeiro.\n•  Zorobabel, governador, e Josué, sumo sacerdote, estavam à frente do povo.\n•  A resistência dos povos vizinhos provocou a paralisação da reconstrução.\n•  O desânimo tomou conta do povo, que perdeu de vista a prioridade da Casa do Senhor.",
-      "03\n2. QUANDO O CORAÇÃO SE AFASTA\nA profecia de Ageu chama o povo a rever suas prioridades\nOs interesses pessoais passaram a ocupar o lugar da Obra de Deus.\nO esfriamento espiritual levou alguns a se afastarem da comunhão e dos cultos presenciais.\nA vida secular e os planos terrenos passaram a receber maior atenção.\nA reconstrução do templo representava também a restauração da vida espiritual.\n“Acaso, é tempo de habitardes vós em casas luxuosas, enquanto esta casa permanece em ruínas?”Ageu 1:4",
-      "04\n3. O RESULTADO DA INFIDELIDADE\nAgeu 1:6 e 1:9\n“Semeais muito, e recolheis pouco; comeis, porém não vos fartais...”\n•  O povo trabalhava, mas não experimentava satisfação.\n•  O Senhor mostrou que a causa estava no coração afastado da Sua Obra.\n•  A prioridade precisava ser restaurada: primeiro a vida espiritual, depois as demais coisas.",
-      "05\n4. OS LÍDERES DESPERTARAM\nA Palavra foi ouvida, recebida e colocada em prática\n•  Os líderes temeram ao Senhor, arrependeram-se e obedeceram.\n•  A reconstrução foi retomada com zelo, amor e dedicação.\n•  Cada detalhe da Casa do Senhor deveria ser colocado em ordem.\n•  A resposta de Deus foi uma promessa de presença:\n“Eu sou convosco, diz o Senhor.”Ageu 1:13",
-      "06\n5. ZELO POR CADA DETALHE DA OBRA\nA reconstrução aponta para uma vida espiritual em ordem\n•  Clamor e Palavra revelada.\n•  Culto profético e grupo de intercessão.\n•  Trabalho das senhoras e consulta ao Senhor.\n•  Operação dos dons espirituais e utilização dos meios de graça.\n•  Coração inteiro na Obra de Deus.",
-      "07\n6. O CHAMADO É PARA TODOS\nA fidelidade começa nos líderes e alcança todo o povo\n“Esforça-te, Zorobabel... esforça-te, Josué... e esforça-te, todo o povo da terra... e trabalhai; porque eu sou convosco.”\nAGEU 2:4\n•  Pastores, diáconos e responsáveis devem dar exemplo.\n•  Cada servo tem uma responsabilidade na edificação da Igreja.\n•  A fidelidade individual fortalece a comunhão e o trabalho de todo o Corpo.",
-      "08\n7. UM COMPROMISSO COM DEUS\nColocar o coração na Obra e buscar a presença do Senhor\n•  Reconhecer falhas e arrepender-se diante do Senhor.\n•  Retomar a dedicação com inteireza de coração.\n•  Ser fiel no ministério, no diaconato e em cada função.\n•  Priorizar os cultos, as reuniões e as consagrações.",
-      "09\n8. A PROMESSA DE GRAÇA\nDeus promete agir em favor dos que atendem à Sua Palavra\n“A glória desta última casa será maior do que a da primeira... e neste lugar darei a paz.”\nAGEU 2:9\n•  O Senhor promete uma operação grandiosa em favor dos fiéis.\n•  A última casa aponta para a Igreja neste período que precede o arrebatamento.\n•  Veremos o agir do Senhor na salvação, nas curas, na libertação e nas maravilhas.",
-      "9. “DESDE ESTE DIA VOS ABENÇOAREI”\nAgeu 2:19\nA bênção está ligada a uma decisão sincera de voltar o coração para o Senhor.\n•  Ser fiel no ministério e na função recebida.\n•  Ser fiel nos cultos e nas reuniões da Igreja.\n•  Ser fiel nas consagrações e na vida espiritual.\n•  Fazer um propósito firme e colocá-lo em prática.",
-      "10. UM NOVO PROPÓSITO PARA 2027\nA decisão de hoje determina o caminho que vamos seguir\n“Vou colocar o meu coração na Obra de Deus.”\n•  Fazer da presença do Senhor a prioridade da vida.\n•  Assumir o compromisso de ser fiel em tudo.\n•  Estar entre os primeiros a realizar a Obra, como servo.\n•  Viver a declaração: “Não mais eu vivo, mas Cristo vive em mim.” (Gálatas 2:20)",
-      "TOMEMOS ESSA DECISÃO AGORA\nSer fiel ao Senhor.Colocar o coração na Sua Obra.Permanecer em comunhão até o fim.\n“Cristo vive em mim.”Gálatas 2:20\nQUE DEUS NOS ABENÇOE",
-      "LEMA DO ANO 2026\n“E haverá um tabernáculo para sombra contra o calor do dia, e para refúgio e esconderijo contra a tempestade e contra a chuva.”\nIsaías 4:6",
-      "LEMA DO ANO 2027\n“Portanto, meus amados irmãos, sede firmes e constantes, sempre abundantes na Obra do Senhor, sabendo que o vosso trabalho não é vão no Senhor.”\nI Coríntios 15:58"
-    ],
-    "pasta": "067 - CULTO DE VIGÍLIA",
-    "formato": "jpg"
   }
 ];
