@@ -873,8 +873,8 @@ const bancoAdd = [
   {
     "id": "067",
     "titulo": "067 - CULTO DE VIGÍLIA",
-    "qtd_slides": 19,
-    "isTextual": true,
+    "qtd_slides": 9,
+    "isTextual": false,
     "slidesText": [
       "#CULTO DE VIGÍLIA#\n\nTEXTO-BASE\n\nAGEU 2:9",
       "“A GLÓRIA DESTA ÚLTIMA CASA\nSERÁ MAIOR DO QUE A DA PRIMEIRA,\nDIZ O SENHOR DOS EXÉRCITOS,\nE NESTE LUGAR DAREI A PAZ,\nDIZ O SENHOR DOS EXÉRCITOS”\n(AGEU 2:9)",
@@ -896,7 +896,7 @@ const bancoAdd = [
       "“A GLÓRIA DESTA ÚLTIMA CASA\nSERÁ MAIOR DO QUE A DA PRIMEIRA,\nDIZ O SENHOR DOS EXÉRCITOS,\nE NESTE LUGAR DAREI A PAZ,\nDIZ O SENHOR DOS EXÉRCITOS”\n(AGEU 2:9)",
       "TOMEMOS ESSA DECISÃO AGORA\n“SUBI O MONTE (1), E TRAZEI\nMADEIRA (2), E EDIFICAI A CASA\n(3); E DELA ME AGRADAREI\nE EU SEREI GLORIFICADO,\nDIZ O SENHOR” (AGEU 1:8)"
     ],
-    "pasta": "adicional",
-    "formato": "txt"
+    "pasta": "067 - CULTO DE VIGÍLIA",
+    "formato": "jpg"
   }
 ];
