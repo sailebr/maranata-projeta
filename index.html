@@ -329,10 +329,21 @@
 <!-- v3.4.7: Avulsos antigo (AVULSOS/banco_avulsos.js) fora do sistema por enquanto — p/ reativar: <script src="AVULSOS/banco_avulsos.js?v=3.4.33"></script> + opção 'avulsos' no library-selector -->
 <!-- v3.4.14: CIA antigo (CIA/banco_cias.js + CIA/banco_cias_add.js) fora do sistema — p/ reativar: voltar as 2 tags abaixo e a opção 'cia' no seletor -->
 <script src="CIAS2027/banco_cias2027.js?v=3.4.33"></script>
-<script src="ADICIONADO/banco_add.js?v=3.4.33"></script>
+<script src="ADICIONADO/banco_add.js?v=3.4.37-rem067"></script>
 <script src="COLETANEA2027/banco_coletanea2027.js?v=3.4.33"></script>
 <script src="AVULSO2027/banco_avulso2027.js?v=3.4.33"></script>
 
+<script>
+    /* Remove apenas a cópia antiga do item 067 de vigília, se gravada no navegador. */
+    try {
+        const chave = "maranata_hymns_v6";
+        const salvo = JSON.parse(localStorage.getItem(chave) || "null");
+        if (Array.isArray(salvo)) {
+            const atual = salvo.filter(h => !(h && h.db_key === "adicionado_067" && /CULTO DE VIG[IÍ]LIA/i.test(h.title || h.titulo || "")));
+            if (atual.length !== salvo.length) localStorage.setItem(chave, JSON.stringify(atual));
+        }
+    } catch (_) {}
+</script>
 <script src="js/app.js?v=3.4.33"></script>
 <script src="js/smart-media.js?v=3.4.33"></script>
 <script src="js/projector.js?v=3.4.37-lema1s"></script>
